@@ -1,0 +1,17 @@
+{% for variant in product.variants %}
+    {% if variant.main == true %}
+        {% assign main_sku = variant.sku %}
+    {% endif %}
+{% endfor %}
+
+{% assign image_sku = product.images | map: 'sku' | uniq %}
+{% assign image_url = product.images | map: 'url' | uniq %}
+
+
+{% capture html_images_product %}
+  {% for sku in product.images %}
+    {% if sku.sku == main_sku %}
+        <img alt="{{ product.name }}" alt="{{ product.title }}" src="{{ sku.url | resize: '500x' }}">
+    {% endif %}
+  {% endfor %}
+{% endcapture %}

@@ -1,0 +1,53 @@
+{% contentfor css_above %}
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/product_above.css" inline>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+{% endcontentfor %}
+
+{% contentfor css_page %}
+  <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}">
+{% endcontentfor %}
+
+{% contentfor js_page %}
+  <script src="{{ 'variants.js' | javascript_path }}"></script>
+  <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+      $('[data-fancybox="gallery"]').fancybox({
+      });
+  </script>
+  
+
+{% endcontentfor %}
+
+{% comment %} Monta partes da página e guarda com o contentfor {% endcomment %}
+
+{% assign current_product = product %}
+
+
+{% comment %} ================== {% endcomment %}
+
+<div class="product-page" data-section-product>
+  <div class="container-produto">
+      <div class="product-images" data-product-images>
+        {% include 'partials/product/images/images' %}
+      </div>
+      <div class="product-infos">
+        {% include 'partials/product/infos/infos' %}
+      </div>
+
+      <div class="product-infos-secondary">
+        {% include 'partials/product/infos/infos_secondary' %}
+      </div>
+
+      <div class="section-banners">
+        {% include 'partials/product/images/section_banners' %}
+      </div>
+
+      {% include 'partials/product/relacionados' %}
+
+      {% include 'partials/product/images/tags_caracteristica' %}
+
+  </div>
+</div>
+
+{% include 'partials/product/infos/guia_medidas' %}

@@ -1,0 +1,24 @@
+{% contentfor assets_js  %}
+  <script src="{{ 'instagram.js' | javascript_path }}"></script>
+{% endcontentfor %}
+<section class="instagram container">
+  {% banners tag:'instagram-title' %}
+    <div class="top-slider">
+      <h4 class="font-title"> {{ banner.subtitle }} </h4>
+      <a href="https://www.instagram.com/tejatstudio/" class="shop-all font-title"> @tejatstudio </a>
+      <div class="swiper-button-next"> <i class="fa fa-angle-right"></i></div>
+      <div class="swiper-button-prev"> <i class="fa fa-angle-left"></i></div>
+    </div>
+  {% endbanners %}
+  <div class="swiper-container instagramSlider">
+    {% assign token_instagram = '' %}
+    {% banners tag: 'token_instagram' %}
+      {% assign token_instagram = banner.subtitle %}
+    {% endbanners %}
+    <div class="instagram-list slide  swiper-wrapper content instagram-slider" data-posts-instagram data-token-instagram="{{token_instagram}}">
+
+    </div>
+  </div>
+</section>
+
+

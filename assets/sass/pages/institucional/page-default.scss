@@ -1,0 +1,80 @@
+@import "../../base/mixins";
+.container-pages{
+  .content{
+    width: 800px;
+    margin: 50px auto;
+    max-width: 90%;
+    h1{
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    p{
+      font-size: 15px;
+    }
+    form{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      input, select{
+        height: 30px;
+        margin: 10px 0;
+        width: 49%;
+        padding: 0 10px;
+        background: #fff;
+        border: 1px solid #000;
+        -webkit-appearance: none;
+        border-radius: 0;
+      }
+      textarea{
+        margin: 10px 0;
+        width: 100%;
+        padding: 10px;
+        background: #fff;
+        border: 1px solid #000;
+      }
+      button{
+        height: 35px;
+        width: 150px;
+        font-size: 15px;
+        cursor: pointer;
+        background: 0 0;
+        color: #000;
+        border: 1px solid #000;
+        &:hover{
+          color: white;
+          background: black;
+        }
+      }
+    }
+    .dados-de-contato{
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      padding: 50px 0;
+      .dado{
+        width: 50%;
+        text-align: center;
+        @include media('xs'){
+          width: 100%;
+          margin-bottom: 30px;
+        }
+        .title{
+          font-size: 30px;
+          margin-bottom: 30px;
+          display: block;
+        }
+      }
+    }
+  }
+}
+.page-fale-conosco{
+  .container-pages{
+    .content{
+      p{
+        text-align: center;
+        margin-bottom: 20px;
+      }
+    }
+  }
+}

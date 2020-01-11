@@ -1,0 +1,46 @@
+{% assign product_images = product.images | group_images_by_url %}
+
+{% assign sku = '' %}
+{% assign image_color = '' %}
+{% assign url_color = '' %}
+
+{% assign images = '' %}
+
+{% for image in product_images %}
+
+  {% for sku in image.skus limit: 1 %}
+    {% assign sku = sku %}
+  {% endfor %}
+
+  {% for variant in product.variants %}
+    {% if variant.sku == sku %}
+      {% assign image_color = variant.properties.property3.value | downcase %}
+      {% assign url_color = variant.properties.property3.value %}
+    {% endif %}
+  {% endfor %}
+
+  {% assign images = images | append: '{"url":"' | append: image.url | append: '", "color": "' | append: image_color | append: '", "url_color": "' | append: url_color | append: '"} \n ' %}
+
+{% endfor %}
+
+{% assign images2 = images | split: ' \n ' %}
+{% assign imgs_by_color = nil %}
+
+{% for img in images2 %}
+  {% assign img2 = img | from_json %}
+  {% if img2.color == color %}
+    {% assign imgs_by_color = imgs_by_color | append: img2.url | append: ' \n ' %}
+    {% assign url_color = img2.url_color %}
+  {% endif %}
+{% endfor %}
+
+{% if imgs_by_color and imgs_by_color != '' %}
+  {% assign imgs_by_color = imgs_by_color | split: ' \n ' %}
+  {% capture html_images_product %}
+    {% for img_by_color in imgs_by_color limit: 2 %}
+      <img alt="{{ product.name }}" alt="{{ product.title }}" src="{{ img_by_color | resize: '500x' }}">
+    {% endfor %}
+  {% endcapture %}
+{% else %}
+  {% include 'partials/components/product_block/images_default' %}
+{% endif %}

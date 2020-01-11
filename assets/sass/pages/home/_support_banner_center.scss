@@ -1,0 +1,63 @@
+.support-banner-center {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: $spacing-default;
+	@include media("xs") {
+		margin-bottom: $spacing-default-mobile;
+	}
+
+	&.desk {
+		display: flex;
+
+		@include media("xs") {
+			display: none;
+		}
+	}
+
+	&.mobile {
+		display: none;
+
+		@include media("xs") {
+			display: flex;
+		}
+	}
+
+	.banner-center-image {
+		width: 800px;
+		height: 600px;
+		overflow: hidden;
+		img {
+			width: 100%;
+			height: 100%;
+		}
+	}
+	.banner-center-video {
+		width: 740px;
+
+		@include media("xs") {
+			height: auto;
+			width: 100%;
+		}
+		.video {
+			width: 100%;
+			height: 100%;
+			padding-bottom: 56.25%;
+			padding-top: 25px;
+      position: relative;
+      
+      &.retrato{
+        padding-bottom: 177%;
+      }
+
+			iframe#myvideo {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+			}
+		}
+	}
+}

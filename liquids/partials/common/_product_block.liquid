@@ -1,0 +1,77 @@
+{% comment %} {% assign image_urls = product.images | map: 'url' | uniq %}
+{% capture html_images_product %}
+  {% if image_urls.size != 0 %}
+    {% for image in image_urls %}
+      {% if forloop.index0 < 2 %}
+        <img alt="{{ product.name }}" alt="{{ product.title }}" src="{{ image | resize: '500x' }}">
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endcapture %} {% endcomment %}
+
+{% comment %} {% if gender and gender != '' %}
+  {% include 'partials/components/product_block/images_by_gender' %}
+{% else %}
+  {% include 'partials/components/product_block/images_default' %}
+{% endif %} {% endcomment %}
+
+{% include 'partials/components/product_block/images_default' %}
+
+<div class="iten-product swiper-slide ">
+  <a href="{{ product.url }}">
+    <div class="image-prod">
+      {{ html_images_product }}
+    </div>
+  </a>
+  <div class="product-info">
+    <div>
+      {% for variant in product.variants %}
+        {% if variant.properties.property1 %}
+          {% assign cor = 1 %}
+        {% endif %}
+      {% endfor %}
+      {% if cor %}
+        <div class="cores-box">
+          {% assign attributes1 = ''%}
+            {% variants product_id:product.id %}
+              {% if variant.properties.property1.value != '' %}
+                  {% assign attribute_value = variant.properties.property1.value | strip %}
+                  {% assign test_unique1 = attribute_value | append: ' |' | prepend: 'attr-' %}
+                  {% unless attributes1 contains test_unique1 %}
+                    {% if attribute_value != '' %}
+                        {% include 'partials/pages/tag/item_cor' %}
+                      {% contentfor attributes1 %}attr-{{ attribute_value }} |{% endcontentfor %}
+                    {% endif %}
+                  {% endunless %}
+              {% endif %}
+            {% endvariants %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="product-name">
+      <h6> {{ product.name }} </h6>
+    </div>
+    {% assign desc_curta = false %}
+    {% if product.description contains '<hr/>' %}
+      {% assign desc_curta = product.description | split: '<hr/>' | first %}
+    {% endif %}
+
+    {% comment %} {% if desc_curta  and  desc_curta != ' ' %}
+      <div class="product-text">
+        {{desc_curta}}
+      </div>
+    {% endif %} {% endcomment %}
+    <div class="product-price">
+      {% if product.available %}
+        {% if product.on_sale %}
+          <del>{{ product.price | money_format }}</del>
+          <span>{{ product | apply_discount | money_format }}</span>
+        {% else %}
+          {{ product.price | money_format }}
+        {% endif %}
+      {% else %}
+        Produto Indisponível
+      {% endif %}
+    </div>
+  </div>
+</div>

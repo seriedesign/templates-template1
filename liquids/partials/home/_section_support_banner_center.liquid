@@ -1,0 +1,37 @@
+{% banners tag:'banner-center-desk' %}
+<section class="support-banner-center desk">
+  {% if banner.subtitle contains 'vimeo' %}
+    {% assign vimeo_id = banner.subtitle | split : 'vimeo ' %}
+    <div class="banner-center-video">
+      <div class="video {{ banner.description | strip_html }}">
+        <iframe allow="autoplay;" allowfullscreen class="video-embed vimeo-embed" data-video="vimeo" frameborder="0" id="myvideo" mozallowfullscreen src="https://player.vimeo.com/video/{{ vimeo_id }}?background=1&autoplay=1&loop=1&byline=0&title=0" webkitallowfullscreen></iframe>
+      </div>
+    </div>
+  {% else %}
+    <div class="banner-center-image">
+      <a href="{{ banner.url }}">
+        <img src="{{ banner.file_url }}" alt="{{ store.name }}">
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endbanners %}
+
+{% banners tag:'banner-center-mobile' %}
+<section class="support-banner-center mobile">
+  {% if banner.subtitle contains 'vimeo' %}
+    {% assign vimeo_id = banner.subtitle | split : 'vimeo ' %}
+    <div class="banner-center-video">
+      <div class="video {{ banner.description | strip_html }}">
+        <iframe allow="autoplay;" allowfullscreen class="video-embed vimeo-embed" data-video="vimeo" frameborder="0" id="myvideo" mozallowfullscreen src="https://player.vimeo.com/video/{{ vimeo_id }}?background=1&autoplay=1&loop=1&byline=0&title=0" webkitallowfullscreen></iframe>
+      </div>
+    </div>
+  {% else %}
+    <div class="banner-center-image">
+      <a href="{{ banner.url }}">
+        <img src="{{ banner.file_url }}" alt="{{ store.name }}">
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endbanners %}

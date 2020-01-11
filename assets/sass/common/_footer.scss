@@ -1,0 +1,137 @@
+footer.footer {
+	&.footer-fixed {
+		width: 100%;
+		position: relative;
+		bottom: 0;
+		@include media("xs") {
+			position: relative;
+		}
+	}
+	.main {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		padding: 25px 20px;
+		@import "common/footer/menu_footer";
+		@import "common/footer/news";
+
+		@include media("xs") {
+			flex-wrap: wrap;
+			justify-content: center;
+			flex-direction: column;
+			align-items: center;
+		}
+	}
+	.content {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-top: solid 1px $color-aurora;
+		padding: 25px $spacing-container;
+		color: $color-aurora;
+		font-size: $font-size-small-text;
+		@import "common/footer/wrapper_footer";
+	}
+	.content-mobile {
+		border-top: solid 1px $color-aurora;
+		padding: 25px $spacing-container-mobile;
+		font-size: $font-size-small-text;
+		p,
+		a {
+			color: $color-aurora;
+			font-size: 9px;
+		}
+		.seal {
+			&.tejat {
+				display: flex;
+				justify-content: center;
+			}
+			&.security {
+				width: 50%;
+				height: 60px;
+				text-align: center;
+
+				img {
+					max-width: 100%;
+				}
+			}
+		}
+		.flex-payment {
+			display: flex;
+			justify-content: center;
+			align-items: flex-end;
+			margin: 30px 0;
+			@include media("xs") {
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+			}
+		}
+		.payment {
+			width: 50%;
+			@include media("xs") {
+				width: 100%;
+			}
+			p {
+				display: none;
+			}
+			.list-payment {
+				display: flex;
+				justify-content: center;
+
+				.item-payment {
+					img {
+						max-height: 35px;
+						max-width: 100%;
+					}
+				}
+			}
+		}
+		.infos {
+			p,
+			a {
+				width: 100%;
+				text-align: center;
+			}
+		}
+		.copy {
+			text-align: center;
+		}
+	}
+}
+
+.social-mobile {
+	display: flex;
+
+	@include media("xs") {
+		display: none;
+	}
+
+	.social-media {
+		display: flex !important;
+	}
+}
+
+
+
+.social-media {
+	display: none;
+	justify-content: flex-start;
+	//margin-top: 20px;
+	font-size: $font-size-title-3;
+	@include media("xs") {
+    display: flex;
+    justify-content: center;
+    order: 3;
+	}
+
+	a {
+		margin-right: 10px;
+
+		cursor: pointer;
+
+		img {
+			box-shadow: -0.1px -0.1px 2.1px #000;
+		}
+	}
+}

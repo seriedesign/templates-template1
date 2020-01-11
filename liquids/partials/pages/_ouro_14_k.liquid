@@ -1,0 +1,67 @@
+{% contentfor css_page %}
+  <link rel="stylesheet" href="{{ 'pages/institucional/ouro14.css' | stylesheet_path }}">
+{% endcontentfor %}
+
+<div class="sobre-fullbanner">
+  {% banners tag:'banner-e-texto-principal-ouro14' limit: 1 %}
+      <a href="{{ banner.url }}" class="banner">
+        <img src="{{ banner.file_url | resize:'1920x' }}" alt="ouro14">
+        <div class="titulo-banner-sobre">
+          <div class="texto-container">
+            <h1 class="titulo-sobre" style="color: {{banner.color}};">{{banner.subtitle}}</h1>
+            {{banner.description}}
+          </div>
+        </div>
+      </a>
+  {% endbanners %}
+</div>
+
+<div class="ouro-banner-infos">
+  {% banners tag:'ouro14-infos' %}
+    <a href="{{ banner.url }}" class="ouro-infos-container ouro">
+      <div class="ouro-infos-img">
+        <img src="{{ banner.file_url | resize:'1250x' }}" alt="ouro14">
+      </div>
+      <div class="ouro-infos-txt">
+        <h2>{{banner.subtitle}}</h2>
+        {{banner.description}}
+
+        <div class="imagem-ouro">
+          {% assign positionBanner = banner.title %}
+          {% banners tag: positionBanner limit: 1 %}
+            <img src="{{ banner.file_url | resize:'1250x' }}" alt="ouro14">
+          {% endbanners %}
+        </div>
+      </div>
+    </a>
+  {% endbanners %}
+</div>
+
+
+<div class="banner-terciario">
+  {% banners tag:'fullbanner-bottom-ouro14' limit: 1 %}
+    <a href="{{ banner.url }}" class="item-banner">
+      <img src="{{ banner.file_url | resize:'1920x' }}" alt="quem somos">
+      <div class="titulo-banner-sobre">
+        <div class="texto-container">
+          {{banner.description}}
+        </div>
+      </div>
+    </a>
+  {% endbanners %}
+</div>
+
+
+<div class="ouro-banner-infos">
+  {% banners tag:'ouro14-infos-bottom' %}
+    <a href="{{ banner.url }}" class="ouro-infos-container ouro">
+      <div class="ouro-infos-img">
+        <img src="{{ banner.file_url | resize:'1250x' }}" alt="ouro14">
+      </div>
+      <div class="ouro-infos-txt">
+        <h2>{{banner.subtitle}}</h2>
+        {{banner.description}}
+      </div>
+    </a>
+  {% endbanners %}
+</div>

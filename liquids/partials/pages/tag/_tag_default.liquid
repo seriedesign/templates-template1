@@ -1,0 +1,128 @@
+{% contentfor css_above %}
+
+{% endcontentfor %}
+
+{% contentfor css_page %}
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}">
+{% endcontentfor %}
+
+{% comment %}
+{% contentfor js_page %}
+  <script src="{{ 'masonry.js' | javascript_path }}"></script>
+{% endcontentfor %}
+
+{% comment %} =========== {% endcomment %}
+
+{% assign per_page = 18 %}
+
+{% load_products tag: tag.name parent_tag: parent_tag.name page: params.page per_page: per_page categoria_tags: params.categorias status_tags: params.status property1_values: params.cores sort: params.sort_options %}
+
+{% assign quantidade_prod = 0 %}
+
+{% for product in products %}
+  {% assign quantidade_prod = forloop.length %}
+
+    {% if forloop.index <= 2 %}
+      {% contentfor html_products1 %}
+        <div class="produto-tag-block1 grid-item product-block" data-product-block>
+          {% include "partials/common/product_block"  %}
+      </div>
+      {% endcontentfor %}
+    {% elsif forloop.index >= 3 and forloop.index <= 7  %}
+      {% contentfor html_products2 %}
+        <div class="produto-tag-block1 grid-item product-block" data-product-block>
+          {% include "partials/common/product_block"  %}
+        </div>
+      {% endcontentfor %}
+    {% elsif forloop.index >= 7 and forloop.index <= 13  %}
+      {% contentfor html_products3 %}
+        <div class="produto-tag-block1 grid-item product-block" data-product-block>
+          {% include "partials/common/product_block"  %}
+        </div>
+      {% endcontentfor %}
+    {% else %}
+        {% contentfor html_products4 %}
+          <div class="produto-tag-block1 grid-item product-block" data-product-block>
+            {% include "partials/common/product_block"  %}
+          </div>
+        {% endcontentfor %}
+    {% endif %}
+{% endfor %}
+
+
+<div class="tag-page">
+  {% if tag.image_url != '' %}
+  <div class="tag-full-banner">
+    <img src="{{ tag.image_url | resize:'1920x' }}">
+  </div>
+  {% endif %}
+
+  <div class="filtros-fixos">
+    {% include 'partials/pages/tag/filters' %}
+  </div>
+
+  {% contentfor html_product_position1 %}
+    {% assign produto1 = "-imagem-1" | prepend: tag.name %}
+    {% load_products tag: produto1 per_page: 1 %}
+      {% for product in products %}
+        {% include "partials/common/product_block_vertical"  %}
+      {% endfor %}
+  {% endcontentfor %}
+
+  {% contentfor html_product_position2 %}
+    {% assign produto2 = "-imagem-2" | prepend: tag.name %}
+    {% load_products tag: produto2 per_page: 1 %}
+      {% for product in products %}
+        {% include "partials/common/product_block_horizontal"  %}
+      {% endfor %}
+  {% endcontentfor %}
+
+  {% contentfor html_product_position3 %}
+    {% assign produto3 = "-imagem-3" | prepend: tag.name %}
+    {% load_products tag: produto3 per_page: 1 %}
+      {% for product in products %}
+        {% include "partials/common/product_block_vertical2"  %}
+      {% endfor %}
+  {% endcontentfor %}
+
+  {% contentfor html_product_position4 %}
+    {% assign produto4 = "-imagem-4" | prepend: tag.name %}
+    {% load_products tag: produto4 per_page: 1 %}
+      {% for product in products %}
+        {% include "partials/common/product_block_vertical"  %}
+      {% endfor %}
+  {% endcontentfor %}
+
+  <div class="tag-container">
+    <div class="listagem grid list-products" data-page="1">
+
+      {{html_products1}}
+
+      {% if quantidade_prod >= 4 %}
+        {{html_product_position1}}
+      {% endif %}
+
+      {{html_products2}}
+
+      {% if html_products3 %}
+        {{html_product_position2}}
+        {{html_product_position3}}
+      {% endif %}
+
+
+      {{html_products3}}
+
+
+      {% if html_products4 %}
+        {{html_product_position4}}
+      {% endif %}
+
+      {{html_products4}}
+
+    </div>
+
+
+
+    {% include 'partials/pages/tag/pagination' %}
+  </div>
+</div>

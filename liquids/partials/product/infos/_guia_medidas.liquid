@@ -1,0 +1,42 @@
+<div class="guia-medidas">
+  <button class="close" id="close"> x  </button>
+  <div class="conteudo-guia">
+    <div class="tabs-medidas">
+      {% banners tag:'guia_medidas' %}
+        <div class="item-tab-medidas" id="{{banner.title}}">
+          <h2>{{banner.subtitle}}</h2>
+        </div>
+      {% endbanners %}
+    </div>
+    <div class="guia-medidas-conteudo" >
+      {% banners tag:'guia_medidas' %}
+          {% assign desc_lista = false %}
+          {% assign desc = false %}
+
+          {% if banner.description contains '<hr/>' %}
+            {% assign desc_lista = banner.description | split: '<hr/>' | first %}
+            {% assign desc = banner.description | split: '<hr/>' | last | replace: '<a', '<a class="underline-hover"' %}
+          {% else %}
+            {% assign desc = banner.description | replace: '<a', '<a class="underline-hover"' %}
+          {% endif %}
+        <div class="guia-medidas-item" id="content_{{banner.title}}">
+          <div class="medidas-texto">
+            {% if desc_lista %}
+              <div class="desc-lista">
+                {{desc_lista}}
+              </div>
+            {% endif %}
+
+            {{desc}}
+          </div>
+
+          <div class="medidas-imagem">
+            <div class="imagem-item">
+              <img src="{{banner.file_url}}">
+            </div>
+          </div>
+        </div>
+      {% endbanners %}
+    </div>
+  </div>
+</div>

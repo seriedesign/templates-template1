@@ -1,0 +1,44 @@
+<div class="description">
+  {% assign desc_curta = false %}
+  {% assign desc_detalhe = false %}
+
+  {% tags product_id:product.id type: 'prod-desc' %}
+
+    {% if tag.description contains '<hr/>' %}
+      {% assign desc_curta = tag.description | split: '<hr/>' | first %}
+      {% assign desc_detalhe = tag.description | split: '<hr/>' %}
+    {% else %}
+      {% assign desc_detalhe = false %}
+      {% assign desc_curta = tag.description %}
+    {% endif %}
+
+  {% endtags %}
+
+  {% if desc_detalhe %}
+    {% for desc_i in desc_detalhe offset: 1 %}
+      <div class="desc-det">
+        {{ desc_i }}
+      </div>
+    {% endfor %}
+  {% else %}
+    {{ desc_curta }}
+  {% endif %}
+
+  <div class="redes">
+    <div class="compartilhar-whats">
+      <a href="whatsapp://send?text={{ product.url }}">Compartilhar no whatsapp</a>
+    </div>
+
+    {% include 'partials/product/redes' %}
+  </div>
+</div>
+
+<div class="carrossel-tags">
+  <div class="produtos-info-tags swiper-container">
+    <div class="swiper-wrapper">
+      <div class="tag_produto_item swiper-slide">
+        {{ html_images2 }}
+      </div>
+    </div>
+  </div>
+</div>

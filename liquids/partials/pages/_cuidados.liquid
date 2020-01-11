@@ -1,0 +1,45 @@
+{% contentfor css_page %}
+  <link rel="stylesheet" href="{{ 'pages/institucional/cuidados.css' | stylesheet_path }}">
+{% endcontentfor %}
+
+<div class="sobre-fullbanner">
+  {% banners tag:'cuidados-banner-1' limit: 1 %}
+      <a href="{{ banner.url }}" class="banner">
+        <img src="{{ banner.file_url | resize:'1920x' }}" alt="quem somos">
+        <div class="titulo-banner-sobre">
+          <h1 class="titulo-sobre" style="color: {{banner.color}};">{{banner.subtitle}}</h1>
+        </div>
+      </a>
+      <div class="texto-sobre">
+        <div class="description-sobre">
+          {{banner.description}}
+        </div>
+      </div>
+  {% endbanners %}
+</div>
+
+<div class="secao-banners-internas">
+  <div class="banners-internas-container">
+    {% banners tag:'cuidados-banners-internos' %}
+      <a href="{{banner.url}}" class="banner-interna-item">
+        <div class="imagem-banner">
+          <img src="{{ banner.file_url | resize:'530x' }}" alt="quem somos">
+        </div>
+        <div class="texto-banner">
+          {{banner.description}}
+          {% if banner.subtitle != '' %}
+          <div class="button-sobre">{{banner.subtitle}}</div>
+          {% endif %}
+        </div>
+      </a>
+    {% endbanners %}
+  </div>
+</div>
+
+<div class="banner-secundario">
+  {% banners tag:'cuidados-banner-2' limit: 1 %}
+      <a href="{{ banner.url }}" class="banner">
+        <img src="{{ banner.file_url | resize:'1920x' }}" alt="quem somos">
+      </a>
+  {% endbanners %}
+</div>

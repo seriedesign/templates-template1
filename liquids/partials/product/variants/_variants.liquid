@@ -1,0 +1,84 @@
+{% comment %} VERIFICA A QUANTIDADE DE VARIANTES QUE O PRODUTO TEM  {% endcomment %}
+
+{% comment %}
+  Como funciona as variantes:
+    - Primeiro é verificado a quantidade de variantes que o produto contém, caso seja somente uma, é adicionado somente um input hidden com o sku do produto
+    - As variáveis html_atributo_1, html_atributo_2, html_atributo_3 contém o conteúdo dos respectívos atributos
+    - É através das variáveis que se sabe quais atributos o produto contém
+    - Nos includes abaixo, sempre no último loop é verificado e montado o html do atributo
+{% endcomment %}
+
+{% if product.variants.size > 1 %}
+  <input type="hidden" name="sku" value="">
+
+  {% assign html_atributo_1 = '' %}
+  {% assign html_atributo_2 = '' %}
+  {% assign html_atributo_3 = '' %}
+
+  {% variants product_id: product.id %}
+    
+    {% comment %} Cor {% endcomment %}
+    {% include 'partials/product/variants/atributo_1', html_atributo_1 %}
+
+    {% comment %} Tamanho {% endcomment %}
+    {% include 'partials/product/variants/atributo_2', html_atributo_2 %}
+
+    {% comment %} Personalizado {% endcomment %}
+    {% include 'partials/product/variants/atributo_3', html_atributo_3 %}
+
+  {% endvariants %}
+
+  {% assign html_atributo_1 = html_atributo_1 | strip %}
+  {% assign html_atributo_2 = html_atributo_2 | strip %}
+  {% assign html_atributo_3 = html_atributo_3 | strip %}
+
+  {% if html_atributo_1 and html_atributo_1 != '' %}
+    {{ html_atributo_1 }}
+  {% endif %}
+
+  {% if html_atributo_2 and html_atributo_2 != '' %}
+    {{ html_atributo_2 }}
+  {% endif %}
+
+  
+
+  {% if html_atributo_3 and html_atributo_3 != '' %}
+    {{ html_atributo_3 }}
+  {% endif %}
+
+{% else %}
+  {% comment %} Para produtos sem atributos {% endcomment %}
+
+  {% assign html_atributo_1 = '' %}
+  {% assign html_atributo_2 = '' %}
+  {% assign html_atributo_3 = '' %}
+
+  {% variants product_id:product.id %}
+    <input type="hidden" id="sku" name="sku" value="{{ variant.sku }}">
+
+    {% comment %} Cor {% endcomment %}
+    {% include 'partials/product/variants/atributo_1', html_atributo_1 %}
+
+    {% comment %} Tamanho {% endcomment %}
+    {% include 'partials/product/variants/atributo_2', html_atributo_2 %}
+
+    {% comment %} Personalizado {% endcomment %}
+    {% include 'partials/product/variants/atributo_3', html_atributo_3 %}
+  {% endvariants %}
+
+  {% if html_atributo_1 and html_atributo_1 != '' %}
+    {{ html_atributo_1 }}
+  {% endif %}
+
+  {% if html_atributo_2 and html_atributo_2 != '' %}
+    {{ html_atributo_2 }}
+  {% endif %}
+
+  
+
+  {% if html_atributo_3 and html_atributo_3 != '' %}
+    {{ html_atributo_3 }}
+  {% endif %}
+
+{% endif %}
+

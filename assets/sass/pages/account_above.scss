@@ -1,0 +1,16 @@
+@media only screen and (min-width: 1170px) {
+  #account-widget-root {
+    display: flex;
+    justify-content: center;
+  }
+
+  .vndaAccountWidgetRow {
+    display: flex;
+    width: 90%;
+  }
+
+  .vndaAccountWidgetCol {
+    width: 45%;
+    margin: 0 10px;
+  }
+}

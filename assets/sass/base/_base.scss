@@ -1,0 +1,116 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: $font-family1;
+  font-size: $font-size-text;
+  color: $color-noturno;
+  margin: 0;
+}
+main {
+  background-color: $color-white;
+  z-index: 90;
+  position: relative;
+  @include media ('md') {
+    //bottom: 280px;
+   // padding-top: 105px;
+    transition: 0.5s;
+  }
+}
+
+ul {
+  list-style-type: none!important;
+  padding: 0;
+}
+input {
+  border: none;
+  &:focus {
+    outline: none;
+  }
+}
+a {
+  cursor: pointer;
+  text-decoration: none;
+  font-style: normal!important;
+  color: $color-noturno;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0px;
+}
+h1 {
+  font-size: $font-size-big-title;
+  font-weight: lighter;
+  @include media ('xs') {
+    font-size: $font-size-big-title-mobile;
+  }
+}
+h2 {
+  font-size: $font-size-title-2;
+}
+h3 {
+  font-size: $font-size-title-3;
+}
+h4 {
+  font-size: $font-size-title-4;
+  @include media ('xs') {
+    font-size: $font-size-title-5;
+  }
+}
+h5 {
+  font-size: $font-size-title-5;
+}
+h6 {
+  font-size: $font-size-title-6;
+}
+
+.container {
+  width: 100%;
+  padding: 0 $spacing-container!important;
+  @include media ('xs') {
+    padding: 0  $spacing-container-mobile!important;
+  }
+}
+.hide {
+  display: none!important;
+}
+.show {
+  display: block;
+}
+.hidden-md {
+  @include media ('md') {
+    display: none!important;
+  }
+}
+.hidden-xs {
+  @include media ('xs') {
+    display: none!important;
+  }
+}
+.svg-icon {
+  width: 1em;
+  height: 1em;
+}
+.svg-icon path, .svg-icon polygon, .svg-icon rect {
+  fill: $color-noturno;
+}
+.svg-icon circle {
+  stroke: #4691f6;
+  stroke-width: 1;
+}
+
+
+html{
+  height: 100%;
+
+  body{
+    height: 100%;
+
+    .wrapper{
+      display: flex;
+      justify-content: space-between;
+      height: 100%;
+      flex-direction: column;
+    }
+  }
+}

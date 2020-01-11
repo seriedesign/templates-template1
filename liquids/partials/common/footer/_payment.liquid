@@ -1,0 +1,22 @@
+<div class="payment"> 
+  <p> Formas de pagamento </p>
+  <div class="list-payment">
+    {% if environment == "production" %}
+      {% assign server = "a0" %}
+    {% else %}
+      {% assign server = "b0" %}
+    {% endif %}
+    {% assign flags = store.settings.accepted_flags | split: "," %}
+    {% for flag in flags %}
+      <div class="item-payment">
+        <img src="//{{server}}.vnda.com.br/common/images/checkout/payment-icon-{{ flag }}.png" alt="{{ flag }}">
+      </div>
+    {% endfor %}
+
+    {% if store.settings.slip and store.settings.slip != '' %}
+      <div class="item-payment">
+        <img src="/images/checkout/payment-icon-slip.png" alt="Boleto">
+      </div>
+    {% endif %}
+  </div>
+</div>

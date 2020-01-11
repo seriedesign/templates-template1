@@ -1,0 +1,32 @@
+{% banners tag:'fullbanner' %}
+{% assign cores = banner.subtitle | split: '/' %}
+  <style>
+    .botao-fullbanner {
+      border-color: {{ cores[0] }};
+      color: {{ cores[0] }};
+    }
+
+    .botao-fullbanner:hover {
+      border-color: {{ mcores[0] }};
+      background: {{ cores[0] }};
+      color: {{ cores[1] }};
+    }
+  </style>
+
+  <section class="fullbanner hidden-xs">
+    <div class="banner">
+      <a href="{{ banner.url }}">
+        <img src="{{ banner.file_url | resize:'1920x' }}" alt="{{ store.name }}" class="Tejat Studio">
+        <div class="content texto-fullbanner" style="color:{{ banner.color }}">
+
+          <div>
+            {{ banner.description }}
+            {% if cores[2] %}
+              <div class="botao-fullbanner">{{  cores[2]  }}</div>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+{% endbanners %}

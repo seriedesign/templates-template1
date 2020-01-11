@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="{{ language }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="initial-scale=1, width=device-width, maximum-scale=1" name="viewport" >
+
+    {% if environment == 'staging' %}
+      <link rel="dns-prefetch" href="https://b0.vnda.com.br">
+      <link rel="dns-prefetch" href="https://b1.vnda.com.br">
+      <link rel="dns-prefetch" href="https://b2.vnda.com.br">
+      <link rel="dns-prefetch" href="https://b3.vnda.com.br">
+      <link rel="dns-prefetch" href="https://b4.vnda.com.br">
+    {% else %}
+      <link rel="dns-prefetch" href="https://a0.vnda.com.br">
+      <link rel="dns-prefetch" href="https://a1.vnda.com.br">
+      <link rel="dns-prefetch" href="https://a2.vnda.com.br">
+      <link rel="dns-prefetch" href="https://a3.vnda.com.br">
+      <link rel="dns-prefetch" href="https://a4.vnda.com.br">
+    {% endif %}
+
+    <!--{{ "favicon.ico" | favicon_tag }}
+
+    <link rel="apple-touch-icon" sizes="57x57" href="{{ 'favicon/apple-icon-57x57.png' | image_url }}">
+    <link rel="apple-touch-icon" sizes="60x60" href="{{ 'favicon/apple-icon-60x60.png' | image_url }}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{{ 'favicon/apple-icon-72x72.png' | image_url }}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{{ 'favicon/apple-icon-76x76.png' | image_url }}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{{ 'favicon/apple-icon-114x114.png' | image_url }}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{{ 'favicon/apple-icon-120x120.png' | image_url }}">
+    <link rel="apple-touch-icon" sizes="144x144" href="{{ 'favicon/apple-icon-144x144.png' | image_url }}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{{ 'favicon/apple-icon-152x152.png' | image_url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'favicon/apple-icon-180x180.png' | image_url }}">
+    <link rel="icon" type="image/png" sizes="192x192"  href="{{ 'favicon/android-icon-192x192.png' | image_url }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon/favicon-32x32.png' | image_url }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ 'favicon/favicon-96x96.png' | image_url }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicon/favicon-16x16.png' | image_url }}">
+    <link rel="icon" type="icon" sizes="16x16" href="{{ 'favicon/favicon.ico' | image_url }}">
+    <link rel="manifest" href="{{ 'favicon/manifest.json' | image_url }}"-->
+    <meta name="msapplication-TileColor" content="#222">
+    <meta name="msapplication-TileImage" content="{{ 'favicon/ms-icon-144x144.png' | image_url }}">
+    <meta name="theme-color" content="#222">
+
+    {% if template == "home" %}
+      {% tag id:"capa" %}
+        {% assign meta_title = tag.title %}
+        {% assign meta_description = tag.description | strip_html %}
+        {% assign meta_image = tag.image_url  | strip_html %}
+      {% endtag %}
+      <meta property="og:description" content="{{ meta_description }}">
+      <meta property="og:image" content="{{ meta_image }}" />
+      <meta property="og:url" content="{{ home_url }}" />
+      <meta name="description" content="{{ meta_description }}">
+      <meta name="image" content="{{ meta_image }}" />
+      <meta meta="url" content="{{ home_url }}" />
+    {% endif %}
+    {% if opengraph %}
+     {{ opengraph }}
+    {% else %}
+      {% case template %}
+        {% when 'tag' %}{% opengraphfor tag %}{{ opengraph }}
+        {% when 'product' %}{% opengraphfor product %}{{ opengraph }}
+        {% when 'page' %}{% opengraphfor page %}{{ opengraph }}
+        {% when 'search' %}{% contentfor title %}{{ params.q }}{% endcontentfor %}
+        {% when 'finished' %}{% assign pretitle = 'Concluído' %}
+      {% endcase%}
+
+      {% assign _pretitle = pretitle | strip %}
+      {% assign _title = title | strip %}
+      {% assign _meta_title = meta_title | strip %}
+
+      {% if _pretitle != '' or _title != '' or _meta_title != '' %}
+        <title data-teste>
+          {% if pretitle %}
+            {{ _pretitle }} | {{ store.name }}
+          {% elsif title  %}
+            {{ _title }} | {{ store.name }}
+          {% else %}
+            {{ _meta_title }}
+          {% endif %}
+        </title>        
+      {% endif %}
+    {% endif %}
+
+    <!--link rel="stylesheet" type="text/css" href="../assets/stylesheets/assets_above.css" inline -->
+    <link rel="stylesheet" type="text/css" href="../assets/stylesheets/main.css" inline >
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous"> 
+    <link rel="stylesheet" href="{{ 'assets.css' | stylesheet_path }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+
+    {{ css_above }}
+
+    <script>
+
+      // Url para adicionar ao carrinho
+      var urlCart = "{{ cart_url }}";
+      var urlCartAdd = "{{ cart_item_url }}";
+      var urlHome = "{{ home_url }}"
+
+      // Variável que guarda os scritps a serem carregados no final do arquivo
+      var srcDeferredScripts = [];
+
+      function addDeferredScript (src) {
+        srcDeferredScripts.push(src);
+      }
+    </script>
+
+    <!--script>
+      WebFontConfig = {
+         google: {
+           families: ['Helvetica:400,100,200,300,500,600,700,800,900']
+         }
+      };
+
+      (function(d) {
+         var wf = d.createElement('script'), s = d.scripts[0];
+         wf.src = 'https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js';
+         wf.async = true;
+         s.parentNode.insertBefore(wf, s);
+      })(document);
+    </script-->
+  </head>
+
+  {% assign extra_classes = '' %}
+  {% if template == 'home' %}
+
+    {% assign extra_classes = '' %}
+
+  {% elsif template == 'product' %}
+    {% assign extra_classes = '' %}
+
+  {% elsif template == 'tag' %}
+    {% assign extra_classes = tag.name | append: ' tag-' | append: tag.type %}
+
+  {% elsif template == 'page' %}
+    {% assign extra_classes = page.slug | prepend: 'page-' %}
+
+  {% elsif template == 'media/tumblr' or template == 'media/tumblr_post' %}
+    {% assign extra_classes = 'blog' %}
+  {% endif %}
+
+  <body class="page-{{ template | replace: '/','-' | replace: '_','-' }} {{ extra_classes }} is-loading window-loading" data-page="{{ template }}">
+    <div class="wrapper" id="wrapper">
+      {% include "partials/common/header" %}
+      <main>
+        {{ yield }}
+      </main>
+      {% include "partials/common/footer"  %}
+    </div>
+
+    {% include "partials/common/header/menu_mobile"  %}
+
+    {% comment %} ==================== CSS ====================  {% endcomment %}
+
+    {{ css_page }}
+
+    <!-- all js here -->
+    <script src="{{ 'jquery-2.1.4.min.js' | javascript_path }}"></script>
+    <script src="{{ 'bootstrap.min.js' | javascript_path }}"></script>
+    <script src="{{ 'swiper.min.js' | javascript_path }}"></script>
+    <script src="{{ 'jquery.mmenu.js' | javascript_path }}"></script>
+    <script src="{{ 'jquery.mmenu.all.js' | javascript_path }}"></script>
+    <script src="https://use.fontawesome.com/05db33912c.js"></script>
+
+    {% comment %} store assíncrono na home {% endcomment %}
+    {% if template == 'home' %}
+      <script async src="{{ 'store.js' | javascript_path }}"></script>
+    {% else %}
+      <script src="{{ 'store.js' | javascript_path }}"></script>
+    {% endif %}
+
+    {{ assets_js }}
+    {{ js_page }}
+    {{ javascripts }}
+  </body>
+</html>
+

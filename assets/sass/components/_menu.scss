@@ -1,0 +1,118 @@
+.box-nav {
+  width: 40%;
+
+  @include media("xs") {
+		width: 30%;
+	}
+
+  ul.menu-list {
+    display: flex;
+    margin: 0;
+    li.item-menu {
+      padding: 35px 0;
+      margin-right: 20px;
+      display: flex;
+      align-items: center;
+
+      a {
+        transition: 0.5s;
+      }
+
+      ul.submenu-container {
+        z-index: 99;
+        width: auto;
+        height: auto;
+        position: relative;
+        background-color: #fff;
+        position: absolute;
+        top: 90%;
+        left: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        li.submenu {
+          width: 50%;
+          min-width: 300px;
+          height: 100%;
+          padding-bottom: 30px;
+          text-align: center;
+          ul.submenu-itens {
+            margin-top: 15px;
+            li {
+              width: 100%;
+              display: flex;
+              justify-content: center;
+              flex-wrap: wrap;
+              margin-bottom: 10px;
+              &:hover{
+                .subsubmenu{
+                  display: block;
+                  opacity: 1;
+                }
+              }
+              .ver-todos{
+                font-size: 13px;
+              }
+              .subsubmenu{
+                width: 100%;
+                font-size: 14px;
+                margin-top: 10px;
+                display: none;
+                opacity: 0;
+                transition: .3s;
+
+                .btn{
+                  margin-bottom: 10px;
+                }
+              }
+            }
+          }
+        }
+        .submenu-img{
+          img{
+            max-width: 300px;
+          }
+
+          a{
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            .text{
+              position: absolute;
+              text-align: center;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%, -50%);
+              color: white;
+              strong{
+                font-size: 17px;
+                margin-bottom: -10px;
+                display: block;
+              }
+            }
+          }
+        }
+        /*li.submenu-img {
+          width: 50%;
+          height: 100%;
+          padding: 0 30px;
+          color: #525252;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          p {
+            text-align: center;
+          }
+          img {
+            margin: 20px 0px; 
+            width: 280px;
+            height: auto;
+          }
+        }*/
+      }
+    }
+  }
+}

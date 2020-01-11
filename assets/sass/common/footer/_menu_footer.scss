@@ -1,0 +1,18 @@
+.nav {
+  display: flex;
+
+  @include media ('xs') {
+    display: block;
+    text-align: center;
+    order: 2;
+  }
+
+  ul.menu {
+    @include media ('md') {
+      margin: 0 50px 0 0;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+  }
+}

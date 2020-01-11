@@ -1,0 +1,44 @@
+{% menus position: 'principal' %}
+  {% contentfor html_menu_desktop %}
+    {% include 'partials/common/header/menu_desktop' %}
+  {% endcontentfor %}
+{% endmenus %}
+
+<header class="header">
+  {% include "partials/components/banner_top" %}
+  <div class="container flex-between">
+    <div class="box-nav hidden-xs">
+      <ul class="menu-list">
+        {{ html_menu_desktop }}
+      </ul>
+    </div>
+    <div class="box-icons mobile">
+      {% include 'partials/common/header/box_nav_mobile' %}
+    </div>
+    {% include 'partials/common/header/logo' %}
+
+    <form  id="buscar" action="{{ search_url }}">
+      <input type="text" name="q" class="input-busca" id="input-busca"  placeholder="Busque aqui o que você deseja ver" >
+      <div class="menu-busca">
+        {% menus tag:'menu-busca' %}
+          <span class="title">{{ menu.title }}</span>
+          {% for submenu in menu.children %}
+            <a href="{{ submenu.url }}">{{ submenu.title }}</a>
+          {% endfor %}
+        {% endmenus %}
+      </div>
+    </form>
+
+    <div class="box-icons">
+
+      {% include 'partials/common/header/box_search' %}
+      {% include 'partials/common/header/box_login' %}
+      {% include 'partials/common/header/box_shop' %}
+    </div>
+  </div>
+  <div class="overlay-modal-carrinho"></div>
+
+  <div class="modal-carrinho" data-cart-body>
+    {% include "partials/cart/popup" %}
+  </div>
+</header>

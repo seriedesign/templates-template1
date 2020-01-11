@@ -1,0 +1,36 @@
+{% credits %}
+{% contentfor css_page %}
+    <link rel="stylesheet" href="{{ 'pages/account_above.css' | stylesheet_path }}">
+{% endcontentfor %}
+{% contentfor opengraph %}
+  <title>Minha Conta - {{ store.name }}</title>
+  <meta name="description" content=""/>
+{% endcontentfor %}
+
+{% contentfor css_page_head %}
+  <link href="https://b5.vnda.com.br/widgets/account-widget.css?{{ current_datetime | date: '%Y%m%d' }}" rel="stylesheet">
+{% endcontentfor %}
+
+<div class="content">
+  <section class="account">
+    <div class="boxed">
+      <div id="account-widget-root" style="margin-top: 40px;"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", function(event) {
+          var widget = new Vnda.AccountWidget({
+            fontFamily: 'Montserrat, sans-serif',
+            palette: {
+              primary1Color: 'rgb(0, 0, 0)',
+            }
+          });
+
+          widget.render(document.getElementById('account-widget-root'));
+        });
+      </script>
+    </div>
+  </section>
+</div>
+
+{% contentfor javascripts %}
+  <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?{{ current_datetime | date: '%Y%m%d' }}"></script>
+{% endcontentfor %}

@@ -1,0 +1,50 @@
+.box-icons {
+	display: flex;
+	width: 40%;
+	justify-content: flex-end;
+
+	@include media("xs") {
+		width: 30%;
+	}
+
+	&.mobile {
+		display: none;
+		justify-content: flex-start;
+		margin-left: 0;
+
+		@include media("xs") {
+			display: flex;
+		}
+	}
+
+	a.box-icon {
+		position: relative;
+		display: inline-flex;
+		margin-left: 10px;
+
+		&.nav-mobile {
+			margin-left: 0;
+		}
+
+		@include media("md") {
+			margin-left: 10px;
+			display: flex;
+			&:hover {
+				.svg-icon path,
+				.svg-icon polygon,
+				.svg-icon rect {
+					fill: $color-aurora;
+				}
+			}
+		}
+		svg {
+			width: 25px;
+			height: 25px;
+
+			@include media("xs") {
+				width: 18px;
+				height: 18px;
+			}
+		}
+	}
+}

@@ -1,0 +1,92 @@
+{% assign attribute_value = variant.properties.property1.value %}
+{% assign value_compare = attribute_value | downcase | strip %}
+
+<input
+  type="radio"
+  name="attribute-cor"
+  value="{{ attribute_value }}"
+  id="first-attribute-{{ forloop.index }}"
+  class="input">
+
+
+{% assign class_content = '' %}
+{% assign class_border = '' %}
+{% assign html_value = '' %}
+{% assign html_colors = '' %}
+{% assign title_cor = '' %}
+
+{% comment %} verifica se a cor é branca {% endcomment %}
+{% if value_compare contains '#fff' %}
+  {% assign class_border = 'border-round' %}
+{% endif %}
+
+{% if value_compare contains '/' %}
+  {% assign title_cor = value_compare | split: ' / ' | last %}
+  {% assign value_compare = value_compare | split: ' / ' | first %}
+{% endif %}
+
+
+{% comment %} verifica se o valor é somente texto ou se é cor {% endcomment %}
+{% if value_compare contains '#' %}
+  {% assign class_content = 'value-color' %}
+
+  {% comment %} verifica se há mais de uma cor {% endcomment %}
+  {% if value_compare contains ',' %}
+    {% assign color_splited = value_compare | split: ',' %}
+    {% assign quantity_colors = color_splited.size %}
+
+    {% for color in color_splited %}
+      {% contentfor html_colors %}
+        <span class="part-color" style="background-color: {{ color }}"></span>
+      {% endcontentfor %}
+    {% endfor %}
+
+    {% contentfor html_value %}
+      <span class="color many-colors w-{{ quantity_colors }}-colors">
+        {{ html_colors }}
+      </span>
+    {% endcontentfor %}
+
+  {% else %}
+    {% contentfor html_value %}
+      <span class="color" style="background: {{ value_compare }}"></span>
+    {% endcontentfor %}
+  {% endif %}
+{% elsif value_compare contains 'estampa' %}
+
+  {% assign class_content = 'value-estampa' %}
+  {% assign tag_estampa = value_compare | strip %}
+
+  {% tags type: 'estampa' %}
+    {% if tag.name == tag_estampa %}
+      {% assign tag_img = tag.image_url %}
+    {% endif %}
+  {% endtags %}
+
+  {% contentfor html_value %}
+    <span class="estampa" style="background-image: url({{ tag_img }});"></span>
+  {% endcontentfor %}
+
+{% else %}
+  {% contentfor html_value %}
+    {% comment %} {% assign caminho_imagem = value_compare | strip | prepend: 'estampas/' | append: '.jpg'  %} {% endcomment %}
+    {% comment %} <span class="estampa" style="background-image: url({{ caminho_imagem | image_url  }});"></span> {% endcomment %}
+    <span class="text">{{ attribute_value }}</span>
+  {% endcontentfor %}
+{% endif %}
+
+<label
+  for="first-attribute-{{ forloop.index }}"
+  class="label {{ class_border }} {{ class_content }}"
+  data-available="{{ variant.available }}"
+  data-text="{{ attribute_value }}"
+  data-attribute-value="{{ attribute_value }}">
+
+  {{ html_value }}
+
+  {% if title_cor and title_cor != '' %}
+    <span class="title">{{ title_cor | strip }}</span>
+  {% endif %}
+
+</label>
+

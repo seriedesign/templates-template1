@@ -1,0 +1,23 @@
+.products {
+  margin-bottom: $spacing-default;
+  @include media ('xs') {
+    margin-bottom: $spacing-default-mobile;
+  }
+  .swiper-container {
+    width: 100%;
+
+    .swiper-slide{
+      height: auto !important;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .product-list {
+      display: flex;
+      justify-content: center;
+      &.swiper-wrapper {
+        justify-content: space-between;
+      }
+    }
+  }
+}

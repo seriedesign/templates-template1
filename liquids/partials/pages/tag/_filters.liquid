@@ -1,0 +1,20 @@
+{% assign categorias = aggregations.types['categoria'] | sort: 'name' %}
+{% assign status = aggregations.types['status'] | sort: 'name' %}
+{% assign cores = aggregations.properties.property1 | sort: 'value' %}
+<div class="tag-container">
+  <form action=""  class="form-filtros box-filtros" method="GET">
+    <div class="filtros desk">
+      {% include 'partials/pages/tag/filtro_categoria' %}
+      {% include 'partials/pages/tag/filter_status' %}
+      {% include 'partials/pages/tag/filtro_cores' %}
+    </div>
+
+    <div class="filtros mobile">    
+      {% include 'partials/pages/tag/filtro_mobile' %}
+    </div>
+
+    <div class="ordenacao">
+      {% include 'partials/pages/tag/ordenacao' %}
+    </div>
+  </form>
+</div>

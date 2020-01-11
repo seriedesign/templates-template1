@@ -1,0 +1,33 @@
+<footer class="footer">
+
+  <div class="main">
+    <div class="nav">
+      {% menus position: 'footer' %}
+        {% include 'partials/common/footer/menu' %}
+      {% endmenus %}
+    </div>
+    {% include 'partials/common/footer/news' %}
+  </div>
+
+  <div class="content hidden-xs">
+    <div class="wrapper-footer">
+      {% include 'partials/common/footer/seal_tejat' %}
+      {% include 'partials/common/footer/infos' %}
+    </div>
+    <div class="wrapper-footer">
+      {% include 'partials/common/footer/payment' %}
+      {% include 'partials/common/footer/seal_security' %}
+    </div>
+  </div>
+
+  <div class="content-mobile hidden-md">
+    {% include 'partials/common/footer/seal_tejat' %}
+    <div class="flex-payment">
+      {% include 'partials/common/footer/payment' %}
+      {% include 'partials/common/footer/seal_security' %}
+    </div>
+    {% include 'partials/common/footer/infos' %}
+  </div>
+
+</footer>
+

@@ -1,0 +1,21 @@
+<section class="support-banner-full">
+  {% banners tag:'banner-full' %}
+  <div class="banner-left" style="background: {{ banner.color }}">
+    <div class="text"> 
+      {{ banner.description }}
+      <div class="btn-banner">
+        <a href="{{ banner.url }}">
+        {{ banner.subtitle }} 
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="banner-right" >
+    <a href="{{ banner.url }}">
+      <img src="{{ banner.file_url | resize:'1150x' }}" alt="{{ store.name }}">
+    </a>
+  </div>
+  {% endbanners %}
+</section>
+
+

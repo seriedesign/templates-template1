@@ -1,0 +1,20 @@
+<section class="products">
+  <div class="container">
+    {% tag id:'produtos-home' %}
+    {% load_products tag: tag.name %}
+    <div class="top-slider">
+      <h4 class="font-title"> {{ tag.title }} </h4>
+      <a href="/shop-all" class="shop-all font-title"> Shop all </a>
+      <div class="swiper-button-next"> <i class="fa fa-angle-right"></i></div>
+      <div class="swiper-button-prev"> <i class="fa fa-angle-left"></i></div>
+    </div>
+    <div class="swiper-container">
+      <div class="product-list swiper-wrapper">
+        {% for product in products %}
+          {% include 'partials/common/product_block' %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endtag %}  
+  </div>
+</section>

@@ -1,0 +1,58 @@
+{% if forloop.first %}
+  {% unless html_atributo_3 %}
+    {% assign html_atributo_3 = '' %}
+  {% endunless %}
+{% endif %}
+
+{% assign attribute_value = variant.properties.property3.value | strip %}
+{% assign test_unique3 = attribute_value | append: ' |' | prepend: 'attr-' %}
+
+{% unless attributes3 contains test_unique3 %}
+  {% if attribute_value != '' %}
+    {% contentfor items_attributes3 %}
+      {% include 'partials/product/variants/item_atributo_3' %}
+    {% endcontentfor %}
+  
+    {% contentfor attributes3 %}attr-{{ attribute_value }} |{% endcontentfor %}
+  {% endif %}
+{% endunless %}
+
+{% if forloop.last %}
+  
+  {% if attributes3 contains '|' %}
+    {% assign qtdAttr3 = attributes3 | split: '|' %}
+    {% assign qtdAttr3 = qtdAttr3.size %}
+    {% assign show = true %}
+  {% else %}
+    {% assign qtdAttr3 = 0 %}
+    {% assign show = false %}
+  {% endif %}
+
+  {% if qtdAttr3 < 2 %}
+    {% assign class_attr3_hide = 'hide' %}
+  {% endif %}
+
+  {% if qtdAttr3 <= 0 %}
+    {% assign show = false %}
+  {% endif %}
+
+  {% if show %}
+    {% contentfor html_atributo_3 %}
+      <div class="prod-option option-input option-3 {{ class_attr3_hide }} " data-attribute-name='{{ variant.properties.property3.name }}' data-prod-option data-attribute="3" data-selecao-style="input" data-qtd="{{ qtdAttr3 }}" data-items="{{ attributes3 | replace: 'attr-', '' }}">
+        
+        <input type="hidden" name="attribute-personalizado" value="" data-attribute-name="{{ variant.properties.property3.name }}">
+
+        <p class="option-title titulo-tam">
+          Acabamento  <span data-text-option></span>  <i class="fas fa-angle-down"></i>
+        </p>
+
+        <div class="inner tamanho-itens" data-produto="third-attribute">
+          <div class="tamanhos-box">
+            {{ items_attributes3 }}
+          </div>
+        </div>
+      </div>
+    {% endcontentfor %}
+  {% endif %}
+{% endif %}
+

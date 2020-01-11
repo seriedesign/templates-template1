@@ -1,0 +1,22 @@
+<div class="caracteristica-tags">
+  <div class="tag-caracteristica-container swiper-container">
+    <div class="swiper-wrapper">
+      {% tags product_id:product.id type:'caracteristica' %}
+        {% if tag.image_url  %}
+          <div class="tag-caracteristica-item swiper-slide">
+            <img src="{{ tag.image_url }}">
+            <div class="texto-tag-caracteristica">
+              <div class="caracteristica-texto-container" style="color:{{ tag.subtitle }};">
+                {{tag.description}}
+                <div class="botao-tag-caracteristica">
+                  <a href="/{{tag.name}}" style="color:{{ tag.subtitle }};">{{tag.title}}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endtags %}
+    </div>
+
+  </div>
+</div>

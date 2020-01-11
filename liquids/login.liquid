@@ -1,0 +1,118 @@
+{% contentfor css_page %}
+  <link rel="stylesheet" href="{{ 'components/login.css' | stylesheet_path }}">
+{% endcontentfor %}
+
+{% contentfor opengraph %}
+  <title>Entrar - {{ store.name }}</title>
+  <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
+{% endcontentfor %}
+
+<div class="login-page">
+  <div class="titulo-entrar">
+    <h1>Entrar</h1>
+  </div>
+  <div class="login-container" data-content-login>
+
+    <div class="form-entrar">
+      <div class="titulo-form">
+          <h2>Já sou cliente</h2>
+      </div>
+
+      <form class="wrapper-form-login form-login form " action="{{ login_url }}" method="post" id="form_login" data-form-login>
+
+        <input type="hidden" name="_method" value="put">
+        <input type="hidden" name="redirect_to" value="account">
+
+        <div class="form-group item1-form">
+          <label>Email</label>
+          <input  type="email" name="email" id="login-email" placeholder="Email">
+        </div>
+
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" name="password" id="login-senha"  placeholder="Senha">
+        </div>
+        <div class="msg-retorno" data-msg-retorno>
+          <div data-msg></div>
+        </div>
+        <div class="form-group">
+          <button class="btn btn-action btn-submit" type="submit">Entrar</button>
+        </div>
+
+        <div class="form-group">
+          <a href="#" data-forget-password class="forget-password" >Esqueci minha senha</a>
+        </div>
+
+
+
+      </form>
+
+      <form class="wrapper-form-recover form-recover form" action="{{ recover_password_url }}" method="post" id="form-recover" data-form-recover>
+        <div class="field form-group lembrar">
+          <label for="recover-email">Email</label>
+          <input type="email" name="email" id="recover-email">
+        </div>
+        <div class="field field-forget-password forgot-password-back text-center form-group">
+          <a href="#" data-forget-password-back class="forget-password">
+            <i class="fa fa-arrow-left" aria-hidden="true"></i> Voltar para o login
+          </a>
+        </div>
+
+        <div class="field field-submit form-group">
+          <button class="btn btn-action btn-submit" type="submit">
+            Recuperar senha
+          </button>
+        </div>
+
+        <div class="msg-retorno" data-msg-retorno>
+          <div data-msg></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="form-cadastrar">
+      <div class="titulo-form">
+        <h2>Ainda não tenho cadastro</h2>
+      </div>
+      <form class="form-register form" action="{{ login_url }}" method="post" id="form-register" data-form-register>
+        <input type="hidden" name="new_client[terms]" value="on">
+        <input type="hidden" name="redirect_to" value="account">
+        <input type="hidden" name="terms" value="true">
+
+
+
+        <div class="form-group item1-form">
+          <label>Nome Completo</label>
+          <input type="text" id="registername" name="name" placeholder="Nome Completo">
+        </div>
+
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="register-email" name="email" placeholder="Email">
+        </div>
+
+        <div class="pass">
+          <div class="form-group">
+            <label>Senha</label>
+            <input type="password" id="register-password" name="password" placeholder="Senha">
+          </div>
+
+          <div class="form-group">
+            <label>Confirme a senha</label>
+            <input type="password" id="register-confirm-password" name="password_confirmation" placeholder="Confirme a senha">
+          </div>
+        </div>
+
+        <div class="msg-retorno" data-msg-retorno>
+          <div data-msg></div>
+        </div>
+
+        <div class="form-group">
+          <button class="btn btn-action btn-submit" type="submit">Entrar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

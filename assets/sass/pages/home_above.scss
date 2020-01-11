@@ -1,0 +1,22 @@
+@import "../base/variables";
+@import "../base/mixins";
+
+
+.botao-fullbanner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  border: 2px solid;
+  height: 40px;
+  margin-top: 20px;
+  font-size: 19px;
+}
+
+.texto-fullbanner {
+  display: flex;
+  justify-content: flex-end;
+  height: 100%;
+  align-items: center;
+  padding: 50px;
+}
