@@ -1,0 +1,137 @@
+{% contentfor css_page %}
+  {{ 'pages/institucional/lojas.css' | stylesheet_tag }}
+{% endcontentfor %}
+
+{% assign token_places = '' %}
+{% if environment == "production" %}
+  {% assign token_places = '740082525abe5865213179a983c843e6' %}
+{% else %}
+  {% assign token_places = 'fddb3a43b6e7b15aa0a471e7e353f37f' %}
+{% endif %}
+
+<article class="container container-page places">
+  <header class="places-heading">
+    <h1>Onde Encontrar</h1>
+    <p>Encontre a loja mais próxima de você!</p>
+  </header>
+
+  <div class="places-content" id="app">
+    <form class="filter" action="">
+      <div class="field">
+        <label for="filtro-estado">Estado:</label>
+        <div class="select-container">
+          <select id="filtro-estado" name="estado" v-on:change="filterStates" v-model="stateSelected">
+            <option value="" selected disabled>Selecione o estado</option>
+            <option v-for="state in states" :value="state.value"><% state.name %></option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="filtro-cidade">Cidade:</label>
+        <div class="select-container">
+          <select id="filtro-cidade" name="cidade" v-on:change="filterCities" v-model="citySelected">
+            <option value="" selected disabled>Selecione a cidade</option>
+            <option v-for="city in cities" :value="city"><% city %></option>
+          </select>
+        </div>
+      </div>
+    </form>
+
+    <ul class="results clearfix" v-if="displayedData.length > 0">
+      <li v-for="result in displayedData" class="location">
+        <div class="location-inner">
+          <h3 v-if="result.name" class="location-name"><% result.name %></h3>
+          <h4 v-if="result.main_phone" class="location-phone"><i class="fa fa-phone"></i><% result.main_phone %></h4>
+          <address v-if="result.address_line_1 || result.address_line_2" class="location-address">
+            <i class="fa fa-map-marker"></i>
+            <% result.address_line_1 %>
+            <br>
+            <% result.address_line_2 %>
+          </address>
+        </div>
+      </li>
+    </ul>
+    <p v-else class="not-found">Nenhuma loja encontrada.</p>
+  </div>
+</article>
+
+{% comment %}
+<div class="container-page">
+  <div class="places" id="app">
+    <div class="form-wrap">
+      <div class="form-header">
+        <h2>Lojas físicas</h2>
+        <p>Encontre a loja mais próxima de você!</p>
+      </div>
+
+      <form class="filter" action="">
+        <div class="form-group">
+          <label for="">Estado:</label>
+          <div class="select-wrap">
+            <i class="fa fa-caret-down"></i>
+            <select name="estado" v-on:change="filterStates" v-model="stateSelected">
+              <option value="">Selecione</option>
+              <option v-for="state in states" :value="state.value"><% state.name %></option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="">Cidade:</label>
+          <div class="select-wrap">
+            <i class="fa fa-caret-down"></i>
+            <select name="cidade" v-on:change="filterCities" v-model="citySelected">
+              <option value="">Cidade</option>
+              <option v-for="city in cities" :value="city"><% city %></option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <ul class="results clearfix" v-if="displayedData.length > 0">
+        <li v-for="result in displayedData" class="location">
+          <div class="location-inner">
+            <h3 v-if="result.name" class="location-name"><% result.name %></h3>
+            <h4 v-if="result.main_phone" class="location-phone"><i class="fa fa-phone"></i><% result.main_phone %></h4>
+            <address v-if="result.address_line_1 || result.address_line_2" class="location-address">
+              <i class="fa fa-map-marker"></i>
+              <% result.address_line_1 %>
+              <br>
+              <% result.address_line_2 %>
+            </address>
+          </div>
+        </li>
+      </ul>
+      <p v-else class="not-found">Nenhuma loja encontrada.</p>
+    </div>
+
+
+    <div class="form-wrap">
+      <div class="form-header">
+        <h2>Lojas online</h2>
+      </div>
+
+      <ul class="results clearfix" v-if="onlineStores.length > 0">
+        <li v-for="result in onlineStores" class="location">
+          <div class="location-inner">
+            <h3 v-if="result.name" class="location-name"><% result.name %></h3>
+            <address v-if="result.home_page" class="location-address">
+              <i class="fa fa-caret-right"></i>
+              <% result.home_page %>
+            </address>
+          </div>
+        </li>
+      </ul>
+      <p v-else class="not-found">Nenhuma loja encontrada.</p>
+    </div>
+  </div>
+</div>
+{% endcomment %}
+
+<input type="hidden" data-token="{{ environment }}" id="token-id">
+
+{% contentfor js_page %}
+  {{ "vue.js" | javascript_tag }}
+  {{ "find.js" | javascript_tag }}
+  <script src="https://vnda-places.herokuapp.com/places.js?token={{ token_places }}&amp;callback=loadStores"></script>
+{% endcontentfor %}

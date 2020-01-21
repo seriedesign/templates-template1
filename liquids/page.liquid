@@ -1,60 +1,47 @@
-<div class="container-pages">
-  {% if page.slug == 'quem-somos' %}
-    {% include 'partials/pages/sobre' %}
-  {% elsif page.slug == 'ouro-14-k' %}
-    {% include 'partials/pages/ouro_14_k' %}
-  {% elsif page.slug == 'joias-tejat' %}
-    {% include 'partials/pages/joias_tejat' %}
-  {% elsif page.slug == 'the-stars' %}
-    {% include 'partials/pages/the_stars' %}
-  {% elsif page.slug == 'cuidados' %}
-    {% include 'partials/pages/cuidados' %}
-  {% elsif page.slug == 'faq' %}
-    {% include 'partials/pages/faq' %}  
-  {% else %}
-    {% contentfor css_page %}
-      <link rel="stylesheet" href="{{ 'pages/institucional/page-default.css' | stylesheet_path }}">
-    {% endcontentfor %}
-    {% assign position = page.slug | prepend: 'page-' %}
-    {% banners tag:position %}
-      <div class="content">
-        {{ banner.description | replace: '<a', '<a class="btn-underline-hover"' }}
-      </div>
-    {% endbanners %}
+{% contentfor css_above %}
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/pages_above.css" inline>
+{% endcontentfor %}
 
-    {% if page.slug == "fale-conosco" %}
-      <div class="content">
-        <form action="/webform" data-webform="newsletter" method="post" >
-          <input type="hidden" name="key" value="tejatstudio-contato">
-          <input type="hidden" name="reply_to" id="reply_to" value="">
-          <input type="hidden" name="honeypot" class="form-honeypot">
-          <input type="text" name="nome" placeholder="Nome" required>
-          <input type="email" name="email" placeholder="Email" required>
-          <input type="text" name="telefone" placeholder="Telefone" required>
-          <select name="assunto" required>
-            <option value="">Selecione o assunto...</option>
-            <option value="atendimento ao cliente">Atendimento ao cliente</option>
-            <option value="parcerias">Parcerias</option>
-            <option value="pedido sob encomenda">Pedido sob encomenda</option>
-            <option value="press">Press</option>
-            <option value="outros">Outros</option>
-          </select>
-          <textarea name="mensagem" rows="10" placeholder="Sua mensagem..."></textarea>
-          <button name="subscribe" type="submit" class="newsletter"> 
-            Enviar
-          </button> 
-        </form>
-        <div class="dados-de-contato">
-          {% banners tag:'dados-de-contato' %}
-            <div class="dado">
-              <span class="title">
-                {{ banner.subtitle }}
-              </span>
-              {{ banner.description }}
-            </div>
-          {% endbanners %}
+{% if page.slug == "onde-encontrar" %}
+  {% include "partials/pages/lojas" %}
+{% elsif page.slug == "sobre" %}
+  {% include "partials/pages/sobre" %}
+{% else %}
+  {% assign header_banner = page.slug | append: '-titulo' %}
+
+  {% banners tag: header_banner limit: 1 %}
+      {% contentfor page_header %}
+        <header class="page-header with-cover" style="background-image: url('{{ banner.file_url }}');">
+          <div class="container-fluid">
+            {% unless banner.subtitle == "" %}
+              <h1 class="page-title" {% if banner.color %}style="color: {{ banner.color }}"{% endif %}>{{ banner.subtitle }}</h1>
+            {% else %}
+              <h1 class="page-title">{{ page.title }}</h1>
+            {% endunless %}
+          </div>
+        </header>
+      {% endcontentfor %}
+  {% endbanners %}
+
+  <div class="custom-page">
+    {% if page_header %}
+      {{ page_header }}
+    {% else %}
+      <header class="page-header">
+        <div class="container-fluid">
+          <h1 class="page-title">{{ page.title }}</h1>
         </div>
-      </div>
+      </header>
     {% endif %}
-  {% endif %}
-</div>
+
+    <div class="container-fluid">
+      <div class="page-content">
+        {% if page.slug == "atendimento" %}
+          {% include "partials/pages/atendimento" %}
+        {% else %}
+          {{ page.body }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}

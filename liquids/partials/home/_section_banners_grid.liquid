@@ -1,0 +1,57 @@
+<div class="section-banners-grid section">
+  <div class="container-fluid">
+    <div class="banners-wrapper flex align-v-start align-h-center flex-wrap">
+      
+      {% banners tag: 'banner-grid' %}
+        <div class="banner flex align-v-center align-h-space-between">
+          <div class="image" style="background-image: url('{{ banner.file_url }}');">
+            <img src="{{ banner.file_url }}" alt="{{ banner.title }}" class="img-responsive">
+          </div>
+
+          {% if banner.url != '' %}
+            
+            {% assign target = '' %}
+            {% if banner.external %}
+              {% assign target = 'target="_blank"' %}
+            {% endif %}
+
+            <a href="{{ banner.url }}" class="banner-link" {{ target }}></a>
+          {% endif %}
+
+          <div class="content">
+            <div class="text">
+              
+              {{ banner.description }}
+
+              {% comment %} <p>
+                <strong>Texto linha 1</strong> <br>
+                <strong>Texto linha 2</strong> <br>
+              </p>
+              <a href="#">Call to action</a> {% endcomment %}
+            </div>
+          </div>
+        </div>
+      {% endbanners %}
+
+
+      {% comment %} <div class="banner flex align-v-center align-h-space-between">
+        <div class="image" style="background-image: url('//placehold.it/968x529');">
+          <img src="//placehold.it/968x529" alt="{{ banner.title }}" class="img-responsive">
+        </div>
+
+        <div class="content">          
+          <div class="text">
+            <p>
+              <strong>Texto linha 1</strong> <br>
+              <strong>Texto linha 2</strong> <br>
+            </p>
+            <a href="#">Call to action</a>
+          </div>
+        </div>        
+
+        <a href="#" class="banner-link"></a>
+      </div> {% endcomment %}
+    </div>
+  </div>
+</div>
+

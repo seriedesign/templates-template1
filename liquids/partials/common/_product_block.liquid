@@ -1,77 +1,86 @@
-{% comment %} {% assign image_urls = product.images | map: 'url' | uniq %}
-{% capture html_images_product %}
-  {% if image_urls.size != 0 %}
-    {% for image in image_urls %}
-      {% if forloop.index0 < 2 %}
-        <img alt="{{ product.name }}" alt="{{ product.title }}" src="{{ image | resize: '500x' }}">
+{% assign class_sold_out = '' %}
+{% assign product_flag = false %}
+{% unless product.available %}
+  {% assign class_sold_out = 'sold-out' %}
+{% endunless %}
+
+{% tags product_id: product.id type: "flag" limit: 1 %}
+  {% contentfor product_flag %}
+    <a class="product-block_flag" href="{{ tag.name | prepend: '/' }}" rel="tag">
+      {% if tag.image_url and tag.image_url != blank %}
+        <img class="flag-image" src="{{ tag.image_url }}" alt="{{ tag.title }}" />
+      {% else %}
+        <span class="flag-title" {% unless tag.subtitle == blank %}style="background-color: {{ tag.subtitle }}"{% endunless %}>
+          {{ tag.title }}
+        </span>
       {% endif %}
-    {% endfor %}
-  {% endif %}
-{% endcapture %} {% endcomment %}
+    </a>
+  {% endcontentfor %}
+{% endtags %}
 
-{% comment %} {% if gender and gender != '' %}
-  {% include 'partials/components/product_block/images_by_gender' %}
-{% else %}
-  {% include 'partials/components/product_block/images_default' %}
-{% endif %} {% endcomment %}
-
-{% include 'partials/components/product_block/images_default' %}
-
-<div class="iten-product swiper-slide ">
-  <a href="{{ product.url }}">
-    <div class="image-prod">
-      {{ html_images_product }}
-    </div>
-  </a>
-  <div class="product-info">
-    <div>
-      {% for variant in product.variants %}
-        {% if variant.properties.property1 %}
-          {% assign cor = 1 %}
-        {% endif %}
-      {% endfor %}
-      {% if cor %}
-        <div class="cores-box">
-          {% assign attributes1 = ''%}
-            {% variants product_id:product.id %}
-              {% if variant.properties.property1.value != '' %}
-                  {% assign attribute_value = variant.properties.property1.value | strip %}
-                  {% assign test_unique1 = attribute_value | append: ' |' | prepend: 'attr-' %}
-                  {% unless attributes1 contains test_unique1 %}
-                    {% if attribute_value != '' %}
-                        {% include 'partials/pages/tag/item_cor' %}
-                      {% contentfor attributes1 %}attr-{{ attribute_value }} |{% endcontentfor %}
-                    {% endif %}
-                  {% endunless %}
-              {% endif %}
-            {% endvariants %}
-        </div>
-      {% endif %}
-    </div>
-    <div class="product-name">
-      <h6> {{ product.name }} </h6>
-    </div>
-    {% assign desc_curta = false %}
-    {% if product.description contains '<hr/>' %}
-      {% assign desc_curta = product.description | split: '<hr/>' | first %}
+<article class="product-block {{ class_sold_out }}" data-product-block>
+  <div class="product-top">
+    {% if product_flag %}
+      {{ product_flag }}
     {% endif %}
 
-    {% comment %} {% if desc_curta  and  desc_curta != ' ' %}
-      <div class="product-text">
-        {{desc_curta}}
+    <a href="{{ product.url }}">
+      <div class="images">
+        {% assign has_img = false %}
+        {% assign img_quantity = 0 %}
+
+        {% assign html_images_product = '' %}
+        {% assign image_urls = product.images | map: 'url' | uniq %}
+
+        {% contentfor html_images_product %}
+          {% for image in image_urls %}
+            {% assign has_img = true  %}
+            {% assign img_quantity = forloop.length  %}
+
+            {% if forloop.first %}
+              <picture>
+                <source srcset="{{ image | resize: '360x' }}" media="(min-width: 550px) (max-width: 768px)">
+                <source srcset="{{ image | resize: '370x' }}" media="(max-width: 1199px)">
+                <source srcset="{{ image | resize: '460x' }}" media="(min-width: 1200px) and (max-width: 1599px)">
+                <source srcset="{{ image | resize: '500x' }}" media="(min-width: 1600px) and (max-width: 2199px)">
+                <source srcset="{{ image | resize: '550x' }}" media="(min-width: 2200px)">
+                <img alt="{{ product.name }}" title="Foto do produto {{ product.name }}" src="{{ image | resize: '250x' }}">
+              </picture>
+            {% endif %}
+          {% endfor %}
+
+          {% unless has_img %}
+            <picture>
+              <source srcset="//placehold.it/500x369" media="(max-width: 1199px)">
+              <source srcset="//placehold.it/500x369" media="(min-width: 1200px) and (max-width: 1599px)">
+              <source srcset="//placehold.it/500x369" media="(min-width: 1600px) and (max-width: 2199px)">
+              <source srcset="//placehold.it/500x369" media="(min-width: 2200px)">
+              <img alt="{{ product.name }}" title="Foto do produto {{ product.name }}" src="//placehold.it/500x369">
+            </picture>
+          {% endunless %}
+        {% endcontentfor %}
+
+        <figure>
+          {{ html_images_product }}
+        </figure>
       </div>
-    {% endif %} {% endcomment %}
-    <div class="product-price">
-      {% if product.available %}
-        {% if product.on_sale %}
-          <del>{{ product.price | money_format }}</del>
-          <span>{{ product | apply_discount | money_format }}</span>
-        {% else %}
-          {{ product.price | money_format }}
-        {% endif %}
-      {% else %}
-        Produto Indisponível
-      {% endif %}
-    </div>
+    </a>
   </div>
-</div>
+
+  <div class="product-bottom">
+    <h3 class="product-name">
+      <a href="{{ product.url }}">
+        {{ product.name }}
+      </a>
+    </h3>
+
+    <h4 class="price">
+      {% if product.on_sale %}
+        <del>De: {{ product.price | money_format | split: ',' | first }}</del>
+        <ins>Por: {{ product | apply_discount | money_format | split: ',' | first }}</ins>
+      {% else %}
+        {{ product.price | money_format | split: ',' | first }}
+      {% endif %}
+    </h4>
+  </div>
+</article>

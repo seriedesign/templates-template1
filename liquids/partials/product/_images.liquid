@@ -1,0 +1,59 @@
+{% assign has_img = false %}
+
+{% assign image_urls = product.images | map: 'url' | uniq %}
+
+{% assign count_images = image_urls.size %}
+
+{% for image in image_urls %}
+  {% contentfor html_product_images %}
+    <div class="item-image image-{{ forloop.index0 }}" id="image-{{ forloop.index0 }}" data-image>
+      <a href="{{ image | resize: '1000x' }}" class="MagicZoom" data-options="zoomOn: click" id="image-product-{{ forloop.index0 }}" data-image-product>
+        <img src="{{ image | resize: '800x' }}" alt="{{ product.name }}">
+      </a>
+    </div>
+  {% endcontentfor %}
+
+  {% contentfor html_product_images_mobile %}
+    <div class="item-image image-{{ forloop.index0 }}" id="mobile-image-{{ forloop.index0 }}" data-image>
+      <a href="{{ image | resize: '1000x' }}" class="MagicZoom"  id="mobile-image-product-{{ forloop.index0 }}" data-image-product>
+        <img src="{{ image | resize: '800x' }}" alt="{{ product.name }}">
+      </a>
+    </div>
+  {% endcontentfor %}
+
+  {% contentfor html_thumb %}
+    <li class="item-thumb">
+      <a href="#image-{{ forloop.index0 }}" data-slide-index="{{ forloop.index0 }}">
+        <img src="{{ image | resize: '100x' }}" alt="{{ product.name }}" class="img-responsive">
+      </a>
+    </li>
+  {% endcontentfor %}
+{% endfor %}
+
+<div class="main-images" data-main-images>
+  <div class="wrapper-thumbs" data-thumbs-slider>
+    <ul>
+      {{ html_thumb }}
+    </ul>
+  </div>
+
+  <div class="slider" data-main-slider>
+    <div class="slide">
+      {{ html_product_images }}
+    </div>
+
+    <a href="#" class="prev-slide">
+      <svg class="svg-icon">
+        <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-seta"></use>
+      </svg>
+    </a>
+    
+    <a href="#" class="next-slide">
+      <svg class="svg-icon">
+        <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-seta"></use>
+      </svg>
+    </a>
+  </div>
+</div>
+
+

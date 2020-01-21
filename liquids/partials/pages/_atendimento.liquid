@@ -1,0 +1,55 @@
+{% contentfor css_page %}
+  <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/atendimento.css' | stylesheet_path }}" />
+{% endcontentfor %}
+
+  <div class="support-page">
+    {% banners tag: 'atendimento-conteudo' %}
+      {% assign content_title = banner.subtitle %}
+      {% assign content_text = banner.description %}
+      {% assign content_path = banner.url %}
+
+      <section class="content-details">
+
+        <h2 id="{{ content_path | prepend: '#' }}">
+          <a href="#" data-action="toggle-content">
+            {{ content_title }}
+          </a>
+        </h2>
+
+        <div class="section-content">
+          {{ content_text }}
+        </div>
+      </section>
+    {% endbanners %}
+  </div>
+{% contentfor js_page %}
+  <script type="text/javascript">
+    $('[data-action="toggle-content"]').on('click', function(event) {
+      event.preventDefault();
+
+      $('.section-content').slideUp();
+
+      var parent = $(this).parent('h2'),
+          answer = parent.siblings('.section-content');
+
+      if(parent.hasClass('active')) {
+        parent.removeClass('active');
+        answer.slideUp();
+      } else {
+        $('h2').removeClass('active');
+        answer.slideDown();
+        parent.addClass('active');
+      }
+    });
+
+    $(document).ready(function () {
+      if(location.hash != null && location.hash != "") {
+        $('.section-content').slideUp();
+
+        $('h2').removeClass('active');
+        $(location.hash).addClass('active');
+        $(location.hash).siblings('.section-content').slideDown();
+      }
+    });
+  </script>
+{% endcontentfor %}

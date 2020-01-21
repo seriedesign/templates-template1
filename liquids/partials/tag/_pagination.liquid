@@ -1,39 +1,35 @@
-{% contentfor html_pagination %}
-  {% if pagination.total_pages > 1 %}
-    <div class="pagination-wrapper">
-      <div class="text-center">
-        <ul class="pagination">
-          {% if pagination.prev_url and pagination.current_page != 1 %}
-            <li class="prev">
-              <a href="{{ pagination.prev_url }}" aria-label="Anterior">
-                <i class="fa fa-angle-left"></i>
-              </a>
+{% if pagination.total_pages > 1 %}
+  <div class="pagination-wrapper">
+    <div class="text-center">
+      <ul class="pagination animate fadeInUp" data-wow-delay="0.4s">
+        {% if pagination.prev_url and pagination.current_page != 1 %}
+          <li class="prev">
+            <a href="{{ pagination.prev_url }}" aria-label="Anterior">
+              <i class="fa fa-angle-left"></i>
+            </a>
+          </li>
+        {% endif %}
+        {% for page in pagination.pages  %}
+          {% if current_url == page.url %}
+            <li class="current">
+              <span>{{ page.number }}</span>
             </li>
-          {% endif %}          
-
-          {% for page in pagination.pages  %}        
-            {% if page.number == pagination.current_page %}
-              <li class="current">
+          {% else %}
+            <li>
+              <a href="{{ page.url }}">
                 <span>{{ page.number }}</span>
-              </li>
-            {% else %}
-              <li>
-                <a href="{{ page.url }}">
-                  <span>{{ page.number }}</span>
-                </a>
-              </li>
-            {% endif %}
-          {% endfor %}
-          
-          {% if pagination.next_url and pagination.current_page != pagination.total_pages %}
-            <li class="next">
-              <a href="{{ pagination.next_url }}" aria-label="Próximo" title="Próximo">
-                <i class="fa fa-angle-right"></i>
               </a>
             </li>
           {% endif %}
-        </ul>
-      </div>
+        {% endfor %}
+        {% if pagination.next_url and pagination.current_page != pagination.total_pages %}
+          <li class="next">
+            <a href="{{ pagination.next_url }}" aria-label="Próximo" title="Próximo">
+              <i class="fa fa-angle-right"></i>
+            </a>
+          </li>
+        {% endif %}
+      </ul>
     </div>
-  {% endif %}
-{% endcontentfor %}
+  </div>
+{% endif %}

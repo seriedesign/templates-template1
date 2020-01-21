@@ -1,44 +1,177 @@
+{% banners tag: "loja-logo" limit: 1 %}
+  {% contentfor logo %}
+    <a href="{{ home_url }}">
+      <img src="{{ banner.file_url }}" class="img-responsive" al="{{ store.name }}" />
+    </a>
+  {% endcontentfor %}
+{% endbanners %}
+
 {% menus position: 'principal' %}
   {% contentfor html_menu_desktop %}
-    {% include 'partials/common/header/menu_desktop' %}
+    {% if menu.children.size > 0 %}
+      <li class="has-submenu">
+
+        {% assign target = '' %}
+        {% if sub_item.external %}
+          {% assign target = 'target="_blank"' %}
+        {% endif %}
+
+        <a href="{{ menu.url }}" {{ target }}>{{ menu.title }}</a>
+
+        <div class="submenu">
+          <ul class="submenu-items">
+            {% for sub_item in menu.children %}
+              {% assign target = '' %}
+              {% if sub_item.external %}
+                {% assign target = 'target="_blank"' %}
+              {% endif %}
+
+              <li>
+                <a href="{{ sub_item.url }}" {{ target }}>{{ sub_item.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </li>
+    {% else %}
+      <li>
+
+        {% assign target = '' %}
+        {% if sub_item.external %}
+          {% assign target = 'target="_blank"' %}
+        {% endif %}
+
+        <a href="{{ menu.url }}" {{ target }}>{{ menu.title }}</a>
+      </li>
+    {% endif %}
+  {% endcontentfor %}
+
+  {% contentfor html_menu_mobile %}
+
+    {% assign target = '' %}
+    {% if menu.external %}
+      {% assign target = 'target="_blank"' %}
+    {% endif %}
+
+    {% if menu.children %}
+      <li class="has-menu-drop">
+        <a href="{{ menu.url }}" title="{{ menu.title }}" class="item" {{ target }}>
+          {{ menu.title }}
+        </a>
+
+        <ul>
+          {% for subitem in menu.children %}
+            <li>
+              <a href="{{ subitem.url }}" title="{{ subitem.title }}" class="item">
+                {{ subitem.title }}
+              </a>
+
+              {% if subitem.children %}
+                <ul>
+                  {% for subitem2 in subitem.children %}
+                    <li>
+                      <a href="{{ subitem2.url }}" title="{{ subitem2.title }}" class="item">{{ subitem2.title }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% else %}
+      <li>
+        <a href="{{ menu.url }}" title="{{ menu.title }}" class="item" {{ target }}>{{ menu.title }}</a>
+      </li>
+    {% endif %}
   {% endcontentfor %}
 {% endmenus %}
 
-<header class="header">
-  {% include "partials/components/banner_top" %}
-  <div class="container flex-between">
-    <div class="box-nav hidden-xs">
-      <ul class="menu-list">
-        {{ html_menu_desktop }}
-      </ul>
-    </div>
-    <div class="box-icons mobile">
-      {% include 'partials/common/header/box_nav_mobile' %}
-    </div>
-    {% include 'partials/common/header/logo' %}
+<header class="header" id="header">
+  <div class="header-wrapper">
+    <div class="container-fluid">
+      <div class="header-topo flex align-v-center align-h-space-between">
 
-    <form  id="buscar" action="{{ search_url }}">
-      <input type="text" name="q" class="input-busca" id="input-busca"  placeholder="Busque aqui o que você deseja ver" >
-      <div class="menu-busca">
-        {% menus tag:'menu-busca' %}
-          <span class="title">{{ menu.title }}</span>
-          {% for submenu in menu.children %}
-            <a href="{{ submenu.url }}">{{ submenu.title }}</a>
-          {% endfor %}
-        {% endmenus %}
+        <div class="box-open-menu visible-xs">
+          <button class="open-menu-mobile hamburger" data-action="open-menu-mobile">
+            <span class="hamburger-box">
+              <span class="hamburger-inner"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="box-logo">
+          {% if template == 'home' %}
+            <hi class="logo">
+              {{ logo }}
+            </hi>
+          {% else %}
+            <div class="logo">
+              {{ logo }}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="box-search hidden-xs">
+          <form action="{{ search_url }}" class="form-search">
+            <input type="search" name="q" id="input-search-header" placeholder="Pesquisar por...">
+          </form>
+
+          <label for="input-search-header" class="box-icon" data-action="show-form-search">
+            <svg class="svg-icon">
+              <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-search"></use>
+            </svg>
+          </label>
+        </div>
       </div>
-    </form>
-
-    <div class="box-icons">
-
-      {% include 'partials/common/header/box_search' %}
-      {% include 'partials/common/header/box_login' %}
-      {% include 'partials/common/header/box_shop' %}
     </div>
-  </div>
-  <div class="overlay-modal-carrinho"></div>
 
-  <div class="modal-carrinho" data-cart-body>
-    {% include "partials/cart/popup" %}
+    <div class="container-fluid">
+      <div class="header-bottom flex align-v-center align-h-space-between">
+
+        <div class="box-nav hidden-xs">
+          <nav class="main-nav">
+            <ul class="menu">
+              {{ html_menu_desktop }}
+            </ul>
+          </nav>
+
+          <nav id="menu-mobile" class="menu-mobile hidden-sm hidden-md hidden-lg">
+            <ul class="menu level-1">
+
+              <li class="search">
+                <form action="{{ search_url }}" class="form-search" role="sarch" method="GET" id="mobile_searchform">
+                  <label>
+                    <input type="search" name="q" autocomplete="off" placeholder="Procurar por...">
+                  </label>
+                </form>
+              </li>
+
+              {{ html_menu_mobile }}
+
+              <li class="account">
+                {% if logged_in %}
+                  <a href="{{ account_url }}" class="item link-account">
+                    Minha conta
+                  </a>
+                  <a href="{{ logout_url }}" class="item link-account">
+                    Sair
+                  </a>
+                {% else %}
+                  <a href="{{ account_url }}" class="item link-login">
+                    Entrar
+                  </a>
+                {% endif %}
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="box-shortcuts flex align-v-center align-h-end flex-wrap">
+          {% include 'partials/header/box_account' %}
+          {% include 'partials/header/box_cart' %}
+        </div>
+      </div>
+    </div>
   </div>
 </header>

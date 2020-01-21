@@ -1,77 +1,76 @@
+{% banners tag: "sobre-fundo" limit: 1 %}
+  {% if banner.file_url %}
+    {% assign background_image = banner.file_url %}
+  {% endif %}
+
+  {% if banner.color %}
+    {% assign background_color = banner.color %}
+  {% endif %}
+{% endbanners %}
+
+{% banners tag: "sobre-texto" limit: 1 %}
+  {% unless banner.subtitle == blank %}
+    {% assign page_title = banner.subtitle %}
+  {% endunless %}
+
+  {% if banner.description %}
+    {% assign page_content = banner.description %}
+  {% endif %}
+
+  {% if banner.file_url %}
+    {% assign page_background = banner.file_url %}
+  {% endif %}
+
+  {% if banner.color %}
+    {% assign page_color = banner.color %}
+  {% endif %}
+{% endbanners %}
+
 {% contentfor css_page %}
-  <link rel="stylesheet" href="{{ 'pages/institucional/sobre.css' | stylesheet_path }}">
+  <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/sobre.css' | stylesheet_path }}" />
+
+  <style type="text/css">
+    {% if background_color or background_image %}
+      .sobre-nos .section-content {
+        {% if background_color %}
+          background-color: {{ background_color }};
+        {% endif %}
+        {% if background_image %}
+          background-image: url("{{ background_image }}");
+        {% endif %}
+      }
+    {% endif %}
+
+    {% if page_background or page_color %}
+      .sobre-nos .content-wrapper .text {
+        {% if page_background %}
+          background-image: url("{{ page_background }}");
+        {% endif %}
+        {% if page_color %}
+          color: {{ page_color }};
+        {% endif %}
+      }
+    {% endif %}
+  </style>
 {% endcontentfor %}
 
-<div class="sobre-fullbanner">
-  {% banners tag:'banner-e-texto-principal-quem-somos' limit: 1 %}
-      <a href="{{ banner.url }}" class="banner">
-        <img src="{{ banner.file_url | resize:'1920x' }}" alt="quem somos">
-        <div class="titulo-banner-sobre">
-          <h1 class="titulo-sobre" style="color: {{banner.color}};">{{banner.subtitle}}</h1>
-        </div>
-      </a>
-      <div class="texto-sobre">
-        <div class="description-sobre">
-          {{banner.description}}
-        </div>
-      </div>
-  {% endbanners %}
-</div>
 
-<div class="banner-secundario">
-  {% banners tag:'banner-e-texto-secundario-quem-somos' limit: 1 %}
-      <a href="{{ banner.url }}" class="banner">
-        <img src="{{ banner.file_url | resize:'1920x' }}" alt="quem somos">
-      </a>
+<div class="wrapper-page sobre-nos">
+  <div class="section-content">
+    <div class="container">
+      <div class="content-wrapper flex align-v-start align-h-end flex-wrap">
+        <div class="text">
+          <div class="text-wrapper">
+            {% if page_title %}
+              <h1>{{ page_title }}</h1>
+            {% endif %}
 
-      <div class="texto-sobre">
-        <div class="description-sobre">
-          <h2>{{banner.subtitle}}</h2>
-          {{banner.description}}
-        </div>
-      </div>
-  {% endbanners %}
-</div>
-
-
-<div class="banners-apoio-sobre">
-  <div class="banners-apoio-container">
-    {% banners tag:'banners-apoio-quem-somos' limit: 3 %}
-      <a href="{{ banner.url }}" class="banner-item">
-        <div class="banner-item-conteudo">
-          <img src="{{ banner.file_url | resize:'350x' }}" alt="quem somos">
-          <div class="banners-apoio-box-texto">
-            <div class="banner-apoio-texto" style="background:{{banner.color}}; color:{{banner.subtitle}}">
-              {{banner.description}}
-            </div>
+            {% if page_content %}
+              {{ page_content }}
+            {% endif %}
           </div>
         </div>
-      </a>
-    {% endbanners %}
-  </div>
-</div>
-
-
-<div class="banner-terciario">
-  {% banners tag:'terceiro-fullbanner-quem-somos' limit: 1 %}
-    <a href="{{ banner.url }}" class="item-banner">
-      <img src="{{ banner.file_url | resize:'1920x' }}" alt="quem somos">
-    </a>
-  {% endbanners %}
-</div>
-
-<div class="secao-banners-internas">
-  <div class="banners-internas-container">
-    {% banners tag:'banners-quem-somos-interna' %}
-      <a href="{{banner.url}}" class="banner-interna-item">
-        <div class="imagem-banner">
-          <img src="{{ banner.file_url | resize:'530x' }}" alt="quem somos">
-        </div>
-        <div class="texto-banner">
-          {{banner.description}}
-          <div class="button-sobre">{{banner.subtitle}}</div>
-        </div>
-      </a>
-    {% endbanners %}
+      </div>
+    </div>
   </div>
 </div>

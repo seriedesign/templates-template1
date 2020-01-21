@@ -1,0 +1,17 @@
+<div class="box-cart" data-cart-count-attr="{{ cart.items_count }}">
+  <a
+    href="{{ cart_url }}"
+    class="box-icon btn-cart"
+    data-event="goToCart"
+    data-event-json='{% gtm checkout:cart %}'
+    data-trigger-popup="cart">
+    {% comment %}<img src="{{ '/icons/bag.svg' | image_url }}" alt="Ir para o carrinho" class="img-responsive">{% endcomment %}
+    <span class="hidden-xs">Minha</span> Sacola
+
+    <span class="count" data-cart-count>{{ cart.items_count }}</span>
+  </a>
+
+  <div class="cart-body" id="cart-body" data-popup="cart" data-cart-body>
+    {% include 'partials/cart/popup' %}
+  </div>
+</div>

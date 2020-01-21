@@ -1,13 +1,18 @@
-button {
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  &:focus {
-    outline: none;
-  }
-}
+.btn {
+  background-color: #fff;
+  border: 1px solid #000;
+  font-size: 14px;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 5px 10px;
+  text-transform: uppercase;
+  @include transition;
 
-.btn-banner {
-  color: $color-noturno;
-  font-weight: bold; 
+  &:hover {
+    color: #fff;
+    background-color: #000;
+    @include transition;
+  }
 }

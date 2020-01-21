@@ -1,0 +1,107 @@
+@import "../../base/variables";
+@import "../../base/mixins";
+
+.places-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.places-content {
+  .filter {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    margin-bottom: 20px;
+
+    .field {
+      &:not(:last-child) {
+        margin-right: 30px;
+
+        @include media('xs') {
+          margin-right: 0;
+          margin-bottom: 20px;
+        }
+      }
+
+      label {
+        font-weight: 700;
+      }
+
+      .select-container {
+        position: relative;
+
+        &::after {
+          z-index: 2;
+          content: '';
+          width: 0;
+          height: 0;
+          border-left: 5px solid transparent;
+          border-right: 5px solid transparent;
+          border-top: 5px solid $color-details;
+          border-bottom: none;
+          display: inline-block;
+          position: absolute;
+          right: 10px;
+          top: 12px;
+          margin-top: 2px;
+        }
+      }
+
+      select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background: #fff;
+        border: 1px solid #000;
+        border-radius: none;
+        outline: none;
+        box-sizing: none;
+        display: block;
+        width: 300px;
+        padding: 5px 30px 5px 10px;
+      }
+    }
+  }
+
+  .results {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    list-style: none;
+    padding-left: 0;
+
+    .location {
+      flex: 0 0 calc(#{33%} - #{20px});
+      margin-bottom: 20px;
+      margin-right: auto;
+      padding: 10px;
+      background: #f7f7f7;
+
+      @include media('xs') {
+        flex: 0 0 100%;
+        margin-right: 0;
+      }
+
+      h3 {
+        margin-top: 0;
+      }
+
+      h4 {
+        margin-top: 0;
+        margin-bottom: 0;
+        font-weight: normal;
+
+        i {
+          margin-right: 10px;
+        }
+      }
+
+      address {
+        font-style: normal;
+
+        i {
+          margin-right: 10px;
+        }
+      }
+    }
+  }
+}

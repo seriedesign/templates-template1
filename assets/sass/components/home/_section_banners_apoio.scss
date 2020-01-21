@@ -1,0 +1,44 @@
+.section-banners-apoio {
+
+  .banners-wrapper {
+    margin-left: -5px;
+    margin-right: -5px;
+  }
+
+  .banner {
+    width: 33.33333333%;
+    padding: 0 5px;
+
+    .image {
+      background-image: none;
+
+      img {
+        width: 100%;
+      }
+    }
+
+    .banner-link {
+      right: 5px;
+      left: 5px;
+      width: auto;
+    }
+
+    .content {
+      align-items: flex-end;
+      right: 5px;
+      left: 5px;
+      width: auto;
+
+      h2 {
+
+      }
+    }
+  }
+
+  @include media ('xs') {
+    .banner {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+  }
+}

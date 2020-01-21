@@ -4,7 +4,8 @@ var gulp = require('gulp'), // famoso gulp
   inlinesource = require('gulp-inline-source'), // inline de recursos
   autoprefixer = require('gulp-autoprefixer'), // autoprefix
   cleanCSS = require('gulp-clean-css'), // minifica, limpa e comprime css
-  uglify = require('gulp-uglify'); // minifica, limpa e comprime js
+  terser = require('gulp-terser'); // minifica, limpa e comprime js
+  // terser = require('gulp-terser'); // minifica, limpa e comprime js
 
 /* GULPFILE CONFIG */
 const backwardsToFowardslash = (path => { //caso esteja no windows, o terminal utiliza '\' ao invés de  '/', nesse caso, essa função será chamada para normalizar os paths
@@ -232,9 +233,9 @@ gulp.task('dev', () => {
 
     return gulp.src(event.path)
       .pipe(gulp.dest(PATH.output_rawjs)) //falta dinamizar o caminho do output_rawjs
-      .pipe(uglify())
+      .pipe(terser())
         .on('error', function(err) {
-          console.error('Error in uglify task', err.toString());
+          console.error('Error in terser task', err.toString());
         })
       .pipe(gulp.dest(path));
   });

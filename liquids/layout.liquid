@@ -19,26 +19,15 @@
       <link rel="dns-prefetch" href="https://a4.vnda.com.br">
     {% endif %}
 
-    <!--{{ "favicon.ico" | favicon_tag }}
-
-    <link rel="apple-touch-icon" sizes="57x57" href="{{ 'favicon/apple-icon-57x57.png' | image_url }}">
-    <link rel="apple-touch-icon" sizes="60x60" href="{{ 'favicon/apple-icon-60x60.png' | image_url }}">
-    <link rel="apple-touch-icon" sizes="72x72" href="{{ 'favicon/apple-icon-72x72.png' | image_url }}">
-    <link rel="apple-touch-icon" sizes="76x76" href="{{ 'favicon/apple-icon-76x76.png' | image_url }}">
-    <link rel="apple-touch-icon" sizes="114x114" href="{{ 'favicon/apple-icon-114x114.png' | image_url }}">
-    <link rel="apple-touch-icon" sizes="120x120" href="{{ 'favicon/apple-icon-120x120.png' | image_url }}">
-    <link rel="apple-touch-icon" sizes="144x144" href="{{ 'favicon/apple-icon-144x144.png' | image_url }}">
-    <link rel="apple-touch-icon" sizes="152x152" href="{{ 'favicon/apple-icon-152x152.png' | image_url }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'favicon/apple-icon-180x180.png' | image_url }}">
-    <link rel="icon" type="image/png" sizes="192x192"  href="{{ 'favicon/android-icon-192x192.png' | image_url }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon/favicon-32x32.png' | image_url }}">
-    <link rel="icon" type="image/png" sizes="96x96" href="{{ 'favicon/favicon-96x96.png' | image_url }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicon/favicon-16x16.png' | image_url }}">
-    <link rel="icon" type="icon" sizes="16x16" href="{{ 'favicon/favicon.ico' | image_url }}">
-    <link rel="manifest" href="{{ 'favicon/manifest.json' | image_url }}"-->
-    <meta name="msapplication-TileColor" content="#222">
-    <meta name="msapplication-TileImage" content="{{ 'favicon/ms-icon-144x144.png' | image_url }}">
-    <meta name="theme-color" content="#222">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'favicons/apple-touch-icon.png?v=23720180723' | image_url }}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicons/favicon-32x32.png?v=23720180723' | image_url }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicons/favicon-16x16.png?v=23720180723' | image_url }}" />
+    <link rel="manifest" href="{{ 'favicons/site.webmanifest?v=23720180723' | image_url }}" />
+    <link rel="mask-icon" href="{{ 'favicons/safari-pinned-tab.svg?v=23720180723' | image_url }}" color="#000000" />
+    <link rel="shortcut icon" href="{{ 'favicons/favicon.ico?v=23720180723' | image_url }}" />
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="msapplication-config" content="{{ 'favicons/browserconfig.xml?v=23720180723' | image_url }}" />
+    <meta name="theme-color" content="#fefefe" />
 
     {% if template == "home" %}
       {% tag id:"capa" %}
@@ -63,29 +52,19 @@
         {% when 'search' %}{% contentfor title %}{{ params.q }}{% endcontentfor %}
         {% when 'finished' %}{% assign pretitle = 'Concluído' %}
       {% endcase%}
-
-      {% assign _pretitle = pretitle | strip %}
-      {% assign _title = title | strip %}
-      {% assign _meta_title = meta_title | strip %}
-
-      {% if _pretitle != '' or _title != '' or _meta_title != '' %}
-        <title data-teste>
-          {% if pretitle %}
-            {{ _pretitle }} | {{ store.name }}
-          {% elsif title  %}
-            {{ _title }} | {{ store.name }}
-          {% else %}
-            {{ _meta_title }}
-          {% endif %}
-        </title>        
-      {% endif %}
+      <title>
+        {% if pretitle %}
+          {{ pretitle }} | {{ store.name }}
+        {% elsif title  %}
+          {{ title }} | {{ store.name }}
+        {% else %}
+          {{ meta_title }}
+        {% endif %}
+      </title>
     {% endif %}
 
-    <!--link rel="stylesheet" type="text/css" href="../assets/stylesheets/assets_above.css" inline -->
-    <link rel="stylesheet" type="text/css" href="../assets/stylesheets/main.css" inline >
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous"> 
-    <link rel="stylesheet" href="{{ 'assets.css' | stylesheet_path }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
+    <link rel="stylesheet" type="text/css" href="../assets/stylesheets/assets_above.css" inline>
+    <link rel="stylesheet" type="text/css" href="../assets/stylesheets/main.css" inline>
 
     {{ css_above }}
 
@@ -104,10 +83,10 @@
       }
     </script>
 
-    <!--script>
+    {% comment %} <script>
       WebFontConfig = {
          google: {
-           families: ['Helvetica:400,100,200,300,500,600,700,800,900']
+           families: ['Khula:300,400,600,700,800']
          }
       };
 
@@ -117,7 +96,7 @@
          wf.async = true;
          s.parentNode.insertBefore(wf, s);
       })(document);
-    </script-->
+    </script> {% endcomment %}
   </head>
 
   {% assign extra_classes = '' %}
@@ -139,38 +118,94 @@
   {% endif %}
 
   <body class="page-{{ template | replace: '/','-' | replace: '_','-' }} {{ extra_classes }} is-loading window-loading" data-page="{{ template }}">
+
+    {% include "partials/common/icons" %}
+
     <div class="wrapper" id="wrapper">
       {% include "partials/common/header" %}
+
       <main>
         {{ yield }}
       </main>
-      {% include "partials/common/footer"  %}
+
+      {% include "partials/common/newsletter"  %}
     </div>
 
-    {% include "partials/common/header/menu_mobile"  %}
+    {% include "partials/common/footer"  %}
 
     {% comment %} ==================== CSS ====================  {% endcomment %}
+    <script>
+      addDeferredScript('https://cdnjs.cloudflare.com/ajax/libs/jQuery.mmenu/5.6.5/css/jquery.mmenu.all.min.css');
+    </script>
+    {{ 'style.css' | stylesheet_tag | replace: '/>', ' id="main-style"/>' }}
+    {{ 'assets.css' | stylesheet_tag }}
+
 
     {{ css_page }}
 
     <!-- all js here -->
-    <script src="{{ 'jquery-2.1.4.min.js' | javascript_path }}"></script>
-    <script src="{{ 'bootstrap.min.js' | javascript_path }}"></script>
-    <script src="{{ 'swiper.min.js' | javascript_path }}"></script>
-    <script src="{{ 'jquery.mmenu.js' | javascript_path }}"></script>
-    <script src="{{ 'jquery.mmenu.all.js' | javascript_path }}"></script>
+    {{ 'jquery.js' | javascript_tag }}
+    {{ 'bootstrap.min.js' | javascript_tag }}
+
     <script src="https://use.fontawesome.com/05db33912c.js"></script>
 
-    {% comment %} store assíncrono na home {% endcomment %}
-    {% if template == 'home' %}
-      <script async src="{{ 'store.js' | javascript_path }}"></script>
-    {% else %}
-      <script src="{{ 'store.js' | javascript_path }}"></script>
-    {% endif %}
+    {{ 'slick.min.js' | javascript_tag }}
+    {{ 'jquery.cookie.js' | javascript_tag }}
+    {{ 'jquery_menu_mobile.js' | javascript_tag }}
+    {{ 'store.js' | javascript_tag }}
 
     {{ assets_js }}
     {{ js_page }}
     {{ javascripts }}
+
+    <script id="code-scripts-deferred">
+      var loadDeferredScripts = function () {
+        if (srcDeferredScripts.length > 0) {
+
+          for (var i = 0; i < srcDeferredScripts.length; i++) {
+
+            // verifica se o script é css ou js
+            if (srcDeferredScripts[i].indexOf('.css') >= 0) {
+              // é css
+              var scriptTag = document.createElement('link');
+              scriptTag.href = srcDeferredScripts[i];
+              scriptTag.rel = 'stylesheet';
+
+              $('#main-style').after(scriptTag);
+            }
+
+            if (srcDeferredScripts[i].indexOf('.js') >= 0) {
+              // é js
+              var scriptTag = document.createElement('script');
+              scriptTag.src = srcDeferredScripts[i];
+
+              $('#code-scripts-deferred').after(scriptTag);
+            }
+          }
+        }
+      }
+
+      var raf = requestAnimationFrame || mozRequestAnimationFrame || webkitRequestAnimationFrame || msRequestAnimationFrame;
+
+      if (raf) {
+        raf(function () {
+          window.setTimeout(loadDeferredScripts, 0);
+        })
+      } else {
+        window.addEventListener('load', loadDeferredScripts);
+      }
+    </script>
+
+    <script>
+      $('body').removeClass('loading');
+
+      window.addEventListener('load', function () {
+        $('body').removeClass('window-loading');
+      });
+    </script>
+
+    {% if flash %}
+      <input type="hidden" data-test='{{ flash }}'>
+    {% endif %}
   </body>
 </html>
-

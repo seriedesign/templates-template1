@@ -1,0 +1,14 @@
+<li class="{{ class_selected }}" data-filter-tamanho="{{ tamanho.value }}">
+  <input
+    type="checkbox"
+    name="tamanhos[]"
+    value="{{ tamanho.value }}"
+    id="tamanho_{{ forloop.index0 }}"
+    onChange="this.form.submit()"
+    {{ attr_selected }}>
+
+  <label for="tamanho_{{ forloop.index0 }}" class="label">
+    <span class="mark"></span>
+    <span class="text">{{ tamanho.value }}</span>
+  </label>
+</li>

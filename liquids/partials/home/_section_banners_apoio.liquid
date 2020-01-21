@@ -1,0 +1,58 @@
+<div class="section-banners-apoio section">
+  <div class="container-fluid">
+    <div class="banners-wrapper flex align-v-start align-h-center flex-wrap">
+      
+      {% banners tag: 'banner-apoio' %}
+        <div class="banner">
+          <div class="image" style="background-image: url('{{ banner.file_url }}');">
+            <img src="{{ banner.file_url }}" alt="{{ banner.title }}" class="img-responsive">
+          </div>
+
+          {% if banner.url != '' %}
+            {% assign target = '' %}
+            {% if banner.external %}
+              {% assign target = 'target="_blank"' %}
+            {% endif %}
+
+            <a href="{{ banner.url }}" class="banner-link" {{ target }}></a>
+          {% endif %}
+
+          {% assign banner_description = banner.description | strip %}
+          
+          <div class="content">
+            {% if banner_description != '' %}
+              <div class="text">
+                
+                {{ banner.description }}
+
+                {% comment %} <h2>
+                  Título do banner
+                </h2>
+                <a href="#">Call to action</a> {% endcomment %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endbanners %}
+
+
+      {% comment %} <div class="banner">
+        <div class="image" style="background-image: url('//placehold.it/545x615');">
+          <img src="//placehold.it/545x615" alt="{{ banner.title }}" class="img-responsive">
+        </div>
+
+        <div class="content">          
+          <div class="text">
+            <h2>
+              Título do banner
+            </h2>
+            <a href="#">Call to action</a>
+          </div>
+        </div>        
+
+        <a href="#" class="banner-link"></a>
+      </div> {% endcomment %}
+    </div>
+  </div>
+</div>
+

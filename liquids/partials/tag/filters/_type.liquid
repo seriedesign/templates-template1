@@ -1,0 +1,31 @@
+{% if aggregations.types.tipo %}
+  <div class="filter type-filter">
+    <h4 class="filter-heading">Tipos:</h4>
+
+    {% for tipo in aggregations.types.tipo %}
+
+      {% assign class_selected = '' %}
+      {% assign attr_selected = '' %}
+      {% if params.tipos contains tipo.name %}
+        {% assign class_selected = 'selected' %}
+        {% assign attr_selected = 'checked' %}
+      {% endif %}
+
+      <ul>
+        <li class="{{ class_selected }}">
+          <input
+            type="checkbox"
+            name="tipos[]"
+            value="{{ tipo.name }}"
+            id="tipo_{{ forloop.index0 }}"
+            onChange="this.form.submit()"
+            {{ attr_selected }}>
+
+          <label for="tipo_{{ forloop.index0 }}">{{ tipo.title }}</label>
+        </li>
+      </ul>
+    {% endfor %}
+
+    {{ filtro_tipo }}
+  </div>
+{% endif %}

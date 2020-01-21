@@ -1,37 +1,54 @@
 {% contentfor css_above %}
-<link href="../assets/stylesheets/pages/tag.css" inline rel="stylesheet" type="text/css">
+
+{% endcontentfor %}
+
+{% contentfor css_page %}
+  {{ 'pages/search.css' | stylesheet_tag }}
 {% endcontentfor %}
 
 {% comment %} =========== {% endcomment %}
 
-{% assign per_page = 18 %}
+{% assign per_page = 24 %}
 
-{% load_products q:params.q page:params.page per_page:per_page sort:params.ordenacao %}
-
-{% include 'partials/tag/pagination' %}
+{% load_products q:params.q page:params.page per_page:per_page sort:params.ordenacao tipo_tags: params.tipos property1_values: params.tamanhos property2_values: params.cores %}
 
 {% for product in products %}
-    {% contentfor html_product_block %}
-    <div class="produto-tag-block2 product-block" data-product-block>
-        {% include "partials/common/product_block"  %}
-    </div>
-    {% endcontentfor %}
+  {% contentfor html_products %}
+    {% include 'partials/common/product_block' %}
+  {% endcontentfor %}
 {% endfor %}
 
-
-<div class="tag-page">
-    <div class="tag-container">
-        <div class="busca-topo">
-            <h1>Busca por:
-                {{ params.q }}</h1>
-            <p style="text-align: center;">
-                {{ pagination.count }}
-                produtos encontrados
-            </p>
-        </div>
-        <div class="listagem list-products" data-page="1">
-            {{html_product_block}}
-        </div>
-        {{ html_pagination }}
+<div class="tag-header">
+  <div class="container-fluid">
+    <div class="text">
+      <h1 class="title">Busca por: {{ params.q }}</h1>
+      <div class="description">
+        {{ pagination.count }} produtos encontrados
+      </div>
     </div>
+  </div>
+</div>
+
+<div class="section-list-products">
+  <div class="container-fluid">
+    {% include "partials/tag/filters" %}
+
+    <div class="product-list-content">
+      <div class="products-wrapper">
+        <div class="list-products">
+          {% if html_products and html_products != '' %}
+            {{ html_products }}
+          {% else %}
+            <p class="without-products">
+              Não encontramos nenhum produto :(
+            </p>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if pagination.total_pages > 1 %}
+        {% include 'partials/tag/pagination' %}
+      {% endif %}
+    </div>
+  </div>
 </div>

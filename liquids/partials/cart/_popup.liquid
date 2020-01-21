@@ -1,55 +1,37 @@
-{% if cart.items_count < 1 %}
-    <div class="carrinho-vazio">
-        <p>Meu carrinho está vazio</p>
-    </div>
-{% else %}
-    <div class="title-carrinho">
-        <span>Meu carrinho</span>
-    </div>
-    <div class="cart-body-wrapper">
-        <div class="items">
-            {% cartitems %}
-            <div class="item" data-item-id="{{ item.id }}" data-item-product-id="{{ item.product_id }}" data-item-product-sku='{{ item.variant_sku }}' data-item-quantity="{{ item.quantity }}" data-product-reference="{{ item.product_reference }}" data-item-cart>
-                <div class="photo">
-                    <div class="img-holder">
-                        <a href="{{ item.product_url }}" title="Ir para a página do produto">
-                            <figure>
-                                <img src="{{ item.image_url | resize: '200x' }}" alt="{{ item.product_name }}">
-                            </figure>
-                        </a>
-                    </div>
-                </div>
-                <div class="text">
-                    <div class="title">
-                        <a href="{{ item.product_url }}">{{ item.product_name }}</a>
-                    </div>
-                    <div class="preco">
-                        {{ item.subtotal | money_format }}
-                    </div>
-                </div>
-                <div class="delete">
-                    <a class="delete" data-action="delete-item-cart" href="#">x</a>
-                </div>
-            </div>
-            {% endcartitems %}
-        </div>
+<div class="cart-wrapper">
+  {% if cart.items_count >= 1  %}
+    <div class="cart-content">
+      <ul class="cart-items">
+        {% cartitems %}
+          <li class="cart-item" data-item-id="{{ item.id }}" data-item-product-id="{{ item.product_id }}" data-item-product-sku="{{ item.variant_sku }}" data-item-quantity="{{ item.quantity }}" data-box-produto>
+            <div class="cart-item-details">
+              <a class="cart-item-name" href="{{ item.product_url }}">{{ item.product_name }}</a>
 
-        <div class="valor-total">
-            <div class="total">
-                <div class="total-title">
-                    Total (valor sem frete):
-                    <div class="total-price">
-                        {{ cart.total | money_format }}
-                    </div>
-                </div>
+              <span class="cart-item-variant">{{ item.variant_name }}</span>
+
+              <span class="cart-item-value">
+                <span class="cart-item-price">{{ item.total | money_format }}</span>
+              </span>
             </div>
 
-            <div class="buttons">
-                <button class="btn-close btn-modal">CONTINUAR COMPRANDO</button>
-
-                <button class="btn-modal"><a href="{{ cart_url }}"  data-event="goToCart" data-event-json='{% gtm checkout:cart %}'>FECHAR PEDIDO</a></button>
-            </div>
-
-        </div>
+            <a class="cart-item-image" href="{{ item.product_url }}">
+              <img src="{{ item.image_url | resize: '150x' }}" alt="Imagem do produto {{ item.product_name }}" />
+            </a>
+          </li>
+        {% endcartitems %}
+      </ul>
     </div>
-{% endif %}
+  {% endif %}
+
+  <div class="cart-footer">
+    <p class="cart-total">
+      Total: {{ cart.total | money_format }}
+    </p>
+
+    <div class="cart-actions">
+      <a class="go-to-cart" href="{{ cart_url }}">
+        Finalizar compra
+      </a>
+    </div>
+  </div>
+</div>

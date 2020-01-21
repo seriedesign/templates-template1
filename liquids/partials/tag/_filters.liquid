@@ -1,0 +1,13 @@
+<nav class="product-list-filters">
+  <form class="filters-form" method="get">
+    {% unless params.q == blank %}
+      <input type="hidden" name="q" params="q" />
+    {% endunless %}
+
+    {% include "partials/tag/filters/type" %}
+
+    {% include "partials/tag/filters/sizes" %}
+
+    {% include "partials/tag/filters/colors" %}
+  </form>
+</nav>

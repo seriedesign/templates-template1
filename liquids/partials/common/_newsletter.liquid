@@ -1,0 +1,58 @@
+{% banners tag: "newsletter-popup" %}
+  <div class="newsletter-signup-box hidden" data-newsletter-box>
+    <button class="close-newsletter-box" data-action="close-newsletter-box" aria-label="Fechar">
+      &times;
+    </button>
+
+    <h3 class="title-newsletter-box">
+      {{ banner.subtitle }}
+    </h3>
+
+    <div class="box-form">
+      <form action="/webform" method="post" class="form" data-webform="newsletter">
+        <input type="hidden" name="key" value="{{ store.subdomain }}-newsletter">
+        <input type="hidden" name="reply_to" id="reply_to" value="">
+        <input name="honeypot" class="form-honeypot" type="text">
+
+        <label>
+          {{ banner.description | strip_html | strip_newslines | normalize_whitespace }}
+        </label>
+
+        <div class="field">
+          <input type="email" placeholder="Email" name="email-newsletter" />
+          <button type="submit" class="btn-submit">
+            ENVIAR
+          </button>
+        </div>
+
+        <div class="msg-retorno col-md-12" data-msg-retorno="">
+          <div data-msg=""></div>
+          <div class="msg-error" data-msg-error="">
+            <p>Problema ao enviar, tente novamente.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% contentfor javascripts %}
+    <script type="text/javascript">
+      var cookie_name = "{{ store.subdomain }}-newsletter";
+
+      function hideNewsletterSignup() {
+        $.cookie(cookie_name, null);
+
+        $('[data-action="close-newsletter-box"]').on('click', function(event){
+          $("[data-newsletter-box]").addClass('hidden');
+          $.cookie(cookie_name, 'yes', { expires: 180 });
+        });
+      }
+
+      if ( $.cookie(cookie_name) == null ) {
+        $("[data-newsletter-box]").removeClass('hidden');
+      }
+
+      hideNewsletterSignup();
+    </script>
+  {% endcontentfor %}
+{% endbanners %}

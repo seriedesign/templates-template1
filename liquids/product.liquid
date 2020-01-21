@@ -1,53 +1,69 @@
 {% contentfor css_above %}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/product_above.css" inline>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
 {% endcontentfor %}
 
 {% contentfor css_page %}
-  <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}">
+  {{ 'pages/product.css' | stylesheet_tag }}
 {% endcontentfor %}
 
 {% contentfor js_page %}
-  <script src="{{ 'variants.js' | javascript_path }}"></script>
-  <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
-  <script>
-      $('[data-fancybox="gallery"]').fancybox({
-      });
-  </script>
-  
-
+  {{ 'variants.js' | javascript_tag }}
 {% endcontentfor %}
+
 
 {% comment %} Monta partes da página e guarda com o contentfor {% endcomment %}
 
-{% assign current_product = product %}
+{% comment %} ======  Descrições ======  {% endcomment %}
 
+{% assign descricao_curta = '' %}
+{% assign descricao_parts = false %}
+
+{% if product.description contains '<hr/>' %}
+  {% assign descricao_curta = product.description | split: '<hr/>' | first %}
+  {% assign descricao_parts = product.description | split: '<hr/>' %}
+{% else %}
+  {% assign descricao_curta = product.description %}
+{% endif %}
+
+{% assign current_product = product %}
 
 {% comment %} ================== {% endcomment %}
 
-<div class="product-page" data-section-product>
-  <div class="container-produto">
+<div class="container-fluid">
+  <div class="product-section">
+    <div class="product-wrap flex align-v-center align-h-space-between flex-wrap">
       <div class="product-images" data-product-images>
-        {% include 'partials/product/images/images' %}
+        {% include 'partials/product/images' %}
       </div>
+
       <div class="product-infos">
-        {% include 'partials/product/infos/infos' %}
+        {% include 'partials/product/infos' %}
       </div>
-
-      <div class="product-infos-secondary">
-        {% include 'partials/product/infos/infos_secondary' %}
-      </div>
-
-      <div class="section-banners">
-        {% include 'partials/product/images/section_banners' %}
-      </div>
-
-      {% include 'partials/product/relacionados' %}
-
-      {% include 'partials/product/images/tags_caracteristica' %}
-
+    </div>
   </div>
+
+  {% include 'partials/product/section_related' %}
 </div>
 
-{% include 'partials/product/infos/guia_medidas' %}
+{% contentfor js_page %}
+  <script>
+    var mzOptions = { 
+      expand: "off", 
+      zoomOn: "click",
+      zoomPosition: "inner", 
+      expandZoomMode: "off",
+      textHoverZoomHint: "",
+      textClickZoomHint: "Clique para dar zoom"
+    };
+
+    var mzMobileOptions = {
+      zoomWidth: 30, 
+      zoomOn: "click", 
+      zoomPosition: "inner", 
+      expand: "off", 
+      expandZoomMode: "off",
+      textClickZoomHint: 'Dois toques para o zoom'
+    };
+  </script>
+  {{ 'zoom.js' | javascript_tag }}
+{% endcontentfor %}

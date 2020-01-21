@@ -1,0 +1,281 @@
+@include media('xs'){
+
+  body.window-loading {
+    #menu-mobile {
+      display: none;
+    }
+  }
+
+  body {
+    &.scroll-down {
+      .header {
+        margin-top: 0;
+        // @include transform(translate3d(0px, -100%, 0px));
+        // @include transition;
+      }
+    }
+
+    &.scroll-up {
+      .header {
+        // @include transform(translate3d(0px, -40px, 0px));
+        // @include transform(translate3d(0px, 0px, 0px));
+        // @include transition;
+      }
+
+      #menu-mobile {
+        // top: 105px - 40px;
+      }
+    }
+
+    &.on-top {
+      .header {
+        // @include transform(translate3d(0px, 0px, 0px));
+        // @include transition;
+      }
+
+      #menu-mobile {
+        // top: 75px;
+      }
+    }
+
+    #menu-mobile {
+      // top: 75px;
+    }
+  }
+}
+
+#menu-mobile {
+  background-color: #ffffff;
+
+  .menu {
+    display: block;
+
+    li.search {
+      background-color: rgba($color-details, 0.15);
+
+      .form-search {
+        label {
+          width: 100%;
+          width: 100%;
+          font-weight: 200;
+          margin-bottom: 0px;
+        }
+
+        input {
+          width: 100%;
+          height: 38px;
+          padding: 10px 10px 10px 20px;
+          border: none;
+          letter-spacing: 0.03em;
+          background-color: transparent;
+          font-size: 14px;
+        }
+      }
+
+      &::after {
+        border-color: #fff;
+        left: 0;
+      }
+    }
+
+    li.account {
+      @include flexbox;
+      justify-content: center;
+      align-items: center;
+      flex-direction: row;
+      // background-color: #f9f9f9;
+      margin-bottom: 30px;
+      position: absolute;
+      bottom: 0;
+      margin-bottom: 0;
+      width: 100%;
+
+      & > a {
+        flex-basis: 50%;
+        flex: 1;
+        padding: 10px;
+      }
+    }
+
+    li {
+      display: block;
+    }
+
+    &.menu-drop {
+      padding-top: 50px;
+    }
+
+    .mm-navbar {
+      background-color: #f7f7f7;
+      @include flexbox;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      line-height: 20px;
+
+      .mm-title {
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1em;
+        font-size: 1.2em;
+        color: $color-title;
+      }
+
+      .mm-prev {
+        height: 100%;
+
+        &::before {
+          border-color: $color-details;
+        }
+      }
+    }
+
+    li {
+      margin: 0;
+
+      &::after {
+      }
+
+      &.has-menu-drop {
+        .item {
+          font-weight: 400;
+          text-transform: uppercase;
+          margin-right: 0px;
+        }
+
+        .mm-next {
+          background: rgba($color-background, 0);
+          height: 50px;
+
+          &::before {
+            border: none;
+          }
+        }
+      }
+
+      .item {
+        text-align: center;
+        font-style: normal;
+        font-size: 14px;
+        color: #1f292f;
+        font-weight: 400;
+        text-transform: uppercase;
+
+        height: 50px;
+        line-height: 50px;
+        @include flexbox;
+        align-items: center;
+        justify-content: flex-start;
+
+        font-family: $font-family-body;
+      }
+    }
+  }
+}
+
+html.mm-opened {
+  .hamburger {
+    .hamburger-inner {
+      /* -- spin */
+      transform: rotate(225deg);
+      transition-delay: 0.12s;
+      transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+      &::before {
+        top: 0;
+        opacity: 0;
+        transition: top 0.1s ease-out,
+                    opacity 0.1s 0.12s ease-out;
+      }
+
+      &::after {
+        bottom: 0;
+        transform: rotate(-90deg);
+        transition: bottom 0.1s ease-out,
+                    transform 0.22s 0.12s cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+      /* -- spin */
+    }
+  }
+}
+
+.hamburger {
+  padding: 5px;
+  display: inline-block;
+  cursor: pointer;
+
+  transition-property: opacity, filter;
+  transition-duration: 0.15s;
+  transition-timing-function: linear;
+
+  // Normalize (<button>)
+  font: inherit;
+  color: inherit;
+  text-transform: none;
+  background-color: transparent;
+  border: 0;
+  margin: 0;
+  overflow: visible;
+  line-height: 0;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  .hamburger-box {
+    width: 30px;
+    height: 2px * 3 + 6px * 2;
+    display: inline-block;
+    position: relative;
+  }
+
+  .hamburger-inner {
+    /* -- spin */
+    transition-duration: 0.22s;
+    transition-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    /* -- spin */
+
+    display: block;
+    top: 50%;
+    margin-top: 2px / -2;
+
+    &,
+    &::before,
+    &::after {
+      width: 30px;
+      height: 2px;
+      background-color: $color-text;
+      border-radius: 0px;
+      position: absolute;
+      transition-property: transform;
+      transition-duration: 0.15s;
+      transition-timing-function: ease;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      display: block;
+    }
+
+    &::before {
+      top: (6px + 2px) * -1;
+    }
+
+    &::after {
+      bottom: (6px + 2px) * -1;
+    }
+
+    /* -- spin */
+    &::before {
+      transition: top 0.1s 0.25s ease-in,
+      opacity 0.1s ease-in;
+    }
+
+    &::after {
+      transition: bottom 0.1s 0.25s ease-in,
+      transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    }
+    /* -- spin */
+  }
+}

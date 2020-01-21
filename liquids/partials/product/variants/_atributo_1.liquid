@@ -4,23 +4,22 @@
   {% endunless %}
 {% endif %}
 
-{% assign attribute_value = variant.properties.property1.value | strip %}
-{% assign test_unique1 = attribute_value | append: ' |' | prepend: 'attr-' %}
+
+{% assign test_unique1 = variant.properties.property1.value | append: ' |' | prepend: 'attr-' %}
 
 {% unless attributes1 contains test_unique1 %}
-
-  {% if attribute_value != '' %}
+  {% if variant.properties.property1.value != '' %}
     {% contentfor items_attributes1 %}
       {% include 'partials/product/variants/item_atributo_1' %}
     {% endcontentfor %}
 
-    {% contentfor attributes1 %}attr-{{ attribute_value }} |{% endcontentfor %}
+    {% contentfor attributes1 %}attr-{{ variant.properties.property1.value }} |{% endcontentfor %}
   {% endif %}
 {% endunless %}
 
 
-
 {% if forloop.last %}
+
   {% if attributes1 contains '|' %}
     {% assign qtdAttr1 = attributes1 | split: '|' %}
     {% assign qtdAttr1 = qtdAttr1.size %}
@@ -29,6 +28,7 @@
     {% assign qtdAttr1 = 0 %}
     {% assign show = false %}
   {% endif %}
+
 
   {% if qtdAttr1 < 2 %}
     {% assign class_attr1_hide = 'hide' %}
@@ -40,28 +40,18 @@
 
   {% if show %}
     {% contentfor html_atributo_1 %}
-    <div class="prod-option option-input option-1 {{ class_attr1_hide }}" data-attribute-name='{{ variant.properties.property1.name }}' data-prod-option data-attribute="1" id="option-1" data-selecao-style="input" data-qtd="{{ qtdAttr1 }}" data-items="{{ attributes1 | replace: 'attr-', '' }}">
+      <div class="prod-option option-input option-1 {{ class_attr1_hide }} " data-attribute-name='{{ variant.properties.property1.name }}' data-prod-option data-selecao="tamanho" data-selecao-style="input">
 
-      <input type="hidden" name="attribute-cor" value="" data-attribute-name="{{ variant.properties.property1.name }}">
+        <input type="hidden" name="attribute-tamanho" value="" data-attribute-name="{{ variant.properties.property1.name }}">
 
+        <p class="option-title">
+          Tamanhos:
+        </p>
 
-      <div class="option-title titulo-tam">
-        Cor
-        <div class="wrapper-inner">
-          <div class="color-visible" id="color-visible">
-            Selecione a cor
-          </div>
-          <div class="inner" data-produto="first-attribute">
-            {{ items_attributes1 }}
-
-          </div>
-
+        <div class="inner" data-produto="first-attribute">
+          {{ items_attributes1 }}
         </div>
-        <i class="fas fa-angle-down"></i>
       </div>
-
-    </div>
     {% endcontentfor %}
   {% endif %}
-
 {% endif %}

@@ -1,32 +1,123 @@
-{% banners tag:'fullbanner' %}
-{% assign cores = banner.subtitle | split: '/' %}
-  <style>
-    .botao-fullbanner {
-      border-color: {{ cores[0] }};
-      color: {{ cores[0] }};
-    }
+<div class="section-fullbanner section">
+  <div class="slider-fullbaner hidden-xs" data-slider-fullbanners>
+    <div class="slider">
+      {% banners tag: 'fullbanner' %}
+        <div class="banner item slick-slide" data-item>
+          <div class="image" style="background-image: url('{{ banner.file_url }}');">
+            <img src="{{ banner.file_url }}" alt="{{ banner.title }}" class="img-responsive">
+          </div>
+          
+          <div class="overlay-image"></div>
 
-    .botao-fullbanner:hover {
-      border-color: {{ mcores[0] }};
-      background: {{ cores[0] }};
-      color: {{ cores[1] }};
-    }
-  </style>
-
-  <section class="fullbanner hidden-xs">
-    <div class="banner">
-      <a href="{{ banner.url }}">
-        <img src="{{ banner.file_url | resize:'1920x' }}" alt="{{ store.name }}" class="Tejat Studio">
-        <div class="content texto-fullbanner" style="color:{{ banner.color }}">
-
-          <div>
-            {{ banner.description }}
-            {% if cores[2] %}
-              <div class="botao-fullbanner">{{  cores[2]  }}</div>
+          {% if banner.url != '' %}
+            {% assign target = '' %}
+            {% if banner.external %}
+              {% assign target = 'target="_blank"' %}
             {% endif %}
+
+            <a href="{{ banner.url }}" class="banner-link" {{ target }}></a>
+          {% endif %}
+          
+          {% if banner.description != '' %}
+            {% if banner.subtitle != '' %}
+              {% assign banner_position = banner.subtitle %}
+            {% endif %}
+          {% endif %}
+          
+          <div class="content">
+            <div class="text container-fluid {{ banner_position }}">
+              <div class="text-wrapper">                
+                
+                {{ banner.description }}
+
+                {% comment %} <h2>
+                  <strong>Linha de texto 1</strong>
+                  <strong>Linha de texto 2</strong>
+                </h2>
+                <a href="#">
+                  Texto do link
+                </a> {% endcomment %}
+              </div>
+            </div>
           </div>
         </div>
-      </a>
+      {% endbanners %}
+
+      {% comment %} <div class="banner item slick-slide" data-item>
+        <div class="image" style="background-image: url(//placehold.it/1920x800);">
+          <img src="//placehold.it/1920x800" alt="Título do banner" class="img-responsive">
+        </div>
+        
+        <div class="overlay-image"></div>
+        
+        {% if banner.description != '' %}
+          {% if banner.subtitle != '' %}
+            {% assign banner_position = banner.subtitle %}
+          {% endif %}
+        {% endif %}
+        
+        <div class="content">
+          <div class="text container-fluid {{ banner_position }}">
+            <div class="text-wrapper">                
+              <h2>
+                <strong>Linha de texto 1</strong>
+                <strong>Linha de texto 2</strong>
+              </h2>
+              <a href="#">
+                Texto do link
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="banner-link"></a>
+      </div> {% endcomment %}
     </div>
-  </section>
-{% endbanners %}
+  </div>
+
+  <div class="slider-fullbanner fullbanner-mobile visible-xs" data-slider-fullbanners>
+    <div class="slider">
+      {% banners tag: 'fullbanner-mobile' %}
+        <div class="banner item slick-slide" data-item>
+          <div class="image" style="background-image: url('{{ banner.file_url }}');">
+            <img src="{{ banner.file_url }}" alt="{{ banner.title }}" class="img-responsive">
+          </div>
+          
+          <div class="overlay-image"></div>
+
+          {% if banner.url != '' %}
+            {% assign target = '' %}
+            {% if banner.external %}
+              {% assign target = 'target="_blank"' %}
+            {% endif %}
+
+            <a href="{{ banner.url }}" class="banner-link" {{ target }}></a>
+          {% endif %}
+          
+          {% if banner.description != '' %}
+            {% if banner.subtitle != '' %}
+              {% assign banner_position = banner.subtitle %}
+            {% endif %}
+          {% endif %}
+          
+          <div class="content">
+            <div class="text container-fluid {{ banner_position }}">
+              <div class="text-wrapper">                
+                
+                {{ banner.description }}
+
+                {% comment %} <h2>
+                  <strong>Linha de texto 1</strong>
+                  <strong>Linha de texto 2</strong>
+                </h2>
+                <a href="#">
+                  Texto do link
+                </a> {% endcomment %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endbanners %}
+    </div>
+  </div>
+</div>

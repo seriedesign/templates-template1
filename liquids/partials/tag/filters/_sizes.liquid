@@ -1,0 +1,67 @@
+{% if aggregations.properties.property1 %}
+  {% assign tamanhos = aggregations.properties.property1 | sort: 'value' %}
+  {% assign tamanho_pp = nil %}
+  {% assign tamanho_p = nil %}
+  {% assign tamanho_m = nil %}
+  {% assign tamanho_g = nil %}
+  {% assign tamanho_gg = nil %}
+  {% assign tamanho_u = nil %}
+
+  {% if tamanhos.size > 0 %}
+    {% for tamanho in tamanhos %}
+      {% if tamanho.value != '' %}
+
+        {% assign class_selected = '' %}
+        {% assign attr_selected = '' %}
+        {% if params.tamanhos contains tamanho.value %}
+          {% assign class_selected = 'selected' %}
+          {% assign attr_selected = 'checked' %}
+        {% endif %}
+
+        {% if tamanho.value == "PP" %}
+          {% contentfor tamanho_pp %}
+            {% include "partials/tag/filters/size_option" %}
+          {% endcontentfor %}
+        {% elsif tamanho.value == "P" %}
+          {% contentfor tamanho_p %}
+            {% include "partials/tag/filters/size_option" %}
+          {% endcontentfor %}
+        {% elsif tamanho.value == "M" %}
+          {% contentfor tamanho_m %}
+            {% include "partials/tag/filters/size_option" %}
+          {% endcontentfor %}
+        {% elsif tamanho.value == "G" %}
+          {% contentfor tamanho_g %}
+            {% include "partials/tag/filters/size_option" %}
+          {% endcontentfor %}
+        {% elsif tamanho.value == "GG" %}
+          {% contentfor tamanho_gg %}
+            {% include "partials/tag/filters/size_option" %}
+          {% endcontentfor %}
+        {% elsif tamanho.value == "U" %}
+          {% contentfor tamanho_u %}
+            {% include "partials/tag/filters/size_option" %}
+          {% endcontentfor %}
+        {% else %}
+          {% contentfor html_filtro_tamanhos %}
+            {% include "partials/tag/filters/size_option" %}
+          {% endcontentfor %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  <div class="filter size-filter">
+    <h4 class="filter-heading">Tamanhos:</h4>
+
+    <ul>
+      {{ tamanho_pp }}
+      {{ tamanho_p }}
+      {{ tamanho_m }}
+      {{ tamanho_g }}
+      {{ tamanho_gg }}
+      {{ tamanho_u }}
+      {{ html_filtro_tamanhos }}
+    </ul>
+  </div>
+{% endif %}

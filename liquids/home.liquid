@@ -3,14 +3,11 @@
 {% endcontentfor %}
 
 {% contentfor css_page %}
-  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}">
+  {{ 'pages/home.css' | stylesheet_tag }}
 {% endcontentfor %}
 
 {% include 'partials/home/section_fullbanner' %}
-{% include 'partials/home/section_fullbanner_mobile' %}
-{% include 'partials/home/section_banner_text' %}
-{% include 'partials/home/section_support_banner_center' %}
-{% include 'partials/home/section_support_banner_full' %}
+{% include 'partials/home/section_banners_apoio' %}
+{% include 'partials/home/section_banners_grid' %}
 {% include 'partials/home/section_products' %}
-{% include 'partials/home/section_support_banner_grid' %}
-{% include 'partials/home/section_instagram' %}
+

@@ -1,0 +1,134 @@
+.form {
+  .field {
+    margin-bottom: 15px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"] {
+      border: 1px solid $color-details;
+      outline: none;
+      padding: 5px;
+      -webkit-border-radius: 0;
+      border-radius: 0;
+      @include transition;
+
+      &:focus {
+        border-color: $color-accent;
+        @include transition;
+      }
+    }
+
+    textarea {
+      border: 1px solid $color-details;
+      outline: none;
+      padding: 5px;
+      -webkit-border-radius: 0;
+      border-radius: 0;
+      display: block;
+      height: 100px;
+      resize: none;
+
+      @include transition;
+
+      &:focus {
+        border-color: $color-accent;
+        @include transition;
+      }
+    }
+
+    &.field-submit {
+      .btn {
+
+      }
+    }
+  }
+}
+
+.btn-fb {
+  background: #4267b2;
+  color: #fff !important;
+  text-align: center;
+  height: 42px;
+  @include flexbox;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  width: 100%;
+  letter-spacing: 0.05em;
+  border-radius: 0;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  @include transition;
+
+  &:hover,
+  &:focus {
+    background: #365899;
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+.msg-retorno {
+  clear: both;
+
+  & > div {
+    &:not(:empty) {
+      display: block;
+      float: left;
+      width: 100%;
+      clear: both;
+      margin-top: 15px;
+    }
+
+    &:empty {
+      display: none;
+    }
+
+    &.msg-success,
+    &.msg-error {
+      padding: 0px;
+      margin-top: 0px;
+      opacity: 0;
+      visibility: hidden;
+      overflow: hidden;
+      display: none;
+
+      &.visible {
+        opacity: 1;
+        visibility: visible;
+        height: auto;
+        display: block;
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+    }
+  }
+
+  .msg {
+    display: block;
+    font-size: 13px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    color: #000;
+    line-height: 1.5em;
+    padding: 5px;
+    margin-top: 5px;
+    background-color: #f7f7f7;
+    border: 1px solid #f1f1f1;
+    font-weight: 400;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+.form-honeypot {
+  display: none;
+}

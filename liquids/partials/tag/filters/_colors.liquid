@@ -1,0 +1,42 @@
+{% if aggregations.properties.property2 %}
+  {% assign cores = aggregations.properties.property2 | sort: 'value' %}
+  {% if cores.size > 0 %}
+    {% for cor in cores %}
+      {% if cor.value != '' %}
+
+          {% assign class_selected = '' %}
+          {% assign attr_selected = '' %}
+          {% if params.cores contains cor.value %}
+            {% assign class_selected = 'selected' %}
+            {% assign attr_selected = 'checked' %}
+          {% endif %}
+
+          {% assign class_item_color = '' %}
+          {% assign cor_name = cor.value %}
+          {% assign html_color = '' %}
+
+          {% contentfor html_filtro_cores %}
+            <li class="{{ class_selected }}">
+              <input
+                type="checkbox"
+                name="cores[]"
+                value="{{ cor.value }}"
+                id="cor_{{ forloop.index0 }}"
+                onChange="this.form.submit()"
+                {{ attr_selected }}>
+
+              <label for="cor_{{ forloop.index0 }}">{{ cor_name }}</label>
+            </li>
+          {% endcontentfor %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  <div class="filter color-filter">
+    <h4 class="filter-heading">Cores:</h4>
+
+    <ul>
+      {{ html_filtro_cores }}
+    </ul>
+  </div>
+{% endif %}

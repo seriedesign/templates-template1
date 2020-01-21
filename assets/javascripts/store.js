@@ -33,12 +33,9 @@ var store = {
   config: {
     // Seletor do botão de comprar
     selectorBtnBuy: '[data-action="add-cart"]',
-    selectorBtnBuyAssinatura: '[data-action="add-cart-assinatura"]',
     // Seletor do elemento que engloba um produto
     selectorWrapperProduct: '[data-box-produto]',
-    selectorWrapperProductAssinatura: '[data-box-produto-assinatura]',
     selectorFormProduct: '[data-form-product]',
-    selectorFormProductAssinatura: '[data-form-product-assinatura]',
     // Se a store tem versão internacional ou não
     hasInternacionalVersion: false,
     errorsTxt: {
@@ -50,7 +47,8 @@ var store = {
     cartCount: {
       selector: '[data-cart-count]',
       attr: '[data-cart-count-attr]',
-      text: '[data-cart-item-text]'
+      text: '[data-cart-item-text]',
+      textLabel: '[data-cart-item-text-label]',
     }
   },
   formatMoney: function (value) {
@@ -76,7 +74,7 @@ var store = {
     }
 
     return false;
-  }, 
+  },
   validateFormProduct: function (_$form) {
     // VALIDA O FORM DE PRODUTO PARA VER SE O PRODUTO PODE SER ADICIONADO
     var $parent = _$form.closest('[data-box-produto]');
@@ -95,9 +93,9 @@ var store = {
       }
 
       //  verifica se a quantidade é válida
-      //console.log(_$form.find('input[name="quantity"]').val());
+      console.log(_$form.find('input[name="quantity"]').val());
       if (_$form.find('input[name="quantity"]').val() <= 0) {
-        //console.log("qtd invalida");
+        console.log("qtd invalida");
         validated = false;
         errorsTxt.push('Quantidade indisponível');
       }
@@ -119,12 +117,18 @@ var store = {
       }
 
       $boxResult.html(htmlErrors);
+
+      $('html,body').animate({
+        scrollTop: $boxResult.offset().top + 100
+      },'250');
     }
   },
   addItemResultDefault: function (_$form, _typeResult, _result, _$boxResponse) {
     var _this = this;
     if (_typeResult == 'produto-adicionado') {
       var $btnComprar = _$form.find(_this.config.selectorBtnBuy);
+
+      console.log("addItemResultDefault");
 
       $btnComprar.addClass('success').html('Produto adicionado!');
 
@@ -141,7 +145,11 @@ var store = {
       var errorText = JSON.parse(_result.responseText);
 
       if (typeof(_$boxResponse) != 'undefined' && _$boxResponse.length > 0) {
-        //console.info(errorText);
+        $('html,body').animate({
+          scrollTop: _$boxResponse.offset().top
+        },'250');
+
+        console.info(errorText);
 
         _$boxResponse.addClass('error');
         _$boxResponse.removeClass('success');
@@ -155,40 +163,6 @@ var store = {
       }
     }
   },
-  addItemResultDefaultAssinatura: function (_$form, _typeResult, _result, _$boxResponse) {
-    var _this = this;
-    if (_typeResult == 'produto-adicionado') {
-      var $btnComprar = _$form.find(_this.config.selectorBtnBuyAssinatura);
-
-      $btnComprar.addClass('success').html('Adicionado!');
-
-      setTimeout(function () {
-        // _$form.find('.msg-response').slideUp(350);
-        $btnComprar.removeClass('success').html($btnComprar.data('text-available'));
-      }, 3500);
-
-      setTimeout(function () {
-        window.location.href = urlAssinaturaCart;
-      }, 150);
-
-    } else if (_typeResult == 'erro-adicionar') {
-      if (typeof _result == 'object') {
-        var errorText = _result;
-      } else {
-        var errorText = JSON.parse(_result);
-      }
-
-      if (typeof (_$boxResponse) != 'undefined' && _$boxResponse.length > 0) {
-        //console.info(errorText);
-
-        _$boxResponse.addClass('error');
-        _$boxResponse.removeClass('success');
-
-        _$boxResponse.find('span').html(errorText.error);
-        _$boxResponse.slideDown(350);
-      }
-    }
-  },
   addItem: function (_$form, _$parent, addItemResult) {
     var _this = this;
     var $btnComprar = _$parent.find('[data-action="add-cart"]');
@@ -198,8 +172,8 @@ var store = {
     var form = _$form.serialize();
     var $boxResponse = _$parent.find('[data-form-product] .msg-response:not(.resp-validate)');
 
-    //console.info('addItem');
-    //console.info('addItem', _$form.serializeArray());
+    console.info('addItem');
+    console.info('addItem', _$form.serializeArray());
 
     if (!$btnComprar.hasClass('adding')) {
       $.ajax({
@@ -212,20 +186,20 @@ var store = {
         }
       })
       .done(function(resp) {
-        //console.log("success");
-        //console.info(resp);
+        console.log("success");
+        console.info(resp);
 
-        if (typeof template_store.addItemResult == 'function') {
-          template_store.addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
+        if (typeof addItemResult == 'function') {
+          addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
         } else {
           _this.addItemResultDefault(_$form, 'produto-adicionado', resp, $boxResponse);
         }
       })
       .fail(function(resp) {
-        //console.log("error");
-        //console.error(resp);
-        //console.error(resp.responseText);
-        //console.error(resp.responseText.error);
+        console.log("error");
+        console.error(resp);
+        console.error(resp.responseText);
+        console.error(resp.responseText.error);
 
         if (typeof addItemResult == 'function') {
           addItemResult(_$form, 'erro-adicionar', resp, $boxResponse);
@@ -234,73 +208,9 @@ var store = {
         }
       })
       .always(function() {
-        //console.log("complete");
+        console.log("complete");
         $btnComprar.removeClass('adding');
       });
-    }
-  },
-  addItemAssinatura: function (_$form, _$parent, addItemResult) {
-    var _this = this;
-    var $btnComprar = _$parent.find(store.config.selectorBtnBuyAssinatura);
-    var url = urlAssinaturaCartAdd;
-    var form = _$form.serialize();
-    var $boxResponse = _$parent.find(store.config.selectorFormProductAssinatura + ' .msg-response:not(.resp-validate)');
-    var data = {};
-
-    data.subscription_item = {
-      quantity: _$form.find('[name="quantity"]').val(),
-      sku: _$form.find('[name="sku"]').val(),
-      extra: {
-        vindi_plan_id: _$form.find('[name="extra[vindi_plan_id]"]').val()
-      }
-    }
-
-    //console.info('addItemAssinatura');
-    //console.info('addItemAssinatura', data);
-    //console.info('addItemAssinatura', JSON.stringify(data));
-
-    if (!$btnComprar.hasClass('adding')) {
-      $.ajax({
-        url: url,
-        type: 'POST',
-        // dataType: 'json',
-        contentType: 'application/json',
-        data: JSON.stringify(data),
-        xhrFields: { withCredentials: true },
-        beforeSend: function () {
-          $btnComprar.addClass('adding');
-        }
-      })
-        .done(function (resp) {
-          //console.log("success");
-          //console.info(resp);
-
-          if (typeof addItemResult == 'function') {
-            addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
-          } else {
-            _this.addItemResultDefaultAssinatura(_$form, 'produto-adicionado', resp, $boxResponse);
-          }
-        })
-        .fail(function (xhr, status, error) {
-          //console.log("error");
-          //console.error(xhr);
-          //console.error(status);
-          //console.error(error);
-
-          var resp = {
-            error: 'Houve um problema ao adicionar. Tente mais tarde ou entre em contato.',
-          }
-
-          if (typeof addItemResult == 'function') {
-            addItemResult(_$form, 'erro-adicionar', resp, $boxResponse);
-          } else {
-            _this.addItemResultDefaultAssinatura(_$form, 'erro-adicionar', resp, $boxResponse);
-          }
-        })
-        .always(function () {
-          //console.log("complete");
-          $btnComprar.removeClass('adding');
-        });
     }
   },
   deleteItem: function (_itemId, _$item, removeItemResult) {
@@ -320,14 +230,14 @@ var store = {
         }
       })
       .done(function(_cart) {
-        //console.log("success");
+        console.log("success");
 
         if (typeof removeItemResult == 'function') {
           removeItemResult(_$item, _cart);
         }
       })
       .fail(function(error) {
-        //console.log("erro ao remover", error.responseText);
+        console.log("erro ao remover", error.responseText);
       })
       .always(function() {
         _$item.removeClass('removing');
@@ -378,7 +288,6 @@ var store = {
 
     _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
 
-
     if (!_$form.hasClass('sending')) {
       $.ajax({
         url: '/webform',
@@ -393,39 +302,25 @@ var store = {
         // store.setMsgResponse('Mensagem enviada com sucesso!', 'success', _$form);
         _$form.find('[data-msg-retorno] [data-msg-success]').addClass('visible');
         _$form.find('[data-msg-retorno] [data-msg-error]').removeClass('visible');
+        _$form.find("button[type=submit]").text('Enviado');
 
-        if ($(_$form).hasClass('news')) {
-          
-        } else {
-          _$form.find("button[type=submit]").text('Enviado');
-          setTimeout(function() {
-             _$form.find("button[type=submit]").text('Enviar');
-          }, 3500);
-        }
-
+        setTimeout(function() {
+          _$form.find("button[type=submit]").text('Enviar');
+        }, 3500);
         _$form[0].reset();
       })
       .fail(function() {
         // console.info('foi, mas deu ruim');
         _$form.find('[data-msg-retorno] [data-msg-success]').removeClass('visible');
         _$form.find('[data-msg-retorno] [data-msg-error]').addClass('visible');
-
-        if ($(_$form).hasClass('news')) {
-          
-        } else {
-          _$form.find("button[type=submit]").text('Falha ao enviar');
-          setTimeout(function() {
-             _$form.find("button[type=submit]").text('Enviar');
-          }, 3500);
-        }        
+        _$form.find("button[type=submit]").text('Falha ao enviar');
+        setTimeout(function() {
+          _$form.find("button[type=submit]").text('Enviar');
+        }, 3500);
         // store.setMsgResponse('Houve um problema ao enviar sua mensagem, tente novamente! Ou entre em contato conosco pelo telefone (21) 99644-6925 ', 'error', $form);
       })
-      .always(function() {        
-        setTimeout(function() {
-          _$form.find('[data-msg-retorno] [data-msg-success]').removeClass('visible');
-           _$form.find('[data-msg-retorno] [data-msg-error]').removeClass('visible');
-        }, 5000);
-        //console.log("complete");
+      .always(function() {
+        console.log("complete");
         _$form.removeClass('sending');
       });
     }
@@ -496,7 +391,7 @@ var store = {
           }
         })
         .done(function(resp) {
-          //console.log("success", resp);
+          console.log("success", resp);
 
           if (resp.error) {
             store.setMsgResponse(resp.error, 'error', _$form);
@@ -507,10 +402,10 @@ var store = {
           }
         })
         .fail(function(resp) {
-          //console.error("error", error.responseText);
+          console.error("error", error.responseText);
         })
         .always(function() {
-          //console.log("complete");
+          console.log("complete");
           _$form.removeClass('sending');
         });
       }
@@ -527,7 +422,7 @@ var store = {
           }
         })
         .done(function(resp) {
-          //console.log("success", resp);
+          console.log("success", resp);
 
           if (resp.error) {
             store.setMsgResponse(resp.error, 'error', _$form);
@@ -542,10 +437,10 @@ var store = {
           }*/
         })
         .fail(function(resp) {
-          //console.error("error", error.responseText);
+          console.error("error", error.responseText);
         })
         .always(function() {
-          //console.log("complete");
+          console.log("complete");
           _$form.removeClass('sending');
         });
       }
@@ -554,131 +449,95 @@ var store = {
 }
 
 var template_store = {
-  headerCart: {
-    loadCart: function (_cart) {
-      var _this = this;
-      var $boxCart = $('[data-cart-body]');
+  setCarrosselProducts: function () {
+    // Inicializa os carrosseis de produtos default
+    $('[data-carrosel-produtos]').each(function(index, el) {
 
-      store.updateCartCount(_cart.items_count);
+      // Pega a quantidade de itens que o carrossel contém
+      var qtdItems = $(el).find('[data-item]').length;
 
-      vnda.loadCartPopup(function (html) {
-        $boxCart.empty();
-        $boxCart.append(html);
+      $(el).find('.slide').slick({
+        infinite: false,
+        mobileFirst: true,
+        arrows: true,
+        prevArrow: $(el).find('.prev-slide'),
+        nextArrow: $(el).find('.next-slide'),
+        responsive: [
+          {
+            breakpoint: 0,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1,
+            }
+          },
+          {
+            breakpoint: 425,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+            }
+          },
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 3,
+            }
+          },
+          {
+            breakpoint: 900,
+            settings: {
+              slidesToShow: 4,
+              slidesToScroll: 4,
+            }
+          },
+        ]
       });
-    },
-    show: function () {
-      var $cartBody = $('.carrinho');
-
-      $('.overlay-modal-carrinho').addClass('open');
-      $('.modal-carrinho').addClass('open');
-
-      $cartBody.addClass('active');
-
-      setTimeout(function () {
-        $cartBody.removeClass('active');
-        $('.overlay-modal-carrinho').removeClass('open');
-        $('.modal-carrinho').removeClass('open');
-      }, 3500);
-    }
+    });
   },
-  /* manda um ajax para o form de avise-me e também para um form da plataforma para o cliente receber um email  */
-  submitFormNotify: function (_$form) {
-    var formData = _$form.serialize();
-
-    if (!_$form.hasClass('sending')) {
-      $.ajax({
-        url: _$form.attr('action'),
-        type: 'post',
-        dataType: 'json',
-        data: formData,
-        beforeSend: function () {
-          _$form.addClass('sending');
+  setMenuMobile: function () {
+    $("#menu-mobile").mmenu(
+      {
+        slidingSubmenus: false,
+        extensions: [
+          "pagedim-black"
+        ],
+        navbar: {
+          add: false
         }
-      })
-        .done(function (resp) {
-          //console.log("success");
-          //console.info(resp);
+      },
+      {
+        // configuration
+        offCanvas: {
+          pageSelector: "#wrapper"
+        }
+      });
 
-          var msgSuccess = 'Você receberá um e-mail quando o produto estiver disponível';
+    mmenu = $("#menu-mobile").data('mmenu');
 
-          // Envia um email para o cliente saber que o usuário solicitou o avise-me
-          $.ajax({
-            url: '/webform',
-            type: 'POST',
-            data: {
-              key: _$form.find('[name="key"]').val(),
-              reply_to: _$form.find('[name="email"]').val(),
-              email: _$form.find('[name="email"]').val(),
-              product_name: _$form.find('[name="nome"]').val(),
-              referencia: _$form.find('[name="referencia"]').val(),
-              sku: _$form.find('[name="sku"]').val(),
-            },
-          })
-            .done(function (resp) {
-              _$form.find("button[type=submit]").text("Enviado");
-              setTimeout(function () {
-                _$form.find("button[type=submit]").text("Enviar");
-              }, 3500);
-              _$form[0].reset();
-            })
-            .fail(function (error) {
-              _$form.find("button[type=submit]").text("Falha ao enviar");
-              setTimeout(function () {
-                _$form.find("button[type=submit]").text("Enviar");
-              }, 3500);
-            })
-            .always(function () {
-            })
+    $('[data-action="open-menu-mobile"]').on('click', function (event) {
+      event.preventDefault();
 
-          if (resp.error) {
-            _$form.find('.msg-response').removeClass('happy').addClass('error');
-            _$form.find('.msg-response span').html(resp.error);
-            _$form.find('.msg-response').slideDown(350);
-
-            setTimeout(function () {
-              _$form.find('.msg-response').removeClass('happy').removeClass('error');
-              _$form.find('.msg-response span').empty();
-            }, 3500);
-
-          } else {
-            _$form.find('.msg-response').addClass('happy').removeClass('error');
-            _$form.find('.msg-response span').html(msgSuccess);
-
-            setTimeout(function () {
-              _$form.find('.msg-response').removeClass('happy').removeClass('error');
-              _$form.find('.msg-response span').empty();
-            }, 3500);
-
-          }
-        })
-        .fail(function (resp) {
-          //console.log("error");
-          //console.error(resp);
-          //console.error(resp.responseText);
-          //console.error(resp.responseText.error);
-
-          var errorText = JSON.parse(resp.responseText);
-          //console.info(errorText);
-
-
-          _$form.find('.msg-response').removeClass('happy');
-          _$form.find('.msg-response span').html(errorText.error);
-          _$form.find('.msg-response').slideDown(350);
-
-          setTimeout(function () {
-            $_$form.find('.msg-response').slideUp(350);
-          }, 3500);
-        })
-        .always(function () {
-          _$form.removeClass('sending');
-        });
-    }
+      if ($("#menu-mobile").hasClass('mm-opened')) {
+        mmenu.close();
+      } else {
+        mmenu.open();
+      }
+    });
   },
-  /* Função que executa o comportamento de quando o produto é adicionado no carrinho */
+  validateFormNewsletter: function (_$form) {
+    var validated = true;
+    var errorsTxt = [];
+
+    if (_$form.find('[name="email-newsletter"]').val() == '') {
+      validated = false;
+      errorsTxt.push('Informe seu email!');
+    }
+
+    return { validated: validated, errors: errorsTxt };
+  },
   addItemResult: function (_$form, _typeResult, _result, _$boxResponse) {
     var _this;
-
-    console.log('oiiiii')
 
     if (_typeResult == 'produto-adicionado') {
       var $btnComprar = _$form.find(store.config.selectorBtnBuy);
@@ -718,7 +577,7 @@ var template_store = {
           scrollTop: _$boxResponse.offset().top
         }, '250');
 
-        //console.info(errorText);
+        console.info(errorText);
 
         _$boxResponse.addClass('error');
         _$boxResponse.removeClass('success');
@@ -732,469 +591,186 @@ var template_store = {
       }
     }
   },
-  setSubmenu: function () {
-    $(document).ready(function() {
-      $( '.item-menu' ).hover(
-        function() {
-          $(this).children('.submenu-container').removeClass('hide');
-        },
-        function() {
-          $('.submenu-container').addClass('hide');
+  headerCart: {
+    loadCart: function (_cart) {
+      var _this = this;
+      var $boxCart = $('[data-cart-body]');
+
+      vnda.loadCartPopup(function(html) {
+        $boxCart.empty();
+        $boxCart.append(html);
+        store.updateCartCount(_cart.items_count);
+      });
+    },
+    show: function () {
+      var $boxCart = $('[data-cart-body]');
+
+      $("html, body").animate({ scrollTop: 0 }, "slow");
+
+      $boxCart.fadeIn(500, function() {
+        $boxCart.addClass('active');
+      });
+
+      setTimeout(function () {
+        $boxCart.fadeOut(500, function() {
+          $boxCart.removeClass('active');
+        });
+      }, 5000);
+    },
+  },
+  popups: function() {
+    $('[data-trigger-popup]').on('click', function(event) {
+      event.preventDefault();
+
+      var target = $(this).data('trigger-popup');
+
+      if( !$('[data-popup="' + target + '"]').hasClass('active') ) {
+        $('[data-popup]').fadeOut();
+        $('[data-popup]').removeClass('active');
+      }
+
+      if (target == 'cart') {
+
+        if ( $(this).parent().data('cart-count-attr') > 0 ) {
+
+          $('[data-popup="' + target + '"]').fadeToggle();
+          $('[data-popup="' + target + '"]').toggleClass('active');
+
+        } else {
+
+          window.location.href = urlCart;
+
         }
-      );
+      } else {
+
+        $('[data-popup="' + target + '"]').fadeToggle();
+        $('[data-popup="' + target + '"]').toggleClass('active');
+
+        if(target == 'search') {
+          $('input[name="q"]').focus();
+        }
+      }
     });
-  },
-  setHeaderScroll: function() {
-      $(document).ready(function() {
-        $(window).on('scroll', function() {
-          if ($(window).scrollTop() >= 1) {
-            $('.logo').addClass('logo-scroll');
-            $('.header').addClass('header-scroll');
-            $('.submenu-container').addClass('submenu-scroll');         
-      
-          } else {
-              $('.logo').removeClass('logo-scroll');
-              $('.header').removeClass('header-scroll');
-              $('.submenu-container').removeClass('submenu-scroll');
-          }
+
+    $(document).click(function(event) {
+      if ( !$(event.target).closest("[data-popup],[data-trigger-popup]").length ) {
+        var popup = $("body").find(".popup.active");
+
+        popup.fadeOut(500, function() {
+          popup.removeClass('active');
         });
-      });    
-  },
-  setFooterScroll: function() {
-    if ($(window).width() > 992) {
-      $(document).ready(function() {
-        $(window).on('scroll', function() {
-          if ($(window).scrollTop() >= 20) {
-            $('.footer').addClass('footer-fixed');
-            }
-            else {
-              $('.footer-fixed').removeClass('footer-fixed');
-          }
-        });
-      });
-    }
-  },
-  setCloseBannerText: function() {
-    $('#close').click(function(event){
-     // $('.header').css("margin-top", "0px");
-      //$('main').css("padding-top", "350px");
-        event.preventDefault();
-    });
-  },
-  menuMobile: function () {
-    jQuery(document).ready(function( $ ) {
-      $("#menu").mmenu({
-         "extensions": [
-            "fx-menu-zoom"
-         ],
-         "iconbar": {
-            "add": true,
-            "top": [
-               "<a href='/'><i class='fa fa-home'></i></a>",
-               "<a href='/entrar'><i class='fa fa-user'></i></a>"
-            ],
-            "bottom": [
-               "<a href='https://www.instagram.com/tejatstudio/' target='_blank'><i class='fa fa-instagram'></i></a>",
-            ]
-         }
-      });
+      }
     });
   },
   home: {
-    setSliderProducts: function() {
-      $(document).ready(function () {
-        var swiper = new Swiper('.swiper-container', {
-          slidesPerView: 4,
-          spaceBetween: 25,
-          //loop: true,
-          slidesPerColumn: 1,
-          //autoHeight: true,
+    setFullbanner: function () {
+      $('[data-slider-fullbanners]').each(function(index, el) {
+        var $el = $(el);
+        var qtdItems = $el.find('[data-item]').length;
 
-          breakpoints: {
-            992: {
-              slidesPerView: 3,
-              spaceBetween: 25,
-              slidesPerColumn: 1
-            },
-
-            767: {
-              slidesPerView: 2,
-              slidesPerColumn: 2,
-              spaceBetween: 25
-            },
-
-            500: {
-              slidesPerView: 2,
-              slidesPerColumn: 2,
-              spaceBetween: 10
-            }
-          }
+        $el.find('.slider').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          infinite: true,
+          adaptiveHeight: true,
+          arrows: true,
+          dots: false,
+          prevArrow: $(el).find('.prev-slide'),
+          nextArrow: $(el).find('.next-slide')
         });
       });
     },
     init: function () {
-      _this = this
-      _this.setSliderProducts();
-    }
-  },
-
-  tag: {
-    init: function () {
-      $(document).ready(function(){
-        $(function () {
-
-         var divof = $( ".filtros-fixos" );
-         var offset = divof.offset();
-         var topoof = offset.top;
-         topoof = topoof;
-
-         var alturaHeader = $( 'header').height();           
-
-         
-
-      $(window).scroll(function () {
-        if ($(window).scrollTop() >= 1 && $(window).scrollTop() <= ($(document).height() - 500)) {
-            alturaHeader = $( 'header.fixed').height();          
-            $( ".filtros-fixos" ).addClass('fixo');
-            $('.filtros-fixos').css('top', alturaHeader);
-
-        } else {
-          alturaHeader = $( 'header.fixed').height();          
-            $( ".filtros-fixos" ).removeClass('fixo');
-
-        }
-      });
-    });
-
-       /* var divof = $( ".filtros-fixos" );
-        var offset = divof.offset();
-        var topoof = offset.top;
-        topoof = topoof - 845;
-
-        $(window).on('scroll', function() {
-          var alturaHeader;
-                     setTimeout(function () {
-          alturaHeader = $( 'header.fixed').height();  
-          }, 400);
-
-          if($(window).scrollTop() >= topoof) {
-            $( ".filtros-fixos" ).addClass('fixo');
-               setTimeout(function () {
-            $('.filtros-fixos').css('top', alturaHeader);
-          }, 500);
-
-            //console.log("chegou");
-          } else if($(window).scrollTop() < topoof){
-            $( ".filtros-fixos" ).removeClass('fixo');
-            $('.filtros-fixos').css('top', ' ');
-          }
-        });*/
-
-        $('#filtro-categoria').click(function(){
-            $(this).toggleClass('aberto');
-            $('.itens-cat').slideToggle('.350');
-            //$('.itens-filtro').toggleClass('aberto');
-        });
-
-        $('#filtro-categoria-mobile').click(function(){
-            $(this).toggleClass('aberto');
-            $('.itens-cat').slideToggle('.350');
-            //$('.itens-filtro').toggleClass('aberto');
-        });
-
-        $('#filter-ordena').click(function(){
-            $(this).toggleClass('aberto');
-            $('.itens-ordena').slideToggle('.350');
-            //$('.itens-filtro').toggleClass('aberto');
-        });
-      });
-
-      
-    }
-  },
-
-  infiniteScroll:  {
-        $productBox: $(".list-products"),
-        $pagination: $(".pagination"),
-        $paginationTotal: $(".pagination").data("total-pages"),
-        $paginationCurrentPage: $(".pagination").data("actual-page"),
-        $paginationNextUrl: $(".pagination").data("next-url") || '',
-        $loadMoreButton: $("[data-ver-mais]"),
-
-        loadProducts: function() {
-
-          var _this = this;
-          this.changeState("is-loading", "Mais produtos");
-
-          $.ajax({
-              cache: false,
-              type: "GET",
-              url: _this.$paginationNextUrl,
-              dataType: "html",
-          })
-          .done(function(html) {
-            //console.log("done");
-            _this.update(html);
-
-
-          })
-          .fail(function(resp) {
-            //console.log("fail: ", resp);
-          });
-        },
-        update: function(html) {
-          this.$productBox.append($(html).find('.product-block'));
-          this.$paginationCurrentPage = $(html).find(".pagination").data("actual-page");
-          this.$paginationNextUrl = $(html).find(".pagination").data("next-url") || '';
-          $(".list-products").removeClass('carregando');
-          //var altura_imagens = $('.product_block .images img').height();
-          // $('.product_block .images').css('height', altura_imagens);
-          // $('.product_block .images img').css('height', altura_imagens);
-        },
-        changeState: function(state, text) {
-          this.$loadMoreButton.removeClass();
-          if (state != "") {
-            this.$loadMoreButton.addClass(state);
-            this.$loadMoreButton.find(".more").text(text);
-          }
-        },
-        setLoader: function() {
-          //console.log('oie3');
-
-          this.$loadMoreButton = $("[data-ver-mais]");
-          this.$loadMoreButton.removeClass("hide");
-          var _this = this;
-
-          this.$loadMoreButton.on("click", function(event) {
-            event.preventDefault();
-
-            if (_this.$paginationCurrentPage !== _this.$paginationTotal)  {
-              _this.loadProducts();
-            } else {
-              //console.log("fim");
-            }
-          });
-
-          $(window).on("scroll", function() {
-
-            var scrollado = $(window).scrollTop() + $(window).height();
-            var target = $("footer").offset().top;
-
-            //console.log(target);
-            if (scrollado > target) {
-              if (_this.$paginationCurrentPage !== _this.$paginationTotal)  {
-                if(!$(".list-products").hasClass('carregando')){
-                  $(".list-products").addClass('carregando');
-                  _this.loadProducts();
-                }
-              } else {
-                //console.log("fim");
-              }
-            }
-          });
-        },
-        init: function() {
-          //console.log('oie');
-          if (this.$paginationCurrentPage !== this.$paginationTotal)  {
-            //console.log('oie2');
-            this.setLoader();
-          }
-        }
-    },
-
-
-  product: {
-    $sectionProduct: $('[data-section-product]'),
-    $wrapperImages: $('[data-section-product]').find('[data-product-images]'),
-    $sliderProduct: $('[data-section-product]').find('[data-product-images] [data-main-slider]'),
-    $thumbsProduct: $('[data-section-product]').find('[data-product-images] [data-slider-thumbs]'),
-    sliderProduct: [],
-    /*
-      Exibe as primeiras imagens do produto
-      ** Importante para quando houver imagem por sku **
-    */
-    showFirstImages: function () {
       var _this = this;
-      var variants = vnda.variants.all();
-      var $imagesWithoutSkus = _this.$sliderProduct.find('.image-without-sku');
-      var $thumbsWithoutSkus = _this.$thumbsProduct.find('.image-without-sku');
 
-      if ($imagesWithoutSkus.length > 0) {
+      console.info('home init');
 
-        /*
-          Todas as imagens sem skus são exibidas sempre
-        */
+      _this.setFullbanner();
+    }
+  },
+  product: {
+    gallerylist: [],
+    configGallery: function (_$gallery) {
+      var qtdImages = _$gallery.find('[data-image]').length;
+      var controls = true;
 
-        $imagesWithoutSkus
-          .removeClass('inactive')
-          .addClass('active');
+      if (qtdImages <= 6) {
+        controls = false;
 
-        $thumbsWithoutSkus
-          .removeClass('inactive')
-          .addClass('active');
+        _$gallery.addClass('without-controls');
       } else {
-        /*
-          Percorre todas as variantes
-        */
-        for (var i = 0; i < variants.length; i++) {
-          if (variants[i].main) {
-            //console.info(variants[i]);
+        _$gallery.removeClass('without-controls');
+      }
 
-            // Procura a imagem que contém o sku e a exibe
-            _this.$sliderProduct.find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
-              .addClass('active')
-              .removeClass('inactive');
-
-            _this.$thumbsProduct.find('[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]')
-              .addClass('active')
-              .removeClass('inactive');
-          }
-        }
+      // configurações do slider
+      return {
+        // mode: 'vertical',
+        // slideMargin: 7,
+        // slideWidth: 100,
+        // minSlides: 4,
+        // pager: false,
+        // adaptiveHeight: true,
+        // controls: controls,
+        // nextSelector: _$gallery.find('[data-gallery-next]'),
+        // prevText: '<i class="fa fa-angle-left"></i>',
+        // prevSelector: _$gallery.find('[data-gallery-prev]'),
+        // nextText: '<i class="fa fa-angle-right"></i>',
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        infinite: true,
+        adaptiveHeight: true,
+        arrows: true,
+        dots: false,
+        accessibility: true,
+        prevArrow: _$gallery.find('.prev-slide'),
+        nextArrow: _$gallery.find('.next-slide'),
       }
     },
-     /*productTabs: function () {
-      var tabButtons = document.querySelectorAll('[data-product-tabs] .tabs .tab');
-      var tabContents = document.querySelectorAll('[data-product-tabs] .content .tab-content');
-    
-      for (var i = 0; i < tabButtons.length; i++) {
-        tabButtons[i].addEventListener('click', function(e) {
-          e.preventDefault();
-          var id = this.hash.replace('#', '');
-    
-          for (var j = 0; j < tabContents.length; j++) {
-            var tabContent = tabContents[j];
-            tabContent.classList.remove('visible');
-            tabButtons[j].classList.remove('active');
-            if (tabContent.id === id) {
-              tabContent.classList.add('visible');
-            }
+    setSlider: function () {
+      var _this = this;
+      var $boxImages = $('[data-product-images]');
+      var $mainImage = $('[data-main-slider]');
+      var $thumbImages = $('[data-thumbs-slider]');
+
+      var qtdImages = $mainImage.find('[data-image]').length;
+
+      if (qtdImages <= 1) {
+        $boxImages.addClass('without-thumbs');
+        $boxImages.removeClass('with-thumbs');
+      } else {
+        $boxImages.removeClass('without-thumbs');
+        $boxImages.addClass('with-thumbs');
+
+        // inicializa a galeria com as opções default
+        var gallerySlide = $mainImage.find('.slide').slick(_this.configGallery($mainImage));
+
+        // $mainImage.data('gallery-id', 1);
+        _this.gallerylist.push(gallerySlide);
+
+        // faz os thumbs trocar a imagem principal
+        $thumbImages.on('click', '.item-thumb > a', function (event) {
+          event.preventDefault();
+
+          var slideIndex = $(this).data('slide-index');
+
+          gallerySlide.slick('slickGoTo', slideIndex);
+        });
+
+        // faz o slide principal passar de acordo com as teclas do teclado
+        $('body').on('keydown', function (event) {
+
+          if (event.keyCode == 37) {
+            gallerySlide.slick('slickPrev');
+          } else if (event.keyCode == 39) {
+            gallerySlide.slick('slickNext');
           }
-    
-          this.classList.add('active');
         });
       }
-
-    },*/
-    setColorsTab: function (){
-        var colors = document.querySelectorAll('[data-produto="first-attribute"] label');
-
-        for (var i=0; colors.length > i; i++) {
-          colors[i].addEventListener('click', function () {
-            var optionSelected = this.cloneNode(true);
-            console.log(optionSelected)
-            document.getElementById('color-visible').innerHTML = '';
-            document.getElementById('color-visible').appendChild(optionSelected);
-            this.parentNode.parentNode.classList.remove('visible');
-          })
-        }
-
-
-        document.getElementById('option-1').addEventListener('click', function(e){
-          e.preventDefault();
-          
-           if ($(e.target).closest('.inner .value-color').length)
-        return;
-          $(this).find('.wrapper-inner').toggleClass('visible');
-        });
-
-
     },
     init: function () {
-      // _this.showFirstImages();
-       _this = this;
-     
-     // _this.productTabs();
-      _this.setColorsTab();
+      var _this = this;
 
-      if ($('[data-form-notify]').length > 0) {
-        $(document).on('submit', '[data-form-notify]', function (event) {
-          event.preventDefault();
-          template_store.submitFormNotify($(this));
-        });
-      }
-
-
-       var swiperProd = new Swiper('.swiper-prod-mobile', {
-        slidesPerView: 1,
-        autoplay: {
-          delay: 5000,
-        },        
-        pagination: {
-          el: '.pagination-product',
-          clickable: true,
-        }     
-      });
-
-      $(document).ready(function(){
-        $('.guia-tamanhos-button').click(function(){
-          $('.guia-medidas').addClass('aberto');
-        });
-
-        $('.guia-tamanhos-button').click(function(e){
-           e.stopPropagation();
-        });
-
-        $('.guia-medidas').click(function(e){
-           e.stopPropagation();
-        });
-
-        $('body').click(function(event){
-          $('.guia-medidas').removeClass('aberto');
-        });
-
-        $('.guia-medidas .close').on('click', function(){
-          $('.guia-medidas').removeClass('aberto');
-        })
-
-        $('.item-tab-medidas:first-child').addClass('aberto');
-        $('.guia-medidas-item:first-child').addClass('aberto');
-
-        $('.item-tab-medidas').click(function(){
-          $('.item-tab-medidas').removeClass('aberto');
-          $('.guia-medidas-item').removeClass('aberto');
-          $(this).addClass('aberto');
-          var idMedida = $(this).attr('id');
-          var conteudoMedida = "#content_" + idMedida;
-          $(conteudoMedida).addClass('aberto');
-        });
-
-        $('.titulo-tam').click(function(){
-          $(this).siblings('.tamanho-itens').toggleClass('aberto');
-          $(this).toggleClass('aberto');
-        });
-
-        $('.inner label').click(function(){
-            $('.titulo-tam').removeClass('aberto');
-        });
-
-        var swiperRelacionados = new Swiper('.produtos-relacionados-slider', {
-          slidesPerView: 4,
-          spaceBetween: 25,
-          //loop: true,
-          slidesPerColumn: 1,
-          //autoHeight: true,
-
-          breakpoints: {
-            992: {
-              slidesPerView: 3,
-              spaceBetween: 25,
-              slidesPerColumn: 1
-            },
-
-            767: {
-              slidesPerView: 2,
-              slidesPerColumn: 2,
-              spaceBetween: 25
-            },
-
-            500: {
-              slidesPerView: 2,
-              slidesPerColumn: 2,
-              spaceBetween: 10
-            }
-          }
-        });
-      });
+      _this.setSlider();
 
       $(document).on('submit', store.config.selectorFormProduct, function (event) {
         event.preventDefault();
@@ -1208,14 +784,14 @@ var template_store = {
         var $boxResponse = $parent.find('.resp-validate');
 
         if (respValidated.validated) {
-          store.addItem($form, $parent);
+          store.addItem($form, $parent, function (_$form, _typeResult, _result, _$boxResponse) {
+            template_store.addItemResult(_$form, _typeResult, _result, _$boxResponse);
+          });
         } else {
-          //console.info('não foi');
+          console.info('não foi');
           store.setRespValidateProduct(respValidated, $form, $boxResponse);
         }
       });
-
-       
     }
   },
   login: {
@@ -1223,214 +799,331 @@ var template_store = {
       $('[data-content-login]').each(function (index, el) {
         // Animação
         $(el).on('click', '[data-forget-password]', function (event) {
-        event.preventDefault();
-        $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
-        $(el).find('.wrapper-form-recover').animate({ height: 'toggle' }, 500);
+          event.preventDefault();
+          $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
+          $(el).find('.wrapper-form-recover').animate({ height: 'toggle' }, 500);
         });
 
         $(el).on('click', '[data-forget-password-back]', function (event) {
-        event.preventDefault();
-        $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
-        $(el).find('.wrapper-form-recover').animate({ height: 'toggle' }, 500);
+          event.preventDefault();
+          $(el).find('.wrapper-form-login').animate({ height: 'toggle' }, 500);
+          $(el).find('.wrapper-form-recover').animate({ height: 'toggle' }, 500);
         });
 
         $(el).on('submit', '[data-form-login]', function (event) {
-        event.preventDefault();
+          event.preventDefault();
 
-        var $form = $(this);
-        var respValidated = store.login.validateLogin($form);
+          var $form = $(this);
+          var respValidated = store.login.validateLogin($form);
 
-        if (respValidated.validated) {
-        store.login.logar($form);
-        } else {
-        store.setMsgResponse(respValidated.errors, 'error', $(this));
-        }
+          if (respValidated.validated) {
+            store.login.logar($form);
+          } else {
+            store.setMsgResponse(respValidated.errors, 'error', $(this));
+          }
         });
 
         $(el).on('submit', '[data-form-register]', function (event) {
-        event.preventDefault();
+          event.preventDefault();
 
-        var $form = $(this);
-        var respValidated = store.login.validateRegister($form);
+          var $form = $(this);
+          var respValidated = store.login.validateRegister($form);
 
-        if (respValidated.validated) {
-        store.login.logar($form);
-        } else {
-        store.setMsgResponse(respValidated.errors, 'error', $(this));
-        }
+          if (respValidated.validated) {
+            store.login.logar($form);
+          } else {
+            store.setMsgResponse(respValidated.errors, 'error', $(this));
+          }
         });
 
         $(el).on('submit', '[data-form-recover]', function (event) {
-        event.preventDefault();
+          event.preventDefault();
 
-        var $form = $(this);
-        var respValidated = store.login.validateRecover($form);
+          var $form = $(this);
+          var respValidated = store.login.validateRecover($form);
 
-        if (respValidated.validated) {
-        store.login.recoverPassord($form);
-        } else {
-        store.setMsgResponse(respValidated.errors, 'error', $(this));
-        }
+          if (respValidated.validated) {
+            store.login.recoverPassord($form);
+          } else {
+            store.setMsgResponse(respValidated.errors, 'error', $(this));
+          }
         });
       });
     }
   },
   init: function () {
-    _this = this;
-    //_this.setCloseBannerText();
+    var _this = this;
+    
+    _this.setMenuMobile();
+    _this.setCarrosselProducts();
+    _this.popups();
 
-    _this.menuMobile();
-    _this.setSubmenu();
-    _this.setHeaderScroll();
-  //  _this.setFooterScroll();
-      this.infiniteScroll.init();
-
-    $('.carrinho').on('click', function(e){
-      e.preventDefault();
-      $('.modal-carrinho').addClass('open');
-      $('.overlay-modal-carrinho').addClass('open');
-    })
-
-    $('.overlay-modal-carrinho').on('click', function(){
-      $('.modal-carrinho').removeClass('open');
-      $('.overlay-modal-carrinho').removeClass('open');
-    })
-
-    $(".cart-body-wrapper").on("click", ".btn-close", function(){
-        $('.modal-carrinho').removeClass('open');
-        $('.overlay-modal-carrinho').removeClass('open');
-    });
-
-    $(document).on('click', '[data-action="delete-item-cart"]', function (event) {
+    // ENVIO DE FORMULÁRIOS
+    $('[data-webform]').on('submit', function (event) {
       event.preventDefault();
 
-      var $item = $(this).closest('[data-item-cart]');
-      var itemId = $item.data('item-id');
+      var honeyPot = $(this).find('[name="honeypot"]');
 
-      store.deleteItem(itemId, $item, function (_$item, _cart) {
-        _this.headerCart.loadCart(_cart);
-      });
-    });
-
-
-  /*  $(window).on('load', function(){
-      var alturaFooter = $('footer').height();
-      alturaFooter = alturaFooter + "px";
-      $('main').css("margin-bottom", alturaFooter);
-    })*/
-
-    $(document).ready(function(){
-      $('.top-banner .close').on('click', function(){
-        $('.top-banner').hide();
-       // $('main').css("padding-top", "80px");      
-      })
-
-      
-
-      $('#abre-busca').click(function(){
-        $('#buscar').toggleClass('aberto');
-      })
-      // ENVIO DE FORMULÁRIOS
-      var _this =this;
-      $('[data-webform]').on('submit', function (event) {
-        event.preventDefault();
-        var $form = $(this);
-
-        var honeyPot = $(this).find('[name="honeypot"]');
-
-        if (honeyPot.length > 0) {
-          if (honeyPot.val() != '') {
-            //console.info('ROBOT DETECTED');
-            return false;
-          }
+      if (honeyPot.length > 0) {
+        if (honeyPot.val() != '') {
+          console.info('ROBOT DETECTED');
+          return false;
         }
-
-        if ($(this).data('webform') == 'contato') {
-          var respValidated = _this.validateFormContato($(this));
-          var htmlErrors = '';
-
-          //console.info('FORM DE CONTATO', respValidated);
-
-          if (respValidated.validated) {
-            store.submitForm($(this));
-            store.setMsgResponse(false, 'clear', $(this));
-          } else {
-            store.setMsgResponse(respValidated.errors, 'error', $(this));
-          }
-
-        } else {
-          store.submitForm($(this));
-        }
-      });
-    });
-
-    $(function () {
-      $(window).scroll(function () {
-        if ($(window).scrollTop() >= 1 && $(window).scrollTop() <= ($(document).height() - 500)) {
-          $('header').addClass('fixed');
-
-        } else {
-          $('header').removeClass('fixed');
-
-        }
-      });
-    });
-
-       //Troca imagem do menu
-
-    var $img;
-    var $old_img;
-    var $new_img;
-
-    var $desc;
-    var $old_desc;
-    var $new_desc;
-
-    $(".item-menu").hover(
-      function() {
-        $img = $(this).find('.image img');
-        $old_img = $img.attr('src');
-
-        $desc = $(this).find('.image .text');
-        $old_desc = $desc.html();
-      }, function() {
       }
-    );
 
+      if ($(this).data('webform') == 'contato') {
+        var respValidated = _this.validateFormContato($(this));
+        var htmlErrors = '';
 
-    $(".item-menu .btn").hover(function () {
-      $new_img = $(this).find('a').data('collection-image');
-      $new_desc = $(this).find('a').data('collection-description');
+        console.info('FORM DE CONTATO', respValidated);
 
-      if ($new_img != '') {
-        $img.attr('src', $new_img);
-        $desc.html($new_desc);
+        if (respValidated.validated) {
+          store.submitForm($(this));
+          store.setMsgResponse(false, 'clear', $(this));
+        } else {
+          store.setMsgResponse(respValidated.errors, 'error', $(this));
+        }
+
+      } else if ($(this).data('webform') == 'newsletter') {
+        var respValidated = _this.validateFormNewsletter($(this));
+        var htmlErrors = '';
+
+        console.info('FORM DE NEWSLETTER', respValidated);
+
+        if (respValidated.validated) {
+          store.submitForm($(this));
+
+          store.setMsgResponse(false, 'clear', $(this));
+        } else {
+          store.setMsgResponse(respValidated.errors, 'error', $(this));
+        }
 
       } else {
-        $img.attr('src', $old_img);
-        $desc.html($old_desc);
+        store.submitForm($(this));
       }
-    }, function () {
-      $img.attr('src', $old_img);
-      $desc.html($old_desc);
     });
-
   }
 }
+
+var instagram = {
+  qtdPostsInstagram: 5,
+  boxPosts: $('[data-posts-instagram]'),
+  // accessToken: '512049354.4b543b6.a46c5aa92e944162ab8cd83cf9f0316f',
+  accessToken: $('[data-posts-instagram]').data('token-instagram'),
+  urlInsta: 'https://api.instagram.com/v1/users/self/media/recent',
+  username: 'territorionacional',
+  posts: [],
+  getPostsFromApi: function (callback) {
+    var _this = this;
+
+    $.ajax({
+      url: _this.urlInsta,
+      type: 'get',
+      dataType: 'jsonp',
+      data: {
+        access_token: _this.accessToken,
+        count: _this.qtdPostsInstagram
+      },
+    })
+      .done(function (_resp) {
+        callback(_resp);
+      })
+      .fail(function (_error) {
+        console.error(_error.responseText);
+      });
+  },
+  getPosts: function (callback) {
+    var _this = this;
+
+    if (localStorage.instagramCache && _this.validateCache()) {
+      // console.log("existe cache e ele é válido");
+
+      var data = _this.fetchFromCache();
+
+      _this.posts = data.posts;
+
+      _this.renderPosts();
+
+    } else {
+      // console.log("nao existe cache");
+
+      _this.getPostsFromApi(function (_resp) {
+        _this.posts = _resp.data;
+
+        var cache = {};
+        cache.posts = _resp.data;
+        cache.expires = _this.setValid();
+        localStorage.setItem('instagramCache', JSON.stringify(cache));
+
+        _this.renderPosts();
+      });
+    }
+  },
+  initSlider: function () {
+    var $slide = this.boxPosts;
+
+    $slide.find('.slider').slick({
+      infinite: true,
+      arrows: false,
+      slidesToShow: 5,
+      slidesToScroll: 5,
+      responsive: [
+        {
+          breakpoint: 400,
+          settings: {
+            slidesToShow: 1,
+            slidesToScroll: 1,
+          }
+        },
+        {
+          breakpoint: 800,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 2,
+          }
+        }
+      ]
+    });
+  },
+  renderPosts: function () {
+    var _this = this;
+    var htmlPosts = '';
+    var $boxPosts = _this.boxPosts;
+
+    if (typeof _this.posts != 'undefined') {
+
+      for (var i = 0; i < _this.posts.length; i++) {
+
+        var altImg;
+
+        if (_this.posts[i].caption != null && _this.posts[i].caption != '') {
+          altImg = _this.posts[i].caption.text;
+        } else {
+          altImg = '';
+        }
+
+        htmlPosts += '' +
+          '<div class="item">' +
+            '<div class="post-item post-image" data-post-index="' + i + '" data-item>' +
+              // '<a class="image" style="background-image: url(//placehold.it/400x400)" title="" href="#" target="_blank" title="Visitar o instagram">'+
+              '<a class="image" title="' + altImg + '" href="' + _this.posts[i].link + '" target="_blank" title="Visitar o instagram">' +
+                '<img src="' + _this.posts[i].images.low_resolution.url + '" alt="' + altImg + '">' +
+              // '<img src="//placehold.it/400x400" alt="">'+
+              '</a>' +
+            '</div>' +
+          '</div>';
+      }
+
+
+      // var cache = {};
+      // cache.data = htmlPosts;
+      // cache.expires = _this.setValid();
+      // localStorage.setItem("instagramCache", JSON.stringify(cache));
+      $boxPosts.find('.slider').empty();
+      $boxPosts.find('.slider').html(htmlPosts);
+
+      // _this.initSlider();
+    } else {
+      console.error('Instagram not worked');
+      $boxPosts.closest('[data-section-instagram]').addClass('hidden');
+    }
+  },
+  setValid: function () {
+    var date = new Date();
+    date.setDate(date.getDate() + 1);
+
+    var formattedDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+    return formattedDate;
+  },
+  todayDate: function () {
+    var date = new Date();
+    var formattedDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+    return formattedDate;
+  },
+  fetchFromCache: function () {
+    var cache = JSON.parse(localStorage.instagramCache);
+    return cache;
+  },
+  dateDiffInDays: function (a, b) {
+    var _MS_PER_DAY = 1000 * 60 * 60 * 24;
+    var utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    var utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+
+    return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+  },
+  validateCache: function () {
+
+    var cache = JSON.parse(localStorage.instagramCache);
+    var today = this.todayDate();
+
+    // console.log(cache.expires)
+    // console.log(today)
+    var a = new Date(today),
+      b = new Date(cache.expires),
+      difference = this.dateDiffInDays(a, b);
+
+    // console.log(difference);
+
+    if (difference > 0) {
+      return true;
+    } else {
+      return false;
+    }
+  },
+  init: function () {
+    var _this = this;
+
+    // console.info('init instagram');
+
+    if (_this.boxPosts.length > 0) {
+      // console.info('carrega o instagram');
+
+      _this.boxPosts.each(function (index, el) {
+        _this.getPosts(function () {
+          _this.renderPosts();
+        });
+      });
+
+      /*if (localStorage.instagramCache) {
+        console.log("existe cache");
+
+        if (_this.validateCache()) {
+          console.log("cache valido");
+
+          _this.fetchFromCache();
+        } else {
+            console.log("cache invalido");
+
+          _this.getPosts(function () {
+            _this.renderPosts();
+          });
+        }
+      } else {
+        console.log("nao existe cache");
+
+        _this.getPosts(function () {
+          _this.renderPosts();
+        });
+      }*/
+    }
+  }
+}
+
 $(function (){
   template_store.init();
 
+  instagram.init();
 
   if (page == 'home') {
     template_store.home.init();
   }
 
   if (page == 'product') {
-    template_store.product.init();   
+    template_store.product.init();
   }
 
   if (page == 'tag') {
-    template_store.tag.init();
+
   }
 
   if (page == 'login') {
@@ -1439,4 +1132,4 @@ $(function (){
 });
 
 
-//console.log('%c V' + '%cnda ' + '%c- Tecnologia em e-commerce', 'color: #b24c19; font-size: 45px;', 'color: #f88d5b; font-size: 45px;', 'color: #000; font-size: 25px;');
+console.log('%c V' + '%cnda ' + '%c- Tecnologia em e-commerce', 'color: #b24c19; font-size: 45px;', 'color: #f88d5b; font-size: 45px;', 'color: #000; font-size: 25px;');

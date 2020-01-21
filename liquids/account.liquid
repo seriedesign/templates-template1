@@ -1,36 +1,40 @@
 {% credits %}
-{% contentfor css_page %}
-    <link rel="stylesheet" href="{{ 'pages/account_above.css' | stylesheet_path }}">
-{% endcontentfor %}
+
 {% contentfor opengraph %}
   <title>Minha Conta - {{ store.name }}</title>
   <meta name="description" content=""/>
 {% endcontentfor %}
 
 {% contentfor css_page_head %}
-  <link href="https://b5.vnda.com.br/widgets/account-widget.css?{{ current_datetime | date: '%Y%m%d' }}" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700" rel="stylesheet">
+  <link href="https://b5.vnda.com.br/widgets/account-widget.css?v4" rel="stylesheet">
 {% endcontentfor %}
 
-<div class="content">
-  <section class="account">
-    <div class="boxed">
-      <div id="account-widget-root" style="margin-top: 40px;"></div>
-      <script>
-        document.addEventListener("DOMContentLoaded", function(event) {
-          var widget = new Vnda.AccountWidget({
-            fontFamily: 'Montserrat, sans-serif',
-            palette: {
-              primary1Color: 'rgb(0, 0, 0)',
-            }
-          });
+{% contentfor css_above %}
+  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/account_above.css" inline>
+{% endcontentfor %}
 
-          widget.render(document.getElementById('account-widget-root'));
+
+
+<section class="account-wrapper">
+  <div class="container-fluid">
+    <div id="account-widget-root" style="margin-top: 40px;"></div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function(event) {
+        var widget = new Vnda.AccountWidget({
+          fontFamily: 'Mukta Mahee, sans-serif',
+          palette: {
+            primary1Color: 'rgb(0, 0, 0)',
+          }
         });
-      </script>
-    </div>
-  </section>
-</div>
+
+        widget.render(document.getElementById('account-widget-root'));
+      });
+    </script>
+  </div>
+</section>
 
 {% contentfor javascripts %}
-  <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?{{ current_datetime | date: '%Y%m%d' }}"></script>
+  <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?v4"></script>
 {% endcontentfor %}
+

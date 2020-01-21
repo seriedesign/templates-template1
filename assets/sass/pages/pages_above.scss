@@ -1,0 +1,30 @@
+@import "../base/variables",
+        "../base/mixins";
+
+.page-header {
+  margin: 40px 0;
+
+  &.with-cover {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    background-position: center center;
+    background-size: cover;
+
+    .page-title {
+      color: $color-background;
+    }
+  }
+
+  .page-title {
+    font-family: $font-family-title;
+    font-size: $font-size-base * 2;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.page-content {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}

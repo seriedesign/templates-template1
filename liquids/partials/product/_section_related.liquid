@@ -1,0 +1,50 @@
+{% tags product_id: product.id type: "relacionado" limit: 1 %}
+
+  {% load_products tag: tag.name per_page: 12 %}
+
+  {% for product in products %}
+    {% contentfor html_products %}
+      <div class="item slick-slide" data-item>
+        {% include 'partials/common/product_block' %}
+      </div>
+    {% endcontentfor %}
+  {% endfor %}
+
+  {% if pagination.count > 0 %}
+    <div class="section-related section">
+      {% if tag.title != blank or tag.subtitle != blank %}
+        <div class="section-heading">
+
+          {% unless tag.title == blank %}
+            {% assign section_title = tag.title %}
+          {% else %}
+            {% assign section_title = tag.subtitle %}
+          {% endunless %}
+
+          <h3 class="heading-title">
+            <span>{{ section_title }}</span>
+          </h3>
+        </div>
+      {% endif %}
+
+      <div class="section-carrosel-produtos">
+        <div class="carrosel-produtos" data-carrosel-produtos>
+          <div class="slide">
+            {{ html_products }}
+          </div>
+
+          <a href="#" class="prev-slide">
+            <svg class="svg-icon">
+              <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-seta"></use>
+            </svg>
+          </a>
+          <a href="#" class="next-slide">
+            <svg class="svg-icon">
+              <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-seta"></use>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endtags %}

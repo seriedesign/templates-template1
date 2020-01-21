@@ -1,16 +1,25 @@
-@media only screen and (min-width: 1170px) {
-  #account-widget-root {
-    display: flex;
-    justify-content: center;
-  }
+@import "../base/variables";
+@import "../base/mixins";
 
-  .vndaAccountWidgetRow {
-    display: flex;
-    width: 90%;
-  }
+.page-account {
+  .account-wrapper {
+    margin-bottom: 50px;
+    .vndaAccountWidgetRow {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
 
-  .vndaAccountWidgetCol {
-    width: 45%;
-    margin: 0 10px;
+      .vndaAccountWidgetCol {
+        width: 40%;
+        margin-right: 30px;
+        flex: auto !important;
+
+        &:last-child {
+          margin-right: 0;
+          width: calc(60% - 30px);
+        }
+      }
+    }
   }
 }

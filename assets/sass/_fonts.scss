@@ -1,16 +1,17 @@
 @font-face {
-  font-family: HankenGrotesk;
-  src: url("fonts/HankenGrotesk-Regular.otf") format("opentype");
+  font-family: 'ArcherPro Book';
+  src: url('../fonts/ArcherPro-Book/ArcherPro-Book.woff') format('woff'),
+     url('../fonts/ArcherPro-Book/ArcherPro-Book.woff2') format('woff2'),
+     url('../fonts/ArcherPro-Book/ArcherPro-Book.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
 }
+
 @font-face {
-  font-family: HankenGrotesk-bold;
-  src: url("fonts/HankenGrotesk-Bold.otf") format("opentype");
-}
-@font-face {
-  font-family: HKGrotesk;
-  src: url("../fonts/HKGrotesk-Regular.otf") format("opentype");
-}
-@font-face {
-  font-family: HKGrotesk-bold;
-  src: url("../fonts/HKGrotesk-Bold.otf") format("opentype");
+  font-family: 'Billy Ohio';
+  src: url('../fonts/Billy-Ohio/BillyOhio.woff') format('woff'),
+     url('../fonts/Billy-Ohio/BillyOhio.woff2') format('woff2'),
+     url('../fonts/Billy-Ohio/BillyOhio.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
 }

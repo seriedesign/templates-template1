@@ -1,0 +1,111 @@
+.section-list-products {
+  .container-fluid {
+    display: flex;
+    flex-flow: row nowrap;
+
+    @include media('xs') {
+      flex-flow: column nowrap;
+    }
+
+    .product-list-filters {
+      flex: 0 0 auto;
+      width: 250px;
+
+      @include media('xs') {
+        width: 100%;
+        order: 2;
+      }
+
+      .filter {
+        margin-bottom: 30px;
+
+        ul {
+          list-style: none;
+          padding-left: 0;
+          margin-top: 0;
+          margin-bottom: 0;
+        }
+
+        h4 {
+          margin-top: 0;
+          margin-bottom: 10px;
+        }
+
+        &.type-filter {
+          ul {
+            li {
+              margin-top: 5px;
+              margin-bottom: 5px;
+
+              a {
+                text-decoration: none;
+                border-bottom: 1px solid #000;
+                display: inline-block;
+                padding: 2px;
+                line-height: 1.25;
+              }
+
+              &:not(.active-type) {
+                a {
+                  border-bottom-color: #ccc;
+
+                  &:hover,
+                  &:focus {
+                    border-bottom-color: #000;
+                  }
+                }
+              }
+
+              &.active-type {
+                a {
+                  font-weight: 700;
+                }
+              }
+            }
+          }
+        }
+
+        &.color-filter,
+        &.size-filter {
+          ul {
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: flex-start;
+
+            li {
+              display: block;
+              flex: 0 1 auto;
+
+              &:not(:last-child) {
+                margin-right: 10px;
+              }
+
+              input[type="checkbox"] {
+                display: none;
+              }
+
+              label {
+                display: block;
+                border-bottom: 1px solid #ccc;
+                text-align: center;
+                cursor: pointer;
+                padding: 2px;
+                line-height: 1.25;
+
+                &:hover,
+                &:focus {
+                  border-bottom-color: #000;
+                }
+              }
+
+              input[type="checkbox"]:checked ~ label {
+                font-weight: 700;
+                border-bottom-color: #000;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
