@@ -1,26 +1,21 @@
 {
-  "name": "vnda_gulp",
-  "version": "1.0.0",
-  "description": "Módulos utilizados no gulpfile - Vnda",
+  "name": "template1",
+  "version": "2.0.0",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "gulp": "gulp"
+    "wiki": "run-script-os",
+    "wiki:default": "git submodule add git@gitlab.com:vnda/setup/$npm_package_name.wiki.git",
+    "wiki:win32": "git submodule add git@gitlab.com:vnda/setup/%npm_package_name%.wiki.git",
+    "dev": "run-script-os",
+    "dev:default": "cd ../build && gulp default --store=$npm_package_name",
+    "dev:win32": "cd ../build && gulp default --store=%npm_package_name%",
+    "update": "git submodule init && git submodule update"
   },
-  "author": "Vnda",
-  "license": "ISC",
-  "dependencies": {},
-  "resolutions": {
-    "natives": "^1.1.3"
-  },
+  "author": "Vnda - Tecnologia em Ecommerce",
+  "license": "MIT",
   "devDependencies": {
-    "gulp": "^3.9.1",
-    "gulp-autoprefixer": "^4.0.0",
-    "gulp-clean-css": "^3.9.0",
-    "gulp-imagemin": "^4.0.0",
-    "gulp-inline-source": "^3.1.0",
-    "gulp-rename": "^1.2.2",
-    "gulp-sass": "^4.0.1",
-    "gulp-terser": "^1.1.7",
-    "gulp-usemin": "^0.3.14"
+    "jquery": "^3.4.1",
+    "run-script-os": "^1.0.7",
+    "swiper": "^5.3.0",
+    "vanilla-lazyload": "^12.4.0"
   }
 }
