@@ -1,7 +1,15 @@
 .tag-header {
   text-align: center;
 
+  .text {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
 
+    .title {
+      font-weight: normal;
+    }
+  }
 }
 
 .section-carrosel-produtos {

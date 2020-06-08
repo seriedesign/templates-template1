@@ -1,4 +1,4 @@
-{% if aggregations.properties.property1 %}
+{% if aggregations.properties.property1.size > 1 %}
   {% assign tamanhos = aggregations.properties.property1 | sort: 'value' %}
   {% assign tamanho_pp = nil %}
   {% assign tamanho_p = nil %}

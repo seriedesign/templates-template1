@@ -1,0 +1,20 @@
+{% assign class_without_sku = '' %}
+{% assign data_skus = '' %}
+
+{% if image.skus == blank %}
+  {% assign class_without_sku = 'image-without-sku' %}
+{% else %}
+  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
+{% endif %}
+
+<div class="item-image image-{{ forloop.index0 }} {{ class_without_sku }} inactive swiper-slide" id="image-{{ forloop.index0 }}" {{ data_skus }} data-image>
+  <a 
+    href="{{ image.url | resize: '1000x' }}" 
+    class="MagicZoom" 
+    data-options="zoomOn: click" 
+    id="image-product-{{ forloop.index0 }}" 
+    data-image-product>
+      <img src="{{ image.url | resize: '800x' }}" alt="{{ product.name }}">
+    </a>
+</div>
+

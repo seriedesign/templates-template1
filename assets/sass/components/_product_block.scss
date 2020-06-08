@@ -4,7 +4,13 @@
   @include transition;
 
   &.sold-out {
+    position: relative;
+    z-index: 1;
+    opacity: 0.5;
 
+    .product-inner {
+      opacity: 0.5;
+    }
   }
 
   .product-top {

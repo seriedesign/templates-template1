@@ -1,62 +1,45 @@
-{% assign has_img = false %}
+{% assign product_images = product.images | group_images_by_url %}
 
-{% assign image_urls = product.images | map: 'url' | uniq %}
+{% capture html_thumb %}
+  {% for image in product_images %}
+    {% include 'partials/product/images/item_image_thumb' with image %}
+  {% endfor %}
+{% endcapture %}
 
-{% assign count_images = image_urls.size %}
+{% capture html_product_images %}
+  {% for image in product_images %}
+    {% include 'partials/product/images/item_main_image' with image %}
+  {% endfor %}
+{% endcapture %}
 
-{% for image in image_urls %}
-  {% capture html_product_images %}
-    {{ html_product_images }}
-    <div class="item-image image-{{ forloop.index0 }}" id="image-{{ forloop.index0 }}" data-image>
-      <a href="{{ image | resize: '1000x' }}" class="MagicZoom" data-options="zoomOn: click" id="image-product-{{ forloop.index0 }}" data-image-product>
-        <img src="{{ image | resize: '800x' }}" alt="{{ product.name }}">
-      </a>
+{% capture html_product_videos %}
+  {% videos %}
+    {% include 'partials/product/images/item_main_video' %}
+  {% endvideos %}
+{% endcapture %}
+
+<div class="wrapper-images">
+  
+  <div class="wrapper-thumbs">
+    <div class="swiper-container" data-slider-thumbs>
+      <div class="swiper-wrapper">
+        {{ html_thumb }}
+      </div>
     </div>
-  {% endcapture %}
-
-  {% capture html_product_images_mobile %}
-    {{ html_product_images_mobile }}
-    <div class="item-image image-{{ forloop.index0 }}" id="mobile-image-{{ forloop.index0 }}" data-image>
-      <a href="{{ image | resize: '1000x' }}" class="MagicZoom"  id="mobile-image-product-{{ forloop.index0 }}" data-image-product>
-        <img src="{{ image | resize: '800x' }}" alt="{{ product.name }}">
-      </a>
-    </div>
-  {% endcapture %}
-
-  {% capture html_thumb %}
-    {{ html_thumb }}
-    <li class="item-thumb">
-      <a href="#image-{{ forloop.index0 }}" data-slide-index="{{ forloop.index0 }}">
-        <img src="{{ image | resize: '100x' }}" alt="{{ product.name }}" class="img-responsive">
-      </a>
-    </li>
-  {% endcapture %}
-{% endfor %}
-
-<div class="main-images" data-main-images>
-  <div class="wrapper-thumbs" data-thumbs-slider>
-    <ul>
-      {{ html_thumb }}
-    </ul>
   </div>
 
-  <div class="slider" data-main-slider>
-    <div class="slide">
-      {{ html_product_images }}
-    </div>
 
-    <a href="#" class="prev-slide">
-      <svg class="svg-icon">
-        <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-seta"></use>
-      </svg>
-    </a>
-    
-    <a href="#" class="next-slide">
-      <svg class="svg-icon">
-        <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-seta"></use>
-      </svg>
-    </a>
+  <div class="wrapper-slider">
+
+    <div class="swiper-container" data-main-slider>
+
+      <div class="swiper-wrapper">
+        {{ html_product_images }}
+        {{ html_product_videos }}
+      </div>
+
+      <button aria-label="Ir para a próxima imagem" class="button-prev swiper-button-prev" type="button"></button>
+      <button aria-label="Ir para a imagem anterior" class="button-next swiper-button-next" type="button"></button>
+    </div>
   </div>
 </div>
-
-

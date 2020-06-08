@@ -28,7 +28,7 @@
     <div class="text">
       <h1 class="title">{{ tag.title }}</h1>
 
-      {% if tag.description and tag.description != '' %}
+      {% if tag.description != blank %}
         <div class="description">
           {{ tag.description }}
         </div>

@@ -456,43 +456,43 @@ var template_store = {
       // Pega a quantidade de itens que o carrossel contém
       var qtdItems = $(el).find('[data-item]').length;
 
-      $(el).find('.slide').slick({
-        infinite: false,
-        mobileFirst: true,
-        arrows: true,
-        prevArrow: $(el).find('.prev-slide'),
-        nextArrow: $(el).find('.next-slide'),
-        responsive: [
-          {
-            breakpoint: 0,
-            settings: {
-              slidesToShow: 1,
-              slidesToScroll: 1,
-            }
-          },
-          {
-            breakpoint: 425,
-            settings: {
-              slidesToShow: 2,
-              slidesToScroll: 2,
-            }
-          },
-          {
-            breakpoint: 768,
-            settings: {
-              slidesToShow: 3,
-              slidesToScroll: 3,
-            }
-          },
-          {
-            breakpoint: 900,
-            settings: {
-              slidesToShow: 4,
-              slidesToScroll: 4,
-            }
-          },
-        ]
-      });
+      // $(el).find('.slide').slick({
+      //   infinite: false,
+      //   mobileFirst: true,
+      //   arrows: true,
+      //   prevArrow: $(el).find('.prev-slide'),
+      //   nextArrow: $(el).find('.next-slide'),
+      //   responsive: [
+      //     {
+      //       breakpoint: 0,
+      //       settings: {
+      //         slidesToShow: 1,
+      //         slidesToScroll: 1,
+      //       }
+      //     },
+      //     {
+      //       breakpoint: 425,
+      //       settings: {
+      //         slidesToShow: 2,
+      //         slidesToScroll: 2,
+      //       }
+      //     },
+      //     {
+      //       breakpoint: 768,
+      //       settings: {
+      //         slidesToShow: 3,
+      //         slidesToScroll: 3,
+      //       }
+      //     },
+      //     {
+      //       breakpoint: 900,
+      //       settings: {
+      //         slidesToShow: 4,
+      //         slidesToScroll: 4,
+      //       }
+      //     },
+      //   ]
+      // });
     });
   },
   setMenuMobile: function () {
@@ -668,16 +668,16 @@ var template_store = {
         var $el = $(el);
         var qtdItems = $el.find('[data-item]').length;
 
-        $el.find('.slider').slick({
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          infinite: true,
-          adaptiveHeight: true,
-          arrows: true,
-          dots: false,
-          prevArrow: $(el).find('.prev-slide'),
-          nextArrow: $(el).find('.next-slide')
-        });
+        // $el.find('.slider').slick({
+        //   slidesToShow: 1,
+        //   slidesToScroll: 1,
+        //   infinite: true,
+        //   adaptiveHeight: true,
+        //   arrows: true,
+        //   dots: false,
+        //   prevArrow: $(el).find('.prev-slide'),
+        //   nextArrow: $(el).find('.next-slide')
+        // });
       });
     },
     init: function () {
@@ -689,88 +689,105 @@ var template_store = {
     }
   },
   product: {
-    gallerylist: [],
-    configGallery: function (_$gallery) {
-      var qtdImages = _$gallery.find('[data-image]').length;
-      var controls = true;
+    $sectionProduct: $('[data-section-product]'),
+    $wrapperImages: $('[data-section-product]').find('[data-product-images]'),
+    $sliderProduct: $('[data-section-product]').find('[data-product-images] [data-main-slider]'),
+    $thumbsProduct: $('[data-section-product]').find('[data-product-images] [data-slider-thumbs]'),
+    sliderProduct: [],
+    /* 
+      Exibe as primeiras imagens do produto
+      ** Importante para quando houver imagem por sku **
+    */
+    showFirstImages: function () {
+      var _this = this;
+      var variants = vnda.variants.all();
+      var $imagesWithoutSkus = _this.$sliderProduct.find('.image-without-sku');
+      var $thumbsWithoutSkus = _this.$thumbsProduct.find('.image-without-sku');
 
-      if (qtdImages <= 6) {
-        controls = false;
+      if ($imagesWithoutSkus.length > 0) {
 
-        _$gallery.addClass('without-controls');
+        /* 
+          Todas as imagens sem skus são exibidas sempre
+        */
+
+        $imagesWithoutSkus
+          .removeClass('inactive')
+          .addClass('active');
+
+        $thumbsWithoutSkus
+          .removeClass('inactive')
+          .addClass('active');
       } else {
-        _$gallery.removeClass('without-controls');
-      }
+        /* 
+          Percorre todas as variantes
+        */
+        for (var i = 0; i < variants.length; i++) {
+          if (variants[i].main) {
+            console.info(variants[i]);
 
-      // configurações do slider
-      return {
-        // mode: 'vertical',
-        // slideMargin: 7,
-        // slideWidth: 100,
-        // minSlides: 4,
-        // pager: false,
-        // adaptiveHeight: true,
-        // controls: controls,
-        // nextSelector: _$gallery.find('[data-gallery-next]'),
-        // prevText: '<i class="fa fa-angle-left"></i>',
-        // prevSelector: _$gallery.find('[data-gallery-prev]'),
-        // nextText: '<i class="fa fa-angle-right"></i>',
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        infinite: true,
-        adaptiveHeight: true,
-        arrows: true,
-        dots: false,
-        accessibility: true,
-        prevArrow: _$gallery.find('.prev-slide'),
-        nextArrow: _$gallery.find('.next-slide'),
+            // Procura a imagem que contém o sku e a exibe
+            _this.$sliderProduct.find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
+              .addClass('active')
+              .removeClass('inactive');
+
+            _this.$thumbsProduct.find('[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]')
+              .addClass('active')
+              .removeClass('inactive');
+          }
+        }
       }
     },
-    setSlider: function () {
+    setGallery: function () {
       var _this = this;
-      var $boxImages = $('[data-product-images]');
-      var $mainImage = $('[data-main-slider]');
-      var $thumbImages = $('[data-thumbs-slider]');
-
-      var qtdImages = $mainImage.find('[data-image]').length;
-
-      if (qtdImages <= 1) {
-        $boxImages.addClass('without-thumbs');
-        $boxImages.removeClass('with-thumbs');
+      var qtdImages = _this.$sliderProduct.find('[data-image]').length;
+      
+      if (qtdImages <= 6) {
+        _this.$wrapperImages.addClass('without-thumbs');
       } else {
-        $boxImages.removeClass('without-thumbs');
-        $boxImages.addClass('with-thumbs');
-
-        // inicializa a galeria com as opções default
-        var gallerySlide = $mainImage.find('.slide').slick(_this.configGallery($mainImage));
-
-        // $mainImage.data('gallery-id', 1);
-        _this.gallerylist.push(gallerySlide);
-
-        // faz os thumbs trocar a imagem principal
-        $thumbImages.on('click', '.item-thumb > a', function (event) {
-          event.preventDefault();
-
-          var slideIndex = $(this).data('slide-index');
-
-          gallerySlide.slick('slickGoTo', slideIndex);
-        });
-
-        // faz o slide principal passar de acordo com as teclas do teclado
-        $('body').on('keydown', function (event) {
-
-          if (event.keyCode == 37) {
-            gallerySlide.slick('slickPrev');
-          } else if (event.keyCode == 39) {
-            gallerySlide.slick('slickNext');
-          }
-        });
+        _this.$wrapperImages.removeClass('without-thumbs');
       }
+      
+      var gallery = new Swiper(_this.$sliderProduct, {
+
+        slidesPerView: 1,
+        spaceBetween: 0,
+        watchOverflow: true,
+        //loop: true,
+        simulateTouch: false,
+
+        navigation: {
+          nextEl: _this.$sliderProduct.parent().find('.button-next'),
+          prevEl: _this.$sliderProduct.parent().find('.button-prev'),
+        },
+      });
+
+      var galleryThumbs = new Swiper(_this.$thumbsProduct, {
+        spaceBetween: 10,
+        slidesPerView: 5,
+        freeMode: true,
+        watchSlidesVisibility: true,
+        watchSlidesProgress: true,
+        simulateTouch: true,
+        direction: 'vertical',
+        navigation: {
+          nextEl: _this.$thumbsProduct.parent().find('.button-next'),
+          prevEl: _this.$thumbsProduct.parent().find('.button-prev'),
+        },
+      })
+
+      this.sliderProduct.push(gallery);
+
+      $('[data-image-thumb]').on('click', function () {
+        //console.log('oie');
+        //console.log($(this).data('index'));
+        gallery.slideTo($(this).data('index'));
+      });
     },
     init: function () {
       var _this = this;
 
-      _this.setSlider();
+      _this.showFirstImages();
+      _this.setGallery();
 
       $(document).on('submit', store.config.selectorFormProduct, function (event) {
         event.preventDefault();
@@ -962,28 +979,28 @@ var instagram = {
   initSlider: function () {
     var $slide = this.boxPosts;
 
-    $slide.find('.slider').slick({
-      infinite: true,
-      arrows: false,
-      slidesToShow: 5,
-      slidesToScroll: 5,
-      responsive: [
-        {
-          breakpoint: 400,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1,
-          }
-        },
-        {
-          breakpoint: 800,
-          settings: {
-            slidesToShow: 2,
-            slidesToScroll: 2,
-          }
-        }
-      ]
-    });
+    // $slide.find('.slider').slick({
+    //   infinite: true,
+    //   arrows: false,
+    //   slidesToShow: 5,
+    //   slidesToScroll: 5,
+    //   responsive: [
+    //     {
+    //       breakpoint: 400,
+    //       settings: {
+    //         slidesToShow: 1,
+    //         slidesToScroll: 1,
+    //       }
+    //     },
+    //     {
+    //       breakpoint: 800,
+    //       settings: {
+    //         slidesToShow: 2,
+    //         slidesToScroll: 2,
+    //       }
+    //     }
+    //   ]
+    // });
   },
   renderPosts: function () {
     var _this = this;

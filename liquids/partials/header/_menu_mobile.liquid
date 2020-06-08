@@ -1,0 +1,36 @@
+{% assign target = '' %}
+{% if menu.external %}
+  {% assign target = 'target="_blank"' %}
+{% endif %}
+
+{% if menu.children.size > 1 %}
+  <li class="has-menu-drop">
+    <a href="{{ menu.url }}" title="{{ menu.title }}" class="item" {{ target }}>
+      {{ menu.title }}
+    </a>
+
+    <ul>
+      {% for subitem in menu.children %}
+        <li>
+          <a href="{{ subitem.url }}" title="{{ subitem.title }}" class="item">
+            {{ subitem.title }}
+          </a>
+
+          {% if subitem.children.size > 0 %}
+            <ul>
+              {% for subitem2 in subitem.children %}
+                <li>
+                  <a href="{{ subitem2.url }}" title="{{ subitem2.title }}" class="item">{{ subitem2.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </li>
+{% else %}
+  <li>
+    <a href="{{ menu.url }}" title="{{ menu.title }}" class="item" {{ target }}>{{ menu.title }}</a>
+  </li>
+{% endif %}

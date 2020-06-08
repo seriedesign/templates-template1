@@ -1,5 +1,5 @@
 {% assign class_sold_out = '' %}
-{% assign product_flag = false %}
+{% assign product_flag = '' %}
 {% unless product.available %}
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
@@ -21,7 +21,7 @@
 
 <article class="product-block {{ class_sold_out }}" data-product-block>
   <div class="product-top">
-    {% if product_flag %}
+    {% if product_flag != blank %}
       {{ product_flag }}
     {% endif %}
 
@@ -77,11 +77,19 @@
     </h3>
 
     <h4 class="price">
-      {% if product.on_sale %}
-        <del>De: {{ product.price | money_format | split: ',' | first }}</del>
-        <ins>Por: {{ product | apply_discount | money_format | split: ',' | first }}</ins>
+      {% if product.available %}
+        <p class="price">
+          {% if product.on_sale %}
+            <del>De: {{ product.price | money_format }}</del>
+            <ins>Por: {{ product | apply_discount | money_format }}</ins>
+          {% else %}
+            {{ product.price | money_format }}
+          {% endif %}
+        </p>
       {% else %}
-        {{ product.price | money_format | split: ',' | first }}
+        <p class="price">
+          ESGOTADO
+        </p>
       {% endif %}
     </h4>
   </div>

@@ -1,0 +1,34 @@
+{% assign has_attributes = attributes | join: '' %}
+
+{% if has_attributes and has_attributes != blank %}
+  <div class="prod-option option-input option-{{ attributes_name }}" data-attribute-name='{{ attributes_name }}' data-prod-option data-attribute="{{ attributes_index }}" data-selecao-style="input" data-qtd="{{ attributes.size }}" data-items="{{ attributes | join: ' // ' }}">
+      
+    <input type="hidden" name="attribute-{{ attributes_name }}" value="" data-attribute-name="{{ attributes_name }}">
+
+    <p class="option-title">
+      {{ attributes_name }}
+    </p>
+
+    <div class="inner" data-produto="{{ attributes_name }}-attribute">
+      {% for attribute in attributes %}
+        {% if attribute != blank %}
+
+          <input type="radio" name="attribute-{{ attributes_name }}" value="{{ attribute }}" id="{{ attributes_name }}-attribute-{{ forloop.index }}" class="input">
+          <label
+            for="{{ attributes_name }}-attribute-{{ forloop.index }}"
+            class="label"
+            data-text="{{ attribute }}"
+            data-attribute-value="{{ attribute }}">
+
+            {% if attribute contains '|' and attribute contains '#' %}
+              {% include 'partials/components/check_color', color: attribute %}
+            {% else %}
+              <span class="text">{{ attribute }}</span>
+            {% endif %}
+          </label>
+
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

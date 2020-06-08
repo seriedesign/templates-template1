@@ -7,10 +7,14 @@
     margin-bottom: 5px;
     width: 100%;
 
-    @include flexbox;
+    display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
+
+    &[data-qtd="1"] {
+      display: none;
+    }
 
     .option-title {
       margin: 0;

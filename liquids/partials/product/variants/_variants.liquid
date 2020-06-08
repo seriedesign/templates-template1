@@ -1,51 +1,36 @@
-{% comment %} VERIFICA A QUANTIDADE DE VARIANTES QUE O PRODUTO TEM  {% endcomment %}
+{% comment %} 
 
-{% comment %}
-  Como funciona as variantes:
-    - Primeiro é verificado a quantidade de variantes que o produto contém, caso seja somente uma, é adicionado somente um input hidden com o sku do produto
-    - As variáveis html_atributo_1, html_atributo_2, html_atributo_3 contém o conteúdo dos respectívos atributos
-    - É através das variáveis que se sabe quais atributos o produto contém
-    - Nos includes abaixo, sempre no último loop é verificado e montado o html do atributo
+- Inicia com o primeiro sku, ele será alterado por js depois caso tenha mais de um disponível
+
 {% endcomment %}
+<input type="hidden" name="sku" value="{{ product.variants[0].sku }}">
 
-{% if product.variants.size > 1 %}
-  <input type="hidden" name="sku" value="">
 
-  {% assign html_atributo_1 = '' %}
-  {% assign html_atributo_2 = '' %}
-  {% assign html_atributo_3 = '' %}
+{% comment %}  
 
-  {% for variant in product.variants %}
-    
-    {% comment %} Cor {% endcomment %}
-    {% include 'partials/product/variants/atributo_1', html_atributo_1 %}
+- Pega o nome dos atributos no array (usar o map evita que o name venha vazio quando um atributo não estiver preenchido)
 
-    {% comment %} Tamanho {% endcomment %}
-    {% include 'partials/product/variants/atributo_2', html_atributo_2 %}
+{% endcomment %}
+{% assign attributes_1_name = product.variants | map: 'properties' | map: 'property1' | map: 'name' | uniq %}
+{% assign attributes_2_name = product.variants | map: 'properties' | map: 'property2' | map: 'name' | uniq %}
+{% assign attributes_3_name = product.variants | map: 'properties' | map: 'property3' | map: 'name' | uniq %}
 
-    {% comment %} Personalizado {% endcomment %}
-    {% include 'partials/product/variants/atributo_3', html_atributo_3 %}
 
-  {% endfor %}
+{% comment %}  
 
-  {% assign html_atributo_1 = html_atributo_1 | strip %}
-  {% assign html_atributo_2 = html_atributo_2 | strip %}
-  {% assign html_atributo_3 = html_atributo_3 | strip %}
+- Unifica os atributos
 
-  {% if html_atributo_1 and html_atributo_1 != '' %}
-    {{ html_atributo_1 }}
-  {% endif %}
+{% endcomment %}
+{% assign attributes_1 = product.variants | map: 'properties' | map: 'property1' | map: 'value' | uniq %}
+{% assign attributes_2 = product.variants | map: 'properties' | map: 'property2' | map: 'value' | uniq %}
+{% assign attributes_3 = product.variants | map: 'properties' | map: 'property3' | map: 'value' | uniq %}
 
-  {% if html_atributo_2 and html_atributo_2 != '' %}
-    {{ html_atributo_2 }}
-  {% endif %}
 
-  {% if html_atributo_3 and html_atributo_3 != '' %}
-    {{ html_atributo_3 }}
-  {% endif %}
+{% comment %}  
 
-{% else %}
-  {% comment %} Para produtos sem atributos {% endcomment %}
-  <input type="hidden" id="sku" name="sku" value="{{ product.variant[0].sku }}">
-{% endif %}
+- Monta o html dos atributos
 
+{% endcomment %}
+{% include 'partials/product/variants/attributes', attributes: attributes_1, attributes_name: attributes_1_name, attributes_index: 1 %}
+{% include 'partials/product/variants/attributes', attributes: attributes_2, attributes_name: attributes_2_name, attributes_index: 2 %}
+{% include 'partials/product/variants/attributes', attributes: attributes_3, attributes_name: attributes_3_name, attributes_index: 3 %}
