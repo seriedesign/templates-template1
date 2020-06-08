@@ -5,12 +5,12 @@
 
 {% capture css_page %}
   {{ css_page }}
-  {{ 'pages/product.css' | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endcapture %}
 
 {% capture js_page %}
   {{ js_page }}
-  {{ 'variants.js' | javascript_tag }}
+  <script src="{{ 'variants.js' | javascript_path }}"></script>
 
   <script>
     var mzOptions = { 
@@ -31,8 +31,8 @@
       textClickZoomHint: 'Dois toques para o zoom'
     };
   </script>
-  
-  {{ 'zoom.js' | javascript_tag }}
+
+  <script src="{{ 'zoom.js' | javascript_path }}"></script>
 {% endcapture %}
 
 

@@ -5,7 +5,7 @@
 
 {% capture css_page %}
   {{ css_page }}
-  {{ 'pages/tag.css' | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endcapture %}
 
 {% comment %} =========== {% endcomment %}

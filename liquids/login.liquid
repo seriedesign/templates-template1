@@ -4,7 +4,7 @@
 
 {% capture css_page %}
   {{ css_page }}
-  {{ 'pages/login.css' | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'pages/login.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
   {% comment %}<link rel="stylesheet" href="/stylesheets/login.css">{% endcomment %}
 {% endcapture %}
 

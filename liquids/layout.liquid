@@ -19,14 +19,14 @@
       <link rel="dns-prefetch" href="https://a4.vnda.com.br">
     {% endif %}
 
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'favicons/apple-touch-icon.png?v=23720180723' | image_url }}" />
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicons/favicon-32x32.png?v=23720180723' | image_url }}" />
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicons/favicon-16x16.png?v=23720180723' | image_url }}" />
-    <link rel="manifest" href="{{ 'favicons/site.webmanifest?v=23720180723' | image_url }}" />
-    <link rel="mask-icon" href="{{ 'favicons/safari-pinned-tab.svg?v=23720180723' | image_url }}" color="#000000" />
-    <link rel="shortcut icon" href="{{ 'favicons/favicon.ico?v=23720180723' | image_url }}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'favicons/apple-touch-icon.png?v=23720180723' | image_path }}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicons/favicon-32x32.png?v=23720180723' | image_path }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicons/favicon-16x16.png?v=23720180723' | image_path }}" />
+    <link rel="manifest" href="{{ 'favicons/site.webmanifest?v=23720180723' | image_path }}" />
+    <link rel="mask-icon" href="{{ 'favicons/safari-pinned-tab.svg?v=23720180723' | image_path }}" color="#000000" />
+    <link rel="shortcut icon" href="{{ 'favicons/favicon.ico?v=23720180723' | image_path }}" />
     <meta name="msapplication-TileColor" content="#000000" />
-    <meta name="msapplication-config" content="{{ 'favicons/browserconfig.xml?v=23720180723' | image_url }}" />
+    <meta name="msapplication-config" content="{{ 'favicons/browserconfig.xml?v=23720180723' | image_path }}" />
     <meta name="theme-color" content="#fefefe" />
 
     {% if template == "home" %}
@@ -137,22 +137,23 @@
     <script>
       addDeferredScript('https://cdnjs.cloudflare.com/ajax/libs/jQuery.mmenu/5.6.5/css/jquery.mmenu.all.min.css');
     </script>
-    {{ 'style.css' | stylesheet_tag | replace: '/>', ' id="main-style"/>' }}
-    {{ 'assets.css' | stylesheet_tag }}
+    
+    <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" id="main-style" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="{{ 'assets.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 
 
     {{ css_page }}
 
     <!-- all js here -->
-    {{ 'jquery.js' | javascript_tag }}
-    {{ 'bootstrap.min.js' | javascript_tag }}
+    <script src="{{ 'jquery.js' | javascript_path }}"></script>
+    <script src="{{ 'bootstrap.min.js' | javascript_path }}"></script>
 
     <script src="https://use.fontawesome.com/05db33912c.js"></script>
 
-    {{ 'slick.min.js' | javascript_tag }}
-    {{ 'jquery.cookie.js' | javascript_tag }}
-    {{ 'jquery_menu_mobile.js' | javascript_tag }}
-    {{ 'store.js' | javascript_tag }}
+    <script src="{{ 'slick.min.js' | javascript_path }}"></script>
+    <script src="{{ 'jquery.cookie.js' | javascript_path }}"></script>
+    <script src="{{ 'jquery_menu_mobile.js' | javascript_path }}"></script>
+    <script src="{{ 'store.js' | javascript_path }}"></script>
 
     {{ assets_js }}
     {{ js_page }}

@@ -1,6 +1,6 @@
 {% capture css_page %}
   {{ css_page }}
-  {{ 'pages/institucional/lojas.css' | stylesheet_tag }}
+  <link rel="stylesheet" href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endcapture %}
 
 {% assign token_places = '' %}
@@ -133,7 +133,9 @@
 
 {% capture js_page %}
   {{ js_page }}
-  {{ "vue.js" | javascript_tag }}
-  {{ "find.js" | javascript_tag }}
+
+  <script src="{{ 'vue.js' | javascript_path }}"></script>
+  <script src="{{ 'find.js' | javascript_path }}"></script>
+  
   <script src="https://vnda-places.herokuapp.com/places.js?token={{ token_places }}&amp;callback=loadStores"></script>
 {% endcapture %}
