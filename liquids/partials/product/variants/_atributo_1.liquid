@@ -9,11 +9,12 @@
 
 {% unless attributes1 contains test_unique1 %}
   {% if variant.properties.property1.value != '' %}
-    {% contentfor items_attributes1 %}
+    {% capture items_attributes1 %}
+      {{ items_attributes1 }}
       {% include 'partials/product/variants/item_atributo_1' %}
-    {% endcontentfor %}
+    {% endcapture %}
 
-    {% contentfor attributes1 %}attr-{{ variant.properties.property1.value }} |{% endcontentfor %}
+    {% capture attributes1 %}{{ attributes1 }} attr-{{ variant.properties.property1.value }} |{% endcapture %}
   {% endif %}
 {% endunless %}
 
@@ -39,7 +40,8 @@
   {% endif %}
 
   {% if show %}
-    {% contentfor html_atributo_1 %}
+    {% capture html_atributo_1 %}
+      {{ html_atributo_1 }}
       <div class="prod-option option-input option-1 {{ class_attr1_hide }} " data-attribute-name='{{ variant.properties.property1.name }}' data-prod-option data-selecao="tamanho" data-selecao-style="input">
 
         <input type="hidden" name="attribute-tamanho" value="" data-attribute-name="{{ variant.properties.property1.name }}">
@@ -52,6 +54,6 @@
           {{ items_attributes1 }}
         </div>
       </div>
-    {% endcontentfor %}
+    {% endcapture %}
   {% endif %}
 {% endif %}

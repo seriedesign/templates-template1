@@ -1,18 +1,21 @@
 {% credits %}
 
-{% contentfor opengraph %}
+{% capture opengraph %}
+  {{ opengraph }}
   <title>Minha Conta - {{ store.name }}</title>
   <meta name="description" content=""/>
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor css_page_head %}
+{% capture css_page_head %}
+  {{ css_page_head }}
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700" rel="stylesheet">
   <link href="https://b5.vnda.com.br/widgets/account-widget.css?v4" rel="stylesheet">
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/account_above.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
 
 
@@ -34,7 +37,8 @@
   </div>
 </section>
 
-{% contentfor javascripts %}
+{% capture javascripts %}
+  {{ javascripts }}
   <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?v4"></script>
-{% endcontentfor %}
+{% endcapture %}
 

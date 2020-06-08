@@ -1,17 +1,42 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/product_above.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor css_page %}
+{% capture css_page %}
+  {{ css_page }}
   {{ 'pages/product.css' | stylesheet_tag }}
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor js_page %}
+{% capture js_page %}
+  {{ js_page }}
   {{ 'variants.js' | javascript_tag }}
-{% endcontentfor %}
+
+  <script>
+    var mzOptions = { 
+      expand: "off", 
+      zoomOn: "click",
+      zoomPosition: "inner", 
+      expandZoomMode: "off",
+      textHoverZoomHint: "",
+      textClickZoomHint: "Clique para dar zoom"
+    };
+
+    var mzMobileOptions = {
+      zoomWidth: 30, 
+      zoomOn: "click", 
+      zoomPosition: "inner", 
+      expand: "off", 
+      expandZoomMode: "off",
+      textClickZoomHint: 'Dois toques para o zoom'
+    };
+  </script>
+  
+  {{ 'zoom.js' | javascript_tag }}
+{% endcapture %}
 
 
-{% comment %} Monta partes da página e guarda com o contentfor {% endcomment %}
+{% comment %} Monta partes da página e guarda com o capture {% endcomment %}
 
 {% comment %} ======  Descrições ======  {% endcomment %}
 
@@ -44,26 +69,3 @@
 
   {% include 'partials/product/section_related' %}
 </div>
-
-{% contentfor js_page %}
-  <script>
-    var mzOptions = { 
-      expand: "off", 
-      zoomOn: "click",
-      zoomPosition: "inner", 
-      expandZoomMode: "off",
-      textHoverZoomHint: "",
-      textClickZoomHint: "Clique para dar zoom"
-    };
-
-    var mzMobileOptions = {
-      zoomWidth: 30, 
-      zoomOn: "click", 
-      zoomPosition: "inner", 
-      expand: "off", 
-      expandZoomMode: "off",
-      textClickZoomHint: 'Dois toques para o zoom'
-    };
-  </script>
-  {{ 'zoom.js' | javascript_tag }}
-{% endcontentfor %}

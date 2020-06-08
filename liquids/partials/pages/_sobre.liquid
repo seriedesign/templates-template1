@@ -26,7 +26,8 @@
   {% endif %}
 {% endbanners %}
 
-{% contentfor css_page %}
+{% capture css_page %}
+  {{ css_page }}
   <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/sobre.css' | stylesheet_path }}" />
 
   <style type="text/css">
@@ -52,7 +53,7 @@
       }
     {% endif %}
   </style>
-{% endcontentfor %}
+{% endcapture %}
 
 
 <div class="wrapper-page sobre-nos">

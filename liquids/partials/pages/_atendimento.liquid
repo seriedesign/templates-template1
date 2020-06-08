@@ -1,6 +1,7 @@
-{% contentfor css_page %}
+{% capture css_page %}
+  {{ css_page }}
   <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/atendimento.css' | stylesheet_path }}" />
-{% endcontentfor %}
+{% endcapture %}
 
   <div class="support-page">
     {% banners tag: 'atendimento-conteudo' %}
@@ -22,7 +23,9 @@
       </section>
     {% endbanners %}
   </div>
-{% contentfor js_page %}
+{% capture js_page %}
+  {{ js_page }}
+  
   <script type="text/javascript">
     $('[data-action="toggle-content"]').on('click', function(event) {
       event.preventDefault();
@@ -52,4 +55,4 @@
       }
     });
   </script>
-{% endcontentfor %}
+{% endcapture %}

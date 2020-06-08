@@ -1,13 +1,15 @@
 {% banners tag: "loja-logo" limit: 1 %}
-  {% contentfor logo %}
+  {% capture logo %}
+    {{ logo }}
     <a href="{{ home_url }}">
       <img src="{{ banner.file_url }}" class="img-responsive" al="{{ store.name }}" />
     </a>
-  {% endcontentfor %}
+  {% endcapture %}
 {% endbanners %}
 
 {% menus position: 'principal' %}
-  {% contentfor html_menu_desktop %}
+  {% capture html_menu_desktop %}
+    {{ html_menu_desktop }}
     {% if menu.children.size > 0 %}
       <li class="has-submenu">
 
@@ -44,9 +46,10 @@
         <a href="{{ menu.url }}" {{ target }}>{{ menu.title }}</a>
       </li>
     {% endif %}
-  {% endcontentfor %}
+  {% endcapture %}
 
-  {% contentfor html_menu_mobile %}
+  {% capture html_menu_mobile %}
+    {{ html_menu_mobile }}
 
     {% assign target = '' %}
     {% if menu.external %}
@@ -84,7 +87,7 @@
         <a href="{{ menu.url }}" title="{{ menu.title }}" class="item" {{ target }}>{{ menu.title }}</a>
       </li>
     {% endif %}
-  {% endcontentfor %}
+  {% endcapture %}
 {% endmenus %}
 
 <header class="header" id="header">

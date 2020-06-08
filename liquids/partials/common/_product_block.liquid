@@ -5,7 +5,8 @@
 {% endunless %}
 
 {% tags product_id: product.id type: "flag" limit: 1 %}
-  {% contentfor product_flag %}
+  {% capture product_flag %}
+    {{ product_flag }}
     <a class="product-block_flag" href="{{ tag.name | prepend: '/' }}" rel="tag">
       {% if tag.image_url and tag.image_url != blank %}
         <img class="flag-image" src="{{ tag.image_url }}" alt="{{ tag.title }}" />
@@ -15,7 +16,7 @@
         </span>
       {% endif %}
     </a>
-  {% endcontentfor %}
+  {% endcapture %}
 {% endtags %}
 
 <article class="product-block {{ class_sold_out }}" data-product-block>
@@ -32,7 +33,8 @@
         {% assign html_images_product = '' %}
         {% assign image_urls = product.images | map: 'url' | uniq %}
 
-        {% contentfor html_images_product %}
+        {% capture html_images_product %}
+          {{ html_images_product }}
           {% for image in image_urls %}
             {% assign has_img = true  %}
             {% assign img_quantity = forloop.length  %}
@@ -58,7 +60,7 @@
               <img alt="{{ product.name }}" title="Foto do produto {{ product.name }}" src="//placehold.it/500x369">
             </picture>
           {% endunless %}
-        {% endcontentfor %}
+        {% endcapture %}
 
         <figure>
           {{ html_images_product }}

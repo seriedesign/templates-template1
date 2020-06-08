@@ -1,10 +1,12 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/home_above.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor css_page %}
+{% capture css_page %}
+  {{ css_page }}
   {{ 'pages/home.css' | stylesheet_tag }}
-{% endcontentfor %}
+{% endcapture %}
 
 {% include 'partials/home/section_fullbanner' %}
 {% include 'partials/home/section_banners_apoio' %}

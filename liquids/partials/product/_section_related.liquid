@@ -3,11 +3,12 @@
   {% load_products tag: tag.name per_page: 12 %}
 
   {% for product in products %}
-    {% contentfor html_products %}
+    {% capture html_products %}
+      {{ html_products }}
       <div class="item slick-slide" data-item>
         {% include 'partials/common/product_block' %}
       </div>
-    {% endcontentfor %}
+    {% endcapture %}
   {% endfor %}
 
   {% if pagination.count > 0 %}

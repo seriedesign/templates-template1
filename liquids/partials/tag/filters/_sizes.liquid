@@ -19,33 +19,40 @@
         {% endif %}
 
         {% if tamanho.value == "PP" %}
-          {% contentfor tamanho_pp %}
+          {% capture tamanho_pp %}
+            {{ tamanho_pp }}
             {% include "partials/tag/filters/size_option" %}
-          {% endcontentfor %}
+          {% endcapture %}
         {% elsif tamanho.value == "P" %}
-          {% contentfor tamanho_p %}
+          {% capture tamanho_p %}
+            {{ tamanho_p }}
             {% include "partials/tag/filters/size_option" %}
-          {% endcontentfor %}
+          {% endcapture %}
         {% elsif tamanho.value == "M" %}
-          {% contentfor tamanho_m %}
+          {% capture tamanho_m %}
+            {{ tamanho_m }}
             {% include "partials/tag/filters/size_option" %}
-          {% endcontentfor %}
+          {% endcapture %}
         {% elsif tamanho.value == "G" %}
-          {% contentfor tamanho_g %}
+          {% capture tamanho_g %}
+            {{ tamanho_g }}
             {% include "partials/tag/filters/size_option" %}
-          {% endcontentfor %}
+          {% endcapture %}
         {% elsif tamanho.value == "GG" %}
-          {% contentfor tamanho_gg %}
+          {% capture tamanho_gg %}
+            {{ tamanho_gg }}
             {% include "partials/tag/filters/size_option" %}
-          {% endcontentfor %}
+          {% endcapture %}
         {% elsif tamanho.value == "U" %}
-          {% contentfor tamanho_u %}
+          {% capture tamanho_u %}
+            {{ tamanho_u }}
             {% include "partials/tag/filters/size_option" %}
-          {% endcontentfor %}
+          {% endcapture %}
         {% else %}
-          {% contentfor html_filtro_tamanhos %}
+          {% capture html_filtro_tamanhos %}
+            {{ html_filtro_tamanhos }}
             {% include "partials/tag/filters/size_option" %}
-          {% endcontentfor %}
+          {% endcapture %}
         {% endif %}
       {% endif %}
     {% endfor %}

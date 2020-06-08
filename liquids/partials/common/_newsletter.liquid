@@ -35,7 +35,8 @@
     </div>
   </div>
 
-  {% contentfor javascripts %}
+  {% capture javascripts %}
+    {{ javascripts }}
     <script type="text/javascript">
       var cookie_name = "{{ store.subdomain }}-newsletter";
 
@@ -54,5 +55,5 @@
 
       hideNewsletterSignup();
     </script>
-  {% endcontentfor %}
+  {% endcapture %}
 {% endbanners %}

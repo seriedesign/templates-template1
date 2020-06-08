@@ -15,7 +15,9 @@
           {% assign cor_name = cor.value %}
           {% assign html_color = '' %}
 
-          {% contentfor html_filtro_cores %}
+          {% capture html_filtro_cores %}
+            {{ html_filtro_cores }}
+            
             <li class="{{ class_selected }}">
               <input
                 type="checkbox"
@@ -27,7 +29,7 @@
 
               <label for="cor_{{ forloop.index0 }}">{{ cor_name }}</label>
             </li>
-          {% endcontentfor %}
+          {% endcapture %}
       {% endif %}
     {% endfor %}
   {% endif %}

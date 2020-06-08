@@ -3,7 +3,8 @@
     {% assign tab_title = desc | split: '</h2>' | first | strip_html %}
     {% assign tab_content = desc | split: '</h2>' | last %}
 
-    {% contentfor html_descricao_produto %}
+    {% capture html_descricao_produto %}
+      {{ html_descricao_produto }}
       <div class="description">
         <h4>
           {{ tab_title }}
@@ -12,10 +13,11 @@
         {{ tab_content }}
 
       </div>
-    {% endcontentfor %}
+    {% endcapture %}
   {% endfor %}
 {% else %}
-  {% contentfor html_descricao_produto %}
+  {% capture html_descricao_produto %}
+    {{ html_descricao_produto }}
     <div class="description">
       <h4>
         Descrição
@@ -24,7 +26,7 @@
       {{ descricao_curta }}
 
     </div>
-  {% endcontentfor %}
+  {% endcapture %}
 {% endif %}
 
 {{ html_descricao_produto }}

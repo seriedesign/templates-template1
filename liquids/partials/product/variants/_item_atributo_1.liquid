@@ -30,29 +30,33 @@
     {% assign quantity_colors = color_splited.size %}
 
     {% for color in color_splited %}
-      {% contentfor html_colors %}
+      {% capture html_colors %}
+        {{ html_colors }}
         <span class="part-color" style="background-color: {{ color }}"></span>
-      {% endcontentfor %}
+      {% endcapture %}
     {% endfor %}
 
-    {% contentfor html_value %}
+    {% capture html_value %}
+      {{ html_value }}
       <span class="color many-colors w-{{ quantity_colors }}-colors">
         {{ html_colors }}
       </span>
-    {% endcontentfor %}
+    {% endcapture %}
 
   {% else %}
-    {% contentfor html_value %}
+    {% capture html_value %}
+      {{ html_value }}
       <span class="color" style="background: {{ attribute_value }}"></span>
-    {% endcontentfor %}
+    {% endcapture %}
   {% endif %}
 {% else %}
 
   {% assign class_content = 'value-text' %}
 
-  {% contentfor html_value %}
+  {% capture html_value %}
+    {{ html_value }}
     <span class="text">{{ attribute_value }}</span>
-  {% endcontentfor %}
+  {% endcapture %}
 {% endif %}
 
 <label

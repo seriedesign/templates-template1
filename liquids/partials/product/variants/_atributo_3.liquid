@@ -9,11 +9,12 @@
 
 {% unless attributes3 contains test_unique3 %}
   {% if variant.properties.property3.value != '' %}
-    {% contentfor items_attributes3 %}
+    {% capture items_attributes3 %}
+      {{ items_attributes3 }}
       {% include 'partials/product/variants/item_atributo_3' %}
-    {% endcontentfor %}
+    {% endcapture %}
   
-    {% contentfor attributes3 %}attr-{{ variant.properties.property3.value }} |{% endcontentfor %}
+    {% capture attributes3 %}{{ attributes3 }} attr-{{ variant.properties.property3.value }} |{% endcapture %}
   {% endif %}
 {% endunless %}
 
@@ -39,7 +40,8 @@
   {% endif %}
 
   {% if show %}
-    {% contentfor html_atributo_3 %}
+    {% capture html_atributo_3 %}
+      {{ html_atributo_3 }}
       <div class="prod-option option-input option-3 {{ class_attr3_hide }} " data-attribute-name='{{ variant.properties.property3.name }}' data-prod-option data-selecao="personalizado" data-selecao-style="input">
         
         <input type="hidden" name="attribute-personalizado" value="" data-attribute-name="{{ variant.properties.property3.name }}">
@@ -48,7 +50,7 @@
           {{ items_attributes3 }}
         </div>
       </div>
-    {% endcontentfor %}
+    {% endcapture %}
   {% endif %}
 {% endif %}
 

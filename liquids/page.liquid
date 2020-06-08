@@ -1,6 +1,7 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
   <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/pages_above.css" inline>
-{% endcontentfor %}
+{% endcapture %}
 
 {% if page.slug == "onde-encontrar" %}
   {% include "partials/pages/lojas" %}
@@ -10,7 +11,8 @@
   {% assign header_banner = page.slug | append: '-titulo' %}
 
   {% banners tag: header_banner limit: 1 %}
-      {% contentfor page_header %}
+      {% capture page_header %}
+        {{ page_header }}
         <header class="page-header with-cover" style="background-image: url('{{ banner.file_url }}');">
           <div class="container-fluid">
             {% unless banner.subtitle == "" %}
@@ -20,7 +22,7 @@
             {% endunless %}
           </div>
         </header>
-      {% endcontentfor %}
+      {% endcapture %}
   {% endbanners %}
 
   <div class="custom-page">

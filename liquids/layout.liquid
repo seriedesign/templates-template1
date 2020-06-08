@@ -49,7 +49,7 @@
         {% when 'tag' %}{% opengraphfor tag %}{{ opengraph }}
         {% when 'product' %}{% opengraphfor product %}{{ opengraph }}
         {% when 'page' %}{% opengraphfor page %}{{ opengraph }}
-        {% when 'search' %}{% contentfor title %}{{ params.q }}{% endcontentfor %}
+        {% when 'search' %}{% capture title %}{{ title }} {{ params.q }}{% endcapture %}
         {% when 'finished' %}{% assign pretitle = 'Concluído' %}
       {% endcase%}
       <title>

@@ -1,10 +1,12 @@
-{% contentfor css_above %}
+{% capture css_above %}
+  {{ css_above }}
 
-{% endcontentfor %}
+{% endcapture %}
 
-{% contentfor css_page %}
+{% capture css_page %}
+  {{ css_page }}
   {{ 'pages/search.css' | stylesheet_tag }}
-{% endcontentfor %}
+{% endcapture %}
 
 {% comment %} =========== {% endcomment %}
 
@@ -13,9 +15,10 @@
 {% load_products q:params.q page:params.page per_page:per_page sort:params.ordenacao tipo_tags: params.tipos property1_values: params.tamanhos property2_values: params.cores %}
 
 {% for product in products %}
-  {% contentfor html_products %}
+  {% capture html_products %}
+    {{ html_products }}
     {% include 'partials/common/product_block' %}
-  {% endcontentfor %}
+  {% endcapture %}
 {% endfor %}
 
 <div class="tag-header">

@@ -9,11 +9,12 @@
 
 {% unless attributes2 contains test_unique2 %}
   {% if variant.properties.property2.value != '' %}
-    {% contentfor items_attributes2 %}
+    {% capture items_attributes2 %}
+      {{ items_attributes2 }}
       {% include 'partials/product/variants/item_atributo_2' %}
-    {% endcontentfor %}
+    {% endcapture %}
 
-    {% contentfor attributes2 %}attr-{{ variant.properties.property2.value }} |{% endcontentfor %}
+    {% capture attributes2 %}{{ attributes2 }} attr-{{ variant.properties.property2.value }} |{% endcapture %}
   {% endif %}
 {% endunless %}
 
@@ -39,7 +40,8 @@
   {% endif %}
 
   {% if show %}
-    {% contentfor html_atributo_2 %}
+    {% capture html_atributo_2 %}
+      {{ html_atributo_2 }}
       <div class="prod-option option-input option-2 {{ class_attr2_hide }} " data-attribute-name='{{ variant.properties.property2.name }}' data-prod-option data-selecao="cor" data-selecao-style="input">
 
         <input type="hidden" name="attribute-cor" value="" data-attribute-name="{{ variant.properties.property2.name }}">
@@ -52,6 +54,6 @@
           {{ items_attributes2 }}
         </div>
       </div>
-    {% endcontentfor %}
+    {% endcapture %}
   {% endif %}
 {% endif %}

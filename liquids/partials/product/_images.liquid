@@ -5,29 +5,32 @@
 {% assign count_images = image_urls.size %}
 
 {% for image in image_urls %}
-  {% contentfor html_product_images %}
+  {% capture html_product_images %}
+    {{ html_product_images }}
     <div class="item-image image-{{ forloop.index0 }}" id="image-{{ forloop.index0 }}" data-image>
       <a href="{{ image | resize: '1000x' }}" class="MagicZoom" data-options="zoomOn: click" id="image-product-{{ forloop.index0 }}" data-image-product>
         <img src="{{ image | resize: '800x' }}" alt="{{ product.name }}">
       </a>
     </div>
-  {% endcontentfor %}
+  {% endcapture %}
 
-  {% contentfor html_product_images_mobile %}
+  {% capture html_product_images_mobile %}
+    {{ html_product_images_mobile }}
     <div class="item-image image-{{ forloop.index0 }}" id="mobile-image-{{ forloop.index0 }}" data-image>
       <a href="{{ image | resize: '1000x' }}" class="MagicZoom"  id="mobile-image-product-{{ forloop.index0 }}" data-image-product>
         <img src="{{ image | resize: '800x' }}" alt="{{ product.name }}">
       </a>
     </div>
-  {% endcontentfor %}
+  {% endcapture %}
 
-  {% contentfor html_thumb %}
+  {% capture html_thumb %}
+    {{ html_thumb }}
     <li class="item-thumb">
       <a href="#image-{{ forloop.index0 }}" data-slide-index="{{ forloop.index0 }}">
         <img src="{{ image | resize: '100x' }}" alt="{{ product.name }}" class="img-responsive">
       </a>
     </li>
-  {% endcontentfor %}
+  {% endcapture %}
 {% endfor %}
 
 <div class="main-images" data-main-images>

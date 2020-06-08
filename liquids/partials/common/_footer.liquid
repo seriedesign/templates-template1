@@ -57,14 +57,15 @@
             {% endif %}
 
             {% menus position: "social" %}
-              {% contentfor social_menu %}
+              {% capture social_menu %}
+                {{ social_menu }}
                 <a href="{{ menu.url }}" {% if menu.external %}rel="external" target="_blank"{% endif %}>
                   <svg role="img" class="social-icon">
                     <title>{{ menu.title }}</title>
                     <use xlink:href="#icon-{{ menu.tooltip }}" />
                   </svg>
                 </a>
-              {% endcontentfor %}
+              {% endcapture %}
             {% endmenus %}
 
             {% if social_menu %}
