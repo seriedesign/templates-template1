@@ -42,6 +42,25 @@
         font-size: 18px;
       }
     }
+
+    @include media ('xs') {
+      height: 40vh;
+      
+      .image {
+        position: relative;
+        height: 100%;
+
+        img {
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .content {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
   }
 
   .content-page {

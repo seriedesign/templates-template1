@@ -16,9 +16,11 @@
       background-color: transition !important;
     }
 
+    .text {
+      height: 100%;
+    }
+
     .text-wrapper {
-      @include flexbox;
-      flex-direction: column;
       align-items: center;
     }
   }
