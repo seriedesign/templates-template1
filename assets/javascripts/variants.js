@@ -521,7 +521,7 @@ var variants = {
       _this.setResultVariants();
     });
 
-    if (_this.qtdAttributes == 0) {
+    if (_this.config.qtdAttributes == 0) {
       var variant = vnda.variants.all()[0];
 
       if (!variant.available) {

@@ -284,9 +284,13 @@ var store = {
     $(_this.config.cartCount.text).html(_itemsCount);
     $(_this.config.cartCount.textLabel).html(_itemsCount > 1 ? 'itens' : 'item');
   },
-  submitForm: function (_$form) {
+  submitForm: function (_$form, _email, _callback) {
 
-    _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
+    if (typeof _email != 'undefined' && _email != '') {
+      _$form.find('[name="reply_to"]').val(_email);
+    } else {
+      _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
+    }
 
     if (!_$form.hasClass('sending')) {
       $.ajax({
@@ -294,29 +298,44 @@ var store = {
         type: 'POST',
         data: _$form.serialize(),
         beforeSend: function () {
+          _$form.removeClass('error');
           _$form.addClass('sending');
         }
       })
       .done(function() {
         // console.info('foi');
         // store.setMsgResponse('Mensagem enviada com sucesso!', 'success', _$form);
+        _$form.addClass('sended');
         _$form.find('[data-msg-retorno] [data-msg-success]').addClass('visible');
         _$form.find('[data-msg-retorno] [data-msg-error]').removeClass('visible');
         _$form.find("button[type=submit]").text('Enviado');
 
         setTimeout(function() {
+          _$form.removeClass('sended');
           _$form.find("button[type=submit]").text('Enviar');
         }, 3500);
+
         _$form[0].reset();
+
+        if (typeof _callback == 'function') {
+          _callback('success');
+        }
       })
       .fail(function() {
         // console.info('foi, mas deu ruim');
+        _$form.addClass('error');
         _$form.find('[data-msg-retorno] [data-msg-success]').removeClass('visible');
         _$form.find('[data-msg-retorno] [data-msg-error]').addClass('visible');
         _$form.find("button[type=submit]").text('Falha ao enviar');
+
         setTimeout(function() {
           _$form.find("button[type=submit]").text('Enviar');
         }, 3500);
+
+        if (typeof _callback == 'function') {
+          _callback('error');
+        }
+
         // store.setMsgResponse('Houve um problema ao enviar sua mensagem, tente novamente! Ou entre em contato conosco pelo telefone (21) 99644-6925 ', 'error', $form);
       })
       .always(function() {
@@ -456,43 +475,31 @@ var template_store = {
       // Pega a quantidade de itens que o carrossel contém
       var qtdItems = $(el).find('[data-item]').length;
 
-      // $(el).find('.slide').slick({
-      //   infinite: false,
-      //   mobileFirst: true,
-      //   arrows: true,
-      //   prevArrow: $(el).find('.prev-slide'),
-      //   nextArrow: $(el).find('.next-slide'),
-      //   responsive: [
-      //     {
-      //       breakpoint: 0,
-      //       settings: {
-      //         slidesToShow: 1,
-      //         slidesToScroll: 1,
-      //       }
-      //     },
-      //     {
-      //       breakpoint: 425,
-      //       settings: {
-      //         slidesToShow: 2,
-      //         slidesToScroll: 2,
-      //       }
-      //     },
-      //     {
-      //       breakpoint: 768,
-      //       settings: {
-      //         slidesToShow: 3,
-      //         slidesToScroll: 3,
-      //       }
-      //     },
-      //     {
-      //       breakpoint: 900,
-      //       settings: {
-      //         slidesToShow: 4,
-      //         slidesToScroll: 4,
-      //       }
-      //     },
-      //   ]
-      // });
+      var swiperProductsCarousel = new Swiper($(el), {
+        slidesPerView: 4,
+        spaceBetween: 0,
+        breakpoints: {
+          325: {
+            slidesPerView: 1,
+          },
+          520: {
+            slidesPerView: 2,
+          },
+          991: {
+            slidesPerView: 3,
+          },
+          1400: {
+            slidesPerView: 4,
+          },
+        },
+        mousewheel: {
+          forceToAxis: true,
+        },
+        navigation: {
+          nextEl: $(el).find('> .swiper-button-next'),
+          prevEl: $(el).find('> .swiper-button-prev'),
+        },
+      });
     });
   },
   setMenuMobile: function () {
@@ -590,6 +597,32 @@ var template_store = {
         }, 3500);
       }
     }
+  },
+  validateFormContato: function (_$form) {
+    var validated = true;
+    var errorsTxt = [];
+
+    if (_$form.find('[name="email"]').val() == '') {
+      validated = false;
+      errorsTxt.push('Informe seu email!');
+    }
+
+    if (_$form.find('[name="nome"]').val() == '') {
+      validated = false;
+      errorsTxt.push('Informe seu nome');
+    }
+
+    if (_$form.find('[name="telefone"]').val() == '') {
+      validated = false;
+      errorsTxt.push('Informe seu nome');
+    }
+
+    if (_$form.find('[name="mensagem"]').val() == '') {
+      validated = false;
+      errorsTxt.push('Informe uma mensagem');
+    }
+
+    return { validated: validated, errors: errorsTxt };
   },
   headerCart: {
     loadCart: function (_cart) {
@@ -875,6 +908,34 @@ var template_store = {
     _this.setCarrosselProducts();
     _this.popups();
 
+    $('[data-label-input]').on('focus', 'input, textarea, select', function () {
+      var $field = $(this).closest('[data-label-input]');
+      var $label = $field.find('label');
+
+      $label.addClass('on-focus');
+    });
+
+    $('[data-label-input]').on('blur', 'input, textarea, select', function () {
+      var $field = $(this).closest('[data-label-input]');
+      var $label = $field.find('label');
+
+      $label.removeClass('on-focus');
+    });
+
+    $('[data-label-input]').on('change', 'input, textarea, select', function () {
+      var $field = $(this).closest('[data-label-input]');
+      var $label = $field.find('label');
+
+      $field.removeClass('invalid');
+      $field.removeClass('valid');
+
+      if ($(this).val() != '') {
+        $label.addClass('not-empty');
+      } else {
+        $label.removeClass('not-empty');
+      }
+    });
+
     // ENVIO DE FORMULÁRIOS
     $('[data-webform]').on('submit', function (event) {
       event.preventDefault();
@@ -895,8 +956,9 @@ var template_store = {
         console.info('FORM DE CONTATO', respValidated);
 
         if (respValidated.validated) {
-          store.submitForm($(this));
-          store.setMsgResponse(false, 'clear', $(this));
+          store.submitForm($(this), false, function () {
+            store.setMsgResponse(false, 'clear', $(this));
+          });
         } else {
           store.setMsgResponse(respValidated.errors, 'error', $(this));
         }
@@ -908,9 +970,10 @@ var template_store = {
         console.info('FORM DE NEWSLETTER', respValidated);
 
         if (respValidated.validated) {
-          store.submitForm($(this));
-
-          store.setMsgResponse(false, 'clear', $(this));
+          store.submitForm($(this), false, function () {
+            store.setMsgResponse(false, 'clear', $(this));
+            showPromoCode();
+          });
         } else {
           store.setMsgResponse(respValidated.errors, 'error', $(this));
         }
@@ -1150,3 +1213,32 @@ $(function (){
 
 
 console.log('%c V' + '%cnda ' + '%c- Tecnologia em e-commerce', 'color: #b24c19; font-size: 45px;', 'color: #f88d5b; font-size: 45px;', 'color: #000; font-size: 25px;');
+
+
+// Instanciando o lazyload de forma assíncrona
+
+(function() {
+  function logElementEvent(eventName, element) {
+    console.log(
+      Date.now(),
+      eventName,
+      element.getAttribute("data-src")
+    );
+  }
+  var callback_loaded = function(element) {
+    logElementEvent("👍 LOADED", element);
+  };
+  var callback_error = function(element) {
+    logElementEvent("💀 ERROR", element);
+  };
+
+  window.lazyLoadOptions = {	
+    elements_selector: ".lazy",	
+    callback_loaded: callback_loaded,
+    callback_error: callback_error
+  };
+  
+  window.addEventListener('LazyLoad::Initialized', function (event) {	
+    window.lazyLoadInstance = event.detail.instance;	
+  }, false);
+})();

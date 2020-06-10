@@ -4,22 +4,25 @@
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
-{% tags product_id: product.id type: "flag" limit: 1 %}
-  {% capture product_flag %}
-    {{ product_flag }}
-    <a class="product-block_flag" href="{{ tag.name | prepend: '/' }}" rel="tag">
-      {% if tag.image_url and tag.image_url != blank %}
-        <img class="flag-image" src="{{ tag.image_url }}" alt="{{ tag.title }}" />
-      {% else %}
-        <span class="flag-title" {% unless tag.subtitle == blank %}style="background-color: {{ tag.subtitle }}"{% endunless %}>
-          {{ tag.title }}
-        </span>
-      {% endif %}
-    </a>
-  {% endcapture %}
-{% endtags %}
+{% for tag in product.tags %}
+  {% if tag.type == 'flag' %}
+    {% capture product_flag %}
+      {{ product_flag }}
+      <a class="product-block_flag" href="{{ tag.name | prepend: '/' }}" rel="tag">
+        {% if tag.image_url and tag.image_url != blank %}
+          <img class="flag-image" src="{{ tag.image_url }}" alt="{{ tag.title }}" />
+        {% else %}
+          <span class="flag-title" {% unless tag.subtitle == blank %}style="background-color: {{ tag.subtitle }}"{% endunless %}>
+            {{ tag.title }}
+          </span>
+        {% endif %}
+      </a>
+    {% endcapture %}
+  {% endif %}
+{% endfor %}
 
 <article class="product-block {{ class_sold_out }}" data-product-block>
+  
   <div class="product-top">
     {% if product_flag != blank %}
       {{ product_flag }}
@@ -35,36 +38,47 @@
 
         {% capture html_images_product %}
           {{ html_images_product }}
-          {% for image in image_urls %}
-            {% assign has_img = true  %}
-            {% assign img_quantity = forloop.length  %}
-
-            {% if forloop.first %}
-              <picture>
-                <source srcset="{{ image | resize: '360x' }}" media="(min-width: 550px) (max-width: 768px)">
-                <source srcset="{{ image | resize: '370x' }}" media="(max-width: 1199px)">
-                <source srcset="{{ image | resize: '460x' }}" media="(min-width: 1200px) and (max-width: 1599px)">
-                <source srcset="{{ image | resize: '500x' }}" media="(min-width: 1600px) and (max-width: 2199px)">
-                <source srcset="{{ image | resize: '550x' }}" media="(min-width: 2200px)">
-                <img alt="{{ product.name }}" title="Foto do produto {{ product.name }}" src="{{ image | resize: '250x' }}">
-              </picture>
-            {% endif %}
+          
+          {% for image in image_urls limit: 1 %}
+            {% capture srcset_image %}
+              {{ image | resize: '700x' }} 800w,
+              {{ image | resize: '420x' }} 480w,
+              {{ image | resize: '320x' }} 320w,
+              {{ image | resize: '350x' }} 350w,
+              {{ image | resize: '170x' }} 400w,
+            {% endcapture %}
+            
+            <figure class="img-el">
+              <div class="lazyload-container">
+                <img
+                  alt="{{ product.name }}" 
+                  title="Foto do produto {{ product.name }}"
+                  class="lazy lazy--loading"
+                  data-srcset="{{ srcset_image }}"
+                  data-sizes="
+                    (max-width: 1920px) 480px,
+                    (max-width: 1400px) 350px,
+                    (max-width: 767px) 480px,
+                    (max-width: 480px) 480px",
+                    (min-width: 1921px) 800px, />
+              </div>
+            </figure>
           {% endfor %}
-
-          {% unless has_img %}
-            <picture>
-              <source srcset="//placehold.it/500x369" media="(max-width: 1199px)">
-              <source srcset="//placehold.it/500x369" media="(min-width: 1200px) and (max-width: 1599px)">
-              <source srcset="//placehold.it/500x369" media="(min-width: 1600px) and (max-width: 2199px)">
-              <source srcset="//placehold.it/500x369" media="(min-width: 2200px)">
-              <img alt="{{ product.name }}" title="Foto do produto {{ product.name }}" src="//placehold.it/500x369">
-            </picture>
-          {% endunless %}
         {% endcapture %}
 
-        <figure>
+        {% if image_urls.size > 0 %}
           {{ html_images_product }}
-        </figure>
+        {% else %}
+          <figure class="img-el">
+            <div class="lazyload-container">
+              <img
+                alt="{{ product.name }}" 
+                title="Foto do produto {{ product.name }}"
+                class="lazy lazy--loading"
+                data-src="//placehold.it/1000x1000"/>
+            </div>
+          </figure>
+        {% endif %}
       </div>
     </a>
   </div>
@@ -92,5 +106,17 @@
         </p>
       {% endif %}
     </h4>
+
+    {% if product.installments.size > 1 %}
+      <p class="installments">
+        {% if product.on_sale %}
+          <span>{{ product.installments.size }}x de</span>
+          <span>{{ product | apply_discount | installments | money_format }}</span>
+        {% else %}
+          <span>{{ product.installments.size }}x de</span>
+          <span>{{ product.price | installments | money_format }}</span>
+        {% endif %}
+      </p>
+    {% endif %}
   </div>
 </article>

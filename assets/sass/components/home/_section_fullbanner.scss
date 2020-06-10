@@ -1,5 +1,17 @@
 .section-fullbanner {
   .banner {
+    
+    .img-el {
+      position: relative;
+      
+      img {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        position: absolute;
+      }
+    }
+
     .content {
       background-color: transition !important;
     }

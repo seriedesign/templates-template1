@@ -43,16 +43,33 @@
   }
 
   .images {
-    figure {
-      position: relative;
-      margin: 0;
-    }
+    padding-bottom: 100%;
+    position: relative;
 
-    picture {
+    figure {
+      background: #fff;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      transition: opacity 100ms ease;
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
+
+      .lazyload-container {
+        height: 100%;
+        width: 100%;
+      }
+
       img {
         display: block;
-        max-width: 100%;
         width: 100%;
+        height: 100%;
+        object-fit: contain;
       }
     }
   }
@@ -80,27 +97,37 @@
     @include flexbox;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
+    flex-wrap: wrap;
     margin: 0;
     font-weight: normal;
     font-size: 16px;
+    line-height: 1.4em;
 
     del,
     ins {
-      display: block;
-      line-height: 1em;
+      width: 100%;
+      line-height: 1.2em;
     }
 
     del {
-      opacity: 1;
-      font-size: 0.9em;
-      margin-right: 5px;
+      opacity: 0.7;
+      font-size: 0.8em;
+      // margin-right: 5px;
       // color: $color3;
     }
 
     ins {
       text-decoration: none;
       color: $color-text;
+    }
+  }
+
+  .installments {
+    margin-top: 5px;
+    margin-bottom: 0;
+
+    span {
+
     }
   }
 

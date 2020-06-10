@@ -1,0 +1,38 @@
+{% assign topo_position = tag.name | append: '-topo' %}
+{% assign content_position = tag.name | append: '-conteudo' %}
+
+
+{% capture css_above %}
+  {{ css_above }}
+  <link rel="stylesheet" type="text/css" href="../../../assets/stylesheets/pages/institucional/pagina_simples.css" inline>
+{% endcapture %}
+
+<div class="wrapper-page institucional-default">
+  {% banners tag: topo_position %}
+    <div class="topo">
+      <div class="image">
+        <img src="{{ banner.file_url }}" alt="{{ page.title }}">
+      </div>
+
+      <div class="content">
+        <div class="inner-content">
+          <h1>{{ page.title }}</h1>
+          {{ banner.description }} 
+        </div>
+      </div>
+    </div>
+  {% endbanners %}
+
+  <div class="content-page container">
+    {% banners tag: content_position %}
+      <div class="content-part">
+        <div class="text">
+          {{ banner.description }}
+        </div>
+        <div class="image">
+          <img src="{{ banner.file_url | resize: '1200x' }}" alt="{{ banner.title }}">
+        </div>
+      </div>
+    {% endbanners %}
+  </div>
+</div>

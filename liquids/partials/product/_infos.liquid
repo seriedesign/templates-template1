@@ -17,6 +17,18 @@
           {{ product.price | money_format }}
         {% endif %}
       </h2>
+
+      {% if product.installments.size > 1 %}
+        <p class="installments">
+          {% if product.on_sale %}
+            <span>{{ product.installments.size }}x de</span>
+            <span>{{ product | apply_discount | installments | money_format }}</span>
+          {% else %}
+            <span>{{ product.installments.size }}x de</span>
+            <span>{{ product.price | installments | money_format }}</span>
+          {% endif %}
+        </p>
+      {% endif %}
     </div>
 
     <div
@@ -24,44 +36,39 @@
       data-product-id="{{ product.id }}"
       data-box-produto>
 
-      {% if product.available %}
-        <form
-          action="{{ cart_item_url }}"
-          class="form-product"
-          enctype="multipart/form-add"
-          method="post"
-          data-form-product>
+      <form
+        action="{{ cart_item_url }}"
+        class="form-product"
+        enctype="multipart/form-add"
+        method="post"
+        data-form-product>
 
-          <input type="hidden" id="quantity" name="quantity" class="quantity-toggle input-quantity" value="1">
+        <input type="hidden" id="quantity" name="quantity" class="quantity-toggle input-quantity" value="1">
 
-          <div class="attributes" data-product-attributes>
-            {% include 'partials/product/option_color' %}
-            {% include 'partials/product/variants/variants' %}
-          </div>
+        <div class="attributes" data-product-attributes>
+          {% include 'partials/product/option_color' %}
+          {% include 'partials/product/variants/variants' %}
+        </div>
 
-          <div class="msg-response">
-            <span class="msg"></span>
-          </div>
+        <div class="msg-response">
+          <span class="msg"></span>
+        </div>
 
-          <div class="actions">
-            <button
-              type="submit"
-              class="add-to-cart-button btn"
-              data-text-available="<span>comprar</span>"
-              data-text-unavailable="<span>produto indisponível</span>"
-              data-action="add-cart"
-              data-event="addToCart"
-              data-event-json='{% gtm item:product %}'>
-              <span>comprar</span>
-            </button>
-          </div>
-        </form>
-        {% assign classNotify = ""  %}
-      {% else %}
-        <p>
-          Produto indisponível
-        </p>
-      {% endif %}    
+        <div class="actions">
+          <button
+            type="submit"
+            class="add-to-cart-button btn"
+            data-text-available="<span>comprar</span>"
+            data-text-unavailable="<span>produto indisponível</span>"
+            data-action="add-cart"
+            data-event="addToCart"
+            data-event-json='{% gtm item:product %}'>
+            <span>comprar</span>
+          </button>
+        </div>
+      </form>
+      
+      {% assign classNotify = ""  %}
     </div>
 
     <div class="secondary-infos">

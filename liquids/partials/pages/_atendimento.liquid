@@ -4,6 +4,67 @@
 {% endcapture %}
 
   <div class="support-page">
+    <section class="content-form">
+      <h2>
+        Entre em contato
+      </h2>
+      
+      <form action="" data-webform="contato" method="post" class="form">
+        <input type="hidden" name="key" value="{{ current_shop.subdomain }}-contato">
+        <input type="hidden" name="reply_to" id="reply_to" value="">
+        <input name="honeypot" class="form-honeypot" type="text">
+        
+        <div class="field" data-label-input>
+          <label for="contato-nome">
+            <span class="label">Nome*</span>
+            <input type="text" name="nome" id="contato-nome">
+          </label>
+        </div>
+
+        <div class="field" data-label-input>
+          <label for="login-email">
+            <span class="label">E-mail*</span>
+            <input type="email" name="email" id="contato-email">
+          </label>
+        </div>
+
+        <div class="field" data-label-input>
+          <label for="contato-telefone">
+            <span class="label">Telefone*</span>
+            <input type="tel" name="telefone" id="contato-telefone">
+          </label>
+        </div>
+
+        <div class="field" data-label-input>
+          <label for="contato-mensagem">
+            <span class="label">Mensagem*</span>
+            <textarea name="mensagem" id="contato-mensagem">
+
+            </textarea>
+          </label>
+        </div>
+
+        <div class="msg-retorno" data-msg-retorno="">
+          <div data-msg=""></div>
+          <div class="msg-success" data-msg-success="">
+            <p>Obrigado!</p>
+          </div>
+          <div class="msg-error" data-msg-error="">
+            <p>Problema ao enviar, tente novamente.</p>
+          </div>
+        </div>
+
+        <div class="field field-submit">
+          <button type="submit" class="btn btn-submit">
+            Enviar 
+            <svg class="icon">
+              <use xlink:href="#icon-next" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
     {% banners tag: 'atendimento-conteudo' %}
       {% assign content_title = banner.subtitle %}
       {% assign content_text = banner.description %}
@@ -25,7 +86,7 @@
   </div>
 {% capture js_page %}
   {{ js_page }}
-  
+
   <script type="text/javascript">
     $('[data-action="toggle-content"]').on('click', function(event) {
       event.preventDefault();

@@ -1,37 +1,41 @@
-{% tags type: "capa" %}
-  {% tag id: tag.name %}
+{% load_tags types: 'capa' %}
 
-    {% load_products tag: tag.name per_page: 12 %}
+{% for tag in loaded_tags %}
+  {% load_products tag: tag.name per_page: 12 %}
 
-    {% if pagination.count > 0 %}
-      <div class="section-products section">
-        <div class="container-fluid">
+  {% if pagination.count > 0 %}
+    <div class="section-products section">
+      <div class="container-fluid">
 
-          <div class="section-heading">
-            {% if tag.title != '' %}
-              <h3 class="heading-title">
-                {{ tag.title }}
-              </h3>
-            {% endif %}
+        <div class="section-heading">
+          {% if tag.title != '' %}
+            <h3 class="heading-title">
+              {{ tag.title }}
+            </h3>
+          {% endif %}
 
-            {% if tag.description %}
-              <p class="heading-subtitle">
-                {{ tag.description }}
-              </p>
-            {% endif %}
-          </div>
+          {% if tag.description %}
+            <p class="heading-subtitle">
+              {{ tag.description }}
+            </p>
+          {% endif %}
+        </div>
 
-          <div class="section-produtos">
-            <div class="carrosel-produtos" data-carrosel-produtos>
-              <div class="slide">
-                {% for product in products %}
+        <div class="section-produtos section-carrosel-produtos">
+          <div class="carrosel-produtos swiper-container" data-carrosel-produtos>
+            <div class="swiper-wrapper">
+              {% for product in products %}
+                <div class="item swiper-slide" data-item>
                   {% include 'partials/common/product_block' %}
-                {% endfor %}
-              </div>
+                </div>
+              {% endfor %}
             </div>
+
+            <button aria-label="Ir para a próxima imagem" class="button-prev swiper-button-prev" type="button"></button>
+            <button aria-label="Ir para a imagem anterior" class="button-next swiper-button-next" type="button"></button>
           </div>
         </div>
       </div>
-    {% endif %}
-  {% endtag %}
-{% endtags %}
+    </div>
+  {% endif %}
+{% endfor %}

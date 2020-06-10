@@ -24,35 +24,22 @@
 
   .carrosel-produtos {
     position: relative;
-    padding-left: 35px;
-    padding-right: 35px;
+    // padding-left: 35px;
+    // padding-right: 35px;
 
-    .slide {
-
-    }
-
-    .slick-arrow {
-      text-decoration: none;
+    .swiper-button-prev,
+    .swiper-button-next {
       position: absolute;
-      top: 50%;
-      width: 35px;
-      text-align: center;
-      height: 35px;
-      margin-top: -16px;
-      @include transition;
+      color: black;
+      background: transparent;
+      height: auto;
+      border: none;
+      padding: 0;
+      background-color: transparent;
+      filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.4));
 
-      &.next-slide {
-        right: 0px;
-        transform: rotate(-90deg);
-      }
-
-      &.prev-slide {
-        left: 0px;
-        transform: rotate(90deg);
-      }
-
-      &.slick-disabled {
-        opacity: 0.1;
+      &.swiper-button-disabled {
+        display: none;
       }
     }
   }

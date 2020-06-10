@@ -1,4 +1,4 @@
-{% if aggregations.properties.property2 %}
+{% if aggregations.properties.property2.size > 1 %}
   {% assign cores = aggregations.properties.property2 | sort: 'value' %}
   {% if cores.size > 0 %}
     {% for cor in cores %}
@@ -17,7 +17,7 @@
 
           {% capture html_filtro_cores %}
             {{ html_filtro_cores }}
-            
+
             <li class="{{ class_selected }}">
               <input
                 type="checkbox"
@@ -35,7 +35,7 @@
   {% endif %}
 
   <div class="filter color-filter">
-    <h4 class="filter-heading">Cores:</h4>
+    <h4 class="filter-heading">{{ settings_attributes.property2.name }}:</h4>
 
     <ul>
       {{ html_filtro_cores }}
