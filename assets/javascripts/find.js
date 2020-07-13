@@ -145,7 +145,7 @@ var whereToFind = {
     const _THIS = this;
 
     $.ajax({
-      url: 'https://vincishoes.vnda.com.br/locais',
+      url: '/locais',
       type: 'GET',
       dataType: 'json',
       beforeSend: function () {
