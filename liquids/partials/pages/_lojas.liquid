@@ -39,11 +39,11 @@
       </div>
     </form>
 
-    <ul class="results clearfix" v-if="displayedData.length > 0">
+    <ul class="results" v-if="displayedData.length > 0">
       <li v-for="result in displayedData" class="location">
         <div class="location-inner">
           <h3 v-if="result.name" class="location-name"><% result.name %></h3>
-          <h4 v-if="result.main_phone" class="location-phone"><i class="fa fa-phone"></i><% result.main_phone %></h4>
+          <h4 v-if="result.first_phone" class="location-phone"><i class="fa fa-phone"></i><% result.first_phone %></h4>
           <address v-if="result.address_line_1 || result.address_line_2" class="location-address">
             <i class="fa fa-map-marker"></i>
             <% result.address_line_1 %>
@@ -93,7 +93,7 @@
         <li v-for="result in displayedData" class="location">
           <div class="location-inner">
             <h3 v-if="result.name" class="location-name"><% result.name %></h3>
-            <h4 v-if="result.main_phone" class="location-phone"><i class="fa fa-phone"></i><% result.main_phone %></h4>
+            <h4 v-if="result.first_phone" class="location-phone"><i class="fa fa-phone"></i><% result.first_phone %></h4>
             <address v-if="result.address_line_1 || result.address_line_2" class="location-address">
               <i class="fa fa-map-marker"></i>
               <% result.address_line_1 %>
@@ -137,5 +137,5 @@
   <script src="{{ 'vue.js' | javascript_path }}"></script>
   <script src="{{ 'find.js' | javascript_path }}"></script>
   
-  <script src="https://vnda-places.herokuapp.com/places.js?token={{ token_places }}&amp;callback=loadStores"></script>
+  <script src="https://vincishoes.vnda.com.br/locais"></script>
 {% endcapture %}

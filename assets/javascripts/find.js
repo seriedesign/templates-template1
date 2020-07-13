@@ -141,14 +141,42 @@ var whereToFind = {
   places: [],
   states: {},
   cities: {},
-  init: function (_places) {
-    whereToFind.places = _places;
-    vueInit();
-  }
-}
+  getPlaces: function (_callback) {
+    const _THIS = this;
 
-function loadStores (_places) {
-  whereToFind.init(_places);
+    $.ajax({
+      url: 'https://vincishoes.vnda.com.br/locais',
+      type: 'GET',
+      dataType: 'json',
+      beforeSend: function () {
+        $('.results').addClass('adding');
+      }
+    })
+    .done(function(_places) {
+      console.log("success");
+
+      if (typeof _callback == 'function') {
+        _callback(_places);
+      }
+    })
+    .fail(function(resp) {
+      console.log("error");
+      console.error(resp);
+      console.error(resp.responseText);
+      console.error(resp.responseText.error);
+
+    })
+    .always(function() {
+      console.log("complete");
+      $('.results').removeClass('adding');
+    });
+  },
+  init: function () {
+    whereToFind.getPlaces(function (_places) {
+      whereToFind.places = _places;
+      vueInit();
+    })
+  }
 }
 
 function vueInit() {
@@ -331,3 +359,8 @@ function vueInit() {
     }
   });
 }
+
+$(function () {
+  whereToFind.init();
+})
+

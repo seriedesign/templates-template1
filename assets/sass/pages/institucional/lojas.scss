@@ -61,6 +61,10 @@
       }
     }
   }
+  
+  .not-found {
+    text-align: center;
+  }
 
   .results {
     display: flex;
@@ -72,9 +76,10 @@
     .location {
       flex: 0 0 calc(#{33%} - #{20px});
       margin-bottom: 20px;
-      margin-right: auto;
       padding: 10px;
       background: #f7f7f7;
+      margin-left: auto;
+      margin-right: auto;
 
       @include media('xs') {
         flex: 0 0 100%;
