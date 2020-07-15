@@ -1,8 +1,3 @@
-{% capture assets_js %}
-  {{ assets_js }}
-  <script src="{{ 'cookies.js' | javascript_path }}"></script>
-{% endcapture %}
-
 {% comment %} ========== {% endcomment %}
 
 {% banners tag: 'popup-newsletter' limit: 1 %}
@@ -112,18 +107,18 @@
 
       function showPopupNewsletter () {
         $boxPopupStore.removeClass('hide');
-        cookiesJs.createCookie('showPopupNewsletter', dateUpdated);
+        localStorage.setItem('showPopupNewsletter', dateUpdated);
       }
 
       function closePopupNewsletter () {
         $boxPopupStore.addClass('hide');
       }
 
-      console.info(cookiesJs.readCookie('showPopupNewsletter'));
+      console.info(localStorage.getItem('showPopupNewsletter'));
       
-      if (cookiesJs.readCookie('showPopupNewsletter') == null || cookiesJs.readCookie('showPopupNewsletter') != dateUpdated) {
+      if (localStorage.getItem('showPopupNewsletter') == null || localStorage.getItem('showPopupNewsletter') != dateUpdated) {
         setTimeout(function () {
-            showPopupNewsletter();
+          showPopupNewsletter();
         }, 2000);
       }
 
