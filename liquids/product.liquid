@@ -50,6 +50,15 @@
   {% assign descricao_curta = product.description %}
 {% endif %}
 
+{% comment %} Pega as tags principais do produto {% endcomment %}
+{% assign tag_medidas = false %}
+
+{% for tag in product.tags %}
+  {% if tag.type == "guia-medidas" %}
+    {% assign tag_medidas = tag %}
+  {% endif %}
+{% endfor %}
+
 {% assign current_product = product %}
 
 {% comment %} ================== {% endcomment %}
@@ -69,3 +78,9 @@
 
   {% include 'partials/product/section_related' %}
 </div>
+
+
+{% capture html_end_body %}
+  {{ html_end_body }}
+  {% include 'partials/product/popup_guia_medidas' %}
+{% endcapture %}

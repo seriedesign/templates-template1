@@ -651,49 +651,68 @@ var template_store = {
       }, 5000);
     },
   },
-  popups: function() {
-    $('[data-trigger-popup]').on('click', function(event) {
-      event.preventDefault();
+  popup: {
+    closePopup: function (_popup) {
+      $('[data-popup="' + _popup + '"]').removeClass('active');
+    },
+    togglePopup: function (_popup) {
+      $('.active[data-popup]').removeClass('active');
 
-      var target = $(this).data('trigger-popup');
-
-      if( !$('[data-popup="' + target + '"]').hasClass('active') ) {
-        $('[data-popup]').fadeOut();
-        $('[data-popup]').removeClass('active');
+      if (_popup != '') {
+        if ($('.active[data-popup]').length > 0) {
+          setTimeout(function () {
+            $('[data-popup="' + _popup + '"]').addClass('active');
+          }, 350);
+        } else {
+          $('[data-popup="' + _popup + '"]').addClass('active');
+        }
       }
+    },
+    init: function () {
+      var _this = this;
+      $(document).on('click', '[data-action="open-popup"]', function (event) {
+        event.preventDefault();
+        console.info('event open-opopup');
+        var popup = $(this).data('popup');
+        _this.togglePopup(popup);
+      });
 
-      if (target == 'cart') {
 
+      $(document).on('click', '[data-action="close-popup"]', function (event) {
+        event.preventDefault();
+        console.info('event close-opopup');
+        var popup = $(this).data('popup');
+        _this.closePopup(popup);
+      });
+
+      $('[data-trigger-popup="cart"]').on('click', function(event) {
+        event.preventDefault();
+  
+        if( !$('[data-popup="cart"]').hasClass('active') ) {
+          $('[data-popup="cart"]').fadeOut();
+          $('[data-popup="cart"]').removeClass('active');
+        }
+  
         if ( $(this).parent().data('cart-count-attr') > 0 ) {
 
-          $('[data-popup="' + target + '"]').fadeToggle();
-          $('[data-popup="' + target + '"]').toggleClass('active');
+          $('[data-popup="cart"]').fadeToggle();
+          $('[data-popup="cart"]').toggleClass('active');
 
         } else {
-
           window.location.href = urlCart;
-
         }
-      } else {
-
-        $('[data-popup="' + target + '"]').fadeToggle();
-        $('[data-popup="' + target + '"]').toggleClass('active');
-
-        if(target == 'search') {
-          $('input[name="q"]').focus();
+      });
+  
+      $(document).on('click', function(event) {
+        if ( !$(event.target).closest("[data-popup]").length ) {
+          var popup = $("body").find(".popup.active");
+  
+          popup.fadeOut(500, function() {
+            popup.removeClass('active');
+          });
         }
-      }
-    });
-
-    $(document).click(function(event) {
-      if ( !$(event.target).closest("[data-popup],[data-trigger-popup]").length ) {
-        var popup = $("body").find(".popup.active");
-
-        popup.fadeOut(500, function() {
-          popup.removeClass('active');
-        });
-      }
-    });
+      });
+    }
   },
   home: {
     setFullbanner: function () {
@@ -831,7 +850,7 @@ var template_store = {
         var $btnComprar = $parent.find(store.config.selectorBtnBuy);
 
         var respValidated = store.validateFormProduct($form);
-        var $boxResponse = $parent.find('.resp-validate');
+        var $boxResponse = $parent.find('.msg-response');
 
         if (respValidated.validated) {
           store.addItem($form, $parent, function (_$form, _typeResult, _result, _$boxResponse) {
@@ -906,7 +925,7 @@ var template_store = {
     
     _this.setMenuMobile();
     _this.setCarrosselProducts();
-    _this.popups();
+    _this.popup.init();
 
     $('[data-label-input]').on('focus', 'input, textarea, select', function () {
       var $field = $(this).closest('[data-label-input]');

@@ -10,23 +10,50 @@
 {% else %}
   {% assign header_banner = page.slug | append: '-titulo' %}
 
-  {% banners tag: header_banner limit: 1 %}
-      {% capture page_header %}
-        {{ page_header }}
-        <header class="page-header with-cover" style="background-image: url('{{ banner.file_url }}');">
-          <div class="container-fluid">
-            {% unless banner.subtitle == "" %}
-              <h1 class="page-title" {% if banner.color %}style="color: {{ banner.color }}"{% endif %}>{{ banner.subtitle }}</h1>
-            {% else %}
-              <h1 class="page-title">{{ page.title }}</h1>
-            {% endunless %}
-          </div>
-        </header>
-      {% endcapture %}
+  {% banners tag: header_banner %}
+    {% capture page_header %}
+      {{ page_header }}
+      
+      {% assign class_background = 'without-cover' %}
+
+
+      {% if banner.file_url != blank %}
+        <style>
+          #banner-{{ banner.id }} {
+            background-image: url('{{ banner.file_url }}');
+          }
+
+          {% if banner.color != blank %}
+            #banner-{{ banner.id }} .page-title,
+            #banner-{{ banner.id }} .description {
+              color: {{ banner.color }};
+            }
+          {% endif %}
+        </style>
+
+        {% assign class_background = 'with-cover' %}
+      {% endif %}
+
+      <header class="page-header {{ class_background }}" id="banner-{{ banner.id }}">
+        <div class="container-fluid">
+          {% unless banner.subtitle == "" %}
+            <h1 class="page-title" {% if banner.color %}style="color: {{ banner.color }}"{% endif %}>{{ banner.subtitle }}</h1>
+          {% else %}
+            <h1 class="page-title">{{ page.title }}</h1>
+          {% endunless %}
+
+          {% if banner.description != blank %}
+            <div class="description">
+              {{ banner.description }}
+            </div>
+          {% endif %}
+        </div>
+      </header>
+    {% endcapture %}
   {% endbanners %}
 
   <div class="custom-page">
-    {% if page_header %}
+    {% if page_header != blank %}
       {{ page_header }}
     {% else %}
       <header class="page-header">

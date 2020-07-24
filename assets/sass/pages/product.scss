@@ -7,3 +7,102 @@
 .page-product {
 
 }
+
+.popup-guia-medidas {
+  .table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 15px;
+    background-color: white; // Reset for nesting within parents with `background-color`.
+    text-align: center;
+    border-collapse: collapse;
+    font-size: 16px;
+    max-width: 600px;
+    border-bottom: 1px solid $color-details;
+  
+    td {
+      padding: 5px;
+      vertical-align: top;
+      border-top: 1px solid $color-details;
+    }
+  
+    thead th {
+      padding: 5px;
+      vertical-align: bottom;
+      border-bottom: 1px solid $color-details;
+    }
+  
+    tbody + tbody {
+      border-top: (2 * 1px) solid $color-details;
+    }
+  
+    .table {
+      background-color: #f9f9f9;
+    }
+  
+    tbody {
+      tr:first-child {
+        td {
+          border-top: 0;
+        }
+      }
+  
+      tr {
+        td:first-child {
+          text-align: left;
+        }
+      }
+    }
+  }
+
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .image {
+    padding-right: 10px;
+    width: 50%;
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+  }
+
+  .text {
+    padding-left: 10px;
+    width: 50%;
+  }
+
+  @include media ('xs') {
+    .popup-wrapper {
+      padding: 25px;
+    }
+
+    .close {
+      top: 5px;
+      right: 5px;
+    }
+
+    .content {
+      padding: 0;
+    }
+
+    .image {
+      width: 100%;
+      margin-bottom: 25px;
+      padding-right: 0;
+    }
+
+    .text {
+      width: 100%;
+      padding-left: 0;
+    }
+  }
+}
