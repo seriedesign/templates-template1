@@ -137,3 +137,25 @@
     }
   }
 }
+
+
+.product-block{
+  &.duo{
+    width: 50% !important;
+    .images{
+      padding-bottom: 48% !important;
+    }
+  }
+  &.trio{
+    width: 75% !important;
+    .images{
+      padding-bottom: 64% !important;
+    }
+  }
+  &.trio,&.duo{
+    img{
+      object-fit: cover !important;
+    }
+  }
+
+}

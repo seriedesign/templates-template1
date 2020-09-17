@@ -1,8 +1,11 @@
 @import "../base/variables"; 
 @import "../base/mixins";
+@import "../base/site";
 
 @import "../vendor/zoom/zoom";
 @import "../components/list_products";
+
+@import "../components/navigate_banners";
 
 .page-product {
 
@@ -103,6 +106,20 @@
     .text {
       width: 100%;
       padding-left: 0;
+    }
+  }
+}
+
+.section-related{
+  .swiper-slide{
+    &::before{
+      position: absolute;
+      content: "";
+      height: 78.5%;
+      border-left: 1px solid $color6;
+      width: 1px;
+      top: 11px;
+      right: 0;
     }
   }
 }

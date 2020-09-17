@@ -21,7 +21,7 @@
   {% endif %}
 {% endfor %}
 
-<article class="product-block {{ class_sold_out }}" data-product-block>
+<article class="product-block {{additional_class}} {{ class_sold_out }}" data-product-block>
   
   <div class="product-top">
     {% if product_flag != blank %}

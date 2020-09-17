@@ -4,8 +4,10 @@
 
   @include media('sm'){
     &._yes-scroll{
-      position: sticky !important;
+      // position: sticky !important;
       top: 0 !important;
+      position: fixed;
+      width: 100%;
       background-color: $color1;
       transition: all 350ms ease;
       .container-fluid{

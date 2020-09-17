@@ -892,12 +892,35 @@ var template_store = {
         gallery.slideTo($(this).data('index'));
       });
     },
+    navigateBanners: ()=>{
+      
+      const nav = document.querySelectorAll('[data-nav-body]');
+
+      const removeNodeActive = (nodeElement) =>{
+        nodeElement.forEach((el)=>{
+          el.classList.remove('active')
+        })
+      }
+
+      const links = document.querySelectorAll('[data-nav-head]')
+      links.forEach((link)=>{
+        link.addEventListener('click', ()=>{
+          const name = link.getAttribute('name');
+          const swip = Array.from(nav).find(el => el.getAttribute('name') == name )
+          removeNodeActive(nav)
+          removeNodeActive(links)
+          swip.classList.add('active')
+          link.classList.add('active')
+        })
+      })
+
+    },
     init: function () {
       var _this = this;
 
       _this.showFirstImages();
       _this.setGallery();
-
+      _this.navigateBanners();
       $(document).on('submit', store.config.selectorFormProduct, function (event) {
         event.preventDefault();
 
@@ -918,6 +941,7 @@ var template_store = {
           store.setRespValidateProduct(respValidated, $form, $boxResponse);
         }
       });
+
     }
   },
   login: {

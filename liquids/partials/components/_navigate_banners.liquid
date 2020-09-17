@@ -10,20 +10,20 @@
 
     {% capture html_links %}
         {{html_links}}
-        <div name="{{ tag.name }}" value="{{forloop.index}}" {% if isActive %} class="active" {% endif %} data-swiper-head>{{ tag.title }}</div>
+        <div name="{{ tag.name }}" value="{{forloop.index}}" {% if isActive %} class="active" {% endif %} data-nav-head>{{ tag.title }}</div>
     {% endcapture %}
 
     {% capture html_banners %}
     {{html_banners}}
-        <div name="{{tag.name}}" class="swiper-container {% if isActive %} active {% endif %}" data-swiper-body>
-            <div class="swiper-wrapper">
+        <div name="{{tag.name}}" class="nav-container {% if isActive %} active {% endif %}" data-nav-body>
+            <div class="nav-wrapper">
                 {% banners tag: nav_banner %}
                     {% if banner.color == "" %}
                         {% assign current_color = 'currentColor' %}
                     {% else %}
                         {% assign current_color = banner.color %}
                     {% endif %}
-                    <div class="swiper-slide">
+                    <div class="nav-banner">
                         <a href="{{banner.url}}" {% if banner.external %} target="_blank" {% endif %} >
                             {% include 'partials/components/img' img_file_url: banner.file_url  img_alt: banner.title %}
                             <div class="description" style="color: {{current_color}}">
@@ -40,27 +40,17 @@
 
 {% if html_banners != '' %}
     <section id="{{tag_type}}" class="navigate-banners container-fluid" >
-        <div class="swiper-master">
-            <div class="swiper-title">
+        <div class="nav-master">
+            <div class="nav-title">
                 {{section_title}}
             </div>
-            <div class="swiper-head" >
+            <div class="nav-head" >
                 <div class="links">
                     {{ html_links }}
                 </div>
             </div>
-            <div class="swiper-body">
+            <div class="nav-body">
                 {{ html_banners }}
-                <div class="navigate-prev navigate-buttons">
-                    <svg>
-                        <use xlink:href="#icon-prev" />
-                    </svg>
-                </div>
-                <div class="navigate-next navigate-buttons">
-                    <svg>
-                        <use xlink:href="#icon-prev" />
-                    </svg>
-                </div>
             </div>
         </div>
     </section>
