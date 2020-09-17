@@ -1,0 +1,126 @@
+._arial-title {
+    font-family: $font5 !important;
+    @include media('sm'){
+        font-size: 35px !important;
+    }
+    @include media('xs'){
+        font-size: 28px !important;
+    }
+    @include media('xxs'){
+        font-size: 20px !important;
+    }
+}
+
+._arial-subtitle{
+    font-family: $font4 !important;
+    @include media('sm'){
+        font-size: 16px !important;
+    }
+    @include media('xs'){
+        font-size: 12px !important;
+    }
+}
+
+._arial-content{
+    font-family: $font6 !important;
+    @include media('sm'){
+        font-size: 16px !important;
+    }
+    @include media('xs'){
+        font-size: 12px !important;
+    }
+}
+
+._formular-title {
+    font-family: $font3 !important;
+    @include media('sm'){
+        font-size: 55px !important;
+    }
+    @include media('xs'){
+        font-size: 45px !important;
+    }
+    @include media('xxs'){
+        font-size: 35px !important;
+    }
+}
+
+._formular-subtitle{
+    font-family: $font2 !important;
+    @include media('sm'){
+        font-size: 35px !important;
+    }
+    @include media('xs'){
+        font-size: 20px !important;
+    }
+}
+
+._formular-content{
+    font-family: $font1 !important;
+    @include media('sm'){
+        font-size: 20px !important;
+    }
+    @include media('xs'){
+        font-size: 18px !important;
+    }
+}
+
+._sm-none{
+    @include media('sm'){
+        display: none !important;
+    }
+}
+
+._xs-none{
+    @include media('xs'){
+        display: none !important;
+    }
+}
+._display-none{
+    display: none !important;
+}
+
+@mixin _justify($content) {
+    justify-content: $content !important;
+}
+._jf-end{
+    @include _justify(end);
+}
+
+._jf-f-end{
+    @include _justify(flex-end);
+}
+
+._jf-center{
+    @include _justify(center);
+}
+
+._jf-f-start{
+    @include _justify(flex-start);
+}
+._jf-start{
+    @include _justify(start);
+}
+
+._sticky{
+    position: sticky !important;
+    top: 0 !important;
+}
+
+._cover-img{
+    object-fit: cover;
+    object-position: center;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+._overlay{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background: $black;
+    opacity: .5;
+    z-index: 1;
+}
+  

@@ -1,4 +1,12 @@
 .box-cart {
+  svg{
+    width: 20px;
+    height: 20px;
+  }
+  .count{
+    position: absolute;
+    top: 10px;
+  }
   .cart-body {
     display: none;
     position: absolute;

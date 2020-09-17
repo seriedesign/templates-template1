@@ -1,0 +1,111 @@
+{% banners tag: "loja-logo" limit: 1 %}
+  {% capture logo %}
+    {{ logo }}
+    <a href="{{ home_url }}">
+      <img src="{{ banner.file_url }}" class="img-responsive" al="{{ store.name }}" />
+    </a>
+  {% endcapture %}
+{% endbanners %}
+
+{% menus position: 'principal' %}
+  {% capture html_menu_desktop %}
+    {{ html_menu_desktop }}
+    
+    {% include 'partials/header/menu_principal' %}
+  {% endcapture %}
+
+  {% capture html_menu_mobile %}
+    {{ html_menu_mobile }}
+
+    {% include 'partials/header/menu_mobile' %}
+  {% endcapture %}
+{% endmenus %}
+
+<header class="header" id="header">
+  <div class="header-wrapper">
+    <div class="container-fluid">
+      <div class="header-topo flex align-v-center align-h-space-between">
+
+        <div class="box-open-menu visible-xs">
+          <button class="open-menu-mobile hamburger" data-action="open-menu-mobile">
+            <span class="hamburger-box">
+              <span class="hamburger-inner"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="box-logo">
+          {% if template == 'home' %}
+            <h1 class="logo">
+              {{ logo }}
+            </h1>
+          {% else %}
+            <div class="logo">
+              {{ logo }}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="box-search hidden-xs">
+          <form action="{{ search_url }}" class="form-search">
+            <input type="search" name="q" id="input-search-header" placeholder="Pesquisar por...">
+          </form>
+
+          <label for="input-search-header" class="box-icon" data-action="show-form-search">
+            <svg class="svg-icon">
+              <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-search"></use>
+            </svg>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <div class="header-bottom flex align-v-center align-h-space-between">
+
+        <div class="box-nav hidden-xs">
+          <nav class="main-nav">
+            <ul class="menu">
+              {{ html_menu_desktop }}
+            </ul>
+          </nav>
+
+          <nav id="menu-mobile" class="menu-mobile hidden-sm hidden-md hidden-lg">
+            <ul class="menu level-1">
+
+              <li class="search">
+                <form action="{{ search_url }}" class="form-search" role="sarch" method="GET" id="mobile_searchform">
+                  <label>
+                    <input type="search" name="q" autocomplete="off" placeholder="Procurar por...">
+                  </label>
+                </form>
+              </li>
+
+              {{ html_menu_mobile }}
+
+              <li class="account">
+                {% if logged_in %}
+                  <a href="{{ account_url }}" class="item link-account">
+                    Minha conta
+                  </a>
+                  <a href="{{ logout_url }}" class="item link-account">
+                    Sair
+                  </a>
+                {% else %}
+                  <a href="{{ account_url }}" class="item link-login">
+                    Entrar
+                  </a>
+                {% endif %}
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="box-shortcuts flex align-v-center align-h-end flex-wrap">
+          {% include 'partials/header/box_account' %}
+          {% include 'partials/header/box_cart' %}
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

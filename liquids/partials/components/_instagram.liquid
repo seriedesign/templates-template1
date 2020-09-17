@@ -1,0 +1,76 @@
+{% assign section_title = '' %}
+{% assign html_instagram_posts = '' %}
+
+{% load_posts from: 'instagram' %}
+
+{% assign maxPosts = 6 %}
+
+{% for post in loaded_posts %}
+
+  {% if forloop.index >= maxPosts %}
+    {% break %}
+  {% else %}
+
+    {% unless post.image contains '.mp4' and post.permalink == null  %}
+
+      {% comment %} HTML Posts {% endcomment %}
+      {% capture html_instagram_posts %}
+        {{ html_instagram_posts }}
+        <div class="post">
+          <a href="{{ post.permalink }}" rel="external" target="_blank" class="link">
+            <span class="_overlay">
+              <svg class="icon-instagram"><use xlink:href="#icon-instagram"/></svg>
+            </span>
+            <div class="image">
+              {% include 'partials/components/image', imgSrc: post.image imgAlt: post.title   %}    
+            </div>
+          </a>
+        </div>
+      {% endcapture %}
+
+    {% endunless %}
+
+  {% endif %}
+  
+{% endfor %}
+
+{% comment %} ========== {% endcomment %}
+
+{% assign insta_title = '@Instagram' %}
+{% assign insta_placeholder = 'https://via.placeholder.com/400x400' %}
+
+
+<section id="instagram" class="instagram container-fluid">
+  <div class="inner">
+    <div class="head">
+      {{insta_title}}
+    </div>
+    <div class="body">
+      {% if html_instagram_posts != blank %}
+          <div class="posts-list">
+            {{ html_instagram_posts }}
+          </div>
+      {% else %}
+          {% if environment == 'staging' %}
+            <div class="posts-list">
+              {% for i in (1..maxPosts) %}
+                {% assign delay = i | times: 100  %}
+                <div class="post" data-animated
+                  style="transition:all 1s ease-in {{delay}}ms;"
+                >
+                  <a href="#" rel="external" target="_blank" class="link">
+                    <span class="_overlay">
+                      <svg class="icon-instagram"><use xlink:href="#icon-instagram"/></svg>
+                    </span>
+                    <div class="image">
+                      {% include 'partials/components/img', img_file_url: insta_placeholder img_alt: 'Instagram'   %}    
+                    </div>
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+      {% endif %}      
+    </div>
+  </div>
+</section>

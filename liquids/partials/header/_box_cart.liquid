@@ -6,7 +6,9 @@
     data-event-json='{% gtm checkout:cart %}'
     data-trigger-popup="cart">
     {% comment %}<img src="{{ '/icons/bag.svg' | image_path }}" alt="Ir para o carrinho" class="img-responsive">{% endcomment %}
-    <span class="hidden-xs">Minha</span> Sacola
+    <span class="">
+      <svg class="icon bag"><use xlink:href="#icon-bag" /></svg>
+    </span>
 
     <span class="count" data-cart-count>{{ cart.items_count }}</span>
   </a>

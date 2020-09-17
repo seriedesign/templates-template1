@@ -1,0 +1,67 @@
+{% load_tags types: tag_type %}
+
+{% for tag in loaded_tags %}
+    {% assign nav_banner = tag.name | prepend: prepend_banner | append: append_banner %}
+    {% assign isActive = false %}
+
+    {% if forloop.first %}
+        {% assign isActive = true %}
+    {% endif %}
+
+    {% capture html_links %}
+        {{html_links}}
+        <div name="{{ tag.name }}" value="{{forloop.index}}" {% if isActive %} class="active" {% endif %} data-swiper-head>{{ tag.title }}</div>
+    {% endcapture %}
+
+    {% capture html_banners %}
+    {{html_banners}}
+        <div name="{{tag.name}}" class="swiper-container {% if isActive %} active {% endif %}" data-swiper-body>
+            <div class="swiper-wrapper">
+                {% banners tag: nav_banner %}
+                    {% if banner.color == "" %}
+                        {% assign current_color = 'currentColor' %}
+                    {% else %}
+                        {% assign current_color = banner.color %}
+                    {% endif %}
+                    <div class="swiper-slide">
+                        <a href="{{banner.url}}" {% if banner.external %} target="_blank" {% endif %} >
+                            {% include 'partials/components/img' img_file_url: banner.file_url  img_alt: banner.title %}
+                            <div class="description" style="color: {{current_color}}">
+                                {{banner.description}}
+                            </div>
+                        </a>
+                    </div>
+                {% endbanners %}
+            </div>
+        </div>
+    {% endcapture %}
+
+{% endfor %}
+
+{% if html_banners != '' %}
+    <section id="{{tag_type}}" class="navigate-banners container-fluid" >
+        <div class="swiper-master">
+            <div class="swiper-title">
+                {{section_title}}
+            </div>
+            <div class="swiper-head" >
+                <div class="links">
+                    {{ html_links }}
+                </div>
+            </div>
+            <div class="swiper-body">
+                {{ html_banners }}
+                <div class="navigate-prev navigate-buttons">
+                    <svg>
+                        <use xlink:href="#icon-prev" />
+                    </svg>
+                </div>
+                <div class="navigate-next navigate-buttons">
+                    <svg>
+                        <use xlink:href="#icon-prev" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endif %}

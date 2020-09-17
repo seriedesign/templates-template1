@@ -15,3 +15,69 @@
   font-weight: normal;
   font-style: normal;
 }
+
+@font-face{
+    font-family: 'Formular-Medium';
+    font-weight: 500;
+    font-style: normal;
+    src: url('../fonts/Formular/Formular-Medium.otf') format('otf'),
+          url('../fonts/Formular/Formular-Medium.woff') format('woff');
+}
+
+@font-face{
+  font-family: 'Formular-Regular';
+  font-weight: normal;
+  font-style: normal;
+  src: url('../fonts/Formular/Formular-Regular.otf') format('otf'),
+  url('../fonts/Formular/Formular-Regular.woff') format('woff');
+}
+@font-face{
+  font-family: 'Formular-Bold';
+  font-weight: bold;
+  font-style: normal;
+  src: url('../fonts/Formular/Formular-Bold.otf') format('otf'),
+      url('../fonts/Formular/Formular-Bold.woff') format('woff');
+}
+
+@font-face{
+  font-family: 'Formular';
+  font-weight: 300;
+  font-style: normal;
+  src: url('../fonts/Formular/Formular-Light.otf') format('otf'),
+      url('../fonts/Formular/Formular-Light.woff') format('woff');
+}
+
+
+@font-face{
+  font-family: 'Arial';
+  font-weight: normal;
+  font-style: normal;
+  src: url('../fonts/Arial/Arial.ttf') format('ttf'),
+      url('../fonts/Arial/Arial.woff') format('woff');
+}
+
+
+@font-face{
+  font-family: 'Arial-Narrow';
+  font-weight: normal;
+  font-style: normal;
+  src: url('../fonts/Arial/Arial-Narrow.ttf') format('ttf'),
+      url('../fonts/Arial/Arial-Narrow.woff') format('woff');
+}
+
+@font-face{
+  font-family: 'Arial-Black';
+  font-weight: 900;
+  font-style: normal;
+  src: url('../fonts/Arial/ariblk.ttf') format('ttf'),
+      url('../fonts/Arial/ariblk.woff') format('woff');
+}
+
+@font-face{
+  font-family: 'Arial-Bold';
+  font-weight: bold;
+  font-style: normal;
+  src: url('../fonts/Arial/arialbd.ttf') format('ttf'),
+      url('../fonts/Arial/arialbd.woff') format('woff');
+}
+

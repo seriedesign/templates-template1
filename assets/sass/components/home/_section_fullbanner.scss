@@ -1,14 +1,19 @@
 .section-fullbanner {
+  @include media('sm'){
+    padding-bottom: 10px !important;
+  }
   .banner {
-    
+    display: grid;
+    grid-template-areas: "principal";
     .img-el {
       position: relative;
-      
+      grid-area: principal;
+      padding: 0 !important;
       img {
         width: 100%;
         max-width: 100%;
         display: block;
-        position: absolute;
+        // position: absolute;
       }
     }
 
