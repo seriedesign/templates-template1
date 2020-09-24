@@ -24,19 +24,48 @@
         transition: all 1s;
         opacity: 0;
       }
+      .header-bottom{
+        justify-content: space-between !important;
+        padding-right: 5%;
+        transition: all 350ms ease;
+      }
       .header-bottom .transform-menu-area{
         opacity: 1;
-        right: 10%;
+        // right: 10%;
+        right: 0;
         transition: all 350ms ease 1850ms;
       }
+      .box-logo{
+        animation: ghost 2s ease;
+        @keyframes ghost {
+          0%{
+            visibility: hidden;
+          }
+          50%{
+            visibility: hidden;
+            opacity: 0;
+          }
+          55%{
+            visibility: visible;
+            opacity: .1;
+            transform: translateX(-100px);
+          }
+          100%{
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(0);
+          }
+          
+        }
+      }
       .box-search{
-        transition: all 2s ease 1s;
+        animation: transformActions 2s linear 1s;
       }
       .box-account{
-        transition: all 2s ease 1400ms;
+        animation: transformActions 2s linear 1400ms;
       }
       .box-cart{
-        transition: all 2s ease 1500ms;
+        animation: transformActions 2s linear 1500ms;
       }
       .count{
         display: none;
@@ -47,7 +76,28 @@
         opacity: 0;
       }
       .box-search,.box-account,.box-cart{
-        transform: translateY(-200px) rotate(360deg);
+        transform: translateY(0) translateX(0) rotate(0);
+        opacity: 1;
+        @keyframes transformActions {
+
+          0%{
+            transform: translateY(-10px) rotate(0);
+          }
+          25%{
+            transform: translateY(-20px) rotate(180deg);
+          }
+          50%{
+            transform: translateY(-200px) rotate(360deg);
+          }
+          75%{
+            transform: translateY(0) rotate(0);
+            opacity: 0;
+          }
+          100%{
+            transform: translateY(0) translateX(0) rotate(0);
+            opacity: 1;
+          }
+        }
       }
     }
   }
@@ -96,6 +146,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      top: 12px;
       &.active,&:hover{
         .transform-menu{
           top: 50%;
