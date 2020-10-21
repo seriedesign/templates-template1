@@ -1,59 +1,95 @@
 {% include 'partials/home/section_instagram' %}
 
-<footer  id="footer" class="footer container-fluid">
+<footer class="footer" id="footer">
+  <div class="footer-wrapper">
+    <div class="container-fluid">
+      <div class="main-part flex align-v-start align-h-center flex-wrap">
 
-  <div class="footer-content">
+        {% menus position: 'footer' %}
+          <div class="box-menu">
+            <h3 class="title-footer">
+              {{ menu.title }}
+            </h3>
 
-    <div class="logo">
-      {% banners tag: "loja-logo" limit: 1 %}
-        <a href="{{ home_url }}">
-          <img src="{{ banner.file_url }}" class="img-responsive img-logo" al="{{ store.name }}" />
-        </a>
-      {% endbanners %}
-    </div>
+            <ul class="menu menu-vertical">
+              {% for sub_menu in menu.children %}
+                <li>
+                  <a href="{{ sub_menu.url }}">{{ sub_menu.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endmenus %}
 
-    <div class="menu">
-      {% menus position: 'footer' %}
-        <div class="box-menu">
-          <a href="{{menu.url}}"> {{menu.title}} </a>
-        </div>
-      {% endmenus %}
-    </div>
-
-    <div class="social">
-      {% menus position: "social" %}
-        {% capture social_menu %}
-          {{ social_menu }}
-          <a href="{{ menu.url }}" {% if menu.external %}rel="external" target="_blank"{% endif %}>
-            <svg role="img" class="social-icon">
-              <title>{{ menu.title }}</title>
-              <use xlink:href="#icon-{{ menu.tooltip }}" />
-            </svg>
-          </a>
-        {% endcapture %}
-      {% endmenus %}
-
-      {% if social_menu %}
-        <nav class="social-icons">
-          {{ social_menu }}
-        </nav>
-      {% endif %}
-    </div>
-
-    <div class="divisor"></div>
-    <div class="institucional">
-      <div class="fstudio">
-        {% banners tag: "rodape-texto-institucional" limit: 1 %}
-          {{banner.description}}
+        {% banners tag: "newsletter-rodape" limit: 1 %}
+          {% assign titulo_newsletter = banner.subtitle %}
         {% endbanners %}
-      </div>
-      <div class="vnda">
-        <a href="http://www.vnda.com.br" class="" target="_blank">
-          Vnda - Tecnologia em Ecommerce
-        </a>
-      </div>  
-    </div>
-    
 
+        <div class="box-newsletter">
+          {% unless titulo_newsletter == blank %}
+            <h3 class="title-footer">
+              {{ titulo_newsletter }}
+            </h3>
+          {% endunless %}
+
+          <div class="box-form">
+            {% if titulo_newsletter %}
+              <form action="" method="post" class="form" data-webform="newsletter">
+                <input type="hidden" name="key" value="{{ store.subdomain }}-newsletter">
+                <input type="hidden" name="reply_to" id="reply_to" value="">
+                <input name="honeypot" class="form-honeypot" type="text">
+
+                <div class="field">
+                  <input type="email" placeholder="Email" name="email-newsletter">
+
+                  <button type="submit" class="btn-submit">
+                    ENVIAR
+                  </button>
+                </div>
+
+                <div class="msg-retorno col-md-12" data-msg-retorno="">
+                  <div data-msg=""></div>
+                  <div class="msg-error" data-msg-error="">
+                    <p>Problema ao enviar, tente novamente.</p>
+                  </div>
+                </div>
+              </form>
+            {% endif %}
+
+            {% menus position: "social" %}
+              {% capture social_menu %}
+                {{ social_menu }}
+                <a href="{{ menu.url }}" {% if menu.external %}rel="external" target="_blank"{% endif %}>
+                  <svg role="img" class="social-icon">
+                    <title>{{ menu.title }}</title>
+                    <use xlink:href="#icon-{{ menu.tooltip }}" />
+                  </svg>
+                </a>
+              {% endcapture %}
+            {% endmenus %}
+
+            {% if social_menu %}
+              <nav class="social-icons">
+                {{ social_menu }}
+              </nav>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom flex align-v-center flex-wrap">
+        {% banners tag: "loja-info" limit: 1 %}
+          <p class="copyright">
+            {{ banner.subtitle }}
+          </p>
+        {% endbanners %}
+
+        <p class="assinatura">
+          <a href="http://www.vnda.com.br" class="" target="_blank">
+            Vnda - Tecnologia em Ecommerce
+          </a>
+        </p>
+      </div>
+    </div>
   </div>
 </footer>
