@@ -2,16 +2,18 @@
 
 ## Como iniciar um projeto a partir desse template?
 
-1. Criar o repositório no grupo Setup
-1. No diretório do repositório executar o comando:
+- Crie o repositório no grupo Setup no GitLab da Vnda e clone-o localmente
+- No diretório do repositório execute o comando:
 
 ```bash
 git pull git@gitlab.com:vnda/setup/template1.git
 ```
-1. Alterar o *name* do package.json com o nome do projeto
-1. Criar uma página da Wiki no GitLab
-1. Executar o comando para adicionar a Wiki:
+- Altere o *name* do package.json com o nome do projeto
+- Crie uma página na Wiki do repositório do projeto no GitLab
+- Execute o comando para adicionar a Wiki:
 
 ```bash
 npm run wiki
 ```
+
+- Dê **pull** no projeto. Prontinho! :rocket:
