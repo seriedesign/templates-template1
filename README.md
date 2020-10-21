@@ -2,8 +2,8 @@
 
 ## Como iniciar um projeto a partir desse template?
 
-1. Criar o repositótio no grupo Setup
-1. No repositório executar o comando:
+1. Criar o repositório no grupo Setup
+1. No diretório do repositório executar o comando:
 
 ```bash
 git pull git@gitlab.com:vnda/setup/template1.git
