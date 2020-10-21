@@ -16,4 +16,4 @@ git pull git@gitlab.com:vnda/setup/template1.git
 npm run wiki
 ```
 
-- Dê **pull** no projeto. Prontinho! :rocket:
+- Dê **push** no projeto. Prontinho! :rocket:
