@@ -55,7 +55,6 @@
             <div class="posts-list">
               {% for i in (1..maxPosts) %}
                 {% assign delay = i | times: 100  %}
-                {% assign delay = 0  %}
                 <div class="post" data-animated
                   style="transition:all 1s ease-in {{delay}}ms;"
                 >

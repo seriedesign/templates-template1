@@ -14,14 +14,9 @@
       cursor: pointer;
         >div{
           margin: 5px;
-          position: relative;
-          width: -webkit-fill-available;
-          text-align: center;
           &.active{
             font-weight: bold;
-            // border-bottom: 1px solid $color0;
-            text-decoration: underline;
-            text-underline-position: under;
+            border-bottom: 1px solid $color0;
           }
         }
     }
@@ -91,39 +86,6 @@
           }
         }
       }
-      >.navigate-prev, >.navigate-next{
-        position: absolute;
-        top: 50%;
-        z-index: 10;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        &[aria-disabled=true]{
-          opacity: .5;
-        }
-        &::after{
-          content: "";
-          position: absolute;
-          border-left: 1px solid $black;
-          border-bottom: 1px solid $black;
-          width: 20px;
-          height: 20px;
-        }
-      }
-      >.navigate-prev{
-        left: 30px;
-        &::after{
-          transform: rotate(45deg);
-        }
-      } 
-      >.navigate-next{
-        right: 30px;
-        &::after{
-          transform: rotate(-135deg);
-        }
-      }
-
     }
   }
 }

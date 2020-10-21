@@ -6,21 +6,17 @@
         top: 80px;
         position: fixed;
         z-index: 999;
-        // right: 150px;
-        left: 90%;
+        right: 150px;
         @extend ._formular-content;
         display: flex;
         flex-direction: column;
-        padding: 10px;
-        background-color: $black;
+
         li{
             list-style-type: none;
             a{
                 text-decoration: none;
-                color: $white;
-
                 &:hover{
-                    color: $white;
+                    color: $color7;
                     border-bottom: 1px solid currentColor;
                 }
             }
