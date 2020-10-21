@@ -7,13 +7,7 @@
 
   .product-section {
     width: 100%;
-    
-    @include media('sm'){
-      margin-bottom: 55px;
-    }
-    @include media('xs'){
-      margin-bottom: 75px;
-    }
+    margin-bottom: 75px;
     padding-top: 45px;
 
     .product-wrap {

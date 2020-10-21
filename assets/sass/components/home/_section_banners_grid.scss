@@ -14,96 +14,10 @@
     .image {
       background-image: none;
       width: 100%;
-      position: relative;
-      .pins-container{
-        position: absolute;
+
+      img {
         width: 100%;
-        height: 100%;
-        display: grid;
-        align-items: center;
-        grid-template-columns: repeat(10,1fr);
-        grid-template-rows: repeat(10,1fr);
-        z-index: 10;
-        .pins{
-          &:nth-of-type(1){
-            grid-row: 7;
-            grid-column: 2;
-          }
-          &:nth-of-type(2){
-            grid-row: 1;
-            grid-column: 6;
-          }
-          &:nth-of-type(3){
-            grid-row: 5;
-            grid-column: 10;
-          }
-          >.icon{
-            cursor: pointer;
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: $color1;
-            border-radius: 50%;
-            z-index: 2;
-            animation: ondulacao 2s linear infinite;
-            @keyframes ondulacao{
-              to{
-                box-shadow: 0 0 0 2px #ccc, 0 0 0 10px transparent;
-              }
-              from{
-                box-shadow: 0 0 0 2px hsl(0, 0%, 80%), 0 0 0 0px hsl(0, 0%, 100%);
-              }
-            }
-          }
-          >.product{
-            opacity: 0;
-            position: absolute;
-            width: 100px;
-            background: $color1;
-            padding: 5px;
-            transform: translate3d(-40px, 35px, 10px);
-            border: 1px solid $color0;
-            &::before{
-              content: "";
-              position: absolute;
-              right: 0;
-              width: 0;
-              height: 0;
-              border: 10px solid transparent;
-              border-bottom-color: $color0;
-              top: -20px;
-              z-index: 2;
-              z-index: 8;
-              left: 35px;
-            }
-            >a{
-              font-size: 12px;
-              text-decoration: none;
-            }
-            &.active{
-              opacity: 1;
-            }
-          }
-          // @include media('sm'){
-          //   &:hover{
-          //     >.product{
-          //       opacity: 1;
-          //     }
-          //   }
-          // }
-        }
       }
-
-      &::after{
-        opacity: 0;
-      }
-      .lazyload-container{
-        img {
-          width: 100%;
-
-        }
-      }
-      
     }
 
     .content {
@@ -163,16 +77,14 @@
 
   @include media('sm') {
     .banner {
-      position: relative;
-     
-      flex-direction: row-reverse;
+      flex-direction: row;
 
       &:nth-child(2n) {
-        flex-direction: row;
+        flex-direction: row-reverse;
       }
 
       .image {
-        width: 66.6666666666%;       
+        width: 66.6666666666%;
       }
 
       .content {

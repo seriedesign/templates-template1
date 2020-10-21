@@ -2,7 +2,7 @@
   {% capture logo %}
     {{ logo }}
     <a href="{{ home_url }}">
-      <img src="{{ banner.file_url }}" class="img-responsive img-logo" al="{{ store.name }}" />
+      <img src="{{ banner.file_url }}" class="img-responsive" al="{{ store.name }}" />
     </a>
   {% endcapture %}
 {% endbanners %}
@@ -26,7 +26,7 @@
     <div class="container-fluid">
       <div class="header-topo flex align-v-center align-h-space-between">
 
-        <div class="box-open-menu visible-xs _sm-none">
+        <div class="box-open-menu visible-xs">
           <button class="open-menu-mobile hamburger" data-action="open-menu-mobile">
             <span class="hamburger-box">
               <span class="hamburger-inner"></span>
@@ -34,7 +34,7 @@
           </button>
         </div>
 
-        <div class="box-logo _sm-none">
+        <div class="box-logo">
           {% if template == 'home' %}
             <h1 class="logo">
               {{ logo }}
@@ -46,7 +46,7 @@
           {% endif %}
         </div>
 
-        <div class="box-search hidden-xs _sm-none">
+        <div class="box-search hidden-xs">
           <form action="{{ search_url }}" class="form-search">
             <input type="search" name="q" id="input-search-header" placeholder="Pesquisar por...">
           </form>
@@ -57,35 +57,11 @@
             </svg>
           </label>
         </div>
-
-        <div class="architects-area _xs-none">
-            <a href="{{ account_url }}" class="item link-account">
-              Area do arquiteto
-            </a>
-        </div>
-        <div class="actions box-shortcuts _sm-none">
-          {% include 'partials/header/box_search' %}
-          {% include 'partials/header/box_account' %}
-          {% include 'partials/header/box_cart' %}
-        </div>
-
       </div>
     </div>
 
     <div class="container-fluid">
       <div class="header-bottom flex align-v-center align-h-space-between">
-
-        <div class="box-logo _xs-none">
-          {% if template == 'home' %}
-            <h1 class="logo">
-              {{ logo }}
-            </h1>
-          {% else %}
-            <div class="logo">
-              {{ logo }}
-            </div>
-          {% endif %}
-        </div>
 
         <div class="box-nav hidden-xs">
           <nav class="main-nav">
@@ -97,7 +73,7 @@
           <nav id="menu-mobile" class="menu-mobile hidden-sm hidden-md hidden-lg">
             <ul class="menu level-1">
 
-              <li class="search _display-none">
+              <li class="search">
                 <form action="{{ search_url }}" class="form-search" role="sarch" method="GET" id="mobile_searchform">
                   <label>
                     <input type="search" name="q" autocomplete="off" placeholder="Procurar por...">
@@ -107,7 +83,7 @@
 
               {{ html_menu_mobile }}
 
-              <li class="account _display-none">
+              <li class="account">
                 {% if logged_in %}
                   <a href="{{ account_url }}" class="item link-account">
                     Minha conta
@@ -126,15 +102,10 @@
         </div>
 
         <div class="box-shortcuts flex align-v-center align-h-end flex-wrap">
-          {% include 'partials/header/box_search' %}
           {% include 'partials/header/box_account' %}
           {% include 'partials/header/box_cart' %}
         </div>
-        <div class="transform-menu-area _xs-none" data-transform-menu ><div class="transform-menu" ></div></div>
       </div>
     </div>
   </div>
 </header>
-
-{% include 'partials/components/search_popup' %}
-{% include 'partials/components/transform_menu_popup' %}

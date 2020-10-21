@@ -738,64 +738,7 @@ var template_store = {
       console.info('home init');
 
       _this.setFullbanner();
-
-      _this.navigateProducts();
-
-      _this.pinsProduct();
-    },
-    pinsProduct:()=>{
-      const pins = document.querySelectorAll('[data-pins]')
-
-      const pinMe = (pin) => {
-        pin.classList.contains('active')
-        ?
-        pin.classList.remove('active')
-        :
-        pin.classList.add('active')
-      }
-
-      pins.forEach((pin)=>{
-        const product = pin.querySelector('.product');
-        pin.addEventListener('click',()=>{
-          pinMe(product);
-        })
-      })
-    },
-    navigateProducts: ()=>{
-      
-      const swipers = document.querySelectorAll('[data-swiper-body]');
-
-      const removeNodeActive = (nodeElement) =>{
-        nodeElement.forEach((el)=>{
-          el.classList.remove('active')
-        })
-      }
-
-      swipers.forEach((swip)=>{
-        var mySwiperContainer = new Swiper(swip, {
-          speed: 400,
-          slidesPerView: 3,
-          spaceBetween: 10,
-          navigation: {
-            nextEl: '.navigate-next',
-            prevEl: '.navigate-prev',
-          },
-        })
-      })
-
-      const links = document.querySelectorAll('[data-swiper-head]')
-      links.forEach((link)=>{
-        link.addEventListener('click', ()=>{
-          const name = link.getAttribute('name');
-          const swip = Array.from(swipers).find(el => el.getAttribute('name') == name )
-          removeNodeActive(swipers)
-          removeNodeActive(links)
-          swip.classList.add('active')
-          link.classList.add('active')
-        })
-      })
-
-    },
+    }
   },
   product: {
     $sectionProduct: $('[data-section-product]'),
@@ -892,35 +835,12 @@ var template_store = {
         gallery.slideTo($(this).data('index'));
       });
     },
-    navigateBanners: ()=>{
-      
-      const nav = document.querySelectorAll('[data-nav-body]');
-
-      const removeNodeActive = (nodeElement) =>{
-        nodeElement.forEach((el)=>{
-          el.classList.remove('active')
-        })
-      }
-
-      const links = document.querySelectorAll('[data-nav-head]')
-      links.forEach((link)=>{
-        link.addEventListener('click', ()=>{
-          const name = link.getAttribute('name');
-          const swip = Array.from(nav).find(el => el.getAttribute('name') == name )
-          removeNodeActive(nav)
-          removeNodeActive(links)
-          swip.classList.add('active')
-          link.classList.add('active')
-        })
-      })
-
-    },
     init: function () {
       var _this = this;
 
       _this.showFirstImages();
       _this.setGallery();
-      _this.navigateBanners();
+
       $(document).on('submit', store.config.selectorFormProduct, function (event) {
         event.preventDefault();
 
@@ -941,7 +861,6 @@ var template_store = {
           store.setRespValidateProduct(respValidated, $form, $boxResponse);
         }
       });
-
     }
   },
   login: {
@@ -1007,7 +926,6 @@ var template_store = {
     _this.setMenuMobile();
     _this.setCarrosselProducts();
     _this.popup.init();
-    _this.effects.dataAnimated();
 
     $('[data-label-input]').on('focus', 'input, textarea, select', function () {
       var $field = $(this).closest('[data-label-input]');
@@ -1083,103 +1001,7 @@ var template_store = {
         store.submitForm($(this));
       }
     });
-
-    this.header.boxSearch();
-    this.header.headerScroll();
-    this.header.transformMenuClick();
-
-  },
-  header: {
-    transformMenuClick: ()=>{
-      const menu = document.querySelector('[data-transform-menu]');
-      const popup = document.getElementById('transform-menu-popup')
-      const add = () => {
-        popup.classList.remove('active')
-        menu.classList.remove('active')
-      }
-      const rem = () => {
-        popup.classList.add('active')
-        menu.classList.add('active')
-      }
-      menu.addEventListener('click', ()=>{
-        popup.classList.contains('active')
-        ?
-        add()
-        :
-        rem()
-      })
-
-    },
-    headerScroll: ()=>{
-      const header = document.getElementById('header');
-      
-      const yesScroll = () =>{
-        header.classList.add('_yes-scroll');
-      }
-      const notScroll = () =>{
-        header.classList.remove('_yes-scroll');
-        remActiveMenuTransform()
-      }
-      const remActiveMenuTransform = () =>{
-        document.getElementById('transform-menu-popup').classList.remove('active');
-        document.querySelector('[data-transform-menu]').classList.remove('active');
-      }
-      window.innerWidth > 700 && (
-        window.addEventListener('scroll', ()=>{
-          window.scrollY > 0 
-          ?
-          (yesScroll())
-          :
-          (notScroll())
-        })
-      )
-
-    },
-    boxSearch: ()=>{
-      const search = document.querySelectorAll('[data-box-search]');
-      const popup = document.getElementById('search-popup');
-      const input = document.getElementById('input-search');
-      const close = document.getElementById('close-popup');
-      
-      close.addEventListener('click', ()=>{
-        popup.classList.remove('active');
-      })
-      search.forEach((s)=>{
-        s.addEventListener('click',()=> {
-          popup.classList.add('active');
-          input.focus();
-        })
-      })
-    }
-  },
-  effects:{
-      dataAnimated: function(){
-        // -----------------------------------------
-        // VERIFICAÇÃO ELEMENTO VISIVEL EM TELA
-        // -----------------------------------------
-        // adicionar atributo data-animated no elemento
-        // classe -visible adicionada quando elemento fica em tela
-        const animatedElements = document.querySelectorAll('[data-animated]');
-        function isInViewport($element, $percentVisible) {
-          let rect = $element.getBoundingClientRect();
-          let windowHeight = (window.innerHeight || document.documentElement.clientHeight);
-          const percentFromTop = Math.floor(100 - (((rect.top >= 0 ? 0 : rect.top) / +-(rect.height / 1)) * 100));
-          const percentToBottom = Math.floor(100 - ((rect.bottom - windowHeight) / rect.height) * 100);
-          return percentFromTop < $percentVisible || percentToBottom > $percentVisible;
-        };
-        if (animatedElements.length > 0) {
-          setInterval(() => {
-            animatedElements.forEach($element => {
-              if(isInViewport($element, 10)) {
-                $element.classList.add('-visible');
-              }else{
-                // $element.classList.remove('-visible');
-              }
-            })
-          }, 300)
-        }
-    },
-  },
+  }
 }
 
 var instagram = {
@@ -1388,7 +1210,7 @@ var instagram = {
 
 $(function (){
   template_store.init();
-  
+
   instagram.init();
 
   if (page == 'home') {

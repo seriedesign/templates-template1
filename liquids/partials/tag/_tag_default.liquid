@@ -10,17 +10,9 @@
 {% load_products tag: tag.name parent_tag: parent_tag.name page: params.page per_page: per_page sort: params.ordenacao property1_values: params.tamanhos property2_values: params.cores tipo_tags: params.tipos %}
 
 {% for product in products %}
-  {% assign horizontal = '' %}
-
-  {% for tag in product.tags %}
-    {% if tag.type contains 'horizontal' %}
-      {% assign horizontal = 'duo' %}
-    {% endif %}
-  {% endfor %}
-
   {% capture html_products %}
     {{ html_products }}
-    {% include 'partials/common/product_block', additional_class: horizontal %}
+    {% include 'partials/common/product_block' %}
   {% endcapture %}
 {% endfor %}
 

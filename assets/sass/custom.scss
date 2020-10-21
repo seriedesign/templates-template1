@@ -32,12 +32,12 @@ $color-error: #ff7370;
 $color-error-dark: #a7403e;
 
 
-// @import url('https://fonts.googleapis.com/css?family=Khula:300,400,600,700,800');
-@import "./fonts";
+@import url('https://fonts.googleapis.com/css?family=Khula:300,400,600,700,800');
+@import "fonts";
 
-$primary-font-family: 'Arial-Narrow', sans-serif;
-$secondary-font-family: 'Formular', sans-serif;
-$third-font-family: 'Formular', sans-serif;
+$primary-font-family: 'Aleo Regular', sans-serif;;
+$secondary-font-family: 'Khula', sans-serif;
+$third-font-family: 'Khula', sans-serif;
 
 #checkout {
   background-color: $background-color !important;

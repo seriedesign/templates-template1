@@ -46,19 +46,8 @@
     }
 
     input[type="radio"]:checked + .label {
-      // border-color: $color-details;
-      
-      .color{
-        color: $color5;
-        &::after{
-          position: absolute;
-          width: 100%;
-          content: "";
-          border-bottom: 1px solid $color5;
-          bottom: -3px;
-          left: 0;
-        }
-      }
+      border-color: $color-details;
+
       .text {
         color: $color-details;
       }
@@ -87,10 +76,7 @@
       justify-content: center;
 
       &:hover {
-        // border-color: $color-details;
-        .color{
-          color: $color5;
-        }
+        border-color: $color-details;
       }
 
       span {
@@ -124,9 +110,7 @@
       .color {
         width: 100%;
         height: 100%;
-        padding: 7px;
-        position: relative;
-        color: transparent;
+
         &.many-colors {
           @include flexbox;
           align-items: center;
@@ -158,13 +142,6 @@
               width: 50%;
               height: 50%;
             }
-          }
-        }
-        .tooltip{
-          @include media('sm'){
-            position: absolute;
-            top: -23px;
-            left: 0;
           }
         }
       }
