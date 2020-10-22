@@ -17,3 +17,4 @@ npm run wiki
 ```
 
 - Dê **push** no projeto. Prontinho! :rocket:
+- Já pode excluir esse `README.md` do projeto
