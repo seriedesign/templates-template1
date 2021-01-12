@@ -1,18 +1,10 @@
-{% capture css_above %}
-  {{ css_above }}
-{% endcapture %}
 
-{% capture css_page %}
-  {{ css_page }}
-  <link rel="stylesheet" href="{{ 'pages/login.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-  {% comment %}<link rel="stylesheet" href="/stylesheets/login.css">{% endcomment %}
-{% endcapture %}
-
-{% capture opengraph %}
-  {{ opengraph }}
-  <title>Entrar - {{ store.name }}</title>
+{% head %}
+  <title>Entrar - {{ current_shop.name }}</title>
   <meta name="description" content="Logar ou cadastrar para acessar a área de pedidos"/>
-{% endcapture %}
+
+  <link rel="stylesheet" href="{{ 'pages/login.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+{% endhead %}
 
 <div class="login-header">
   <div class="container-fluid">

@@ -26,7 +26,7 @@
             <div class="swiper-wrapper">
               {% for product in products %}
                 <div class="item swiper-slide" data-item>
-                  {% include 'partials/common/product_block' %}
+                  {% render 'partials/common/product_block', product: product %}
                 </div>
               {% endfor %}
             </div>

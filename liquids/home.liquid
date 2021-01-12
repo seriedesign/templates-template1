@@ -1,15 +1,18 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/home_above.css" inline>
-{% endcapture %}
+{% head %}
+  <meta property="og:description" content="{{ tag.description | strip_html }}">
+  <meta property="og:image" content="{{ tag.image_url  | strip_html }}" />
+  <meta property="og:url" content="{{ home_url }}" />
+  <meta name="description" content="{{ tag.description | strip_html }}">
+  <meta name="image" content="{{ tag.image_url  | strip_html }}" />
+  <meta meta="url" content="{{ home_url }}" />
+  <title>{{ tag.title }}</title>
 
-{% capture css_page %}
-  {{ css_page }}
+  <link rel="stylesheet" type="text/css" href="/pages/home_above.css" inline>
   <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcapture %}
+{% endhead %}
 
-{% include 'partials/home/section_fullbanner' %}
-{% include 'partials/home/section_banners_apoio' %}
-{% include 'partials/home/section_banners_grid' %}
-{% include 'partials/home/section_products' %}
+{% render 'partials/home/section_fullbanner' %}
+{% render 'partials/home/section_banners_apoio' %}
+{% render 'partials/home/section_banners_grid' %}
+{% render 'partials/home/section_products' %}
 

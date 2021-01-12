@@ -1,8 +1,8 @@
 <div class="section-banners-grid section">
   <div class="container-fluid">
     <div class="banners-wrapper flex align-v-start align-h-center flex-wrap">
-      
-      {% banners tag: 'banner-grid' %}
+      {% load_banners position: 'banner-grid' %}
+      {% for banner in loaded_banners %}
         <div class="banner flex align-v-center align-h-space-between">
           <div class="image img-el">
             <div class="lazyload-container" style="padding-bottom: 54.5%;">
@@ -42,7 +42,7 @@
             </div>
           </div>
         </div>
-      {% endbanners %}
+      {% endfor %}
     </div>
   </div>
 </div>

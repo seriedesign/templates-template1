@@ -2,7 +2,7 @@
   {% if cart.items_count >= 1  %}
     <div class="cart-content">
       <ul class="cart-items">
-        {% cartitems %}
+        {% for item in cart.items %}
           <li class="cart-item" data-item-id="{{ item.id }}" data-item-product-id="{{ item.product_id }}" data-item-product-sku="{{ item.variant_sku }}" data-item-quantity="{{ item.quantity }}" data-box-produto>
             <div class="cart-item-details">
               <a class="cart-item-name" href="{{ item.product_url }}">{{ item.product_name }}</a>
@@ -18,7 +18,7 @@
               <img src="{{ item.image_url | resize: '150x' }}" alt="Imagem do produto {{ item.product_name }}" />
             </a>
           </li>
-        {% endcartitems %}
+        {% endfor %}
       </ul>
     </div>
   {% endif %}

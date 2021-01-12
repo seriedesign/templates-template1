@@ -1,14 +1,12 @@
 <div class="info-block">
   <div class="main-infos">
     <div class="name-price">
-
       <h1 class="product-name">
         {{ product.name }}
       </h1>
       <p class="reference">
         {{ product.reference }}
       </p>
-
       <h2 class="price">
         {% if product.on_sale %}
           <del>{{ product.price | money_format }}</del>
@@ -46,8 +44,8 @@
         <input type="hidden" id="quantity" name="quantity" class="quantity-toggle input-quantity" value="1">
 
         <div class="attributes" data-product-attributes>
-          {% include 'partials/product/option_color' %}
-          {% include 'partials/product/variants/variants' %}
+          {% render 'partials/product/option_color', product: product %}
+          {% render 'partials/product/variants/variants', product: product %}
         </div>
 
         {% if tag_medidas %}
@@ -76,7 +74,7 @@
     </div>
 
     <div class="secondary-infos">
-      {% include 'partials/product/secondary_infos' %}
+      {% render 'partials/product/secondary_infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_part %}
     </div>
   </div>
 </div>

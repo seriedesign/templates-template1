@@ -17,50 +17,28 @@
           {% assign class_selected = 'selected' %}
           {% assign attr_selected = 'checked' %}
         {% endif %}
+        {% capture html_filtro_tamanhos %}
+          {{ html_filtro_tamanhos }}
+          <li class="{{ class_selected }}" data-filter-tamanho="{{ tamanho.value }}">
+            <input
+              type="checkbox"
+              name="property1_values[]"
+              value="{{ tamanho.value }}"
+              id="tamanho_{{ forloop.index0 }}"
+              onChange="this.form.submit()"
+              {{ attr_selected }}>
 
-        {% if tamanho.value == "PP" %}
-          {% capture tamanho_pp %}
-            {{ tamanho_pp }}
-            {% include "partials/tag/filters/size_option" %}
-          {% endcapture %}
-        {% elsif tamanho.value == "P" %}
-          {% capture tamanho_p %}
-            {{ tamanho_p }}
-            {% include "partials/tag/filters/size_option" %}
-          {% endcapture %}
-        {% elsif tamanho.value == "M" %}
-          {% capture tamanho_m %}
-            {{ tamanho_m }}
-            {% include "partials/tag/filters/size_option" %}
-          {% endcapture %}
-        {% elsif tamanho.value == "G" %}
-          {% capture tamanho_g %}
-            {{ tamanho_g }}
-            {% include "partials/tag/filters/size_option" %}
-          {% endcapture %}
-        {% elsif tamanho.value == "GG" %}
-          {% capture tamanho_gg %}
-            {{ tamanho_gg }}
-            {% include "partials/tag/filters/size_option" %}
-          {% endcapture %}
-        {% elsif tamanho.value == "U" %}
-          {% capture tamanho_u %}
-            {{ tamanho_u }}
-            {% include "partials/tag/filters/size_option" %}
-          {% endcapture %}
-        {% else %}
-          {% capture html_filtro_tamanhos %}
-            {{ html_filtro_tamanhos }}
-            {% include "partials/tag/filters/size_option" %}
-          {% endcapture %}
-        {% endif %}
+            <label for="tamanho_{{ forloop.index0 }}" class="label">
+              <span class="mark"></span>
+              <span class="text">{{ tamanho.value }}</span>
+            </label>
+          </li>
+        {% endcapture %}
       {% endif %}
     {% endfor %}
   {% endif %}
-
   <div class="filter size-filter">
-    <h4 class="filter-heading">{{ settings_attributes.property1.name }}:</h4>
-
+    <h4 class="filter-heading">Tamanhos:</h4>
     <ul>
       {{ tamanho_pp }}
       {{ tamanho_p }}

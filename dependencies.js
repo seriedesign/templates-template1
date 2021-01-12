@@ -14,6 +14,16 @@ module.exports = {
         `${basePath}/swiper/js/swiper.min.js`
       ]
     }},
+    {'mmenu': {
+      'files': [
+        `${basePath}/mmenu-js/dist/mmenu.js`
+      ]
+    }},
+    {'vue': {
+      'files': [
+        `${basePath}/vue/dist/vue.min.js`
+      ]
+    }},
     {'vanilla-lazyload': {
       'files': [
         `${basePath}/vanilla-lazyload/dist/lazyload.min.js`

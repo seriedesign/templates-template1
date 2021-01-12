@@ -1,7 +1,8 @@
 <div class="section-fullbanner section">
   <div class="slider-fullbaner hidden-xs" data-slider-fullbanners>
     <div class="slider">
-      {% banners tag: 'fullbanner' %}
+      {% load_banners position: 'fullbanner' %}
+      {% for banner in loaded_banners  %}
         <div class="banner item slick-slide" data-item>
           <div class="image img-el" style="padding-bottom: 41.7%">
             {% capture srcset_image %}
@@ -43,57 +44,19 @@
           <div class="content {{ banner_position }}">
             <div class="text container-fluid">
               <div class="text-wrapper">
-                
                 {{ banner.description }}
-
-                {% comment %} <h2>
-                  <strong>Linha de texto 1</strong>
-                  <strong>Linha de texto 2</strong>
-                </h2>
-                <a href="#">
-                  Texto do link
-                </a> {% endcomment %}
               </div>
             </div>
           </div>
         </div>
-      {% endbanners %}
-
-      {% comment %} <div class="banner item slick-slide" data-item>
-        <div class="image" style="background-image: url(//placehold.it/1920x800);">
-          <img src="//placehold.it/1920x800" alt="Título do banner" class="img-responsive">
-        </div>
-        
-        <div class="overlay-image"></div>
-        
-        {% if banner.description != '' %}
-          {% if banner.subtitle != '' %}
-            {% assign banner_position = banner.subtitle %}
-          {% endif %}
-        {% endif %}
-        
-        <div class="content">
-          <div class="text container-fluid {{ banner_position }}">
-            <div class="text-wrapper">                
-              <h2>
-                <strong>Linha de texto 1</strong>
-                <strong>Linha de texto 2</strong>
-              </h2>
-              <a href="#">
-                Texto do link
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <a href="#" class="banner-link"></a>
-      </div> {% endcomment %}
+      {% endfor %}
     </div>
   </div>
 
   <div class="slider-fullbanner fullbanner-mobile visible-xs" data-slider-fullbanners>
     <div class="slider">
-      {% banners tag: 'fullbanner-mobile' %}
+      {% load_banners position: 'fullbanner-mobile' %}
+      {% for banner in loaded_banners %}
         <div class="banner item slick-slide" data-item>
           <div class="image" style="background-image: url('{{ banner.file_url }}');">
             <img src="{{ banner.file_url }}" alt="{{ banner.title }}" class="img-responsive">
@@ -118,22 +81,13 @@
           
           <div class="content">
             <div class="text container-fluid {{ banner_position }}">
-              <div class="text-wrapper">                
-                
+              <div class="text-wrapper">   
                 {{ banner.description }}
-
-                {% comment %} <h2>
-                  <strong>Linha de texto 1</strong>
-                  <strong>Linha de texto 2</strong>
-                </h2>
-                <a href="#">
-                  Texto do link
-                </a> {% endcomment %}
               </div>
             </div>
           </div>
         </div>
-      {% endbanners %}
+      {% endfor %}
     </div>
   </div>
 </div>

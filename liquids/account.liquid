@@ -1,44 +1,44 @@
-{% credits %}
+{% load_credits %}
+{% head %}
+  <title>Minha Conta - {{ current_shop.name }}</title>
+  <meta name="description" content="Minha Conta - {{ current_shop.name }}"/>
 
-{% capture opengraph %}
-  {{ opengraph }}
-  <title>Minha Conta - {{ store.name }}</title>
-  <meta name="description" content=""/>
-{% endcapture %}
-
-{% capture css_page_head %}
-  {{ css_page_head }}
-  <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700" rel="stylesheet">
-  <link href="https://b5.vnda.com.br/widgets/account-widget.css?v4" rel="stylesheet">
-{% endcapture %}
-
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/account_above.css" inline>
-{% endcapture %}
+  <link rel="stylesheet" type="text/css" href="pages/account_above.css" inline>
+  <link href="https://b5.vnda.com.br/widgets/account-widget.css?{{ current_datetime | date: '%Y%m%d' }}" rel="stylesheet">
+{% endhead %}
 
 
+<div class="container content">
+  <section class="account">
+    <p class="logout" >
+      <a href="{{ logout_url }}">Sair</a>
+    </p>
+    <div class="boxed">
+      <div id="account-widget-root" style="margin-top: 40px;"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", function(event) {
+          var widget = new Vnda.AccountWidget({
+            spacing: 0.4,
+            fontFamily: 'Acumin, sans-serif',
+            borderRadius: 0,
+            palette: {
+              primary1Color: '#121212',
+              textColor: '#121212',
+              alternateTextColor: '#fff',
+              canvasColor: '#fff',
+              borderColor: '#121212',
+              disabledColor: '#B5B5B5',
+              shadowColor: '#121212'
+            }
+          });
 
-<section class="account-wrapper">
-  <div class="container-fluid">
-    <div id="account-widget-root" style="margin-top: 40px;"></div>
-    <script>
-      document.addEventListener("DOMContentLoaded", function(event) {
-        var widget = new Vnda.AccountWidget({
-          fontFamily: 'Mukta Mahee, sans-serif',
-          palette: {
-            primary1Color: 'rgb(0, 0, 0)',
-          }
+          widget.render(document.getElementById('account-widget-root'));
         });
+      </script>
+    </div>
+  </section>
+</div>
 
-        widget.render(document.getElementById('account-widget-root'));
-      });
-    </script>
-  </div>
-</section>
-
-{% capture javascripts %}
-  {{ javascripts }}
-  <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?v4"></script>
-{% endcapture %}
-
+{% body %}
+  <script type="text/javascript" src="https://b5.vnda.com.br/widgets/account-widget.js?{{ current_datetime | date: '%Y%m%d' }}"></script>
+{% endbody %}

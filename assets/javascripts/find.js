@@ -13,7 +13,7 @@ var statesInfo = [
     name: "Amazonas",
     value: 'AM',
     count: 0
-  },
+  }, 
   {
     name: "Amapá",
     value: 'AP',

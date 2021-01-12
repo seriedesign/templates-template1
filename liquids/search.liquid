@@ -1,41 +1,31 @@
-{% capture css_above %}
-  {{ css_above }}
-
-{% endcapture %}
-
-{% capture css_page %}
-  {{ css_page }}
-  <link rel="stylesheet" href="{{ 'pages/search.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcapture %}
-
-{% comment %} =========== {% endcomment %}
+{% head %}
+  <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
+{% endhead %}
 
 {% assign per_page = 24 %}
 
-{% load_products q:params.q page:params.page per_page:per_page sort:params.ordenacao tipo_tags: params.tipos property1_values: params.tamanhos property2_values: params.cores %}
+{% getparam 'q' as params_q %}
 
+{% load_products q: params_q per_page: per_page %}
+
+{% assign html_products = '' %}
 {% for product in products %}
   {% capture html_products %}
     {{ html_products }}
-    {% include 'partials/common/product_block' %}
+    {% render 'partials/common/product_block', product: product %}
   {% endcapture %}
 {% endfor %}
 
 <div class="tag-header">
   <div class="container-fluid">
     <div class="text">
-      <h1 class="title">Busca por: {{ params.q }}</h1>
-      <div class="description">
-        {{ pagination.count }} produtos encontrados
-      </div>
+      <h1 class="title">Busca por: "{{ params_q }}"</h1>
     </div>
   </div>
 </div>
 
 <div class="section-list-products">
   <div class="container-fluid">
-    {% include "partials/tag/filters" %}
-
     <div class="product-list-content">
       <div class="products-wrapper">
         <div class="list-products">
@@ -48,9 +38,8 @@
           {% endif %}
         </div>
       </div>
-
       {% if pagination.total_pages > 1 %}
-        {% include 'partials/tag/pagination' %}
+        {% render 'partials/tag/pagination', pagination: pagination %}
       {% endif %}
     </div>
   </div>

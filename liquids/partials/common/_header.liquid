@@ -1,25 +1,28 @@
-{% banners tag: "loja-logo" limit: 1 %}
+{% assign logo = '' %}
+{% load_banners position: "loja-logo" %}
+{% for banner in loaded_banners limit: 1 %}
   {% capture logo %}
     {{ logo }}
     <a href="{{ home_url }}">
-      <img src="{{ banner.file_url }}" class="img-responsive" al="{{ store.name }}" />
+      <img src="{{ banner.file_url }}" class="img-responsive" al="{{ current_shop.name }}" />
     </a>
   {% endcapture %}
-{% endbanners %}
+{% endfor %}
 
-{% menus position: 'principal' %}
+{% assign html_menu_desktop = '' %}
+{% assign html_menu_mobile = '' %}
+{% load_menus position: 'principal' %}
+{% for menu in loaded_menus %}
   {% capture html_menu_desktop %}
-    {{ html_menu_desktop }}
-    
-    {% include 'partials/header/menu_principal' %}
+    {{ html_menu_desktop }}    
+    {% render 'partials/header/menu_principal', menu: menu %}
   {% endcapture %}
 
   {% capture html_menu_mobile %}
     {{ html_menu_mobile }}
-
-    {% include 'partials/header/menu_mobile' %}
+    {% render 'partials/header/menu_mobile', menu: menu %}
   {% endcapture %}
-{% endmenus %}
+{% endfor %}
 
 <header class="header" id="header">
   <div class="header-wrapper">
@@ -48,7 +51,7 @@
 
         <div class="box-search hidden-xs">
           <form action="{{ search_url }}" class="form-search">
-            <input type="search" name="q" id="input-search-header" placeholder="Pesquisar por...">
+            <input type="search" name="q" id="input-search-header" placeholder="Pesquisar por..." required>
           </form>
 
           <label for="input-search-header" class="box-icon" data-action="show-form-search">
@@ -62,21 +65,18 @@
 
     <div class="container-fluid">
       <div class="header-bottom flex align-v-center align-h-space-between">
-
         <div class="box-nav hidden-xs">
           <nav class="main-nav">
             <ul class="menu">
               {{ html_menu_desktop }}
             </ul>
           </nav>
-
           <nav id="menu-mobile" class="menu-mobile hidden-sm hidden-md hidden-lg">
             <ul class="menu level-1">
-
               <li class="search">
                 <form action="{{ search_url }}" class="form-search" role="sarch" method="GET" id="mobile_searchform">
                   <label>
-                    <input type="search" name="q" autocomplete="off" placeholder="Procurar por...">
+                    <input type="search" name="q" autocomplete="off" placeholder="Procurar por..." required>
                   </label>
                 </form>
               </li>
@@ -102,8 +102,8 @@
         </div>
 
         <div class="box-shortcuts flex align-v-center align-h-end flex-wrap">
-          {% include 'partials/header/box_account' %}
-          {% include 'partials/header/box_cart' %}
+          {% render 'partials/header/box_account', account_url: account_url, logout_url: logout_url %}
+          {% render 'partials/header/box_cart', cart_url: cart_url %}
         </div>
       </div>
     </div>

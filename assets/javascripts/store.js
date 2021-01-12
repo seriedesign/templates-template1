@@ -1,12 +1,13 @@
 var $window = $(window);
 var $body = $('body');
-var page = $body.data('page');
 var $header = $('#header');
 var $wrapper = $('#wrapper');
 var spaceToHeaderFixed;
 var language = $('html').attr('lang');
 var timeTransitionDefault = 350;
 var texts = [];
+
+window.page = $body.data('page');
 
 texts['pt-BR'] = {
   quantity: 'quantidade',
@@ -29,7 +30,7 @@ function getText (key, subKey) {
   }
 }
 
-var store = {
+window.store = {
   config: {
     // Seletor do botão de comprar
     selectorBtnBuy: '[data-action="add-cart"]',
@@ -467,7 +468,7 @@ var store = {
   },
 }
 
-var template_store = {
+window.template_store = {
   setCarrosselProducts: function () {
     // Inicializa os carrosseis de produtos default
     $('[data-carrosel-produtos]').each(function(index, el) {
@@ -1233,31 +1234,3 @@ $(function (){
 
 console.log('%c V' + '%cnda ' + '%c- Tecnologia em e-commerce', 'color: #b24c19; font-size: 45px;', 'color: #f88d5b; font-size: 45px;', 'color: #000; font-size: 25px;');
 
-
-// Instanciando o lazyload de forma assíncrona
-
-(function() {
-  function logElementEvent(eventName, element) {
-    console.log(
-      Date.now(),
-      eventName,
-      element.getAttribute("data-src")
-    );
-  }
-  var callback_loaded = function(element) {
-    logElementEvent("👍 LOADED", element);
-  };
-  var callback_error = function(element) {
-    logElementEvent("💀 ERROR", element);
-  };
-
-  window.lazyLoadOptions = {	
-    elements_selector: ".lazy",	
-    callback_loaded: callback_loaded,
-    callback_error: callback_error
-  };
-  
-  window.addEventListener('LazyLoad::Initialized', function (event) {	
-    window.lazyLoadInstance = event.detail.instance;	
-  }, false);
-})();

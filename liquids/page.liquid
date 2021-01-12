@@ -1,16 +1,85 @@
-{% capture css_above %}
-  {{ css_above }}
-  <link rel="stylesheet" type="text/css" href="../assets/stylesheets/pages/pages_above.css" inline>
-{% endcapture %}
+{% head %}
+  {% opengraphfor page %}
+  <link rel="stylesheet" type="text/css" href="/pages/pages_above.css" inline>
+{% endhead %}
 
 {% if page.slug == "onde-encontrar" %}
-  {% include "partials/pages/lojas" %}
+  {% head %}
+    <link rel="stylesheet" href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+  {% endhead %}  
+
+  {% body %}
+    <script src="{{ 'vue.min.js' | javascript_path }}"></script>
+    <script src="{{ 'find.js' | javascript_path }}"></script>
+  {% endbody %}  
+
+  {% render "partials/pages/lojas", page: page %}
 {% elsif page.slug == "sobre" %}
-  {% include "partials/pages/sobre" %}
+  {% load_banners position: "sobre-fundo" %}
+  {% for banner in loaded_banners limit: 1 %}
+    {% if banner.file_url %}
+      {% assign background_image = banner.file_url %}
+    {% endif %}
+
+    {% if banner.color %}
+      {% assign background_color = banner.color %}
+    {% endif %}
+  {% endfor %}
+
+  {% load_banners position: "sobre-texto" %}
+  {% for banner in loaded_banners limit: 1 %}
+    {% unless banner.subtitle == blank %}
+      {% assign page_title = banner.subtitle %}
+    {% endunless %}
+
+    {% if banner.description %}
+      {% assign page_content = banner.description %}
+    {% endif %}
+
+    {% if banner.file_url %}
+      {% assign page_background = banner.file_url %}
+    {% endif %}
+
+    {% if banner.color %}
+      {% assign page_color = banner.color %}
+    {% endif %}
+  {% endfor %}
+
+  {% head %}
+    <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/sobre.css' | stylesheet_path }}" />
+
+    <style type="text/css">
+      {% if background_color or background_image %}
+        .sobre-nos .section-content {
+          {% if background_color %}
+            background-color: {{ background_color }};
+          {% endif %}
+          {% if background_image %}
+            background-image: url("{{ background_image }}");
+          {% endif %}
+        }
+      {% endif %}
+
+      {% if page_background or page_color %}
+        .sobre-nos .content-wrapper .text {
+          {% if page_background %}
+            background-image: url("{{ page_background }}");
+          {% endif %}
+          {% if page_color %}
+            color: {{ page_color }};
+          {% endif %}
+        }
+      {% endif %}
+    </style>
+  {% endhead %}
+  
+  {% render "partials/pages/sobre", page: page, page_title: page_title, page_content: page_content %}
 {% else %}
   {% assign header_banner = page.slug | append: '-titulo' %}
-
-  {% banners tag: header_banner %}
+  {% assign page_header = '' %}
+  
+  {% load_banners position: header_banner %}
+  {% for banner in loaded_banners limit: 1 %}
     {% capture page_header %}
       {{ page_header }}
       
@@ -50,8 +119,7 @@
         </div>
       </header>
     {% endcapture %}
-  {% endbanners %}
-
+  {% endfor %}
   <div class="custom-page">
     {% if page_header != blank %}
       {{ page_header }}
@@ -66,7 +134,44 @@
     <div class="container-fluid">
       <div class="page-content">
         {% if page.slug == "atendimento" %}
-          {% include "partials/pages/atendimento" %}
+          {% head %}
+            <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/atendimento.css' | stylesheet_path }}" />
+          {% endhead %}
+          
+          {% render "partials/pages/atendimento", page: page, current_shop: current_shop %}
+
+          {% body %}
+            <script type="text/javascript">
+              $('[data-action="toggle-content"]').on('click', function(event) {
+                event.preventDefault();
+
+                $('.section-content').slideUp();
+
+                var parent = $(this).parent('h2'),
+                    answer = parent.siblings('.section-content');
+
+                if(parent.hasClass('active')) {
+                  parent.removeClass('active');
+                  answer.slideUp();
+                } else {
+                  $('h2').removeClass('active');
+                  answer.slideDown();
+                  parent.addClass('active');
+                }
+              });
+
+              $(document).ready(function () {
+                if(location.hash != null && location.hash != "") {
+                  $('.section-content').slideUp();
+
+                  $('h2').removeClass('active');
+                  $(location.hash).addClass('active');
+                  $(location.hash).siblings('.section-content').slideDown();
+                }
+              });
+            </script>
+          {% endbody %}
+          
         {% else %}
           {{ page.body }}
         {% endif %}

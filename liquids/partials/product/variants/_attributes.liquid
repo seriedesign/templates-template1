@@ -7,6 +7,25 @@
 
     <p class="option-title">
       {{ attributes_name }}
+      {% if attributes_index == 1 %}
+        {% for tag in product.tags %}
+          {% if tag.type == 'guia-de-medidas' %}
+            <span class="open-guide">{{ tag.title }}</span>  
+            <div class="overlay-modal-guide"></div>
+            <div class="modal-guide">
+              <div class="close">
+                <svg viewBox="0 0 100 100"><g><polygon points="84.3,13.6 49.7,48.2 15.1,13.6 12.9,15.7 47.5,50.3 12.9,84.9 15.1,87.1 49.7,52.5 84.3,87.1 86.4,84.9 51.8,50.3 86.4,15.7"></polygon></g></svg>
+              </div>
+              <div class="text">
+                {{ tag.description }}
+              </div>
+              {% if tag.image_url != nil %}
+                <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}">
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %} 
+      {% endif %}
     </p>
 
     <div class="inner" data-produto="{{ attributes_name }}-attribute">
@@ -21,7 +40,7 @@
             data-attribute-value="{{ attribute }}">
 
             {% if attribute contains '|' and attribute contains '#' %}
-              {% include 'partials/components/check_color', color: attribute %}
+              {% render 'partials/components/check_color', color: attribute %}
             {% else %}
               <span class="text">{{ attribute }}</span>
             {% endif %}

@@ -1,29 +1,32 @@
-{% include 'partials/home/section_instagram' %}
+{% comment %} {% render 'partials/home/section_instagram' %} {% endcomment %}
 
 <footer class="footer" id="footer">
   <div class="footer-wrapper">
     <div class="container-fluid">
       <div class="main-part flex align-v-start align-h-center flex-wrap">
 
-        {% menus position: 'footer' %}
+        {% load_menus position: 'footer' %}
+        {% for menu in loaded_menus %}
           <div class="box-menu">
             <h3 class="title-footer">
-              {{ menu.title }}
+              <a href="{{ menu.url }}" {% if menu.external %} rel="external"  target="_blank" {% endif %}>{{ menu.title }}</a>
             </h3>
 
             <ul class="menu menu-vertical">
-              {% for sub_menu in menu.children %}
+              {% for menu in menu.children %}
                 <li>
-                  <a href="{{ sub_menu.url }}">{{ sub_menu.title }}</a>
+                  <a href="{{ menu.url }}" {% if menu.external %} rel="external"  target="_blank" {% endif %}>{{ menu.title }}</a>
                 </li>
               {% endfor %}
             </ul>
           </div>
-        {% endmenus %}
+        {% endfor %}
 
-        {% banners tag: "newsletter-rodape" limit: 1 %}
+        {% assign titulo_newsletter = '' %}
+        {% load_banners position: "newsletter-rodape" %}
+        {% for banner in loaded_banners limit: 1  %}
           {% assign titulo_newsletter = banner.subtitle %}
-        {% endbanners %}
+        {% endfor %}
 
         <div class="box-newsletter">
           {% unless titulo_newsletter == blank %}
@@ -35,7 +38,7 @@
           <div class="box-form">
             {% if titulo_newsletter %}
               <form action="" method="post" class="form" data-webform="newsletter">
-                <input type="hidden" name="key" value="{{ store.subdomain }}-newsletter">
+                <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
                 <input type="hidden" name="reply_to" id="reply_to" value="">
                 <input name="honeypot" class="form-honeypot" type="text">
 
@@ -56,7 +59,9 @@
               </form>
             {% endif %}
 
-            {% menus position: "social" %}
+            {% assign social_menu = '' %}
+            {% load_menus position: 'social' %}
+            {% for menu in loaded_menus %}
               {% capture social_menu %}
                 {{ social_menu }}
                 <a href="{{ menu.url }}" {% if menu.external %}rel="external" target="_blank"{% endif %}>
@@ -66,9 +71,9 @@
                   </svg>
                 </a>
               {% endcapture %}
-            {% endmenus %}
+            {% endfor %}
 
-            {% if social_menu %}
+            {% if social_menu != blank %}
               <nav class="social-icons">
                 {{ social_menu }}
               </nav>
@@ -78,11 +83,12 @@
       </div>
 
       <div class="footer-bottom flex align-v-center flex-wrap">
-        {% banners tag: "loja-info" limit: 1 %}
+        {% load_banners position: 'loja-info' %}
+        {% for banner in loaded_banners limit: 1 %}
           <p class="copyright">
             {{ banner.subtitle }}
           </p>
-        {% endbanners %}
+        {% endfor %}
 
         <p class="assinatura">
           <a href="http://www.vnda.com.br" class="" target="_blank">

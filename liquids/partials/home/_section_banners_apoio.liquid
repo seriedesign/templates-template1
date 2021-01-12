@@ -1,8 +1,8 @@
 <div class="section-banners-apoio section">
   <div class="container-fluid">
     <div class="banners-wrapper flex align-v-start align-h-center flex-wrap">
-      
-      {% banners tag: 'banner-apoio' %}
+      {% load_banners position: 'banner-apoio' %}
+      {% for banner in loaded_banners %}
         <div class="banner">
           <div class="image img-el">
             <div class="lazyload-container" style="padding-bottom: 113.5%">
@@ -45,7 +45,7 @@
             {% endif %}
           </div>
         </div>
-      {% endbanners %}
+      {% endfor %}
     </div>
   </div>
 </div>

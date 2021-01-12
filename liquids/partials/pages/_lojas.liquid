@@ -1,8 +1,3 @@
-{% capture css_page %}
-  {{ css_page }}
-  <link rel="stylesheet" href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
-{% endcapture %}
-
 {% assign token_places = '' %}
 {% if environment == "production" %}
   {% assign token_places = '740082525abe5865213179a983c843e6' %}
@@ -58,10 +53,3 @@
 </article>
 
 <input type="hidden" data-token="{{ environment }}" id="token-id">
-
-{% capture js_page %}
-  {{ js_page }}
-
-  <script src="{{ 'vue.js' | javascript_path }}"></script>
-  <script src="{{ 'find.js' | javascript_path }}"></script>  
-{% endcapture %}
