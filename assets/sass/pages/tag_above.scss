@@ -5,5 +5,6 @@
 
 .page-tag {
   @import "../components/tag/filters";
-  @import "../components/pagination";
 }
+
+@import "../components/pagination";

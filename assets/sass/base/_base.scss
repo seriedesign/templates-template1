@@ -218,3 +218,16 @@ a {
 .popup {
   display: none;
 }
+
+.visible-xs{
+  display: none !important;
+  @include media('xs'){
+    display: block !important;
+  }
+}
+
+.hidden-xs{
+  @include media('xs'){
+    display: none !important;
+  }
+}

@@ -59,7 +59,7 @@
       </div>
 
       <div class="product-infos">
-        {% render 'partials/product/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts %}
+        {% render 'partials/product/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts, tag_medidas: tag_medidas %}
       </div>
     </div>
   </div>
@@ -70,7 +70,7 @@
 {% assign html_end_body = '' %}
 {% capture html_end_body %}
   {{ html_end_body }}
-  {% render 'partials/product/popup_guia_medidas', product: product %}
+  {% render 'partials/product/popup_guia_medidas', product: product, tag_medidas: tag_medidas %}
 {% endcapture %}
 
 {{ html_end_body }}

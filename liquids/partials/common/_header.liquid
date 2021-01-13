@@ -4,7 +4,7 @@
   {% capture logo %}
     {{ logo }}
     <a href="{{ home_url }}">
-      <img src="{{ banner.file_url }}" class="img-responsive" al="{{ current_shop.name }}" />
+      <img class="lazy img-responsive" data-src="{{ banner.file_url }}" al="{{ current_shop.name }}" />
     </a>
   {% endcapture %}
 {% endfor %}
@@ -20,7 +20,27 @@
 
   {% capture html_menu_mobile %}
     {{ html_menu_mobile }}
-    {% render 'partials/header/menu_mobile', menu: menu %}
+    <li>
+      <a href="{{ menu.url }}" {% if menu.external %} target="_blank" {% endif %} alt="{{ menu.title }}">{{ menu.title }}</a>
+      {% if menu.children %}
+        <ul>
+          {% for sub_item in menu.children %}
+            <li>
+              <a href="{{ sub_item.url }}" {% if sub_item.external %} target="_blank" {% endif %} alt="{{ sub_item.title }}">{{ sub_item.title }}</a>
+              {% if sub_item.children %}
+                <ul>
+                  {% for subsub_item in sub_item.children %}
+                    <li>
+                      <a href="{{ subsub_item.url }}" {% if subsub_item.external %} target="_blank" {% endif %} alt="{{ subsub_item.title }}">{{ subsub_item.title }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}   
+        </ul>           
+      {% endif %}
+    </li>
   {% endcapture %}
 {% endfor %}
 
@@ -56,7 +76,7 @@
 
           <label for="input-search-header" class="box-icon" data-action="show-form-search">
             <svg class="svg-icon">
-              <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#icon-search"></use>
+              <use xlink:href="#icon-search"></use>
             </svg>
           </label>
         </div>
@@ -71,36 +91,8 @@
               {{ html_menu_desktop }}
             </ul>
           </nav>
-          <nav id="menu-mobile" class="menu-mobile hidden-sm hidden-md hidden-lg">
-            <ul class="menu level-1">
-              <li class="search">
-                <form action="{{ search_url }}" class="form-search" role="sarch" method="GET" id="mobile_searchform">
-                  <label>
-                    <input type="search" name="q" autocomplete="off" placeholder="Procurar por..." required>
-                  </label>
-                </form>
-              </li>
-
-              {{ html_menu_mobile }}
-
-              <li class="account">
-                {% if logged_in %}
-                  <a href="{{ account_url }}" class="item link-account">
-                    Minha conta
-                  </a>
-                  <a href="{{ logout_url }}" class="item link-account">
-                    Sair
-                  </a>
-                {% else %}
-                  <a href="{{ account_url }}" class="item link-login">
-                    Entrar
-                  </a>
-                {% endif %}
-              </li>
-            </ul>
-          </nav>
         </div>
-
+        {% render "partials/header/menu_mobile", home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop, html_menu_mobile: html_menu_mobile %}
         <div class="box-shortcuts flex align-v-center align-h-end flex-wrap">
           {% render 'partials/header/box_account', account_url: account_url, logout_url: logout_url %}
           {% render 'partials/header/box_cart', cart_url: cart_url %}

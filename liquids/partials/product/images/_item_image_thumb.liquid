@@ -9,7 +9,7 @@
 
 <div class="image-thumb {{ class_without_sku }} inactive swiper-slide" {{ data_skus }} data-image-thumb data-index="{{ forloop.index0 }}">
   <figure>
-    <img src="{{ image.url | resize: '100x' }}" alt="{{ product.name }}">
+    <img class="lazy" data-src="{{ image.url | resize: '100x' }}" alt="{{ product.name }}">
   </figure>
 </div>
 

@@ -10,13 +10,14 @@
   Componentes da loja
   ========================================================================== */
 
+
+@import "common/header";
 @import "components/menu";
 @import "components/menu_mobile";
 @import "components/banners";
 @import "components/product_block";
+@import "components/product/tag_flag";
 
 /* ==========================================================================
   Códigos Communs para todas as páginas
   ========================================================================== */
-
-@import "common/header";

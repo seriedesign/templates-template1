@@ -4,30 +4,8 @@
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
-{% for tag in product.tags %}
-  {% if tag.type == 'flag' %}
-    {% capture product_flag %}
-      {{ product_flag }}
-      <a class="product-block_flag" href="{{ tag.name | prepend: '/' }}" rel="tag">
-        {% if tag.image_url and tag.image_url != blank %}
-          <img class="flag-image" src="{{ tag.image_url }}" alt="{{ tag.title }}" />
-        {% else %}
-          <span class="flag-title" {% unless tag.subtitle == blank %}style="background-color: {{ tag.subtitle }}"{% endunless %}>
-            {{ tag.title }}
-          </span>
-        {% endif %}
-      </a>
-    {% endcapture %}
-  {% endif %}
-{% endfor %}
-
 <article class="product-block {{ class_sold_out }}" data-product-block>
-  
   <div class="product-top">
-    {% if product_flag != blank %}
-      {{ product_flag }}
-    {% endif %}
-
     <a href="{{ product.url }}">
       <div class="images">
         {% assign has_img = false %}
@@ -79,6 +57,7 @@
             </div>
           </figure>
         {% endif %}
+        {% render 'partials/common/flag', product: product %}
       </div>
     </a>
   </div>

@@ -59,7 +59,7 @@
       {% for banner in loaded_banners %}
         <div class="banner item slick-slide" data-item>
           <div class="image" style="background-image: url('{{ banner.file_url }}');">
-            <img src="{{ banner.file_url }}" alt="{{ banner.title }}" class="img-responsive">
+            <img class="img-responsive lazy" data-src="{{ banner.file_url }}" alt="{{ banner.title }}">
           </div>
           
           <div class="overlay-image"></div>

@@ -519,7 +519,7 @@ var variants = {
 
       // $(document.body).trigger("sticky_kit:recalc");
       //console.log(slideProduct)
-      slideProductThumb.update();
+      //slideProductThumb.update();
       $('.image-thumb.active').first().find('[data-slide-index]').trigger('click')
 
     } else {
