@@ -1,15 +1,15 @@
 .section-banners-grid {
-
   .banners-wrapper {
     margin-left: -5px;
     margin-right: -5px;
   }
-
   .banner {
     width: 100%;
-    padding: 0 5px;
-    margin-bottom: 45px;
+    margin-bottom: 60px;
     flex-direction: column;
+    &:last-child{
+      margin-bottom: 0;
+    }
 
     .image {
       background-image: none;
@@ -25,47 +25,6 @@
       width: 100%;
       padding: 0 15px;
 
-      .text {
-        @include flexbox;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      h2 {
-        color: #fff;
-      }
-
-      h2, p {
-        letter-spacing: 0.05em;
-        font-size: 16px;
-
-        strong {
-          background-color: #000;
-          color: #fff;
-          display: inline-block;
-          padding: 5px 15px;
-          margin-bottom: 1px;
-          font-size: 18px;
-        }
-      }
-
-      // p {
-      //   max-width: 350px;
-      //   margin: 10px 0 15px;
-      //   font-size: 14px;
-      //   letter-spacing: 0.02em;
-      // }
-
-      // a {
-      //   font-size: 16px;
-      //   display: inline-block;
-      //   padding: 0px 5px;
-      //   line-height: 1.2em;
-      //   text-decoration: none;
-      //   border-bottom: 1px solid #000;
-      // }
     }
   }
 
@@ -88,16 +47,7 @@
       }
 
       .content {
-        width: 33.3333333333%;
-        min-width: 350px;
-
-        h2, p {
-          font-size: 18px;
-
-          strong {
-            font-size: 24px;
-          }
-        }
+        width: calc(33.33% - 100px);
       }
     }
   }

@@ -2,7 +2,7 @@
 @import "../base/mixins";
 
 .page-home {
-  @import "../components/home/section_fullbanner";
+  @import "../components/home/fullbanner";
   @import "../components/home/section_banners_apoio";
   @import "../components/home/section_banners_grid";
 }

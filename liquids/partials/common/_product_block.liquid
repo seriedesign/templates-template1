@@ -63,13 +63,13 @@
   </div>
 
   <div class="product-bottom">
-    <h3 class="product-name">
+    <h1 class="product-name">
       <a href="{{ product.url }}">
         {{ product.name }}
       </a>
-    </h3>
+    </h1>
 
-    <h4 class="price">
+    <h2 class="price">
       {% if product.available %}
         <p class="price">
           {% if product.on_sale %}
@@ -84,15 +84,15 @@
           ESGOTADO
         </p>
       {% endif %}
-    </h4>
+    </h2>
 
     {% if product.installments.size > 1 %}
       <p class="installments">
         {% if product.on_sale %}
-          <span>{{ product.installments.size }}x de</span>
+          <span>ou em {{ product.installments.size }}x de</span>
           <span>{{ product | apply_discount | installments | money_format }}</span>
         {% else %}
-          <span>{{ product.installments.size }}x de</span>
+          <span>ou em {{ product.installments.size }}x de</span>
           <span>{{ product.price | installments | money_format }}</span>
         {% endif %}
       </p>

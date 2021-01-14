@@ -21,32 +21,10 @@
       color: #acb1b4;
     }
   }
-
-  .carrosel-produtos {
-    position: relative;
-    // padding-left: 35px;
-    // padding-right: 35px;
-
-    .swiper-button-prev,
-    .swiper-button-next {
-      position: absolute;
-      color: black;
-      background: transparent;
-      height: auto;
-      border: none;
-      padding: 0;
-      background-color: transparent;
-      filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.4));
-
-      &.swiper-button-disabled {
-        display: none;
-      }
-    }
-  }
 }
 
 .section-list-products {
-  margin-top: 30px;
+  margin-top:rgb(136, 51, 51);
 
   .product-list-content {
     margin-bottom: 55px;

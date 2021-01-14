@@ -1,5 +1,6 @@
 
 @import '../sass/base/variables';
+@import '../sass/base/mixins';
 @import "../../node_modules/swiper/scss/functions";
 
 @import '../../node_modules/mmenu-js/src/mmenu.scss';
@@ -18,3 +19,38 @@ $colors: ("white" : black, "black" : black);
 @import '../../node_modules/swiper/components/navigation/navigation.scss';
 @import '../../node_modules/swiper/components/pagination/pagination.scss';
 @import '../../node_modules/swiper/components/effect-fade/effect-fade.scss';
+
+.swiper-button-next,
+.swiper-button-prev {
+  &:after{
+    font-size: 20px;
+  }
+  &.-disabled {
+    opacity: 0.2;
+    pointer-events: none;
+  }
+}
+
+.swiper-button-prev{
+  left: 10px
+}
+
+.swiper-button-next{
+  right: 10px;
+}
+.swiper-container-horizontal{
+  .swiper-pagination{
+    bottom: 25px;
+    .swiper-pagination-bullet{
+      width: 10px;
+      height: 10px;
+      background: transparent;
+      opacity: 1;
+      background: $color-text;
+      &.swiper-pagination-bullet-active{
+        background: $color-accent;
+      }
+    }
+  }
+}
+

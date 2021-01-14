@@ -7,13 +7,15 @@
   {% assign tamanho_gg = nil %}
   {% assign tamanho_u = nil %}
 
+  {% getparam 'property1_values' as params_tamanhos %}
+
   {% if tamanhos.size > 0 %}
     {% for tamanho in tamanhos %}
       {% if tamanho.value != '' %}
 
         {% assign class_selected = '' %}
         {% assign attr_selected = '' %}
-        {% if params.tamanhos contains tamanho.value %}
+        {% if params_tamanhos contains tamanho.value %}
           {% assign class_selected = 'selected' %}
           {% assign attr_selected = 'checked' %}
         {% endif %}

@@ -71,14 +71,13 @@
 
         <div class="box-search hidden-xs">
           <form action="{{ search_url }}" class="form-search">
-            <input type="search" name="q" id="input-search-header" placeholder="Pesquisar por..." required>
+            <input type="search" name="q" id="input-search-header" placeholder="Busque aqui" required>
+            <button class="box-icon" data-action="show-form-search">
+              <svg class="svg-icon">
+                <use xlink:href="#icon-search"></use>
+              </svg>
+            </button>
           </form>
-
-          <label for="input-search-header" class="box-icon" data-action="show-form-search">
-            <svg class="svg-icon">
-              <use xlink:href="#icon-search"></use>
-            </svg>
-          </label>
         </div>
       </div>
     </div>

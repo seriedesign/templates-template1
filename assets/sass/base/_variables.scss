@@ -1,13 +1,18 @@
 // Cores
-$color-text: #000000; // texto corrido
-$color-accent: #000000; // links e botões
-$color-title: #000000; // títulos
-$color-details: #888; // bordas, sombras e detalhes
+$color-text: #363636; // texto corrido
+$color-accent: #dda8a8; // links e botões
+$color-details: #000fff; // hovers, bordas, sombras e detalhes
 $color-background: #ffffff; // fundos
 
 // Fontes
-$font-family-body: 'ArcherPro Book', serif; // texto corrido
-$font-family-title: 'ArcherPro Book', serif; // títulos
+$font-family-body: 'Roboto', sans-serif; // texto corrido
+$font-family-title: 'Roboto', sans-serif; // títulos
+
+$font-size-small: 12px;
 $font-size-base: 14px;
+$font-size-big: 16px;
+
+$font-size-title: 34px;
+
 $font-line-height: 1.5;
-$font-weight-base: 400;
+$font-weight-base: normal;

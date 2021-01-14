@@ -1,6 +1,5 @@
 .product-block {
   text-align: center;
-  padding: 10px 10px;
   @include transition;
 
   &.sold-out {
@@ -15,27 +14,7 @@
 
   .product-top {
     position: relative;
-    margin-bottom: 10px;
-
-    .product-block_flag {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      z-index: 3;
-
-      .flag-image {
-        max-width: 150px;
-        max-height: 150px;
-      }
-
-      .flag-title {
-        font-weight: 700;
-        display: inline-block;
-        padding: 3px;
-        background-color: $color-accent;
-        color: $color-background;
-      }
-    }
+    margin-bottom: 15px;
   }
 
   .product-bottom {
@@ -76,15 +55,14 @@
 
   .product-name {
     font-family: $font-family-body;
-    line-height: 1.4em;
-    font-size: 14px;
-    margin: 0 0 8px;
+    line-height: 21px;
+    font-size: $font-size-big;
+    margin: 0 0 12px;
     @include transition;
-    /* font-weight: 700; */
 
     a {
       text-decoration: none;
-      font-weight: 700;
+      font-weight: normal;
 
       &:hover {
         color: $color-accent;
@@ -100,20 +78,18 @@
     flex-wrap: wrap;
     margin: 0;
     font-weight: normal;
-    font-size: 16px;
-    line-height: 1.4em;
+    font-size: $font-size-base;
+    line-height: 19px;
 
     del,
     ins {
       width: 100%;
-      line-height: 1.2em;
+      line-height: 19px;
     }
 
     del {
       opacity: 0.7;
-      font-size: 0.8em;
-      // margin-right: 5px;
-      // color: $color3;
+      font-size: $font-size-small;
     }
 
     ins {
@@ -123,11 +99,12 @@
   }
 
   .installments {
-    margin-top: 5px;
+    margin-top: 0px;
     margin-bottom: 0;
 
     span {
-
+      font-size: $font-size-small;
+      opacity: 0.7;
     }
   }
 

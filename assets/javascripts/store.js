@@ -282,8 +282,53 @@ window.store = {
     $(_this.config.cartCount.attr).data('cart-count-attr', _itemsCount);
     $(_this.config.cartCount.attr).attr('data-cart-count-attr', _itemsCount);
 
+    $(_this.config.cartCount.attr).html(_itemsCount);
     $(_this.config.cartCount.text).html(_itemsCount);
     $(_this.config.cartCount.textLabel).html(_itemsCount > 1 ? 'itens' : 'item');
+
+    if (_itemsCount > 0) {
+      $('[data-cart-body]').parent().addClass('active');
+    } else {
+      $('[data-cart-body]').parent().removeClass('active');
+    }
+
+  },
+  getCartCount: function () {
+    async function getCartItens () {
+      let itens;
+
+      try {
+        itens = await $.ajax({
+          url: '/carrinho/itens', 
+          type: 'GET', 
+          dataType: 'text'
+        });
+
+        return itens;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    if ($(store.config.cartCount.selector).length > 0) {
+      getCartItens().then((total) => {
+        var itens = Number.isInteger(parseInt(total));
+        if (itens) {
+          $(store.config.cartCount.attr).attr('data-cart-count-attr', total);
+          $(store.config.cartCount.selector).html(total);
+  
+          var $boxCart = $('[data-cart-body]');
+  
+          if ($boxCart.length > 0) {
+            if (total > 0) {
+              template_store.headerCart.loadCart(total);
+            } else {
+              $boxCart.html('<div class="empty"><p>Seu carrinho está vazio...</p></div>');
+            }
+          }
+        }
+      });
+    };
   },
   submitForm: function (_$form, _email, _callback) {
 
@@ -478,7 +523,7 @@ window.template_store = {
 
       var swiperProductsCarousel = new Swiper($(el), {
         slidesPerView: 4,
-        spaceBetween: 0,
+        spaceBetween: 21,
         watchOverflow: true,
         breakpoints: {
           325: {
@@ -714,14 +759,15 @@ window.template_store = {
     }
   },
   headerCart: {
-    loadCart: function (_cart) {
+    loadCart: function (total) {
       var _this = this;
       var $boxCart = $('[data-cart-body]');
+
+      store.updateCartCount(total);
 
       vnda.loadCartPopup(function(html) {
         $boxCart.empty();
         $boxCart.append(html);
-        store.updateCartCount(_cart.items_count);
       });
     },
     show: function () {
@@ -804,22 +850,26 @@ window.template_store = {
     }
   },
   home: {
-    setFullbanner: function () {
-      $('[data-slider-fullbanners]').each(function(index, el) {
+    setFullbanner: function () {      
+      $('[data-fullbanner]').each(function (index, el) {
         var $el = $(el);
-        var qtdItems = $el.find('[data-item]').length;
-
-        // $el.find('.slider').slick({
-        //   slidesToShow: 1,
-        //   slidesToScroll: 1,
-        //   infinite: true,
-        //   adaptiveHeight: true,
-        //   arrows: true,
-        //   dots: false,
-        //   prevArrow: $(el).find('.prev-slide'),
-        //   nextArrow: $(el).find('.next-slide')
-        // });
-      });
+  
+        var swiper = new Swiper($el.find('.swiper-container'), {
+          slidesPerView: 1,
+          spaceBetween: 0,
+          watchOverflow: true,
+          navigation: {
+            nextEl: $(el).find('.swiper-button-next'),
+            prevEl: $(el).find('.swiper-button-prev'),
+            disabledClass: '-disabled'
+          },
+          pagination: {
+            el: $(el).find('.swiper-pagination'),
+            type: 'bullets',
+            clickable: true
+          },        
+        });
+      });     
     },
     init: function () {
       var _this = this;
@@ -957,6 +1007,30 @@ window.template_store = {
       });
     }
   },
+  tag:{
+    setFilterSelected:function(){
+      var sPageURL = decodeURI(window.location.search.substring(1)),
+          sURLVariables = sPageURL.split('&'),
+          sParameterName,
+          i;
+
+      for (i = 0; i < sURLVariables.length; i++) {
+        sParameterName = sURLVariables[i].split('=');
+
+        // console.log('nome do parametro', sParameterName[0])
+        // console.log('valor do parametro', sParameterName[1])
+
+        if($('.filters-form [name="' + sParameterName[0] + '"][value="' + sParameterName[1] + '"]').length > 0){
+          // console.log('achou')
+          $('.filters-form [name="' + sParameterName[0] + '"][value="' + sParameterName[1] + '"]').closest('li').addClass('selected')
+          $('.filters-form [name="' + sParameterName[0] + '"][value="' + sParameterName[1] + '"]').attr('checked', true)
+        }
+      }
+    },
+    init: function(){
+      template_store.tag.setFilterSelected()
+    }
+  },
   login: {
     init: function () {
       $('[data-content-login]').each(function (index, el) {
@@ -1020,6 +1094,7 @@ window.template_store = {
     _this.setMenuMobile();
     _this.setCarrosselProducts();
     _this.popup.init();
+    store.getCartCount();
 
     $('[data-label-input]').on('focus', 'input, textarea, select', function () {
       var $field = $(this).closest('[data-label-input]');
@@ -1098,214 +1173,8 @@ window.template_store = {
   }
 }
 
-var instagram = {
-  qtdPostsInstagram: 5,
-  boxPosts: $('[data-posts-instagram]'),
-  // accessToken: '512049354.4b543b6.a46c5aa92e944162ab8cd83cf9f0316f',
-  accessToken: $('[data-posts-instagram]').data('token-instagram'),
-  urlInsta: 'https://api.instagram.com/v1/users/self/media/recent',
-  username: 'territorionacional',
-  posts: [],
-  getPostsFromApi: function (callback) {
-    var _this = this;
-
-    $.ajax({
-      url: _this.urlInsta,
-      type: 'get',
-      dataType: 'jsonp',
-      data: {
-        access_token: _this.accessToken,
-        count: _this.qtdPostsInstagram
-      },
-    })
-      .done(function (_resp) {
-        callback(_resp);
-      })
-      .fail(function (_error) {
-        //console.error(_error.responseText);
-      });
-  },
-  getPosts: function (callback) {
-    var _this = this;
-
-    if (localStorage.instagramCache && _this.validateCache()) {
-      // console.log("existe cache e ele é válido");
-
-      var data = _this.fetchFromCache();
-
-      _this.posts = data.posts;
-
-      _this.renderPosts();
-
-    } else {
-      // console.log("nao existe cache");
-
-      _this.getPostsFromApi(function (_resp) {
-        _this.posts = _resp.data;
-
-        var cache = {};
-        cache.posts = _resp.data;
-        cache.expires = _this.setValid();
-        localStorage.setItem('instagramCache', JSON.stringify(cache));
-
-        _this.renderPosts();
-      });
-    }
-  },
-  initSlider: function () {
-    var $slide = this.boxPosts;
-
-    // $slide.find('.slider').slick({
-    //   infinite: true,
-    //   arrows: false,
-    //   slidesToShow: 5,
-    //   slidesToScroll: 5,
-    //   responsive: [
-    //     {
-    //       breakpoint: 400,
-    //       settings: {
-    //         slidesToShow: 1,
-    //         slidesToScroll: 1,
-    //       }
-    //     },
-    //     {
-    //       breakpoint: 800,
-    //       settings: {
-    //         slidesToShow: 2,
-    //         slidesToScroll: 2,
-    //       }
-    //     }
-    //   ]
-    // });
-  },
-  renderPosts: function () {
-    var _this = this;
-    var htmlPosts = '';
-    var $boxPosts = _this.boxPosts;
-
-    if (typeof _this.posts != 'undefined') {
-
-      for (var i = 0; i < _this.posts.length; i++) {
-
-        var altImg;
-
-        if (_this.posts[i].caption != null && _this.posts[i].caption != '') {
-          altImg = _this.posts[i].caption.text;
-        } else {
-          altImg = '';
-        }
-
-        htmlPosts += '' +
-          '<div class="item">' +
-            '<div class="post-item post-image" data-post-index="' + i + '" data-item>' +
-              // '<a class="image" style="background-image: url(//placehold.it/400x400)" title="" href="#" target="_blank" title="Visitar o instagram">'+
-              '<a class="image" title="' + altImg + '" href="' + _this.posts[i].link + '" target="_blank" title="Visitar o instagram">' +
-                '<img src="' + _this.posts[i].images.low_resolution.url + '" alt="' + altImg + '">' +
-              // '<img src="//placehold.it/400x400" alt="">'+
-              '</a>' +
-            '</div>' +
-          '</div>';
-      }
-
-
-      // var cache = {};
-      // cache.data = htmlPosts;
-      // cache.expires = _this.setValid();
-      // localStorage.setItem("instagramCache", JSON.stringify(cache));
-      $boxPosts.find('.slider').empty();
-      $boxPosts.find('.slider').html(htmlPosts);
-
-      // _this.initSlider();
-    } else {
-      //console.error('Instagram not worked');
-      $boxPosts.closest('[data-section-instagram]').addClass('hidden');
-    }
-  },
-  setValid: function () {
-    var date = new Date();
-    date.setDate(date.getDate() + 1);
-
-    var formattedDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
-    return formattedDate;
-  },
-  todayDate: function () {
-    var date = new Date();
-    var formattedDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
-    return formattedDate;
-  },
-  fetchFromCache: function () {
-    var cache = JSON.parse(localStorage.instagramCache);
-    return cache;
-  },
-  dateDiffInDays: function (a, b) {
-    var _MS_PER_DAY = 1000 * 60 * 60 * 24;
-    var utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
-    var utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
-
-    return Math.floor((utc2 - utc1) / _MS_PER_DAY);
-  },
-  validateCache: function () {
-
-    var cache = JSON.parse(localStorage.instagramCache);
-    var today = this.todayDate();
-
-    // console.log(cache.expires)
-    // console.log(today)
-    var a = new Date(today),
-      b = new Date(cache.expires),
-      difference = this.dateDiffInDays(a, b);
-
-    // console.log(difference);
-
-    if (difference > 0) {
-      return true;
-    } else {
-      return false;
-    }
-  },
-  init: function () {
-    var _this = this;
-
-    // console.info('init instagram');
-
-    if (_this.boxPosts.length > 0) {
-      // console.info('carrega o instagram');
-
-      _this.boxPosts.each(function (index, el) {
-        _this.getPosts(function () {
-          _this.renderPosts();
-        });
-      });
-
-      /*if (localStorage.instagramCache) {
-        //console.log("existe cache");
-
-        if (_this.validateCache()) {
-          //console.log("cache valido");
-
-          _this.fetchFromCache();
-        } else {
-            //console.log("cache invalido");
-
-          _this.getPosts(function () {
-            _this.renderPosts();
-          });
-        }
-      } else {
-        //console.log("nao existe cache");
-
-        _this.getPosts(function () {
-          _this.renderPosts();
-        });
-      }*/
-    }
-  }
-}
-
 $(function (){
   template_store.init();
-
-  instagram.init();
 
   if (page == 'home') {
     template_store.home.init();
@@ -1316,7 +1185,7 @@ $(function (){
   }
 
   if (page == 'tag') {
-
+    template_store.tag.init();
   }
 
   if (page == 'login') {

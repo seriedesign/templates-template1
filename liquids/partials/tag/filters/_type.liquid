@@ -1,25 +1,32 @@
-{% if aggregations.types.tipo.size > 1 %}
-  <div class="filter type-filter">
-    <h4 class="filter-heading">Tipos:</h4>
-    {% for tipo in aggregations.types.tipo %}
-      {% assign class_selected = '' %}
-      {% assign attr_selected = '' %}
-      {% if params.tipos contains tipo.name %}
-        {% assign class_selected = 'selected' %}
-        {% assign attr_selected = 'checked' %}
-      {% endif %}
-      <ul>
-        <li class="{{ class_selected }}">
-          <input
-            type="checkbox"
-            name="type_tags[tipo][]"
-            value="{{ tipo.name }}"
-            id="tipo_{{ forloop.index0 }}"
-            onChange="this.form.submit()"
-            {{ attr_selected }}>
-          <label for="tipo_{{ forloop.index0 }}">{{ tipo.title }}</label>
-        </li>
-      </ul>
-    {% endfor %}
-  </div>
-{% endif %}
+{% comment %} {{ aggregations }} {% endcomment %}
+
+{% load_menus position: 'tag-filtros' %}
+{% for menu in loaded_menus %}
+  {% if aggregations.types[menu.tooltip].size > 0 %}
+    {% assign name = menu.tooltip | prepend: 'type_tags[' | append: '][]' %}
+    {% getparam 'name' as param_name %}
+    <div class="filter type-filter">
+      <h4 class="filter-heading">{{ menu.title }}</h4>
+      {% for tag in aggregations.types[menu.tooltip] %}
+        {% assign class_selected = '' %}
+        {% assign attr_selected = '' %}
+        {% if params.tipos contains tipo.name %}
+          {% assign class_selected = 'selected' %}
+          {% assign attr_selected = 'checked' %}
+        {% endif %}
+        <ul>
+          <li class="{{ class_selected }}">
+            <input
+              type="checkbox"
+              name="{{ name }}"
+              value="{{ tag.name }}"
+              id="{{ menu.tooltip }}_{{ forloop.index0 }}"
+              onChange="this.form.submit()"
+              {{ attr_selected }}>
+            <label for="{{ menu.tooltip }}_{{ forloop.index0 }}">{{ tag.title }}</label>
+          </li>
+        </ul>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endfor %}

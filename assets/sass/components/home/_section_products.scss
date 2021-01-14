@@ -1,29 +1,8 @@
 .section-products {
-  .banners-wrapper {
-    margin-left: -5px;
-    margin-right: -5px;
-  }
-
-  .banner {
-    width: 25%;
-    padding: 0 5px;
-
-    .image {
-      background-image: none;
-
-      img {
-        width: 100%;
-      }
-    }
-
-    .content {
-      position: static;
-
-      h2 {
-        font-size: 16px;
-        background-color: rgba(0, 0, 0, 0);
-        color: #000;
-      }
+  .section-heading{
+    text-align: center;
+    .title{
+      margin-bottom: 50px;
     }
   }
 }

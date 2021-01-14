@@ -14,6 +14,8 @@
 html, body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeSpeed;
+  margin: 0;
+  padding: 0;
 }
 
 html {
@@ -26,20 +28,14 @@ body {
   color: $color-text;
   font-weight: $font-weight-base;
   font-size: $font-size-base;
-  font-family: $font-family-body;;
+  font-family: $font-family-body;
   overflow-x: hidden;
 }
 
 a {
-  color: lighten($color-accent, 10%);
+  color: $color-text;
   font-weight: normal;
-  text-decoration: underline;
-
-  &:hover,
-  &:focus {
-    color: $color-accent;
-    text-decoration: underline;
-  }
+  text-decoration: none;
 }
 
 .img-responsive {
@@ -49,22 +45,14 @@ a {
 }
 
 .container-fluid {
-  padding-left: 15px;
-  padding-right: 15px;
+  padding-left: 5%;
+  padding-right: 5%;
   margin-left: auto;
   margin-right: auto;
   width: 100%;
 
-  @include media('lg'){
-    max-width: 100%;
-    padding-left: 35px;
-    padding-right: 35px;
-  }
-
   @include media('xlg'){
     max-width: 1600px;
-    padding-left: 85px;
-    padding-right: 85px;
   }
 }
 
@@ -143,26 +131,10 @@ a {
   margin-bottom: 30px;
 
   .section-heading {
-    padding-top: 15px;
-    margin-bottom: 30px;
-    text-align: center;
 
-    .heading-title {
-      margin: 0 0 10px;
-      font-size: 28px;
-      display: inline-block;
-      background-color: $color-text;
-      color: $color-background;
-      padding: 5px 25px;
-      /* text-transform: uppercase; */
-      letter-spacing: 0.05em;
-    }
+    .heading-title {}
 
-    .heading-subtitle {
-      margin: 5px 0 10px;
-      font-size: 16px;
-      letter-spacing: 0.05em;
-    }
+    .heading-subtitle {}
   }
 }
 
@@ -230,4 +202,26 @@ a {
   @include media('xs'){
     display: none !important;
   }
+}
+
+.title{
+  font-family: $font-family-title;
+  font-size: $font-size-title;
+  line-height: 45px;
+  font-weight: bold;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  margin-top: 0;
+}
+
+.subtitle{
+  font-size: $font-size-big;
+  line-height: 21px;
+  margin-bottom: 22px;
+  max-width: 324px;
+  margin-top: 0;
+}
+
+.btn {
+  @extend %btn;
 }

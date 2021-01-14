@@ -1,13 +1,13 @@
 .section-banners-apoio {
 
   .banners-wrapper {
-    margin-left: -5px;
-    margin-right: -5px;
+    margin-left: -11.5px;
+    margin-right: -11.5px;
   }
 
   .banner {
     width: 33.33333333%;
-    padding: 0 5px;
+    padding: 0 11.5px;
 
     .image {
       background-image: none;
@@ -25,12 +25,19 @@
 
     .content {
       align-items: flex-end;
-      right: 5px;
-      left: 5px;
+      right: 11.5px;
+      left: 11.5px;
       width: auto;
+      padding: 46.5px;
 
-      h2 {
-
+      .text{
+        max-width: 246px;
+        font-size: $font-size-base;
+        line-height: 19px;
+        text-align: center;
+        p{
+          margin: 0;
+        }
       }
     }
   }

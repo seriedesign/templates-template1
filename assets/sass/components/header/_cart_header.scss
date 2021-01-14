@@ -1,14 +1,29 @@
 .box-cart {
+  &:hover{
+    .cart-body{
+      z-index: 9;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
   .cart-body {
-    display: none;
+    //display: none;
     position: absolute;
     top: 100%;
     right: 0;
     min-width: 280px;
     background-color: $color-background;
     padding: 10px;
-    border: 1px solid $color-details;
-    z-index: 999;
+    z-index: -9;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+
+    &.active{
+      z-index: 9;
+      opacity: 1;
+      visibility: visible;      
+    }
 
     .cart-content {
       margin-bottom: 10px;
@@ -61,7 +76,6 @@
         margin-top: 5px;
         margin-bottom: 5px;
         text-align: left;
-        font-weight: 700;
       }
 
       .cart-actions {
@@ -69,12 +83,11 @@
           display: block;
           background-color: $color-accent;
           color: $color-background;
-          font-size: $font-size-base * 1.125;
-          font-weight: 700;
+          font-size: $font-size-base;
           text-transform: uppercase;
           text-decoration: none;
-          letter-spacing: 0.1em;
           padding: 10px;
+          transition: .3s;
 
           &:hover,
           &:focus {

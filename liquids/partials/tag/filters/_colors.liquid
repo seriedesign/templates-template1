@@ -1,11 +1,14 @@
 {% if aggregations.properties.property2.size > 1 %}
   {% assign cores = aggregations.properties.property2 | sort: 'value' %}
+
+  {% getparam 'property2_values' as params_cores %}
+
   {% if cores.size > 0 %}
     {% for cor in cores %}
       {% if cor.value != '' %}
         {% assign class_selected = '' %}
         {% assign attr_selected = '' %}
-        {% if params.cores contains cor.value %}
+        {% if params_cores contains cor.value %}
           {% assign class_selected = 'selected' %}
           {% assign attr_selected = 'checked' %}
         {% endif %}

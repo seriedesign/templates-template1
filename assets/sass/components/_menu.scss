@@ -11,21 +11,24 @@
 
 .main-nav .menu {
   justify-content: flex-start;
-  margin-left: -10px;
-  margin-right: -10px;
+  margin-left: -15px;
+  margin-right: -15px;
 
   & > li {
     margin: 0 10px;
     z-index: 1;
 
     & > a {
-      display: inline-block;
-      padding: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 16px;
       font-family: $font-family-body;
-      font-weight: 300;
+      font-size: $font-size-base;
+      line-height: 19px;
+      color: $color-text;
+      text-transform: uppercase;
+      padding: 5px;
+      transition: .3s;
+      &:hover{
+        color: $color-accent;
+      }
     }
 
     &:hover {
@@ -53,7 +56,7 @@
       left: 0;
       background-color: $color-text;
       margin-top: 5px;
-      margin-left: -10px;
+      margin-left: 0px;
       padding: 0 15px;
 
       opacity: 0;
