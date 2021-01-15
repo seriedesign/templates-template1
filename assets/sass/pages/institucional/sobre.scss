@@ -16,36 +16,35 @@
   .content-wrapper {
     .text {
       padding: 200px 0 60px;
-      max-width: 345px;
+      max-width: 570px;
       font-family: $font-family-body;
       font-size: 16px;
       line-height: 1.5em;
       text-align: center;
       background-repeat: no-repeat;
-      background-position: center 25px;
+      background-position: 0px 83px;
+      padding-left: 215px;
+      @include media('xs'){
+        padding: 120px 15px 15px 50px;
+      }
 
       .text-wrapper {
         text-align: left;
       }
 
-      h1 {
-        margin-top: 0;
-        font-size: 35px;
-        line-height: 1.3em;
-        margin-bottom: 15px;
+      .title{
+        margin-bottom: 17px;
       }
 
       p {
-        margin-top: 40px;
+        font-size: $font-size-base;
+        line-height: 20px;
+        margin-bottom: 9px;
       }
     }
   }
 
   @include media ('xs') {
-    .section-content {
-      background-image: none;
-    }
-
     .content-wrapper {
       justify-content: center;
     }

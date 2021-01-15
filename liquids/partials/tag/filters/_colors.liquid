@@ -14,6 +14,9 @@
         {% endif %}
         {% assign class_item_color = '' %}
         {% assign cor_name = cor.value %}
+        {% if cor_name contains '|' %}
+          {% assign cor_name = cor_name | split: '|' | first %}
+        {% endif %}
         {% assign html_color = '' %}
         {% capture html_filtro_cores %}
           {{ html_filtro_cores }}
@@ -26,14 +29,14 @@
               onChange="this.form.submit()"
               {{ attr_selected }}>
 
-            <label for="cor_{{ forloop.index0 }}">{{ cor_name }}</label>
+            <label for="cor_{{ forloop.index0 }}"><div class="mark"></div>{{ cor_name }}</label>
           </li>
         {% endcapture %}
       {% endif %}
     {% endfor %}
   {% endif %}
   <div class="filter color-filter">
-    <h4 class="filter-heading">Cores:</h4>
+    <h4 class="filter-heading">Cores</h4>
     <ul>
       {{ html_filtro_cores }}
     </ul>

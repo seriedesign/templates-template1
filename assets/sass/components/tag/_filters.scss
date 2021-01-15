@@ -17,7 +17,7 @@
       }
 
       .filter {
-        margin-bottom: 30px;
+        margin-bottom: 32px;
 
         ul {
           list-style: none;
@@ -28,14 +28,44 @@
 
         h4 {
           margin-top: 0;
-          margin-bottom: 10px;
+          margin-bottom: 14px;
+          line-height: 19px;
+          font-size: $font-size-base;
+          font-weight: normal;
+          color: $color-text;
+          text-transform: uppercase;
         }
-
+        &.color-filter,
         &.type-filter {
           ul {
             li {
-              margin-top: 5px;
-              margin-bottom: 5px;
+              margin-bottom: 13px;   
+
+              &.selected{
+                .mark{
+                  background-color: $color-text;
+                }
+              }
+
+              .mark{
+                width: 13px;
+                height: 13px;
+                border: 1px solid $color-text;
+                margin-right: 8px;
+              }
+
+              label{
+                line-height: 19px;
+                font-size: $font-size-base;
+                color: $color-text;  
+                display: flex;
+                align-items: center; 
+                justify-content: flex-start;    
+              }
+
+              input{
+                display: none;
+              }
 
               a {
                 text-decoration: none;
@@ -65,7 +95,6 @@
           }
         }
 
-        &.color-filter,
         &.size-filter {
           ul {
             display: flex;

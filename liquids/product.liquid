@@ -66,11 +66,3 @@
 
   {% render 'partials/product/section_related', product: product %}
 </div>
-
-{% assign html_end_body = '' %}
-{% capture html_end_body %}
-  {{ html_end_body }}
-  {% render 'partials/product/popup_guia_medidas', product: product, tag_medidas: tag_medidas %}
-{% endcapture %}
-
-{{ html_end_body }}

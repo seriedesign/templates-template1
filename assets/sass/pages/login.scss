@@ -10,20 +10,6 @@
     text-align: center;
   }
 
-  .title-login {
-    font-size: 24px;
-    letter-spacing: 0.05em;
-    font-weight: 700;
-    margin: 0;
-    line-height: 1.5em;
-    font-family: $font-family-body;
-    text-align: center;
-    color: $color-background;
-    background-color: $color-accent;
-    display: inline-block;
-    padding: 5px 15px;
-  }
-
   @include media('sm'){
     .title-login {
       font-size: 24px;
@@ -33,20 +19,6 @@
   .login-body {
     position: relative;
     margin-bottom: 100px;
-
-    @include media('sm'){
-      &::before {
-        content: '';
-        display: block;
-        position: absolute;
-        left: 50%;
-        width: 1px;
-        background-color: #f1f1f1;
-        height: 360px;
-        top: 0;
-        margin-left: -1px;
-      }
-    }
 
     .title-form {
       margin: 0;
@@ -92,8 +64,8 @@
     @include media('sm'){
       .box-register,
       .box-login {
-        padding: 0 65px 0;
         width: 50%;
+        max-width: 400px;
       }
     }
 
@@ -107,16 +79,30 @@
           clear: none;
           text-align: right;
 
-          .btn {
-            // padding: 5px 25px;
+          .btn-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            font-size: $font-size-base;
+            text-transform: uppercase;
+            color: $color-background;
+            background: $color-text;
+            transition: .3s;
+            padding: 13px;
+            border: 0;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+
+            &:hover {
+              background: $color-accent;
+            }
           }
         }
 
         &.field-submit.login-with-facebook {
           width: 100%;
-          margin-top: 20px;
-          border-top: 1px solid $color-details;
-          padding-top: 20px;
         }
 
         @include media('sm'){
@@ -136,22 +122,24 @@
         }
 
         label {
-          font-weight: 600;
           text-transform: uppercase;
-          font-size: 12px;
+          font-size: $font-size-small;
           color: $color-text;
-          letter-spacing: 0.05em;
+          line-height: 16px;
+          margin-bottom: 9px;
         }
 
         input[type="text"],
         input[type="email"],
         input[type="tel"],
         input[type="password"] {
-          // border: none;
-          // background-color: #f7f7f7;
-          // height: 35px;
-          // padding-left: 10px;
-          // border: 1px solid #ccc;
+          width: 100%;
+          border: 1px solid $color-text;
+          padding: 13px;
+          display: block;
+          font-size: 13px;
+          text-transform: none;
+          margin-bottom: 27px;
         }
 
         &.field-forget-password {
@@ -160,7 +148,7 @@
           letter-spacing: 0.05em;
           width: 50%;
           float: left;
-          margin-top: 15px;
+          margin-top: 22px;
 
           .fa,
           .svg-inline--fa {

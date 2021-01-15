@@ -130,11 +130,9 @@ a {
   padding-bottom: 30px;
   margin-bottom: 30px;
 
-  .section-heading {
-
-    .heading-title {}
-
-    .heading-subtitle {}
+  @include media('xs'){
+    padding-bottom: 0px;
+    margin-bottom: 0px;
   }
 }
 
@@ -212,6 +210,10 @@ a {
   margin-bottom: 18px;
   text-transform: uppercase;
   margin-top: 0;
+  @include media('xs'){
+    font-size: 25px;
+    line-height: 35px;
+  }
 }
 
 .subtitle{

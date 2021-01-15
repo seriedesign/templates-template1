@@ -43,6 +43,9 @@
       &:hover{
         color: $color-accent;
       }
+      @include media('xs'){
+        font-size: 0;
+      }
       .count{
         width: 22px;
         height: 22px;

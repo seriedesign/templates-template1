@@ -4,14 +4,12 @@
   .info-block {
     @include flexbox;
     align-items: center;
-    justify-content: center;
-    margin-top: -20px;
-    margin-right: 20px;
+    justify-content: flex-start;
 
     .main-infos {
       position: relative;
       min-width: 320px;
-      max-width: 380px;
+      max-width: 410px;
 
       &::before {
         content: '';
@@ -28,101 +26,118 @@
     }
   }
 
-  .name-price {
-    border-bottom: 1px solid $color-details;
-    padding-bottom: 20px;
-    margin-bottom: 20px;
-  }
-
   .product-name {
-    margin-top: 0;
-    line-height: 1.3em;
-    font-size: 22px;
-    display: inline-block;
-    background-color: $color-background;
-    position: relative;
-    padding: 0 10px;
-    margin-left: -10px;
     margin-bottom: 0;
-    font-family: $font-family-title;
   }
 
   .reference {
     margin: 0;
-    margin-bottom: 15px;
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    font-family: $font-family-body;
-    color: #888;
+    margin-bottom: 24px;
+    font-size: $font-size-small;
+    color: $color-text;
+    opacity: 0.57;
   }
 
   .price {
-    font-size: 18px;
-    font-weight: 400;
+    font-size: 20px;
+    font-weight: normal;
     text-transform: uppercase;
-    letter-spacing: .02em;
+    line-height: 26px;
     margin: 0;
     @include flexbox;
     align-items: center;
     justify-content: flex-start;
     flex-direction: row;
+    margin-bottom: 3px;
 
     del,
     ins {
       display: block;
-      line-height: 1em;
     }
 
     del {
-      opacity: 0.7;
-      font-size: 0.8em;
+      opacity: 0.57;
+      font-size: $font-size-small;
       margin-right: 5px;
-      // color: $color3;
     }
 
     ins {
       text-decoration: none;
-      color: $color-text;
     }
   }
 
   .installments {
-    margin-top: 5px;
-    margin-bottom: 0;
-
-    span {
-
-    }
+    margin-bottom: 22px;
+    font-size: $font-size-base;
+    opacity: 0.57;
+    margin-top: 0;
   }
 
   .btn-medidas {
-    border: none;
-    background-color: transparent;
-    padding: 0;
+    font-size: $font-size-base;
+    line-height: 19px;
+    color: $color-text;
+    margin-bottom: 10px;
+    margin-top: 20px;
     text-decoration: underline;
-    font-size: 1em;
-    cursor: pointer;
+    border: 0;
+    background: transparent;
+    padding: 0;
   }
 
   .actions {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+    .label-quantity{
+      width: calc(45% - 9px);
+
+    }
+    .wrap-qty {
+      display: inline-flex;
+      width: 100%;
+      justify-content: center;
+      border-radius: 0px;
+      padding: 11px 8px;
+      background-color: #F5F5F5;
+      
+      .qty-control {
+        appearance: none;
+        border-radius: 0;
+        border: none;
+        background: transparent;
+        font-size: 16px;
+        cursor: pointer;
+        
+      }
+      
+      .option-qty {
+        appearance: none;
+        font-size: 16px;
+        text-align: center;
+        border: none;
+        background: transparent;
+        width: auto;
+        display: inline;
+        min-width: 0;
+        width: auto;
+      }
+    }
   }
 
   .add-to-cart-button {
-    width: 100%;
-    background-color: $color-accent;
+    width: 55%;
+    background-color: $color-text;
     border: none;
     color: $color-background;
     padding: 13px 10px;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-weight: 500;
-    border-radius: 2px;
-    font-size: 16px;
-    font-family: $font-family-body;
-    width: 100%;
-    margin-top: 15px;
+    font-weight: normal;
+    font-size: $font-size-base;
     @include transition;
+    cursor: pointer;
 
     &:hover {
       background-color: lighten($color-accent, 10%);
@@ -148,7 +163,7 @@
   }
 
   .secondary-infos {
-    margin-top: 25px;
+    margin-top: 29px;
 
     & > div {
       margin-bottom: 25px;
@@ -169,12 +184,11 @@
       }
 
       p {
-        font-size: 12px;
-        color: #888;
+        font-size: $font-size-base;
+        color: $color-text;
         font-family: $font-family-body;
-        letter-spacing: 0.05em;
         margin-top: 0;
-        line-height: 1.4em;
+        line-height: 20px;
       }
 
       h4 {
@@ -188,8 +202,10 @@
   }
 
   @include media ('xs') {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 0px;
+    padding-right: 0px;
+
+    padding-top: 30px;
 
     .info-block {
       margin-right: 0;
@@ -228,10 +244,8 @@
   }
 
   @include media ('sm') {
-    width: 35%;
-    padding-top: 0px;
-    margin-left: 5%;
-
-
+    width: calc(40% - 68px);
+    padding-top: 0;
+    margin-left: 68px;
   }
 }

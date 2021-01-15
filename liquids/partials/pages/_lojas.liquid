@@ -7,8 +7,8 @@
 
 <article class="container container-page places">
   <header class="places-heading">
-    <h1>Onde Encontrar</h1>
-    <p>Encontre a loja mais próxima de você!</p>
+    <h1 class="title">Onde Encontrar</h1>
+    <p class="subtitle">Encontre a loja mais próxima de você!</p>
   </header>
 
   <div class="places-content" id="app">
@@ -38,9 +38,8 @@
       <li v-for="result in displayedData" class="location">
         <div class="location-inner">
           <h3 v-if="result.name" class="location-name"><% result.name %></h3>
-          <h4 v-if="result.first_phone" class="location-phone"><i class="fa fa-phone"></i><% result.first_phone %></h4>
+          <h4 v-if="result.first_phone" class="location-phone"></i><% result.first_phone %></h4>
           <address v-if="result.address_line_1 || result.address_line_2" class="location-address">
-            <i class="fa fa-map-marker"></i>
             <% result.address_line_1 %>
             <br>
             <% result.address_line_2 %>

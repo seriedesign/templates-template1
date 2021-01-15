@@ -13,31 +13,31 @@
     width: 100%;
     max-width: 100%;
     margin-bottom: 15px;
-    background-color: white; // Reset for nesting within parents with `background-color`.
+    background-color: $color-background; 
     text-align: center;
     border-collapse: collapse;
     font-size: 16px;
     max-width: 600px;
-    border-bottom: 1px solid $color-details;
+    border-bottom: 1px solid $color-text;
   
     td {
       padding: 5px;
       vertical-align: top;
-      border-top: 1px solid $color-details;
+      border-top: 1px solid $color-text;
     }
   
     thead th {
       padding: 5px;
       vertical-align: bottom;
-      border-bottom: 1px solid $color-details;
+      border-bottom: 1px solid $color-text;
     }
   
     tbody + tbody {
-      border-top: (2 * 1px) solid $color-details;
+      border-top: (2 * 1px) solid $color-text;
     }
   
     .table {
-      background-color: #f9f9f9;
+      background-color: $color-background;
     }
   
     tbody {

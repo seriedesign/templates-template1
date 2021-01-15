@@ -1,8 +1,14 @@
 .section-products {
+  @include media('xs'){
+    margin-top: 15px;
+  }
   .section-heading{
     text-align: center;
     .title{
       margin-bottom: 50px;
+      @include media('xs'){
+        margin-bottom: 15px;
+      }
     }
   }
 }

@@ -1,25 +1,38 @@
 @import "../../base/variables",
         "../../base/mixins";
 
-.content-details {
-  border-bottom: 1px solid $color-details;
-  padding-bottom: 10;
-  padding-top: 10;
-  text-align: justify;
+.page-header.with-cover{
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+}
 
+.page-content{
+  max-width: 810px;
+  padding: 50px 0;
+}
+
+.content-details {
+  text-align: justify;
+  border-bottom: 1px solid $color-text;
   h2 {
     position: relative;
     font-family: $font-family-title;
-    font-size: $font-size-base * 1.25;
+    font-size: $font-size-base;
+    line-height: 19px;
     font-weight: bolder;
     margin-bottom: 0;
+    text-transform: uppercase;
+    padding: 17px 0;
+    margin: 0;
 
     a {
       display: block;
       text-decoration: none;
 
+
       &::after {
-        color: $color-details;
+        color: $color-text;
         content: "+";
         top: 50%;
         transform: translateY(-50%) rotate(0);
@@ -44,6 +57,10 @@
     text-align: justify;
     margin-bottom: 20px;
 
+    p{
+      margin: 0;
+    }
+
     & > :last-child {
       margin-bottom: 0;
     }
@@ -53,9 +70,22 @@
 .content-form {
   margin-bottom: 50px;
   
+  .title{
+    text-align: center;
+    margin-bottom: 17px;
+  }
   .form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     .field {
       margin-bottom: 15px;
+      width: calc(50% - 10px);
+
+      &.field-mensagem, &.field-submit{
+        width: 100%;
+      }
 
       &:last-child {
         margin-bottom: 0;
@@ -118,53 +148,29 @@
         }
 
         label {
-          display: block;
-          padding-top: 15px;
-          position: relative;
-  
-          &.not-empty,
-          &.on-focus {
-            .label {
-              top: -5px;
-              left: 0;
-              font-size: 12px;
-              margin-top: 0;
-              @include transition;
-            }
-          }
         }
 
         .label {
-          padding: 0;
-          font-size: 14px;
-          display: inline-block;
+          text-transform: uppercase;
+          font-size: $font-size-small;
+          color: $color-text;
           line-height: 16px;
-          position: absolute;
-          left: 10px;
-          top: 26px;
-          margin-top: 0;
-          font-weight: 400;
-          color: black;
-          font-size: 14px;
-          text-transform: none;
-          z-index: 1;
-          @include transition;
+          margin-bottom: 9px;
         }
 
         input {
-          height: 40px;
+          height: 45px;
         }
   
         input,
         textarea {
           width: 100%;
-          border: 1px solid black;
-          padding: 5px 10px;
+          border: 1px solid $color-text;
+          padding: 13px;
           display: block;
-          font-size: 16px;
+          font-size: 13px;
           text-transform: none;
-          z-index: 2;
-          position: relative;
+          margin-bottom: 27px;
         }
       }
     }
@@ -175,24 +181,17 @@
         align-items: center;
         justify-content: flex-start;
         margin-left: auto;
+        font-size: $font-size-base;
+        text-transform: uppercase;
+        color: $color-background;
+        background: $color-text;
+        transition: .3s;
+        padding: 13px 88px;
+        border: 0;
+        cursor: pointer;
 
         &:hover {
-          color: white;
-
-          .icon {
-            color: white;
-          }
-        }
-
-        .icon {
-          width: 18px;
-          height: 18px;
-          margin-left: 10px;
-          color: black;
-
-          svg {
-            transition: all 350ms ease;
-          }
+          background: $color-accent;
         }
       }
     }

@@ -8,3 +8,12 @@
 }
 
 @import "../components/pagination";
+
+.page-search{
+  .section-list-products .list-products .product-block {
+    width: 25%;
+    @include media('xs'){
+      width: 50%;
+    }
+  }
+}

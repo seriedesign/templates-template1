@@ -1,5 +1,6 @@
 .pagination {
-  margin-top: 50px;
+  padding: 0;
+  margin-top: 82px;
   @include flexbox;
   align-items: center;
   justify-content: center;
@@ -7,11 +8,14 @@
 
   li {
     list-style: none;
-    font-size: 13px;
-    margin: 0 3px;
-    line-height: 30px;
-    width: 30px;
+    font-size: $font-size-base;
+    margin: 0 20px;
+    line-height: 19px;
     text-align: center;
+    .icon{
+      height: 15px;
+      width: 12px;
+    }
   }
 
   a{
@@ -26,14 +30,8 @@
     }
   }
 
-  .current {
-    font-weight: 400;
-    background-color: $color-text;
-
-    span {
-      font-weight: 400;
-      color: $color-background;
-    }
+  .current {    
+    text-decoration: underline;
   }
 
   @include media('xs'){

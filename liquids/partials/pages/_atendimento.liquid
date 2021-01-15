@@ -1,6 +1,6 @@
 <div class="support-page">
   <section class="content-form">
-    <h2>
+    <h2 class="title">
       Entre em contato
     </h2>
     
@@ -11,31 +11,36 @@
       
       <div class="field" data-label-input>
         <label for="contato-nome">
-          <span class="label">Nome*</span>
-          <input type="text" name="nome" id="contato-nome">
+          <span class="label">Nome</span>
+          <input type="text" name="nome" id="contato-nome" placeholder="Digite aqui" required>
         </label>
       </div>
 
       <div class="field" data-label-input>
         <label for="login-email">
-          <span class="label">E-mail*</span>
-          <input type="email" name="email" id="contato-email">
+          <span class="label">E-mail</span>
+          <input type="email" name="email" id="contato-email" placeholder="Digite aqui" required>
         </label>
       </div>
 
       <div class="field" data-label-input>
         <label for="contato-telefone">
-          <span class="label">Telefone*</span>
-          <input type="tel" name="telefone" id="contato-telefone">
+          <span class="label">Telefone</span>
+          <input type="tel" name="telefone" id="contato-telefone" placeholder="Digite aqui" required>
         </label>
       </div>
 
       <div class="field" data-label-input>
-        <label for="contato-mensagem">
-          <span class="label">Mensagem*</span>
-          <textarea name="mensagem" id="contato-mensagem">
+        <label for="contato-assunto">
+          <span class="label">Assunto</span>
+          <input type="tel" name="assunto" id="contato-assunto" placeholder="Digite aqui" required>
+        </label>
+      </div>
 
-          </textarea>
+      <div class="field field-mensagem" data-label-input>
+        <label for="contato-mensagem">
+          <span class="label">Mensagem</span>
+          <textarea name="mensagem" id="contato-mensagem" placeholder="Digite aqui" required></textarea>
         </label>
       </div>
 
@@ -50,11 +55,8 @@
       </div>
 
       <div class="field field-submit">
-        <button type="submit" class="btn btn-submit">
+        <button type="submit" class="btn-submit">
           Enviar 
-          <svg class="icon">
-            <use xlink:href="#icon-next" />
-          </svg>
         </button>
       </div>
     </form>

@@ -5,7 +5,9 @@
         {% if pagination.prev_url and pagination.current_page != 1 %}
           <li class="prev">
             <a href="{{ pagination.prev_url }}" aria-label="Anterior">
-              <i class="fa fa-angle-left"></i>
+              <svg class="icon">
+                <use xlink:href="#icon-prev"/>
+              </svg>
             </a>
           </li>
         {% endif %}
@@ -25,7 +27,9 @@
         {% if pagination.next_url and pagination.current_page != pagination.total_pages %}
           <li class="next">
             <a href="{{ pagination.next_url }}" aria-label="Próximo" title="Próximo">
-              <i class="fa fa-angle-right"></i>
+              <svg class="icon">
+                <use xlink:href="#icon-next"/>
+              </svg>
             </a>
           </li>
         {% endif %}

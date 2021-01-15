@@ -11,6 +11,9 @@
 #menu-mobile {
   background: white;
   display: none;
+  &.mm-menu_opened{
+    display: block;
+  }
   .search{
     form{
       width: 100%;

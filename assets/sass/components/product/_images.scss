@@ -10,7 +10,6 @@
 
 .product-images {
   width: 60%;
-  padding-right: 30px;
 
   &.without-thumbs {
     .wrapper-thumbs {
@@ -18,14 +17,13 @@
     }
 
     .wrapper-images {
-      // width: 100%;
       justify-content: center;
     }
   }
 
   .wrapper-images {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
 
     .item-image {

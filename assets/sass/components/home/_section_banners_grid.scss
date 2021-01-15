@@ -2,11 +2,18 @@
   .banners-wrapper {
     margin-left: -5px;
     margin-right: -5px;
+    @include media('xs'){
+      margin-left: 0px;
+      margin-right: 0px;      
+    }
   }
   .banner {
     width: 100%;
     margin-bottom: 60px;
     flex-direction: column;
+    @include media('xs'){
+      margin-bottom: 15px;
+    }
     &:last-child{
       margin-bottom: 0;
     }
@@ -24,6 +31,10 @@
       position: static;
       width: 100%;
       padding: 0 15px;
+      @include media('xs'){
+        padding: 15px 0;
+
+      }
 
     }
   }

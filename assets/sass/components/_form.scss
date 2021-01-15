@@ -53,15 +53,14 @@
   background: #4267b2;
   color: #fff !important;
   text-align: center;
-  height: 42px;
+  height: 45px;
   @include flexbox;
   align-items: center;
   justify-content: center;
   border: none;
   width: 100%;
-  letter-spacing: 0.05em;
   border-radius: 0;
-  font-weight: 600;
+  font-weight: bold;
   text-decoration: none;
   text-transform: uppercase;
   @include transition;

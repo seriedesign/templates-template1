@@ -23,7 +23,10 @@ $colors: ("white" : black, "black" : black);
 .swiper-button-next,
 .swiper-button-prev {
   &:after{
-    font-size: 20px;
+    display: none;
+  }
+  .icon{
+    fill: $color-text;
   }
   &.-disabled {
     opacity: 0.2;
@@ -38,6 +41,7 @@ $colors: ("white" : black, "black" : black);
 .swiper-button-next{
   right: 10px;
 }
+
 .swiper-container-horizontal{
   .swiper-pagination{
     bottom: 25px;

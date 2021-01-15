@@ -120,13 +120,14 @@
       </header>
     {% endcapture %}
   {% endfor %}
+  
   <div class="custom-page">
     {% if page_header != blank %}
       {{ page_header }}
     {% else %}
       <header class="page-header">
         <div class="container-fluid">
-          <h1 class="page-title">{{ page.title }}</h1>
+          <h1 class="title">{{ page.title }}</h1>
         </div>
       </header>
     {% endif %}
@@ -178,4 +179,7 @@
       </div>
     </div>
   </div>
+
+  {% assign position_grid = 'grid-' | append: page.slug %}
+  {% render 'partials/home/section_banners_grid', position: position_grid %}
 {% endif %}

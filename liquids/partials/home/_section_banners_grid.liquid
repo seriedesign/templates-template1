@@ -1,7 +1,7 @@
 <div class="section-banners-grid section">
   <div class="container-fluid">
     <div class="banners-wrapper flex align-v-start align-h-center flex-wrap">
-      {% load_banners position: 'banner-grid' %}
+      {% load_banners position: position %}
       {% for banner in loaded_banners %}
         <div class="banner flex align-v-center align-h-space-between">
           <div class="image img-el">

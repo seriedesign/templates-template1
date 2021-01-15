@@ -3,34 +3,42 @@
     {% load_products tag: tag.name per_page: 12 %}
 
     {% if pagination.count > 0 %}
-      <div class="section-related section">
-        {% if tag.title != blank or tag.subtitle != blank %}
+      <div class="section-products section">
+        <div class="container-fluid">
           <div class="section-heading">
+            {% if tag.title != '' %}
+              <h3 class="title">
+                {{ tag.title }}
+              </h3>
+            {% endif %}
 
-            {% unless tag.title == blank %}
-              {% assign section_title = tag.title %}
-            {% else %}
-              {% assign section_title = tag.subtitle %}
-            {% endunless %}
-
-            <h3 class="heading-title">
-              <span>{{ section_title }}</span>
-            </h3>
+            {% if tag.description %}
+              <p class="subtitle">
+                {{ tag.description }}
+              </p>
+            {% endif %}
           </div>
-        {% endif %}
 
-        <div class="section-carrosel-produtos">
-          <div class="carrosel-produtos swiper-container" data-carrosel-produtos>
-            <div class="swiper-wrapper">
-              {% for product in products %}
-                <div class="item swiper-slide" data-item>
-                  {% render 'partials/common/product_block', product: product %}
-                </div>
-              {% endfor %}
+          <div class="section-produtos section-carrosel-produtos">
+            <div class="carrosel-produtos swiper-container" data-carrosel-produtos>
+              <div class="swiper-wrapper">
+                {% for product in products %}
+                  <div class="item swiper-slide" data-item>
+                    {% render 'partials/common/product_block', product: product %}
+                  </div>
+                {% endfor %}
+              </div>
             </div>
-
-            <button aria-label="Ir para a próxima imagem" class="button-prev swiper-button-prev" type="button"></button>
-            <button aria-label="Ir para a imagem anterior" class="button-next swiper-button-next" type="button"></button>
+            <div class="swiper-button-next">
+              <svg class="icon">
+                <use xlink:href="#icon-next"/>
+              </svg>
+            </div>
+            <div class="swiper-button-prev">
+              <svg class="icon">
+                <use xlink:href="#icon-prev"/>
+              </svg>
+            </div>
           </div>
         </div>
       </div>

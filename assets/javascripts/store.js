@@ -187,13 +187,13 @@ window.store = {
         }
       })
       .done(function(resp) {
-        //console.log("success");
-        //console.info(resp);
+        console.log("success");
+        console.info(resp);
 
         if (typeof addItemResult == 'function') {
           addItemResult(_$form, 'produto-adicionado', resp, $boxResponse);
         } else {
-          _this.addItemResultDefault(_$form, 'produto-adicionado', resp, $boxResponse);
+          _this.addItemResultDefault(_$form, 'produto-adicionado', resp.items_count, $boxResponse);
         }
       })
       .fail(function(resp) {
@@ -527,7 +527,7 @@ window.template_store = {
         watchOverflow: true,
         breakpoints: {
           325: {
-            slidesPerView: 1,
+            slidesPerView: 2,
           },
           520: {
             slidesPerView: 2,
@@ -543,8 +543,8 @@ window.template_store = {
           forceToAxis: true,
         },
         navigation: {
-          nextEl: $(el).find('> .swiper-button-next'),
-          prevEl: $(el).find('> .swiper-button-prev'),
+          nextEl: $(el).closest('.section-carrosel-produtos').find('.swiper-button-next'),
+          prevEl: $(el).closest('.section-carrosel-produtos').find('.swiper-button-prev'),
         },
       });
     });
@@ -978,11 +978,46 @@ window.template_store = {
         gallery.slideTo($(this).data('index'));
       });
     },
+    setQuantityProduct: function () {
+      var quantityInput = document.querySelectorAll('[data-quantity-selector]');
+  
+      if (quantityInput) {
+        console.log('1oieeeee entrouu')
+        $(document).on('click', '[data-quantity-selector] [data-plus-quantity]', function () {
+          var $box = $(this).closest('[data-quantity-selector]');
+          var $input = $box.find('input[name="quantity"]');
+          var val = $input.val();
+
+          console.log('maisssss')
+  
+          if (store.validateQuantity(val)) {
+            var clearNumber = store.getClearNumber(val);
+            $input.val(parseInt(clearNumber) + 1);
+          }
+        });
+  
+        $(document).on('click', '[data-quantity-selector] [data-minus-quantity]', function () {
+          var $box = $(this).closest('[data-quantity-selector]');
+          var $input = $box.find('input[name="quantity"]');
+          var val = $input.val();
+
+          console.log('menosssss')
+  
+          if (store.validateQuantity(val)) {
+            var clearNumber = store.getClearNumber(val);
+            if ((parseInt(clearNumber) - 1) > 0) {
+              $input.val(parseInt(clearNumber) - 1);
+            }
+          }
+        });
+      }
+    },
     init: function () {
       var _this = this;
 
       _this.showFirstImages();
       _this.setGallery();
+      _this.setQuantityProduct();
       _this.submitNotify();
 
       $(document).on('submit', store.config.selectorFormProduct, function (event) {

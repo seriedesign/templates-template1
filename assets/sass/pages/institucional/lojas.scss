@@ -3,7 +3,11 @@
 
 .places-heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-top: 55px;
+  margin-bottom: 62px;
+  .subtitle{
+    max-width: 100%;
+  }
 }
 
 .places-content {
@@ -14,17 +18,19 @@
     margin-bottom: 20px;
 
     .field {
-      &:not(:last-child) {
-        margin-right: 30px;
-
-        @include media('xs') {
-          margin-right: 0;
-          margin-bottom: 20px;
-        }
+      width: 100%;
+      max-width: 400px;
+      margin: 0 10px;
+      @include media('xs'){
+        margin: 10px 0;
       }
 
       label {
-        font-weight: 700;
+        text-transform: uppercase;
+        font-size: $font-size-small;
+        color: $color-text;
+        line-height: 16px;
+        margin-bottom: 9px;
       }
 
       .select-container {
@@ -32,32 +38,30 @@
 
         &::after {
           z-index: 2;
-          content: '';
-          width: 0;
-          height: 0;
-          border-left: 5px solid transparent;
-          border-right: 5px solid transparent;
-          border-top: 5px solid $color-details;
-          border-bottom: none;
+          content: "";
+          width: 7px;
+          height: 7px;
+          border-left: 2px solid $color-text;
+          border-bottom: 2px solid $color-text;
           display: inline-block;
           position: absolute;
-          right: 10px;
-          top: 12px;
+          right: 20px;
+          top: 16px;
           margin-top: 2px;
+          transform: rotate(-45deg);
         }
       }
 
       select {
         -webkit-appearance: none;
-        -moz-appearance: none;
-        background: #fff;
-        border: 1px solid #000;
-        border-radius: none;
-        outline: none;
-        box-sizing: none;
+        width: 100%;
+        border: 1px solid $color-text;
+        padding: 13px;
         display: block;
-        width: 300px;
-        padding: 5px 30px 5px 10px;
+        font-size: 13px;
+        text-transform: none;
+        margin-bottom: 27px;
+        background-color: transparent;
       }
     }
   }
@@ -76,7 +80,7 @@
     .location {
       flex: 0 0 calc(#{33%} - #{20px});
       margin-bottom: 20px;
-      padding: 10px;
+      padding: 150px;
       background: #f7f7f7;
       margin-left: auto;
       margin-right: auto;

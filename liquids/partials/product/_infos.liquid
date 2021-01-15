@@ -1,7 +1,7 @@
 <div class="info-block">
   <div class="main-infos">
     <div class="name-price">
-      <h1 class="product-name">
+      <h1 class="title product-name">
         {{ product.name }}
       </h1>
       <p class="reference">
@@ -41,25 +41,26 @@
         method="post"
         data-form-product>
 
-        <input type="hidden" id="quantity" name="quantity" class="quantity-toggle input-quantity" value="1">
-
         <div class="attributes" data-product-attributes>
           {% render 'partials/product/option_color', product: product %}
           {% render 'partials/product/variants/variants', product: product %}
         </div>
-
-        {% if tag_medidas %}
-          <button type="button" class="btn-medidas" data-action="open-popup" data-popup="guia-medidas">Ver medidas</button>
-        {% endif %}
 
         <div class="msg-response">
           <span class="msg"></span>
         </div>
 
         <div class="actions">
+          <label for="quantity" class="label-quantity" data-quantity-selector>
+            <div class="wrap-quantity wrap-qty">
+              <button type="button" class="minus qty-control qty-min" data-action="minus-quantity" data-minus-quantity>&minus;</button>
+              <input type="tel" id="quantity" name="quantity" class="option-qty quantity-toggle input-quantity" readonly value="1">
+              <button type="button" class="plus qty-control qty-plus" data-action="plus-quantity" data-plus-quantity>&plus;</button>
+            </div>
+          </label>
           <button
             type="submit"
-            class="add-to-cart-button btn"
+            class="add-to-cart-button"
             data-text-available="<span>comprar</span>"
             data-text-unavailable="<span>produto indisponível</span>"
             data-action="add-cart"

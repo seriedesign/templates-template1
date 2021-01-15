@@ -16,6 +16,9 @@
   .main-part {
     margin-bottom: 55px;
     justify-content: space-between;
+    @include media('xs'){
+      margin-bottom: 25px;
+    }
   }
 
   .box-menu {
@@ -36,6 +39,10 @@
   .box-newsletter {
     text-align: left;
     margin-left: 10%;
+
+    @include media('xs'){
+      margin-left: 0;
+    }
 
     .box-form {
       max-width: 300px;
@@ -158,12 +165,18 @@
       text-align: right;
       opacity: 0.7;
       font-size: $font-size-small;
+      @include media('xs'){
+        text-align: center;
+      }
     }
 
     .assinatura {
       text-align: left;
       opacity: 0.7;
       font-size: $font-size-small;
+      @include media('xs'){
+        text-align: center;
+      }
 
       a {
         text-decoration: none;
@@ -174,6 +187,8 @@
   @include media ('xs') {
     .box-menu {
       border: none;
+      width: 50%;
+      margin-bottom: 30px;
     }
 
     .footer-bottom {
