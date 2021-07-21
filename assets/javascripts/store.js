@@ -789,31 +789,18 @@ window.template_store = {
     }
   },
   headerCart: {
-    loadCart: function (total) {
-      var _this = this;
-      var $boxCart = $('[data-cart-body]');
-
-      store.updateCartCount(total);
-
-      vnda.loadCartPopup(function(html) {
-        $boxCart.empty();
-        $boxCart.append(html);
-      });
+    initDrawer: function () {
+      var button = document.getElementById("bt-drawer"); //botão para abrir o cartDrawer no header
+      button.addEventListener("click", window.componentCartDrawer.toggle);
     },
+    
+    loadCart: function (total) {
+      store.updateCartCount(total.items_count);
+      window.componentCartDrawer.open();
+    },
+    
     show: function () {
-      var $boxCart = $('[data-cart-body]');
-
-      $("html, body").animate({ scrollTop: 0 }, "slow");
-
-      $boxCart.fadeIn(500, function() {
-        $boxCart.addClass('active');
-      });
-
-      setTimeout(function () {
-        $boxCart.fadeOut(500, function() {
-          $boxCart.removeClass('active');
-        });
-      }, 5000);
+      window.componentCartDrawer.open();
     },
   },
   popup: {
@@ -1161,6 +1148,7 @@ window.template_store = {
     _this.popup.init();
     store.getCartCount();
     store.getPriceProd();
+    _this.headerCart.initDrawer();
 
     $('[data-label-input]').on('focus', 'input, textarea, select', function () {
       var $field = $(this).closest('[data-label-input]');

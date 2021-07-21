@@ -38,39 +38,16 @@
     opacity: 0.57;
   }
 
-  .price {
-    font-size: 20px;
-    font-weight: normal;
-    text-transform: uppercase;
-    line-height: 26px;
-    margin: 0;
-    @include flexbox;
-    align-items: center;
-    justify-content: flex-start;
-    flex-direction: row;
-    margin-bottom: 3px;
-
-    del,
-    ins {
-      display: block;
+  .cmp-price-container{
+    margin-bottom: 24px;
+    .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
+      display: none
     }
-
-    del {
-      opacity: 0.57;
-      font-size: $font-size-small;
-      margin-right: 5px;
+    .cmp-price-original-price{
+      opacity: .7;
+      font-size: 12px;
+      text-decoration: line-through;
     }
-
-    ins {
-      text-decoration: none;
-    }
-  }
-
-  .installments {
-    margin-bottom: 22px;
-    font-size: $font-size-base;
-    opacity: 0.57;
-    margin-top: 0;
   }
 
   .btn-medidas {

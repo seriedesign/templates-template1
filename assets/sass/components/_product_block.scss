@@ -71,40 +71,14 @@
     }
   }
 
-  .price {
-    @include flexbox;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin: 0;
-    font-weight: normal;
-    font-size: $font-size-base;
-    line-height: 19px;
-
-    del,
-    ins {
-      width: 100%;
-      line-height: 19px;
+  .cmp-price-container{
+    .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
+      display: none
     }
-
-    del {
-      opacity: 0.7;
-      font-size: $font-size-small;
-    }
-
-    ins {
-      text-decoration: none;
-      color: $color-text;
-    }
-  }
-
-  .installments {
-    margin-top: 0px;
-    margin-bottom: 0;
-
-    span {
-      font-size: $font-size-small;
-      opacity: 0.7;
+    .cmp-price-original-price{
+      opacity: .7;
+      font-size: 12px;
+      text-decoration: line-through;
     }
   }
 

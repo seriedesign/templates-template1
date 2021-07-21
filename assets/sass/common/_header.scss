@@ -1,6 +1,6 @@
 .header {
   position: relative;
-  z-index: 111;
+  // z-index: 111;
 
   .header-topo {
     padding-top: 16px;
@@ -29,7 +29,7 @@
   }
 
   .box-shortcuts {
-    a{
+    a, span{
       font-family: $font-family-body;
       font-size: $font-size-small;
       line-height: 16px;
