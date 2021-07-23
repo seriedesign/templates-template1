@@ -38,7 +38,7 @@
 
     @include media ("sm") {
       position: absolute;
-      right: 5%;
+      right: calc(calc(110vw - 1600px) / 2);
     }
 
     a, span{
