@@ -6,9 +6,14 @@
       {% assign target = 'target="_blank"' %}
     {% endif %}
 
-    <a href="{{ menu.url }}" {{ target }}>{{ menu.title }}</a>
+    {% if menu.url == "#" %}
+      <h2>{{ menu.title }}</h2>
+    {% else %}
+      <a href="{{ menu.url }}" {{ target }}>{{ menu.title }}</a>
+    {% endif %}
 
-    <div class="submenu">
+    <div class="submenu container-fluid flex flex-wrap">
+      <hr/>
       <ul class="submenu-items">
         {% for sub_item in menu.children %}
           {% assign target = '' %}
@@ -18,7 +23,11 @@
 
           {% if sub_item.children.size > 0 %}
             <li class="has-submenu">
-              <a href="{{ sub_item.url }}" {{ target }}>{{ sub_item.title }}</a>
+              {% if sub_item.url == "#" %}
+                <h2>{{ sub_item.title }}</h2>
+              {% else %}
+                <a href="{{ sub_item.url }}" {{ target }}>{{ sub_item.title }}</a>
+              {% endif %}
 
               <div class="submenu">
                 <ul class="submenu-items">
@@ -38,6 +47,8 @@
 
         {% endfor %}
       </ul>
+      
+      {% render "partials/header/banners_by_menu", menu: menu %}
     </div>
   </li>
 {% else %}

@@ -1,10 +1,14 @@
 .header {
-  position: relative;
-  // z-index: 111;
+  z-index: 50;
+  background-color: white;
+  border-bottom: 1px solid #efeaea;
+  box-shadow: 0px 0px 20px #00000017;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
 
   .header-topo {
-    padding-top: 16px;
-    margin-bottom: 10px;
+    min-height: 50px;
   }
 
   .header-bottom {
@@ -16,23 +20,31 @@
     }
   }
 
-  .box-logo {
-    .logo {
-      max-width: 240px;
-      display: block;
-      margin: 0;
+  .wrapper-center {
+    @include media("sm") {
+      padding-top: 0.5rem;
     }
   }
 
-  .box-nav {
-
+  .box-logo {
+    .logo {
+      max-width: 210px;
+      display: block;
+      margin: 0 auto;
+    }
   }
 
   .box-shortcuts {
+
+    @include media ("sm") {
+      position: absolute;
+      right: 5%;
+    }
+
     a, span{
       font-family: $font-family-body;
       font-size: $font-size-small;
-      line-height: 16px;
+      line-height: 19px;
       text-decoration: none;
       text-transform: uppercase;
       color: $color-text;
@@ -47,16 +59,20 @@
         font-size: 0;
       }
       .count{
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         display: flex;
         align-items: center;
         justify-content: center;
         background-color: $color-accent;
-        font-size: $font-size-base;
+        font-size: 13px;
         color: $color-background;
         border-radius: 50%;
         margin-left: 9px;
+        display: inline-block;
+        line-height: 19px;
+        text-align: center;
+        font-weight: bold;
       }
     }
     & > div {
@@ -85,7 +101,7 @@
 
     .header-wrapper {
       position: relative;
-      padding: 15px 0;
+      padding: 10px 0;
     }
 
     .box-logo {

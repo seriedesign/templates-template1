@@ -4,7 +4,7 @@
   {% capture logo %}
     {{ logo }}
     <a href="{{ home_url }}">
-      <img class="lazy img-responsive" data-src="{{ banner.file_url }}" al="{{ current_shop.name }}" />
+      <img class="img-responsive" src="{{ banner.file_url }}" alt="{{ current_shop.name }}" />
     </a>
   {% endcapture %}
 {% endfor %}
@@ -13,6 +13,11 @@
 {% assign html_menu_mobile = '' %}
 {% load_menus position: 'principal' %}
 {% for menu in loaded_menus %}
+
+  {% if menu.title == blank %}
+    {% continue %}
+  {% endif %}
+
   {% capture html_menu_desktop %}
     {{ html_menu_desktop }}    
     {% render 'partials/header/menu_principal', menu: menu %}
@@ -47,7 +52,7 @@
 <header class="header" id="header">
   <div class="header-wrapper">
     <div class="container-fluid">
-      <div class="header-topo flex align-v-center align-h-space-between">
+      <div class="header-topo flex align-v-center align-h-center">
 
         <div class="box-open-menu visible-xs">
           <button class="open-menu-mobile hamburger" data-action="open-menu-mobile">
@@ -57,21 +62,9 @@
           </button>
         </div>
 
-        <div class="box-logo">
-          {% if template == 'home' %}
-            <h1 class="logo">
-              {{ logo }}
-            </h1>
-          {% else %}
-            <div class="logo">
-              {{ logo }}
-            </div>
-          {% endif %}
-        </div>
-
         <div class="box-search hidden-xs">
           <form action="{{ search_url }}" class="form-search">
-            <input type="search" name="q" id="input-search-header" placeholder="Busque aqui" required>
+            <input type="search" name="q" id="input-search-header" placeholder="BUSQUE AQUI" required>
             <button class="box-icon" data-action="show-form-search">
               <svg class="svg-icon">
                 <use xlink:href="#icon-search"></use>
@@ -79,19 +72,29 @@
             </button>
           </form>
         </div>
-      </div>
-    </div>
 
-    <div class="container-fluid">
-      <div class="header-bottom flex align-v-center align-h-space-between">
-        <div class="box-nav hidden-xs">
-          <nav class="main-nav">
-            <ul class="menu">
-              {{ html_menu_desktop }}
-            </ul>
-          </nav>
+        <div class="wrapper-center">
+          <div class="box-logo">
+            {% if template == 'home' %}
+              <h1 class="logo">
+                {{ logo }}
+              </h1>
+            {% else %}
+              <div class="logo">
+                {{ logo }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="box-nav hidden-xs">
+            <nav class="main-nav">
+              <ul class="menu">
+                {{ html_menu_desktop }}
+              </ul>
+            </nav>
+          </div>
+          {% render "partials/header/menu_mobile", home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop, html_menu_mobile: html_menu_mobile %}
         </div>
-        {% render "partials/header/menu_mobile", home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop, html_menu_mobile: html_menu_mobile %}
+
         <div class="box-shortcuts flex align-v-center align-h-end flex-wrap">
           {% render 'partials/header/box_account', account_url: account_url, logout_url: logout_url %}
           {% render 'partials/header/box_cart', cart_url: cart_url %}

@@ -2,15 +2,40 @@
   @include flexbox;
   align-items: center;
   justify-content: space-between;
+  position: absolute;
+  left: 5%;
 
   .form-search {
     border-bottom: 1px solid $color-text;
+    position: relative;
     input {
-      height: 30px;
+      height: 25px;
       padding: 0px;
       line-height: 1.1em;
       border: 0px solid transparent;
-      width: 231px;
+      width: 245px;
+      letter-spacing: 0.5px;
+      font-size: 12px;
+      box-shadow: 0 2px 0 transparent;
+      transition: all 500ms ease;
+
+      &:focus {
+        outline: none;
+        background: #f1f1f1;
+        box-shadow: 0 2px 0 $color-text;
+
+        &::placeholder {
+          color: $color-accent;
+        }
+
+        & + .box-icon .svg-icon {
+          stroke: $color-accent;
+        }
+      }
+
+      &::placeholder {
+        color: $color-text;
+      }
     }
   }
 
@@ -18,6 +43,12 @@
     border: 0;
     background: transparent;
     padding: 0;
+    vertical-align: middle;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 25px;
+    
     .svg-icon {
       stroke: $color-text;
       width: 1rem;
