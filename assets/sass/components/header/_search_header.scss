@@ -3,7 +3,11 @@
   align-items: center;
   justify-content: space-between;
   position: absolute;
-  left: calc(calc(110vw - 1600px) / 2);
+  left: 5%;
+
+  @media (min-width: 1600px) {
+    left: calc(calc(110vw - 1600px) / 2);
+  }
 
   .form-search {
     border-bottom: 1px solid $color-text;
