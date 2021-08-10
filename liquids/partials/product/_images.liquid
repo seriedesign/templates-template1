@@ -9,7 +9,7 @@
 
 {% capture html_product_images %}
   {% for image in product_images %}
-    {% render 'partials/product/images/item_main_image', image: image, product: product %}
+    {% render 'partials/product/images/item_main_image', image: image, product: product, forloop: forloop %}
   {% endfor %}
 {% endcapture %}
 
