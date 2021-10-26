@@ -144,6 +144,10 @@ $third-font-family: 'Roboto', sans-serif;
 
   .zip_search {
     margin-top: 25px;
+
+    a {
+      color: $secondary-color;
+    }
   }
 
   @media (min-width: 768px){
@@ -261,7 +265,6 @@ $third-font-family: 'Roboto', sans-serif;
         letter-spacing: 0.05em;
 
         strong {
-          font-weight: bold;
           font-weight: 500;
         }
       }
@@ -390,12 +393,6 @@ $third-font-family: 'Roboto', sans-serif;
     }
   }
 
-  .zip_search {
-    a {
-      color: $secondary-color;
-    }
-  }
-
   .cart-resume-prices-total {
     text-transform: uppercase;
     font-weight: 600;
@@ -405,6 +402,12 @@ $third-font-family: 'Roboto', sans-serif;
     border-radius: 2px;
     border: 1px solid #dedddb;
     padding: 15px;
+
+    .cart-item-img {
+      span.quantity {
+        background: $main-color;
+      }
+    }
   }
   #shipping_methods {
     .shipping-type-item input[type=radio] {
@@ -414,13 +417,6 @@ $third-font-family: 'Roboto', sans-serif;
 
       small {
         display: inline-block;
-      }
-    }
-  }
-  #personal_data_summary {
-    .cart-item-img {
-      span.quantity {
-        background: $main-color;
       }
     }
   }
