@@ -4,7 +4,7 @@
   {% capture logo %}
     {{ logo }}
     <a href="{{ home_url }}">
-      <img class="img-responsive" src="{{ banner.file_url }}" alt="{{ current_shop.name }}" />
+      <img class="img-responsive" src="{{ banner.file_url | resize: '220x' }}" alt="{{ current_shop.name }}" />
     </a>
   {% endcapture %}
 {% endfor %}

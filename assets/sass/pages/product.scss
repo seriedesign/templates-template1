@@ -3,6 +3,9 @@
 
 @import "../vendor/zoom/zoom";
 @import "../components/list_products";
+.mm-page {
+  z-index: unset;
+}
 
 .page-product {
 
