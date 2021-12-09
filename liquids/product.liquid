@@ -25,6 +25,12 @@
       expandZoomMode: "off",
       textClickZoomHint: 'Dois toques para o zoom'
     };
+
+    $(window).on('load', function(){
+      $('.mz-zoom-window').css('z-index', '1');
+      $('.mz-figure>img').attr('style', 'max-height: 100vh; width: auto !important; max-width: 100%;');
+    });
+
   </script>
   <script src="{{ 'zoom.js' | javascript_path }}"></script>
 {% endbody %}

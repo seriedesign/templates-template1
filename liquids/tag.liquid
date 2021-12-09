@@ -1,6 +1,7 @@
 {% head %}
   {% opengraphfor tag %}
   <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
+  <link rel="stylesheet" href="{{ 'pages/tag.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
 
 {% assign per_page = 24 %}

@@ -1,52 +1,61 @@
-<div class="section-banners-apoio section">
-  <div class="container-fluid">
-    <div class="banners-wrapper flex align-v-start align-h-center flex-wrap">
-      {% load_banners position: 'banner-apoio' %}
-      {% for banner in loaded_banners %}
-        <div class="banner">
-          <div class="image img-el">
-            <div class="lazyload-container" style="padding-bottom: 113.5%">
-              {% capture srcset_image %}
-                {{ banner.file_url | resize: '540x' }} 540w,
-                {{ banner.file_url | resize: '780x' }} 780w,
-                {{ banner.file_url | resize: '1200x' }} 1200w,
-                {{ banner.file_url | resize: '1400x' }} 1400w,
-                {{ banner.file_url | resize: '1920x' }} 1920w,
-                {{ banner.file_url | resize: '2400x' }} 2400w,
-              {% endcapture %}
-              
-              <img data-src="{{ banner.file_url | resize: '1920x' }}" alt="{{ banner.title }}" class="lazy"
-                data-srcset="{{ srcset_image }}"
-                data-sizes="(max-width: 420px) 540px,
-                      (max-width: 767px) 780px,
-                      (max-width: 1200px) 1200px,
-                      (max-width: 1400px) 1400px,
-                      (max-width: 1920px) 1920px,
-                      2400px">
-            </div>
-          </div>
+{% load_banners position: 'banner-apoio' %}
+{% capture html_banners_apoio %}
+  {% for banner in loaded_banners %}
+    <div class="banner">
+      <div class="image img-el">
+        <div class="lazyload-container" style="padding-bottom: 113.5%">
+          {% capture srcset_image %}
+            {{ banner.file_url | resize: '540x' }}
+            540w,
+            {{ banner.file_url | resize: '780x' }}
+            780w,
+            {{ banner.file_url | resize: '1200x' }}
+            1200w,
+            {{ banner.file_url | resize: '1400x' }}
+            1400w,
+            {{ banner.file_url | resize: '1920x' }}
+            1920w,
+            {{ banner.file_url | resize: '2400x' }}
+            2400w,
+          {% endcapture %}
 
-          {% if banner.url != '' %}
-            {% assign target = '' %}
-            {% if banner.external %}
-              {% assign target = 'target="_blank"' %}
-            {% endif %}
-
-            <a href="{{ banner.url }}" class="banner-link" {{ target }}></a>
-          {% endif %}
-
-          {% assign banner_description = banner.description | strip %}
-          
-          <div class="content">
-            {% if banner_description != '' %}
-              <div class="text">
-                {{ banner.description }}
-              </div>
-            {% endif %}
-          </div>
+          <img data-src="{{ banner.file_url | resize: '1920x' }}" alt="{{ banner.title }}" class="lazy" data-srcset="{{ srcset_image }}" data-sizes="(max-width: 420px) 540px,
+                          (max-width: 767px) 780px,
+                          (max-width: 1200px) 1200px,
+                          (max-width: 1400px) 1400px,
+                          (max-width: 1920px) 1920px,
+                          2400px">
         </div>
-      {% endfor %}
+      </div>
+
+      {% if banner.url != '' %}
+        {% assign target = '' %}
+        {% if banner.external %}
+          {% assign target = 'target="_blank"' %}
+        {% endif %}
+
+        <a href="{{ banner.url }}" class="banner-link" {{ target }}></a>
+      {% endif %}
+
+      {% assign banner_description = banner.description | strip %}
+
+      <div class="content">
+        {% if banner_description != '' %}
+          <div class="text">
+            {{ banner.description }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+{% endcapture %}
+
+{% if html_banners_apoio != blank %}
+  <div class="section-banners-apoio section">
+    <div class="container-fluid">
+      <div class="banners-wrapper flex align-v-start align-h-center flex-wrap">
+        {{html_banners_apoio}}
+      </div>
     </div>
   </div>
-</div>
-
+{% endif %}

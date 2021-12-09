@@ -1,6 +1,7 @@
 .wrapper-images {
   .wrapper-thumbs {
     .image-thumb {
+      cursor: pointer;
       &.inactive {
         display: none;
       }
@@ -44,9 +45,10 @@
     // align-self: stretch;
 
     // display: none;
-
+    
     .swiper-container {
-      // height: 40vh;
+      max-height: 80vh;
+      height: 100%;
     }
 
     .image-thumb {
