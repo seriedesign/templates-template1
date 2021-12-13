@@ -27,7 +27,7 @@
   "author": "Vnda - Tecnologia em Ecommerce",
   "license": "MIT",
   "devDependencies": {
-    "jquery": "^3.4.1",
+    "jquery": "^3.6.0",
     "mmenu-js": "^8.5.14",
     "run-script-os": "^1.0.7",
     "swiper": "^5.3.0",

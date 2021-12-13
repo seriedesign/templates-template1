@@ -1,5 +1,13 @@
 # Documentação: https://gitlab.com/vnda/setup/cadastros
 
+audit:
+  image: node:16
+  stage: build
+  script:
+    - yarn
+    - yarn audit
+
 include:
-  - project: 'vnda/setup/cadastros'
-    file: '/.gitlab-ci.yml'
+  - project: "vnda/setup/cadastros"
+    file: "/.gitlab-ci.yml"
+
