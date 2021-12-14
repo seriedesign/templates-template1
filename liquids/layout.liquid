@@ -45,6 +45,7 @@
     <link rel="stylesheet" type="text/css" href="/main.css" inline>
     <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" id="main-style" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="{{ 'assets.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="{{ 'swiper-bundle.min.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 
     {{ content_for_head }}
 
@@ -106,8 +107,8 @@
     %}
 
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
-    <script src="{{ 'swiper.min.js' | javascript_path }}"></script>
     <script src="{{ 'mmenu.js' | javascript_path }}"></script>
+    <script src="{{ 'swiper-bundle.min.js' | javascript_path }}"></script>
     <script src="{{ 'store.js' | javascript_path }}"></script>
 
     {{ content_for_body }}

@@ -53,7 +53,7 @@
         max-height: 17px;
       }
     }
-    .swiper-container{
+    .swiper{
       &:not(.active){
         display: none;
         transform: translateY(10px);

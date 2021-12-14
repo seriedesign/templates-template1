@@ -545,13 +545,14 @@ window.store = {
 
 window.template_store = {
   setCarrosselProducts: function () {
-    // Inicializa os carrosseis de produtos default
-    $('[data-carrosel-produtos]').each(function(index, el) {
+    const productsSections = document.querySelectorAll('[data-carrosel-produtos]');
 
-      // Pega a quantidade de itens que o carrossel contém
-      var qtdItems = $(el).find('[data-item]').length;
+    productsSections.forEach(section => {
+      const carousel = section.querySelector('.swiper');
+      const next = section.querySelector('.swiper-button-next');
+      const prev = section.querySelector('.swiper-button-prev');
 
-      var swiperProductsCarousel = new Swiper($(el), {
+      const newProductsCarousel = new Swiper(carousel, {
         slidesPerView: 4,
         spaceBetween: 21,
         watchOverflow: true,
@@ -573,8 +574,8 @@ window.template_store = {
           forceToAxis: true,
         },
         navigation: {
-          nextEl: $(el).closest('.section-carrosel-produtos').find('.swiper-button-next'),
-          prevEl: $(el).closest('.section-carrosel-produtos').find('.swiper-button-prev'),
+          nextEl: next,
+          prevEl: prev,
         },
       });
     });
@@ -867,21 +868,25 @@ window.template_store = {
     }
   },
   home: {
-    setFullbanner: function () {      
-      $('[data-fullbanner]').each(function (index, el) {
-        var $el = $(el);
-  
-        var swiper = new Swiper($el.find('.swiper-container'), {
+    setFullbanner: function () {
+      const fullbannerSections = document.querySelectorAll('[data-fullbanner]');      
+      fullbannerSections.forEach(section => {
+        const carousel = section.querySelector('.swiper');
+        const pagination = section.querySelector('.swiper-pagination');
+        const next = section.querySelector('.swiper-button-next');
+        const prev = section.querySelector('.swiper-button-prev');
+
+        const newFullbanner = new Swiper(carousel, {
           slidesPerView: 1,
           spaceBetween: 0,
           watchOverflow: true,
           navigation: {
-            nextEl: $(el).find('.swiper-button-next'),
-            prevEl: $(el).find('.swiper-button-prev'),
+            nextEl: next,
+            prevEl: prev,
             disabledClass: '-disabled'
           },
           pagination: {
-            el: $(el).find('.swiper-pagination'),
+            el: pagination,
             type: 'bullets',
             clickable: true
           },        
@@ -890,9 +895,6 @@ window.template_store = {
     },
     init: function () {
       var _this = this;
-
-      //console.info('home init');
-
       _this.setFullbanner();
     }
   },
@@ -961,18 +963,18 @@ window.template_store = {
         _this.$wrapperImages.removeClass('without-thumbs');
       }
       
-      var gallery = new Swiper(_this.$sliderProduct, {
+      var gallery = new Swiper('.swiper[data-main-slider]', {
         slidesPerView: 1,
         spaceBetween: 0,
         watchOverflow: true,
         simulateTouch: false,
         navigation: {
-          nextEl: _this.$sliderProduct.parent().find('.button-next'),
-          prevEl: _this.$sliderProduct.parent().find('.button-prev'),
+          nextEl: '.swiper[data-main-slider] .button-next',
+          prevEl: '.swiper[data-main-slider] .button-prev',
         },
       });
 
-      var galleryThumbs = new Swiper(_this.$thumbsProduct, {
+      var galleryThumbs = new Swiper('.swiper[data-slider-thumbs]', {
         spaceBetween: 10,
         slidesPerView: 5,
         freeMode: true,
@@ -982,8 +984,8 @@ window.template_store = {
         watchOverflow: true,
         direction: 'vertical',
         navigation: {
-          nextEl: _this.$thumbsProduct.parent().find('.button-next'),
-          prevEl: _this.$thumbsProduct.parent().find('.button-prev'),
+          nextEl: '.swiper[data-slider-thumbs] .button-next',
+          prevEl: '.swiper[data-slider-thumbs] .button-prev',
         },
       })
 
