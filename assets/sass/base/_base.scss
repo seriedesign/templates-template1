@@ -1,25 +1,4 @@
-* {
-  -webkit-box-sizing: border-box;
-     -moz-box-sizing: border-box;
-          box-sizing: border-box;
-}
-
-*:before,
-*:after {
-  -webkit-box-sizing: border-box;
-     -moz-box-sizing: border-box;
-          box-sizing: border-box;
-}
-
-html, body {
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeSpeed;
-  margin: 0;
-  padding: 0;
-}
-
 html {
-  // letter-spacing: 0.1em;
   line-height: $font-line-height;
   font-size: $font-size-base;
 }
@@ -28,7 +7,7 @@ body {
   color: $color-text;
   font-weight: $font-weight-base;
   font-size: $font-size-base;
-  font-family: $font-family-body;
+  font-family: $font-family-body !important;
   overflow-x: hidden;
 }
 
@@ -49,10 +28,7 @@ a {
   margin-left: auto;
   margin-right: auto;
   width: 100%;
-
-  @include media('xlg'){
-    max-width: 1600px;
-  }
+  max-width: 1600px;
 }
 
 .container {
@@ -62,36 +38,26 @@ a {
   padding-right: 10px;
   width: 100%;
 
-  @include media('xs'){
-
-  }
-
-  @include media('sm'){
+  @include media('sm') {
     width: 750px;
   }
 
-  @include media('md'){
+  @include media('md') {
     width: 980px;
-  }
-
-  @include media('lg'){
-    // width: 1170px;
-  }
-
-  @include media('xlg'){
-
   }
 }
 
 .flex {
-  @include flexbox;
+  display: flex;
 
   &.align-v-center {
     align-items: center;
   }
+
   &.align-v-start {
     align-items: flex-start;
   }
+
   &.align-v-end {
     align-items: flex-end;
   }
@@ -99,12 +65,15 @@ a {
   &.align-h-center {
     justify-content: center;
   }
+
   &.align-h-start {
     justify-content: flex-start;
   }
+
   &.align-h-end {
     justify-content: flex-end;
   }
+
   &.align-h-space-between {
     justify-content: space-between;
   }
@@ -112,6 +81,7 @@ a {
   &.flex-row {
     flex-direction: row;
   }
+
   &.flex-column {
     flex-direction: column;
   }
@@ -129,7 +99,7 @@ a {
   padding-bottom: 30px;
   margin-bottom: 30px;
 
-  @include media('xs'){
+  @include media('xs') {
     padding-bottom: 0px;
     margin-bottom: 0px;
   }
@@ -138,7 +108,6 @@ a {
 .svg-icon {
   width: 2rem;
   height: 2rem;
-
   stroke: #000;
 }
 
@@ -150,11 +119,11 @@ a {
 .lazyload-container {
   position: relative;
   overflow: hidden;
-  
+
   &--square {
     padding-bottom: 100%;
   }
-  
+
   &--product {
     padding-bottom: 146.09929078014184%;
   }
@@ -179,6 +148,7 @@ a {
 .lazy {
   opacity: 0;
   transition: all 200ms ease;
+
   &.loaded {
     opacity: 1;
   }
@@ -188,20 +158,21 @@ a {
   display: none;
 }
 
-.visible-xs{
+.visible-xs {
   display: none !important;
-  @include media('xs'){
+
+  @include media('xs') {
     display: block !important;
   }
 }
 
-.hidden-xs{
-  @include media('xs'){
+.hidden-xs {
+  @include media('xs') {
     display: none !important;
   }
 }
 
-.title{
+.title {
   font-family: $font-family-title;
   font-size: $font-size-title;
   line-height: 45px;
@@ -209,13 +180,14 @@ a {
   margin-bottom: 18px;
   text-transform: uppercase;
   margin-top: 0;
-  @include media('xs'){
+
+  @include media('xs') {
     font-size: 25px;
     line-height: 35px;
   }
 }
 
-.subtitle{
+.subtitle {
   font-size: $font-size-big;
   line-height: 21px;
   margin-bottom: 22px;

@@ -2,7 +2,7 @@
   width: 100%;
 
   .info-block {
-    @include flexbox;
+    display: flex;
     align-items: center;
     justify-content: flex-start;
 
@@ -112,12 +112,12 @@
     text-transform: uppercase;
     font-weight: normal;
     font-size: $font-size-base;
-    @include transition;
+    transition: all 300ms ease;
     cursor: pointer;
 
     &:hover {
       background-color: lighten($color-accent, 10%);
-      @include transition;
+      transition: all 300ms ease;
     }
 
     &.unavailable {

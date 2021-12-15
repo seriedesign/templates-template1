@@ -15,11 +15,11 @@
       padding: 5px;
       -webkit-border-radius: 0;
       border-radius: 0;
-      @include transition;
+      transition: all 300ms ease;
 
       &:focus {
         border-color: $color-accent;
-        @include transition;
+        transition: all 300ms ease;
       }
     }
 
@@ -33,11 +33,11 @@
       height: 100px;
       resize: none;
 
-      @include transition;
+      transition: all 300ms ease;
 
       &:focus {
         border-color: $color-accent;
-        @include transition;
+        transition: all 300ms ease;
       }
     }
 
@@ -54,7 +54,7 @@
   color: #fff !important;
   text-align: center;
   height: 45px;
-  @include flexbox;
+  display: flex;
   align-items: center;
   justify-content: center;
   border: none;
@@ -63,7 +63,7 @@
   font-weight: bold;
   text-decoration: none;
   text-transform: uppercase;
-  @include transition;
+  transition: all 300ms ease;
 
   &:hover,
   &:focus {

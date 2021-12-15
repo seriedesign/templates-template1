@@ -1,13 +1,8 @@
-{% assign logo = '' %}
-{% load_banners position: "loja-logo" %}
-{% for banner in loaded_banners limit: 1 %}
-  {% capture logo %}
-    {{ logo }}
-    <a href="{{ home_url }}">
-      <img class="img-responsive" src="{{ banner.file_url | resize: '220x' }}" alt="{{ current_shop.name }}" />
-    </a>
-  {% endcapture %}
-{% endfor %}
+{% assign img_logo = 'https://via.placeholder.com/220x40' %}
+{% load_shop_images position: "logo" %}
+{% if loaded_shop_images.size > 0 %}
+  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %}
+{% endif %}
 
 {% assign html_menu_desktop = '' %}
 {% assign html_menu_mobile = '' %}
@@ -77,11 +72,15 @@
           <div class="box-logo">
             {% if template == 'home' %}
               <h1 class="logo">
-                {{ logo }}
+                <a href="/">
+                  <img src="{{ img_logo }}" alt="{{ current_shop.name }}" />
+                </a>
               </h1>
             {% else %}
               <div class="logo">
-                {{ logo }}
+                <a href="/">
+                  <img src="{{ img_logo }}" alt="{{ current_shop.name }}" />
+                </a>
               </div>
             {% endif %}
           </div>

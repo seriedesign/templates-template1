@@ -1,42 +1,11 @@
-@mixin transition ($elems: all, $duration: 300ms, $function-time: ease) {
-  -webkit-transition: $elems $duration $function-time;
-  -moz-transition: $elems $duration $function-time;
-  -ms-transition: $elems $duration $function-time;
-  -o-transition: $elems $duration $function-time;
-  transition: $elems $duration $function-time;
-}
-
-@mixin flexbox($important...) {
-  display: -webkit-box $important;
-  display: -moz-box $important;
-  display: -ms-flexbox $important;
-  display: -webkit-flex $important;
-  display: flex $important;
-}
-
 @mixin media($point) {
-  @if $point == 'xs-sm' {
-    @media (max-width: 767px) and (min-width: 426px) { 
-      @content; 
-    }
-  }
-  @else if $point == 'sm' {
+  @if $point == 'sm' {
     @media (min-width: 768px) { 
       @content; 
     }
   }
   @else if $point == 'md' {
     @media (min-width: 992px) { 
-      @content; 
-    }
-  }
-  @else if $point == 'sm-md' {
-    @media (min-width: 768px) and (max-width: 991px) { 
-      @content; 
-    }
-  }
-  @else if $point == 'sm-lg' {
-    @media (min-width: 768px) and (max-width: 1199px) {     
       @content; 
     }
   }
@@ -52,11 +21,6 @@
   }
   @else if $point == 'xxs' {
     @media (max-width: 425px) { 
-      @content; 
-    }
-  }
-  @else if $point == 'xlg' {
-    @media (min-width: 1440px) { 
       @content; 
     }
   }

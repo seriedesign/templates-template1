@@ -70,44 +70,46 @@
   </div>
 {% endif %}
 
-<script>
-  function showPromoCode() {
-    {% if promo_code != '' %}
-      let divEl = document.getElementById('box_content');
+{% body %}
+  <script>
+    function showPromoCode() {
+      {% if promo_code != '' %}
+        let divEl = document.getElementById('box_content');
 
-      divEl.classList.add('-changing');
-      setTimeout(() => {
-        divEl.innerHTML = {{ promo_code | to_json }};
-        divEl.classList.remove('-changing');
-      }, 2000)
-    {% endif %}
-  }
-
-  $(window).on('load', function() {
-    var $boxPopupStore = $('[data-popup-newsletter]');
-    var dateUpdated = $boxPopupStore.data('updated-at');
-
-    function showPopupNewsletter () {
-      $boxPopupStore.removeClass('hide');
-      localStorage.setItem('showPopupNewsletter', dateUpdated);
+        divEl.classList.add('-changing');
+        setTimeout(() => {
+          divEl.innerHTML = {{ promo_code | to_json }};
+          divEl.classList.remove('-changing');
+        }, 2000)
+      {% endif %}
     }
 
-    function closePopupNewsletter () {
-      $boxPopupStore.addClass('hide');
-    }
+    $(window).on('load', function() {
+      var $boxPopupStore = $('[data-popup-newsletter]');
+      var dateUpdated = $boxPopupStore.data('updated-at');
 
-    //console.info(localStorage.getItem('showPopupNewsletter'));
-    
-    if (localStorage.getItem('showPopupNewsletter') == null || localStorage.getItem('showPopupNewsletter') != dateUpdated) {
-      setTimeout(function () {
-        showPopupNewsletter();
-      }, 2000);
-    }
-
-    $boxPopupStore.on('click',  function (e) {
-      if ($(e.target).hasClass('close')) {
-        closePopupNewsletter();
+      function showPopupNewsletter () {
+        $boxPopupStore.removeClass('hide');
+        localStorage.setItem('showPopupNewsletter', dateUpdated);
       }
+
+      function closePopupNewsletter () {
+        $boxPopupStore.addClass('hide');
+      }
+
+      //console.info(localStorage.getItem('showPopupNewsletter'));
+      
+      if (localStorage.getItem('showPopupNewsletter') == null || localStorage.getItem('showPopupNewsletter') != dateUpdated) {
+        setTimeout(function () {
+          showPopupNewsletter();
+        }, 2000);
+      }
+
+      $boxPopupStore.on('click',  function (e) {
+        if ($(e.target).hasClass('close')) {
+          closePopupNewsletter();
+        }
+      });
     });
-  });
-</script>
+  </script>
+{% endbody %}

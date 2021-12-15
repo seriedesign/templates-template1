@@ -65,7 +65,7 @@
     }
     .content {
       .content-row {
-        @include flexbox();
+        display: flex;
         .left, .right {
           width: 50%;
         }
