@@ -16,14 +16,14 @@
 {% capture html_product_videos %}
   {% load_videos %}
   {% for video in loaded_videos %}
-    {% render 'partials/product/images/item_main_video', video: video, qnt_images: qnt_images %}
+    {% render 'partials/product/images/item_main_video', video: video, qnt_images: qnt_images, product: product %}
   {% endfor %}
 {% endcapture %}
 
 {% capture html_thumb_videos %}
   {% load_videos %}
   {% for video in loaded_videos %}
-    {% render 'partials/product/images/item_video_thumb', video: video, qnt_images: qnt_images %}
+    {% render 'partials/product/images/item_video_thumb', video: video, qnt_images: qnt_images, product: product %}
   {% endfor %}
 {% endcapture %}
 
@@ -43,8 +43,8 @@
         {{ html_product_videos }}
       </div>
       {% render 'partials/common/flag', product: product %}
-      <button aria-label="Ir para a próxima imagem" class="button-prev swiper-button-prev" type="button"></button>
-      <button aria-label="Ir para a imagem anterior" class="button-next swiper-button-next" type="button"></button>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
     </div>
   </div>
 </div>

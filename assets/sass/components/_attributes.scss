@@ -2,10 +2,6 @@
   .prod-option {
     margin-bottom: 15px;
 
-    // &[data-qtd="1"] {
-    //   display: none;
-    // }
-
     .option-title {
       font-size: $font-size-base;
       line-height: 19px;
@@ -18,6 +14,10 @@
       align-items: center;
       justify-content: flex-start;
       flex-wrap: wrap;
+
+      @include media("xxs") {
+        justify-content: center;
+      }
     }
   }
 
@@ -54,6 +54,14 @@
 
       &:hover {
         border-color: $color-text;
+      }
+
+      &.unavailable {
+        opacity: 0.5;
+      }
+
+      &.disable {
+        // display: none;
       }
 
       .color {
@@ -109,12 +117,3 @@
   }
 }
 
-@include media("xxs") {
-  .attributes {
-    .prod-option {
-      .inner {
-        justify-content: center;
-      }
-    }
-  }
-}

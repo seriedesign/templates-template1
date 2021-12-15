@@ -153,7 +153,7 @@ window.store = {
       }, 3500);
 
       setTimeout(function () {
-        window.location.href = urlCart;
+        window.location.href = '/carrinho';
       }, 150);
     } else if (_typeResult == 'erro-adicionar') {
       var errorText = JSON.parse(_result.responseText);
@@ -675,7 +675,7 @@ window.template_store = {
           template_store.headerCart.show();
         } else {
           setTimeout(function () {
-            window.location.href = urlCart;
+            window.location.href = '/carrinho';
           }, 150);
         }
       } else {
@@ -684,7 +684,7 @@ window.template_store = {
           template_store.headerCart.show();
         } else {
           setTimeout(function () {
-            window.location.href = urlCart;
+            window.location.href = '/carrinho';
           }, 150);
         }
       }
@@ -894,7 +894,7 @@ window.template_store = {
           $('[data-popup="cart"]').fadeToggle();
           $('[data-popup="cart"]').toggleClass('active');
         } else {
-          window.location.href = urlCart;
+          window.location.href = '/carrinho';
         }
       });
 
@@ -1014,8 +1014,8 @@ window.template_store = {
         watchOverflow: true,
         simulateTouch: false,
         navigation: {
-          nextEl: '.swiper[data-main-slider] .button-next',
-          prevEl: '.swiper[data-main-slider] .button-prev',
+          nextEl: '.swiper[data-main-slider] .swiper-button-next',
+          prevEl: '.swiper[data-main-slider] .swiper-button-prev',
         },
       });
 
@@ -1029,8 +1029,8 @@ window.template_store = {
         watchOverflow: true,
         direction: 'vertical',
         navigation: {
-          nextEl: '.swiper[data-slider-thumbs] .button-next',
-          prevEl: '.swiper[data-slider-thumbs] .button-prev',
+          nextEl: '.swiper[data-slider-thumbs] .swiper-button-next',
+          prevEl: '.swiper[data-slider-thumbs] .swiper-button-prev',
         },
       });
 
