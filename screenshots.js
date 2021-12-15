@@ -3,27 +3,31 @@ const captureWebsite = require('../cadastros/node_modules/capture-website');
 const options = {
   fullPage: true,
   overwrite: true,
-  timeout: 20,
-  delay: 5,
+  timeout: 25,
+  delay: 10,
   scaleFactor: 1,
   disableAnimations: true,
-  hideElements: ['[data-popup-newsletter]'], // caso tenha alguma popup sobre o layout que precise esconder
-  scripts: [
-    'AOS.init({ disable: true });',
-    'lazyLoadInstance.update();',
-    'var swiperHomeProdutos = new Swiper (`.swiper-home-produtos-1`, {direction: "horizontal",spaceBetween: 10, slidesPerView: 3, autoplay: {delay: 6000,},navigation: {nextEl: ".swiper-home-produtos-next",prevEl: ".swiper-home-produtos-prev"})'
-  ]
+  hideElements: ['[data-popup-newsletter]'],
+  preloadFunction: 'setTimeout(() => lazyLoadInstance.loadAll(), 2000)',
+  launchOptions: {
+		args: [
+			'--no-sandbox',
+			'--disable-setuid-sandbox'
+		]
+	}
 };
 
+const storeUrl = 'https://template1.vnda.dev/';
+
 const items = [
-  ['https://template1.vnda.com.br/', 'layout'],
-  ['https://template1.vnda.com.br/', 'home'],
-  ['https://template1.vnda.com.br/botas', 'tag'],
-  ['https://template1.vnda.com.br/produto/nome-do-produto-26', 'produto'],
-  ['https://template1.vnda.com.br/p/atendimento', 'atendimento'],
-  ['https://template1.vnda.com.br/p/onde-encontrar', 'ondeencontrar'],
-  ['https://template1.vnda.com.br/p/pagina-padrao', 'default'],
-  ['https://template1.vnda.com.br/p/sobre', 'sobre']
+  [storeUrl, '01-geral'],
+  [storeUrl, '02-home'],
+  [storeUrl + 'tag-teste', '03-tag'],
+  [storeUrl + 'produto/nome-do-produto-26', '04-produto'],
+  [storeUrl + 'p/sobre', '05-sobre'],
+  [storeUrl + 'p/atendimento', '06-atendimento'],
+  [storeUrl + 'p/onde-encontrar', '07-onde-encontrar'],
+  [storeUrl + 'p/pagina-padrao', '08-default']
 ];
 
 (async () => {

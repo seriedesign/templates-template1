@@ -8,6 +8,7 @@
     "name_prod": "template1",
     "debug": "true"
   },
+  "type": "module",
   "scripts": {
     "wiki": "run-script-os",
     "wiki:default": "git submodule add git@gitlab.com:vnda/setup/$npm_package_name.wiki.git",
