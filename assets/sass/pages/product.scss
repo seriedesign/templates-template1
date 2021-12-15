@@ -1,4 +1,4 @@
-@import "../base/variables"; 
+@import "../base/variables";
 @import "../base/mixins";
 
 @import "../vendor/zoom/zoom";
@@ -8,7 +8,6 @@
 }
 
 .page-product {
-
 }
 
 .popup-guia-medidas {
@@ -16,39 +15,39 @@
     width: 100%;
     max-width: 100%;
     margin-bottom: 15px;
-    background-color: $color-background; 
+    background-color: $color-background;
     text-align: center;
     border-collapse: collapse;
     font-size: 16px;
     border-bottom: 1px solid $color-text;
-  
+
     td {
       padding: 5px;
       vertical-align: top;
       border-top: 1px solid $color-text;
     }
-  
+
     thead th {
       padding: 5px;
       vertical-align: bottom;
       border-bottom: 1px solid $color-text;
     }
-  
+
     tbody + tbody {
       border-top: (2 * 1px) solid $color-text;
     }
-  
+
     .table {
       background-color: $color-background;
     }
-  
+
     tbody {
       tr:first-child {
         td {
           border-top: 0;
         }
       }
-  
+
       tr {
         td:first-child {
           text-align: left;
@@ -82,7 +81,7 @@
     width: 50%;
   }
 
-  @include media ('xs') {
+  @include media("xs") {
     .popup-wrapper {
       padding: 25px;
     }

@@ -16,7 +16,7 @@
   .main-part {
     margin-bottom: 55px;
     justify-content: space-between;
-    @include media('xs'){
+    @include media("xs") {
       margin-bottom: 25px;
     }
   }
@@ -28,8 +28,8 @@
         font-size: $font-size-base;
         color: $color-text;
         line-height: 19px;
-        transition: .3s;
-        &:hover{
+        transition: 0.3s;
+        &:hover {
           color: $color-accent;
         }
       }
@@ -40,7 +40,7 @@
     text-align: left;
     margin-left: 10%;
 
-    @include media('xs'){
+    @include media("xs") {
       margin-left: 0;
     }
 
@@ -111,16 +111,16 @@
       }
     }
 
-    @include media ('xs') {
+    @include media("xs") {
       border-right: none;
     }
 
-    @include media ('sm') {
+    @include media("sm") {
       width: 100%;
       margin-top: 25px;
     }
 
-    @include media ('lg') {
+    @include media("lg") {
       width: auto;
       margin-top: 0px;
     }
@@ -132,7 +132,7 @@
         width: 15px;
         height: 15px;
         fill: $color-text;
-        transition: .3s;
+        transition: 0.3s;
       }
 
       a {
@@ -140,8 +140,8 @@
         margin-bottom: 10px;
         display: inline-block;
         text-decoration: none;
-        &:hover{
-          svg{
+        &:hover {
+          svg {
             fill: $color-accent;
           }
         }
@@ -165,7 +165,7 @@
       text-align: right;
       opacity: 0.7;
       font-size: $font-size-small;
-      @include media('xs'){
+      @include media("xs") {
         text-align: center;
       }
     }
@@ -174,7 +174,7 @@
       text-align: left;
       opacity: 0.7;
       font-size: $font-size-small;
-      @include media('xs'){
+      @include media("xs") {
         text-align: center;
       }
 
@@ -184,7 +184,7 @@
     }
   }
 
-  @include media ('xs') {
+  @include media("xs") {
     .box-menu {
       border: none;
       width: 50%;

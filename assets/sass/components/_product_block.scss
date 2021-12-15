@@ -71,18 +71,19 @@
     }
   }
 
-  .cmp-price-container{
-    .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
-      display: none
+  .cmp-price-container {
+    .cmp-price-original-price-prefix,
+    .cmp-price-sale-price-prefix {
+      display: none;
     }
-    .cmp-price-original-price{
-      opacity: .7;
+    .cmp-price-original-price {
+      opacity: 0.7;
       font-size: 12px;
       text-decoration: line-through;
     }
   }
 
-  @include media ('sm') {
+  @include media("sm") {
     .product-name {
       font-size: 18px;
     }

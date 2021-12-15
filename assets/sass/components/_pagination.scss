@@ -12,13 +12,13 @@
     margin: 0 20px;
     line-height: 19px;
     text-align: center;
-    .icon{
+    .icon {
       height: 15px;
       width: 12px;
     }
   }
 
-  a{
+  a {
     text-decoration: none;
     display: block;
     width: 100%;
@@ -30,11 +30,11 @@
     }
   }
 
-  .current {    
+  .current {
     text-decoration: underline;
   }
 
-  @include media('xs'){
+  @include media("xs") {
     .pagination-wrapper {
       justify-content: center;
     }

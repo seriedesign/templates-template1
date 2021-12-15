@@ -7,11 +7,10 @@
   @import "../components/tag/filters";
 }
 
-
-.page-search{
+.page-search {
   .section-list-products .list-products .product-block {
     width: 25%;
-    @include media('xs'){
+    @include media("xs") {
       width: 50%;
     }
   }

@@ -1,29 +1,29 @@
-.navigate-products{
-  .swiper-title{
+.navigate-products {
+  .swiper-title {
     text-align: center;
     font-size: 22px;
     font-weight: bold;
     margin-bottom: 10px;
   }
-  .swiper-head{
+  .swiper-head {
     margin-bottom: 20px;
-    .links{
+    .links {
       display: flex;
       justify-content: space-around;
       font-size: 16px;
       cursor: pointer;
-        >div{
-          margin: 5px;
-          &.active{
-            font-weight: bold;
-            border-bottom: 1px solid $color0;
-          }
+      > div {
+        margin: 5px;
+        &.active {
+          font-weight: bold;
+          border-bottom: 1px solid $color0;
         }
+      }
     }
   }
-  .swiper-body{
+  .swiper-body {
     position: relative;
-    >.navigate-buttons{
+    > .navigate-buttons {
       width: min-content;
       height: min-content;
       border: 1px solid;
@@ -35,42 +35,43 @@
       position: absolute;
       z-index: 10;
       border-color: $color0;
-      &.swiper-button-disabled{
+      &.swiper-button-disabled {
         border-color: $color0;
       }
-      &:focus{
+      &:focus {
         outline: none;
       }
-      &.navigate-next{
+      &.navigate-next {
         right: 0;
         transform: translateX(10px);
       }
-      &.navigate-prev{
+      &.navigate-prev {
         transform: rotate(180deg) translateX(10px);
       }
-      >svg{
+      > svg {
         max-width: 12px;
         max-height: 17px;
       }
     }
-    .swiper{
-      &:not(.active){
+    .swiper {
+      &:not(.active) {
         display: none;
         transform: translateY(10px);
         opacity: 0;
       }
-      >.swiper-wrapper{
-        >.swiper-slide{
-          >a{
-            &:hover{
-              >.description{
+      > .swiper-wrapper {
+        > .swiper-slide {
+          > a {
+            &:hover {
+              > .description {
                 opacity: 1;
               }
             }
-            >.description, >img{
+            > .description,
+            > img {
               transition: all 1s;
             }
-            >.description{
+            > .description {
               position: absolute;
               z-index: 3;
               width: 100%;

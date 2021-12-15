@@ -83,7 +83,7 @@
     background-color: rgba($color-background, 0.15);
   }
 
-  @include media ('xs') {
+  @include media("xs") {
     .contnet {
       .text {
         h2 {

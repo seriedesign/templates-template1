@@ -1,9 +1,9 @@
-.icon-menu-mobile{
+.icon-menu-mobile {
   list-style: none;
   display: none;
   position: relative;
   top: 10px;
-  @include media('xs'){
+  @include media("xs") {
     display: block;
   }
 }
@@ -11,37 +11,40 @@
 #menu-mobile {
   background: white;
   display: none;
-  &.mm-menu_opened{
+  &.mm-menu_opened {
     display: block;
   }
-  .search{
-    form{
+  .search {
+    form {
       width: 100%;
     }
-    input{
+    input {
       border: 1px solid#e1e1e1;
       padding: 15px;
       margin: 15px;
       width: calc(100% - 30px);
     }
   }
-  .mm-listview > li:not(.mm-divider)::after, .mm-listview .mm-next::before{width: 60%;
+  .mm-listview > li:not(.mm-divider)::after,
+  .mm-listview .mm-next::before {
+    width: 60%;
     display: none;
   }
   .mm-panels > .mm-panel > .mm-navbar + .mm-listview {
     margin-top: 0;
   }
-  .mm-panel, .mm-navbar{
+  .mm-panel,
+  .mm-navbar {
     background: white;
   }
-  .mm-listview .mm-next{
+  .mm-listview .mm-next {
     display: flex;
     align-items: center;
-    justify-content: center;  
+    justify-content: center;
 
-    &:after{
-      border-color:transparent;
-      content: '+';
+    &:after {
+      border-color: transparent;
+      content: "+";
       transform: rotate(0);
       color: black;
       font-size: 20px;
@@ -54,21 +57,21 @@
       font-weight: bold;
     }
   }
-  &.mm-opened{
+  &.mm-opened {
     display: block;
     z-index: 9;
   }
-  .mm-listview .mm-opened{
-    >.mm-next{
+  .mm-listview .mm-opened {
+    > .mm-next {
       background: transparent;
-      &:after{
-        content: '-';
+      &:after {
+        content: "-";
       }
     }
-    .mm-panel{
+    .mm-panel {
       background: transparent;
-      li{
-        a{
+      li {
+        a {
           font-weight: normal;
           font-size: 12px;
         }
@@ -91,7 +94,9 @@
       height: 100%;
     }
   }
-  .mm-arrow:after, .mm-next:after, .mm-prev:before{
+  .mm-arrow:after,
+  .mm-next:after,
+  .mm-prev:before {
     border-color: black;
     width: 7px;
     height: 7px;
@@ -104,28 +109,28 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      a{
+      a {
         font-size: 14px;
         line-height: 16px;
         text-transform: uppercase;
-        &:not(.mm-next){
+        &:not(.mm-next) {
           width: auto;
           display: inline-block;
           margin-right: 0;
           padding-right: 0;
         }
-        &.mm-btn_next{
+        &.mm-btn_next {
           position: absolute;
           width: 100%;
           height: 100%;
         }
-        &.mm-next{
+        &.mm-next {
           justify-content: flex-start;
           position: inherit;
           width: auto;
           display: inline-block;
           order: 2;
-          &:after{
+          &:after {
             width: 35px;
             height: 35px;
             border-width: 0;
@@ -161,10 +166,9 @@
   }
 }
 
-
 html.mm-opened {
-  #menu-mobile{
-    .menu{
+  #menu-mobile {
+    .menu {
       display: block;
     }
   }
@@ -181,7 +185,8 @@ html.mm-opened {
       &::after {
         bottom: 0;
         transform: rotate(-90deg);
-        transition: bottom 0.1s ease-out, transform 0.22s 0.12s cubic-bezier(0.215, 0.61, 0.355, 1);
+        transition: bottom 0.1s ease-out,
+          transform 0.22s 0.12s cubic-bezier(0.215, 0.61, 0.355, 1);
       }
     }
   }
@@ -190,7 +195,7 @@ html.mm-opened {
 .hamburger {
   cursor: pointer;
   display: none;
-  @include media('xs'){
+  @include media("xs") {
     display: inline-block;
   }
   transition-property: opacity, filter;
@@ -210,7 +215,8 @@ html.mm-opened {
     width: 25px;
     height: 2px * 3 + 6px * 2;
     display: inline-block;
-    position: relative;  }
+    position: relative;
+  }
 
   .hamburger-inner {
     transition-duration: 0.22s;
@@ -242,12 +248,11 @@ html.mm-opened {
       bottom: (6px) * -1;
     }
     &::before {
-      transition: top 0.1s 0.25s ease-in,
-      opacity 0.1s ease-in;
+      transition: top 0.1s 0.25s ease-in, opacity 0.1s ease-in;
     }
     &::after {
       transition: bottom 0.1s 0.25s ease-in,
-      transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+        transform 0.22s cubic-bezier(0.55, 0.055, 0.675, 0.19);
     }
   }
 }
