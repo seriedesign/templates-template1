@@ -1,32 +1,31 @@
-{% comment %} {{ aggregations }} {% endcomment %}
+{% getparam 'type_tags' as params_type_tags %}
 
-{% load_menus position: 'tag-filtros' %}
-{% for menu in loaded_menus %}
-  {% if aggregations.types[menu.tooltip].size > 0 %}
-    {% assign name = menu.tooltip | prepend: 'type_tags[' | append: '][]' %}
-    {% getparam 'name' as param_name %}
+{% for filter_tags in aggregations.types %}
+  {% assign filter_tag = filter_tags | split: '{' | first | replace: '["', "" | replace: '", [', "" %}
+  {% if filter_tag contains 'filtro' %}
+    {% assign tags = aggregations.types[filter_tag] %}
+
     <div class="filter type-filter">
-      <h4 class="filter-heading">{{ menu.title }}</h4>
-      {% for tag in aggregations.types[menu.tooltip] %}
-        {% assign class_selected = '' %}
-        {% assign attr_selected = '' %}
-        {% if params.tipos contains tipo.name %}
-          {% assign class_selected = 'selected' %}
-          {% assign attr_selected = 'checked' %}
-        {% endif %}
-        <ul>
-          <li class="{{ class_selected }}">
-            <input
-              type="checkbox"
-              name="{{ name }}"
-              value="{{ tag.name }}"
-              id="{{ menu.tooltip }}_{{ forloop.index0 }}"
-              onChange="this.form.submit()"
-              {{ attr_selected }}>
-            <label for="{{ menu.tooltip }}_{{ forloop.index0 }}"><div class="mark"></div>{{ tag.title }}</label>
+      <h4 class="filter-heading">{{ filter_tag | split: '-' | last | capitalize }}</h4>
+      <ul>
+        {% for tag in tags %}
+
+          {% assign class_selected = '' %}
+          {% assign attr_selected = '' %}
+          {% if params_type_tags contains tag.name %}
+            {% assign class_selected = 'selected' %}
+            {% assign attr_selected = 'checked' %}
+          {% endif %}
+
+          <li class="{{ filter_tag }}-filter {{ class_selected }}">
+            <input type="radio" name="type_tags[{{ filter_tag }}][]" value="{{ tag.name }}" id="{{ tag.name }}_{{ forloop.index0 }}" onchange="this.form.submit()"/>
+            <label for="{{ tag.name }}_{{ forloop.index0 }}">
+              <div class="mark"></div>
+              <span>{{ tag.title }}</span>
+            </label>
           </li>
-        </ul>
-      {% endfor %}
+        {% endfor %}
+      </ul>
     </div>
   {% endif %}
 {% endfor %}

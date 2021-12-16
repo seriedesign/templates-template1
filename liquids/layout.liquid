@@ -33,14 +33,15 @@
   <body class="{{ template_class }}" data-page="{{ template }}">
 
     <div class="wrapper" id="wrapper">
-      {% render "partials/common/header", home_url: home_url, template: template,search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop %}
+      {% render 'partials/common/top_bar' %}
+      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop %}
       <main>
         {{ yield }}
       </main>
-      {% render "partials/common/footer", current_shop: current_shop %}
-      {% render "partials/common/newsletter", current_shop: current_shop %}
-      {% render "partials/common/cart_drawer" %}
-      {% render "partials/common/icons" %}
+      {% render 'partials/common/footer', current_shop: current_shop %}
+      {% render 'partials/common/newsletter', current_shop: current_shop %}
+      {% render 'partials/common/cart_drawer' %}
+      {% render 'partials/common/icons' %}
     </div>
 
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>

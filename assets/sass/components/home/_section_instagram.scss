@@ -12,7 +12,7 @@
     .heading-subtitle {
       color: inherit;
       margin: 0;
-      font-size: $font-size-base * 2;
+      font-size: 1rem * 2;
       letter-spacing: 0.05em;
     }
   }
@@ -38,7 +38,7 @@
   @include media ('xs') {
     .section-heading {
       .heading-subtitle {
-        font-size: $font-size-base * 0.75;
+        font-size: 1rem * 0.75;
       }
     }
 

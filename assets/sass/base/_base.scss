@@ -1,12 +1,12 @@
 html {
   line-height: $font-line-height;
-  font-size: $font-size-base;
+  font-size: clamp($font-size-base, 1vw, 22px);
 }
 
 body {
   color: $color-text;
   font-weight: $font-weight-base;
-  font-size: $font-size-base;
+  font-size: 1rem;
   font-family: $font-family-body !important;
   overflow-x: hidden;
 }
@@ -28,7 +28,7 @@ a {
   margin-left: auto;
   margin-right: auto;
   width: 100%;
-  max-width: 1600px;
+  max-width: 114.286rem;
 }
 
 .container {

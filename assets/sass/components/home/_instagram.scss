@@ -1,28 +1,31 @@
-.instagram{
-  .instagram-title{
+.instagram {
+  .instagram-title {
     text-align: center;
     padding: 1.786rem 0;
-    @include media('xs'){
+
+    @include media("xs") {
       padding-bottom: 0;
     }
-    .subtitle{
-      max-width: 100%;
-    }
   }
-  .content{
+
+  .content {
     display: flex;
     align-items: center;
     justify-content: center;
-    @include media('xs'){
+
+    @include media("xs") {
       flex-wrap: wrap;
     }
-    .image{
+
+    .image {
       flex: 1;
-      @include media('xs'){
+
+      @include media("xs") {
         flex: auto;
         width: 33.33%;
       }
-      a{
+
+      a {
         transition: .3s;
         position: relative;
         width: 100%;
@@ -30,7 +33,8 @@
         padding-bottom: 100%;
         height: 0;
         overflow: hidden;
-        img{
+
+        img {
           position: absolute;
           left: 0;
           top: 0;
@@ -38,7 +42,8 @@
           height: 100%;
           object-fit: cover;
         }
-        &:hover{
+
+        &:hover {
           opacity: .7;
         }
       }

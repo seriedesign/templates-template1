@@ -52,7 +52,7 @@
     box-sizing: border-box;
 
     @include media("xs") {
-      padding: 5% 5%;
+      padding: 5%;
       opacity: 1;
       transform: translateY(0px);
     }

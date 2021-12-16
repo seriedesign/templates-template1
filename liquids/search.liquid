@@ -1,20 +1,19 @@
+{% getparam 'q' as params_q %}
+
 {% head %}
+  <title>Busca por {{ params_q }} - {{ current_shop.name }}</title>
   <link rel="stylesheet" type="text/css" href="/pages/tag_above.css" inline>
 {% endhead %}
 
 {% assign per_page = 24 %}
 
-{% getparam 'q' as params_q %}
-
 {% load_products q: params_q per_page: per_page %}
 
-{% assign html_products = '' %}
-{% for product in products %}
-  {% capture html_products %}
-    {{ html_products }}
+{% capture html_products %}
+  {% for product in products %}
     {% render 'partials/common/product_block', product: product %}
-  {% endcapture %}
-{% endfor %}
+  {% endfor %}
+{% endcapture %}
 
 <div class="tag-header">
   <div class="container-fluid">

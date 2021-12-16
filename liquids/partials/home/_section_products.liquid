@@ -1,4 +1,4 @@
-{% load_tags types: 'capa' %}
+{% load_tags types: tag_type %}
 
 {% for tag in loaded_tags %}
   {% load_products tag: tag.name per_page: 12 %}
@@ -30,16 +30,8 @@
               {% endfor %}
             </div>
           </div>
-          <div class="swiper-button-next">
-            <svg class="icon">
-              <use xlink:href="#icon-next"/>
-            </svg>
-          </div>
-          <div class="swiper-button-prev">
-            <svg class="icon">
-              <use xlink:href="#icon-prev"/>
-            </svg>
-          </div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
         </div>
       </div>
     </div>

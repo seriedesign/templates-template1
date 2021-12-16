@@ -18,7 +18,7 @@
   h2 {
     position: relative;
     font-family: $font-family-title;
-    font-size: $font-size-base;
+    font-size: 1rem;
     line-height: 1.357rem;
     font-weight: bolder;
     margin-bottom: 0;
@@ -181,7 +181,7 @@
         align-items: center;
         justify-content: flex-start;
         margin-left: auto;
-        font-size: $font-size-base;
+        font-size: 1rem;
         text-transform: uppercase;
         color: $color-background;
         background: $color-text;
