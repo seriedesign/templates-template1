@@ -13,15 +13,16 @@
     border-bottom: 1px solid $color-text;
     position: relative;
     input {
-      height: 25px;
-      padding: 0px;
+      height: 1.786rem;
+      padding: 0;
       line-height: 1.1em;
-      border: 0px solid transparent;
+      border: 0 solid transparent;
       width: 245px;
       letter-spacing: 0.5px;
-      font-size: 12px;
+      font-size: 0.857rem;
       box-shadow: 0 2px 0 transparent;
       transition: all 500ms ease;
+      font-weight: 500;
 
       &:focus {
         outline: none;
@@ -51,7 +52,7 @@
     position: absolute;
     top: 0;
     right: 0;
-    height: 25px;
+    height: 1.786rem;
     
     .svg-icon {
       stroke: $color-text;

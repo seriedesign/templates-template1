@@ -50,8 +50,8 @@
             >div.close{
                 position: absolute;
                 right: 0;
-                width: 60px;
-                height: 30px;
+                width: 4.286rem;
+                height: 2.143rem;
                 cursor: pointer;
                 opacity: 0;
                 transition: all 1s linear 2s;
@@ -64,7 +64,7 @@
                 &::after, &::before{
                     content: "";
                     position: absolute;
-                    height: 15px;
+                    height: 1.071rem;
                     border-left: 1px solid $color0;
                     transition: all 350ms linear;
                     right: 0;
@@ -97,7 +97,7 @@
                 border: none;
                 outline: none;
                 border-bottom: 1px solid;
-                padding: 10px 0;
+                padding: 0.714rem 0;
                 @extend ._formular-subtitle;
             }
         }

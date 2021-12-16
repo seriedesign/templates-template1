@@ -48,12 +48,16 @@
 
         {% if video_url %}
           <div class="video-wrapper">
-            <iframe src="{{ video_url }}" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe class="lazy" data-src="{{ video_url }}" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="skeleton"></div>
           </div>
         {% endif %}
       {% else %}
         <a href="{{ banner.url }}" {{ target }}>
-          <img class="lazy" data-src="{{ banner.file_url | resize:'2000x' }}" alt="{{ banner.title }}">
+          <figure>
+            <img class="lazy" data-src="{{ banner.file_url | resize:'2000x' }}" alt="{{ banner.title }}" />
+            <div class="skeleton"></div>
+          </figure>
           {% if banner.description != blank or text_btn != blank %}
             <div class="content {{ position_text }}" style="color: {{ color }}">
               {{ banner.description | replace: '<h2', '<h2 class="title"' | replace: '<h1', '<h2 class="title"' | replace: '<p', '<p class="subtitle"' }}
@@ -74,16 +78,8 @@
       <div class="swiper-wrapper">
         {{ html_fullbanner }}
       </div>
-      <div class="swiper-button-next">
-        <svg class="icon">
-          <use xlink:href="#icon-next"/>
-        </svg>
-      </div>
-      <div class="swiper-button-prev">
-        <svg class="icon">
-          <use xlink:href="#icon-prev"/>
-        </svg>
-      </div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
       <div class="swiper-pagination"></div>
     </div>
   </div>

@@ -17,7 +17,7 @@
       }
 
       .filter {
-        margin-bottom: 32px;
+        margin-bottom: 2.286rem;
 
         ul {
           list-style: none;
@@ -28,8 +28,8 @@
 
         h4 {
           margin-top: 0;
-          margin-bottom: 14px;
-          line-height: 19px;
+          margin-bottom: 1rem;
+          line-height: 1.357rem;
           font-size: $font-size-base;
           font-weight: normal;
           color: $color-text;
@@ -51,11 +51,11 @@
                 width: 13px;
                 height: 13px;
                 border: 1px solid $color-text;
-                margin-right: 8px;
+                margin-right: 0.571rem;
               }
 
               label{
-                line-height: 19px;
+                line-height: 1.357rem;
                 font-size: $font-size-base;
                 color: $color-text;  
                 display: flex;
@@ -107,7 +107,7 @@
               flex: 0 1 auto;
 
               &:not(:last-child) {
-                margin-right: 10px;
+                margin-right: 0.714rem;
               }
 
               input[type="checkbox"] {

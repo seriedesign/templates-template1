@@ -4,37 +4,37 @@
 .page-termos-de-uso {
 
   .heading {
-    margin-bottom: 50px;
-    margin-top: 50px;
+    margin-bottom: 3.571rem;
+    margin-top: 3.571rem;
 
     h1 {
       font-family: $font-family-title;
       text-transform: uppercase;
-      font-size: 30px;
+      font-size: 2.143rem;
       font-weight: bold;
-      margin-bottom: 15px;
+      margin-bottom: 1.071rem;
     }
     p {
-      font-size: 18px;
+      font-size: 1.286rem;
       font-weight: 400;
     }
   }
 
   .content {
     .content-row {
-      margin-bottom: 35px;
+      margin-bottom: 2.5rem;
       .left {
         h3 {
-          font-size: 26px;
+          font-size: 1.857rem;
           font-weight: 600;
-          margin-bottom: 25px;
+          margin-bottom: 1.786rem;
         }
       }
       .right {
         p {
-          font-size: 18px;
+          font-size: 1.286rem;
           font-weight: 400;
-          margin-bottom: 20px;
+          margin-bottom: 1.429rem;
           line-height: 1.5;
 
           &.title {
@@ -45,11 +45,11 @@
         }
         ul {
           list-style: disc;
-          margin-bottom: 25px;
-          padding-left: 20px;
+          margin-bottom: 1.786rem;
+          padding-left: 1.429rem;
           li {
-            font-size: 18px;
-            margin-bottom: 5px;
+            font-size: 1.286rem;
+            margin-bottom: 0.357rem;
             line-height: 1.5;
           }
         }
@@ -60,7 +60,7 @@
   @include media('md') {
     .heading {
       h1 {
-        font-size: 42px;
+        font-size: 3rem;
       }
     }
     .content {

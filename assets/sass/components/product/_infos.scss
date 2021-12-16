@@ -32,30 +32,30 @@
 
   .reference {
     margin: 0;
-    margin-bottom: 24px;
+    margin-bottom: 1.714rem;
     font-size: $font-size-small;
     color: $color-text;
     opacity: 0.57;
   }
 
   .cmp-price-container{
-    margin-bottom: 24px;
+    margin-bottom: 1.714rem;
     .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
       display: none
     }
     .cmp-price-original-price{
       opacity: .7;
-      font-size: 12px;
+      font-size: 0.857rem;
       text-decoration: line-through;
     }
   }
 
   .btn-medidas {
     font-size: $font-size-base;
-    line-height: 19px;
+    line-height: 1.357rem;
     color: $color-text;
-    margin-bottom: 10px;
-    margin-top: 20px;
+    margin-bottom: 0.714rem;
+    margin-top: 1.429rem;
     text-decoration: underline;
     border: 0;
     background: transparent;
@@ -67,7 +67,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 30px;
+    margin-top: 2.143rem;
     .label-quantity{
       width: calc(45% - 9px);
 
@@ -76,7 +76,7 @@
       display: inline-flex;
       width: 100%;
       justify-content: center;
-      border-radius: 0px;
+      border-radius: 0;
       padding: 11px 8px;
       background-color: #F5F5F5;
       
@@ -85,14 +85,14 @@
         border-radius: 0;
         border: none;
         background: transparent;
-        font-size: 16px;
+        font-size: 1.143rem;
         cursor: pointer;
         
       }
       
       .option-qty {
         appearance: none;
-        font-size: 16px;
+        font-size: 1.143rem;
         text-align: center;
         border: none;
         background: transparent;
@@ -127,22 +127,22 @@
   }
 
   .infos-compra {
-    // margin-bottom: 20px;
-    // padding-bottom: 20px;
+    // margin-bottom: 1.429rem;
+    // padding-bottom: 1.429rem;
   }
 
   .attributes {
     .other-products {
       border-bottom: 1px solid $color-details;
-      padding-bottom: 15px;
+      padding-bottom: 1.071rem;
     }
   }
 
   .secondary-infos {
-    margin-top: 29px;
+    margin-top: 2.071rem;
 
     & > div {
-      margin-bottom: 25px;
+      margin-bottom: 1.786rem;
 
       ul, ol {
         padding-left: 0;
@@ -151,7 +151,7 @@
 
 
         li {
-          font-size: 12px;
+          font-size: 0.857rem;
           color: #888;
           font-family: $font-family-body;
           letter-spacing: 0.05em;
@@ -164,12 +164,12 @@
         color: $color-text;
         font-family: $font-family-body;
         margin-top: 0;
-        line-height: 20px;
+        line-height: 1.429rem;
       }
 
       h4 {
         letter-spacing: 0.15em;
-        font-size: 12px;
+        font-size: 0.857rem;
         color: $color-text;
         margin: 0 0 5px;
         font-family: $font-family-title;
@@ -178,14 +178,14 @@
   }
 
   @include media ('xs') {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-left: 0;
+    padding-right: 0;
 
-    padding-top: 30px;
+    padding-top: 2.143rem;
 
     .info-block {
       margin-right: 0;
-      margin-top: 0px;
+      margin-top: 0;
 
       .main-infos {
         min-width: initial;
@@ -199,7 +199,7 @@
 
     .product-name {
       padding: 0;
-      margin-left: 0px;
+      margin-left: 0;
     }
 
     .price {

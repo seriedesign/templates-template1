@@ -1,20 +1,20 @@
 .navigate-banners {
   .nav-title {
     text-align: center;
-    font-size: 22px;
+    font-size: 1.571rem;
     font-weight: bold;
-    margin-bottom: 10px;
+    margin-bottom: 0.714rem;
   }
   .nav-head {
-    margin-bottom: 20px;
+    margin-bottom: 1.429rem;
     .links {
       display: flex;
       justify-content: space-around;
-      font-size: 16px;
+      font-size: 1.143rem;
       @extend ._arial-title;
       cursor: pointer;
       > div {
-        margin: 5px;
+        margin: 0.357rem;
         &.active {
           font-weight: bold;
           border-bottom: 1px solid $color0;
@@ -50,8 +50,8 @@
         transform: rotate(180deg) translateX(10px);
       }
       > svg {
-        max-width: 12px;
-        max-height: 17px;
+        max-width: 0.857rem;
+        max-height: 1.214rem;
       }
     }
     .nav-container {
@@ -68,7 +68,7 @@
         @include media("xs") {
           grid-template-columns: repeat(2, 1fr);
         }
-        grid-gap: 10px;
+        grid-gap: 0.714rem;
         > .nav-banner {
           > a {
             text-decoration: none;

@@ -2,7 +2,7 @@
   list-style: none;
   display: none;
   position: relative;
-  top: 10px;
+  top: 0.714rem;
   @include media("xs") {
     display: block;
   }
@@ -20,8 +20,8 @@
     }
     input {
       border: 1px solid#e1e1e1;
-      padding: 15px;
-      margin: 15px;
+      padding: 1.071rem;
+      margin: 1.071rem;
       width: calc(100% - 30px);
     }
   }
@@ -47,13 +47,13 @@
       content: "+";
       transform: rotate(0);
       color: black;
-      font-size: 20px;
+      font-size: 1.429rem;
       margin: 0;
       position: static;
       display: flex;
       align-content: center;
       justify-content: center;
-      line-height: 20px;
+      line-height: 1.429rem;
       font-weight: bold;
     }
   }
@@ -73,20 +73,20 @@
       li {
         a {
           font-weight: normal;
-          font-size: 12px;
+          font-size: 0.857rem;
         }
       }
     }
   }
   .mm-navbar {
-    height: 58px;
-    line-height: 20px;
+    height: 4.143rem;
+    line-height: 1.429rem;
     color: black;
     border-color: transparent;
     .mm-title {
       font-style: normal;
-      line-height: 58px;
-      font-size: 16px;
+      line-height: 4.143rem;
+      font-size: 1.143rem;
       color: black;
       padding: 0;
     }
@@ -98,8 +98,8 @@
   .mm-next:after,
   .mm-prev:before {
     border-color: black;
-    width: 7px;
-    height: 7px;
+    width: 0.5rem;
+    height: 0.5rem;
     border-width: 1px;
   }
   .menu {
@@ -110,8 +110,8 @@
       align-items: center;
       justify-content: flex-start;
       a {
-        font-size: 14px;
-        line-height: 16px;
+        font-size: 1rem;
+        line-height: 1.143rem;
         text-transform: uppercase;
         &:not(.mm-next) {
           width: auto;
@@ -131,17 +131,17 @@
           display: inline-block;
           order: 2;
           &:after {
-            width: 35px;
-            height: 35px;
+            width: 2.5rem;
+            height: 2.5rem;
             border-width: 0;
             align-items: center;
-            font-size: 14px;
+            font-size: 1rem;
           }
         }
       }
     }
     &.menu-drop {
-      padding-top: 58px;
+      padding-top: 4.143rem;
     }
     li {
       margin: 0;
@@ -153,7 +153,7 @@
         .item {
           font-weight: 400;
           text-transform: uppercase;
-          margin-right: 0px;
+          margin-right: 0;
         }
         .mm-next {
           background: black;
@@ -212,7 +212,7 @@ html.mm-opened {
     opacity: 0.7;
   }
   .hamburger-box {
-    width: 25px;
+    width: 1.786rem;
     height: 2px * 3 + 6px * 2;
     display: inline-block;
     position: relative;
@@ -227,10 +227,10 @@ html.mm-opened {
     &,
     &::before,
     &::after {
-      width: 25px;
+      width: 1.786rem;
       height: 1px;
       background-color: black;
-      border-radius: 0px;
+      border-radius: 0;
       position: absolute;
       transition-property: transform;
       transition-duration: 0.15s;

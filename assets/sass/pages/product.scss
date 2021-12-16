@@ -14,21 +14,21 @@
   .table {
     width: 100%;
     max-width: 100%;
-    margin-bottom: 15px;
+    margin-bottom: 1.071rem;
     background-color: $color-background;
     text-align: center;
     border-collapse: collapse;
-    font-size: 16px;
+    font-size: 1.143rem;
     border-bottom: 1px solid $color-text;
 
     td {
-      padding: 5px;
+      padding: 0.357rem;
       vertical-align: top;
       border-top: 1px solid $color-text;
     }
 
     thead th {
-      padding: 5px;
+      padding: 0.357rem;
       vertical-align: bottom;
       border-bottom: 1px solid $color-text;
     }
@@ -67,7 +67,7 @@
   }
 
   .image {
-    padding-right: 10px;
+    padding-right: 0.714rem;
     width: 50%;
 
     img {
@@ -77,18 +77,18 @@
   }
 
   .text {
-    padding-left: 10px;
+    padding-left: 0.714rem;
     width: 50%;
   }
 
   @include media("xs") {
     .popup-wrapper {
-      padding: 25px;
+      padding: 1.786rem;
     }
 
     .close {
-      top: 5px;
-      right: 5px;
+      top: 0.357rem;
+      right: 0.357rem;
     }
 
     .content {
@@ -97,7 +97,7 @@
 
     .image {
       width: 100%;
-      margin-bottom: 25px;
+      margin-bottom: 1.786rem;
       padding-right: 0;
     }
 

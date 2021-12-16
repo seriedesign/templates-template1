@@ -28,20 +28,19 @@
               {{ image | resize: '170x' }} 400w,
             {% endcapture %}
             
-            <figure class="img-el">
-              <div class="lazyload-container">
-                <img
-                  alt="{{ product.name }}" 
-                  title="Foto do produto {{ product.name }}"
-                  class="lazy lazy--loading"
-                  data-srcset="{{ srcset_image }}"
-                  data-sizes="
-                    (max-width: 1920px) 480px,
-                    (max-width: 1400px) 350px,
-                    (max-width: 767px) 480px,
-                    (max-width: 480px) 480px",
-                    (min-width: 1921px) 800px, />
-              </div>
+            <figure>
+              <img
+                alt="{{ product.name }}" 
+                title="Foto do produto {{ product.name }}"
+                class="lazy lazy--loading"
+                data-srcset="{{ srcset_image }}"
+                data-sizes="
+                  (max-width: 1920px) 480px,
+                  (max-width: 1400px) 350px,
+                  (max-width: 767px) 480px,
+                  (max-width: 480px) 480px,
+                  (min-width: 1921px) 800px" />
+                <div class="skeleton"></div>
             </figure>
           {% endfor %}
         {% endcapture %}
@@ -49,14 +48,13 @@
         {% if image_urls.size > 0 %}
           {{ html_images_product }}
         {% else %}
-          <figure class="img-el">
-            <div class="lazyload-container">
-              <img
-                alt="{{ product.name }}" 
-                title="Foto do produto {{ product.name }}"
-                class="lazy lazy--loading"
-                data-src="//placehold.it/1000x1000"/>
-            </div>
+          <figure>
+            <img
+              alt="{{ product.name }}" 
+              title="Foto do produto {{ product.name }}"
+              class="lazy lazy--loading"
+              data-src="//placehold.it/1000x1000"/>
+            <div class="skeleton"></div>
           </figure>
         {% endif %}
         {% render 'partials/common/flag', product: product %}

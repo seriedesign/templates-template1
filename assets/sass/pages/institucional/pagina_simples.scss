@@ -35,11 +35,11 @@
         // font-size: $font-size-title;
         // text-transform: $font-size-title;
         // text-transform: $text-transform-title;
-        margin-bottom: 15px;
+        margin-bottom: 1.071rem;
       }
 
       p {
-        font-size: 18px;
+        font-size: 1.286rem;
       }
     }
 
@@ -57,21 +57,21 @@
       }
 
       .content {
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-left: 1.429rem;
+        padding-right: 1.429rem;
       }
     }
   }
 
   .content-page {
     .content-part {
-      margin: 25px auto;
+      margin: 1.786rem auto;
 
       .text{
         p{
           text-align: left;
           line-height: 1.3em;
-          font-size: 14px;
+          font-size: 1rem;
           font-weight: normal;
         }
       }
@@ -92,7 +92,7 @@
   
         .image {
           width: 50%;
-          padding-left: 25px;
+          padding-left: 1.786rem;
         }
   
         .text {

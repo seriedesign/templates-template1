@@ -2,22 +2,20 @@
 
 .footer {
   .title-footer {
-    text-transform: uppercase;
-    font-size: $font-size-base;
-    margin: 0px 0 12px;
-    font-weight: normal;
+    margin: 0 0 12px;
   }
 
   .footer-wrapper {
-    padding-bottom: 20px;
-    padding-top: 60px;
+    padding-bottom: 1.429rem;
+    padding-top: 4.286rem;
   }
 
   .main-part {
-    margin-bottom: 55px;
+    margin-bottom: 3.929rem;
     justify-content: space-between;
+
     @include media("xs") {
-      margin-bottom: 25px;
+      margin-bottom: 1.786rem;
     }
   }
 
@@ -27,8 +25,9 @@
         text-decoration: none;
         font-size: $font-size-base;
         color: $color-text;
-        line-height: 19px;
+        line-height: 1.357rem;
         transition: 0.3s;
+
         &:hover {
           color: $color-accent;
         }
@@ -80,7 +79,7 @@
       margin-bottom: 0;
 
       input {
-        height: 45px;
+        height: 3.214rem;
         border: none;
         border-right: none;
         padding: 0 15px;
@@ -99,8 +98,8 @@
         border: none;
         outline: none;
         font-size: $font-size-base;
-        height: 45px;
-        margin-left: 0px;
+        height: 3.214rem;
+        margin-left: 0;
         cursor: pointer;
       }
     }
@@ -117,29 +116,30 @@
 
     @include media("sm") {
       width: 100%;
-      margin-top: 25px;
+      margin-top: 1.786rem;
     }
 
     @include media("lg") {
       width: auto;
-      margin-top: 0px;
+      margin-top: 0;
     }
 
     .social-icons {
       text-align: left;
 
       svg {
-        width: 15px;
-        height: 15px;
+        width: 1.071rem;
+        height: 1.071rem;
         fill: $color-text;
         transition: 0.3s;
       }
 
       a {
-        margin-top: 33px;
-        margin-bottom: 10px;
+        margin-top: 2.357rem;
+        margin-bottom: 0.714rem;
         display: inline-block;
         text-decoration: none;
+
         &:hover {
           svg {
             fill: $color-accent;
@@ -147,7 +147,7 @@
         }
 
         &:not(:first-child) {
-          margin-left: 10px;
+          margin-left: 0.714rem;
         }
       }
     }
@@ -165,6 +165,7 @@
       text-align: right;
       opacity: 0.7;
       font-size: $font-size-small;
+
       @include media("xs") {
         text-align: center;
       }
@@ -174,6 +175,7 @@
       text-align: left;
       opacity: 0.7;
       font-size: $font-size-small;
+
       @include media("xs") {
         text-align: center;
       }
@@ -188,7 +190,7 @@
     .box-menu {
       border: none;
       width: 50%;
-      margin-bottom: 30px;
+      margin-bottom: 2.143rem;
     }
 
     .footer-bottom {

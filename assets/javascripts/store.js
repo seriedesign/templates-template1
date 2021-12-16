@@ -924,8 +924,7 @@ window.template_store = {
           watchOverflow: true,
           navigation: {
             nextEl: next,
-            prevEl: prev,
-            disabledClass: '-disabled',
+            prevEl: prev
           },
           pagination: {
             el: pagination,
