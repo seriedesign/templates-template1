@@ -1,4 +1,4 @@
-{% for tag in product.tags %}
+{% for tag in current_product.tags %}
   {% if tag.type == 'relacionado' %}
     {% load_products tag: tag.name per_page: 12 %}
 
@@ -23,22 +23,19 @@
             <div class="carrosel-produtos swiper">
               <div class="swiper-wrapper">
                 {% for product in products %}
+
+                  {% if product.id == current_product.id %}
+                    {% continue %}
+                  {% endif %}
+
                   <div class="item swiper-slide" data-item>
                     {% render 'partials/common/product_block', product: product %}
                   </div>
                 {% endfor %}
               </div>
             </div>
-            <div class="swiper-button-next">
-              <svg class="icon">
-                <use xlink:href="#icon-next"/>
-              </svg>
-            </div>
-            <div class="swiper-button-prev">
-              <svg class="icon">
-                <use xlink:href="#icon-prev"/>
-              </svg>
-            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
           </div>
         </div>
       </div>

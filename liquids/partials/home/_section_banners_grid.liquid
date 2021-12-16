@@ -2,7 +2,7 @@
 {% capture html_banners %}
   {% for banner in loaded_banners %}
     <div class="banner flex align-v-center align-h-space-between">
-      <div class="image img-el">
+      <div class="image">
         {% if banner.url != '' %}
           <a href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
           {% endif %}

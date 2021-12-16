@@ -1,7 +1,7 @@
-{% if aggregations.properties.property2.size > 1 %}
-  {% assign cores = aggregations.properties.property2 | sort: 'value' %}
+{% if aggregations.properties.property1.size > 1 %}
+  {% assign cores = aggregations.properties.property1 | sort: 'value' %}
 
-  {% getparam 'property2_values' as params_cores %}
+  {% getparam 'property1_values' as params_cores %}
 
   {% if cores.size > 0 %}
     {% for cor in cores %}
@@ -23,7 +23,7 @@
           <li class="{{ class_selected }}">
             <input
               type="checkbox"
-              name="property2_values[]"
+              name="property1_values[]"
               value="{{ cor.value }}"
               id="cor_{{ forloop.index0 }}"
               onChange="this.form.submit()"

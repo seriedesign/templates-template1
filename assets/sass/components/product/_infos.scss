@@ -1,6 +1,12 @@
 .product-infos {
   width: 100%;
 
+  @include media ("sm") {
+    width: calc(50% - 3.5rem);
+    padding-top: 0;
+    margin-left: 3.5rem;
+  }
+
   .info-block {
     display: flex;
     align-items: center;
@@ -8,21 +14,8 @@
 
     .main-infos {
       position: relative;
-      min-width: 320px;
-      max-width: 410px;
-
-      &::before {
-        content: '';
-        position: absolute;
-        width: auto;
-        height: auto;
-        border: 1px solid #000;
-        left: -20px;
-        right: -20px;
-        bottom: -20px;
-        top: 13px;
-        z-index: -1;
-      }
+      min-width: 22.857rem;
+      max-width: 29.286rem;
     }
   }
 
@@ -38,15 +31,27 @@
     opacity: 0.57;
   }
 
-  .cmp-price-container{
+  .cmp-price-container {
     margin-bottom: 1.714rem;
-    .cmp-price-original-price-prefix, .cmp-price-sale-price-prefix{
+
+    .cmp-price-original-price-prefix,
+    .cmp-price-sale-price-prefix {
       display: none
     }
-    .cmp-price-original-price{
+
+    .cmp-price-sale-price {
+      display: inline-block;
+      margin-left: 0.5rem;
+    }
+
+    .cmp-price-original-price {
       opacity: .7;
       font-size: 0.857rem;
       text-decoration: line-through;
+    }
+
+    .cmp-price-installments {
+      font-size: $font-size-small;
     }
   }
 
@@ -68,10 +73,12 @@
     align-items: center;
     justify-content: space-between;
     margin-top: 2.143rem;
-    .label-quantity{
+
+    .label-quantity {
       width: calc(45% - 9px);
 
     }
+
     .wrap-qty {
       display: inline-flex;
       width: 100%;
@@ -79,7 +86,7 @@
       border-radius: 0;
       padding: 11px 8px;
       background-color: #F5F5F5;
-      
+
       .qty-control {
         appearance: none;
         border-radius: 0;
@@ -87,9 +94,9 @@
         background: transparent;
         font-size: 1.143rem;
         cursor: pointer;
-        
+
       }
-      
+
       .option-qty {
         appearance: none;
         font-size: 1.143rem;
@@ -126,11 +133,6 @@
     }
   }
 
-  .infos-compra {
-    // margin-bottom: 1.429rem;
-    // padding-bottom: 1.429rem;
-  }
-
   .attributes {
     .other-products {
       border-bottom: 1px solid $color-details;
@@ -144,7 +146,8 @@
     & > div {
       margin-bottom: 1.786rem;
 
-      ul, ol {
+      ul,
+      ol {
         padding-left: 0;
         list-style: none;
         margin-top: 0;
@@ -177,7 +180,7 @@
     }
   }
 
-  @include media ('xs') {
+  @include media ("xs") {
     padding-left: 0;
     padding-right: 0;
 
@@ -217,11 +220,5 @@
         text-align: left;
       }
     }
-  }
-
-  @include media ('sm') {
-    width: calc(40% - 68px);
-    padding-top: 0;
-    margin-left: 68px;
   }
 }

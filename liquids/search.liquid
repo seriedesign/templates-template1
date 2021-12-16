@@ -28,11 +28,10 @@
     <div class="product-list-content">
       <div class="products-wrapper">
         <div class="list-products">
-          {% if html_products and html_products != '' %}
-            {{ html_products }}
-          {% else %}
+          {{ html_products }}
+          {% if html_products == blank %}
             <p class="without-products">
-              Não encontramos nenhum produto :(
+              Não encontramos nenhum produto.
             </p>
           {% endif %}
         </div>

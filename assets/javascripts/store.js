@@ -1035,17 +1035,15 @@ window.template_store = {
 
       this.sliderProduct.push(gallery);
 
-      $('[data-image-thumb]').on('click', function () {
-        //console.log('oie');
-        //console.log($(this).data('index'));
-        gallery.slideTo($(this).data('index'));
+      $(document).on('click', '[data-image-thumb]:visible', function () {
+        gallery.slideTo($(this).index('[data-image-thumb]:visible'))
       });
     },
     setQuantityProduct: function () {
       var quantityInput = document.querySelectorAll('[data-quantity-selector]');
 
       if (quantityInput) {
-        console.log('1oieeeee entrouu');
+        // console.log('1oieeeee entrouu');
         $(document).on(
           'click',
           '[data-quantity-selector] [data-plus-quantity]',
@@ -1342,9 +1340,7 @@ $(function () {
   }
 });
 
-console.log(
-  '%c V' + '%cnda ' + '%c- Tecnologia em e-commerce',
-  'color: #b24c19; font-size: 45px;',
-  'color: #f88d5b; font-size: 45px;',
-  'color: #000; font-size: 25px;'
+console.info(
+  '%cVnda - Tecnologia em Ecommerce',
+  'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;',
 );

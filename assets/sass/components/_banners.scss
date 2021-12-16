@@ -63,9 +63,13 @@
       position: relative;
       text-align: left;
 
+      @include media("xs") {
+        flex-direction: column;
+      }
+
       .text-inner,
       .text-wrapper {
-        max-width: 510px;
+        max-width: 36.429rem;
       }
     }
   }

@@ -1,5 +1,5 @@
-{% if aggregations.properties.property1.size > 1 %}
-  {% assign tamanhos = aggregations.properties.property1 | sort: 'value' | map: 'value' %}
+{% if aggregations.properties.property2.size > 1 %}
+  {% assign tamanhos = aggregations.properties.property2 | sort: 'value' | map: 'value' %}
 
   {% for prop in tamanhos %}
     {% assign value = prop %}
@@ -47,7 +47,7 @@
   {% assign sorted_props = json_props | prepend: '[' | append: ']' | remove_first: ',' | from_json %}
   {% assign tamanhos = sorted_props | sort: 'sort' | map: 'value' %}
 
-  {% getparam 'property1_values' as params_tamanhos %}
+  {% getparam 'property2_values' as params_tamanhos %}
 
   {% if tamanhos.size > 0 %}
     {% for tamanho in tamanhos %}
@@ -64,7 +64,7 @@
           <li class="{{ class_selected }}" data-filter-tamanho="{{ tamanho }}">
             <input
               type="checkbox"
-              name="property1_values[]"
+              name="property2_values[]"
               value="{{ tamanho }}"
               id="tamanho_{{ forloop.index0 }}"
               onChange="this.form.submit()"

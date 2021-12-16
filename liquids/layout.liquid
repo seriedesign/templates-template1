@@ -54,7 +54,8 @@
     <script>
       window.lazyLoadOptions = {
         elements_selector: ".lazy",
-        threshold: 600
+        threshold: 600,
+        callback_finish: () => MagicZoom && MagicZoom.refresh(),
       };
 
       window.addEventListener(

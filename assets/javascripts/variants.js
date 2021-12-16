@@ -1,17 +1,17 @@
-var $attributes = $('[data-product-attributes]');
+var $attributes = $("[data-product-attributes]");
 
 var variants = {
   $wrapperProduct: $(store.config.selectorWrapperProduct),
   config: {
     // pega o elemento que corresponde ao primeiro atributo
-    $attr1: '',
-    attr1Name: '',
+    $attr1: "",
+    attr1Name: "",
     // pega o elemento que corresponde ao segundo atributo
-    $attr2: '',
-    attr2Name: '',
+    $attr2: "",
+    attr2Name: "",
     // pega o elemento que corresponde ao terceiro atributo
-    $attr3: '',
-    attr3Name: '',
+    $attr3: "",
+    attr3Name: "",
     // quantos atributos o produto tem para seleção
     qtdAttributes: 0,
     hasAttribute1: false,
@@ -25,37 +25,37 @@ var variants = {
     var $attr2 = $attributes.find('[data-attribute="2"]:not(.hidden)');
     var $attr3 = $attributes.find('[data-attribute="3"]:not(.hidden)');
 
-    var itensAttr1 = '';
-    var itensAttr2 = '';
-    var itensAttr3 = '';
+    var itensAttr1 = "";
+    var itensAttr2 = "";
+    var itensAttr3 = "";
 
     if ($attr1.length > 0) {
-      itensAttr1 = $attr1.data('items');
-      itensAttr1 = itensAttr1.split(' // ');
+      itensAttr1 = $attr1.data("items");
+      itensAttr1 = itensAttr1.split(" // ");
     }
 
     if ($attr2.length > 0) {
-      itensAttr2 = $attr2.data('items');
-      itensAttr2 = itensAttr2.split(' // ');
+      itensAttr2 = $attr2.data("items");
+      itensAttr2 = itensAttr2.split(" // ");
     }
 
     if ($attr3.length > 0) {
-      itensAttr3 = $attr3.data('items');
-      itensAttr3 = itensAttr3.split(' // ');
+      itensAttr3 = $attr3.data("items");
+      itensAttr3 = itensAttr3.split(" // ");
     }
 
     $.extend(true, _this.config, {
       // pega o elemento que corresponde ao primeiro atributo
       $attr1: $attr1,
-      attr1Name: $attr1.data('attribute-name'),
+      attr1Name: $attr1.data("attribute-name"),
       itemsAttr1: itensAttr1,
       // pega o elemento que corresponde ao segundo atributo
       $attr2: $attr2,
-      attr2Name: $attr2.data('attribute-name'),
+      attr2Name: $attr2.data("attribute-name"),
       itemsAttr2: itensAttr2,
       // pega o elemento que corresponde ao terceiro atributo
       $attr3: $attr3,
-      attr3Name: $attr3.data('attribute-name'),
+      attr3Name: $attr3.data("attribute-name"),
       itemsAttr3: itensAttr3,
     });
   },
@@ -64,7 +64,7 @@ var variants = {
 
     var qtdAttributes = 0;
 
-    var $input = $attributes.find('[data-quantidade-atributos]');
+    var $input = $attributes.find("[data-quantidade-atributos]");
 
     var $attr1 = this.config.$attr1;
     var $attr2 = this.config.$attr2;
@@ -119,15 +119,15 @@ var variants = {
             }
           }
 
-          $cor.data('available', corAvailable);
-          $cor.attr('data-available', corAvailable);
+          $cor.data("available", corAvailable);
+          $cor.attr("data-available", corAvailable);
 
           if (corAvailable) {
-            $cor.removeClass('unavailable');
-            $cor.addClass('available');
+            $cor.removeClass("unavailable");
+            $cor.addClass("available");
           } else {
-            $cor.removeClass('available');
-            $cor.addClass('unavailable');
+            $cor.removeClass("available");
+            $cor.addClass("unavailable");
           }
         }
       }
@@ -137,26 +137,26 @@ var variants = {
     /*
       Define se o estilo do atributo passado por parametro é input ou dropdown
     */
-    var selecao = _$option.data('selecao');
-    var styleType = _$option.data('selecao-style');
-    var $optionList = _$option.find('[data-attribute-value]');
+    var selecao = _$option.data("selecao");
+    var styleType = _$option.data("selecao-style");
+    var $optionList = _$option.find("[data-attribute-value]");
     var show = true;
     var showStatusList = [];
 
     // console.info('atributo', selecao, styleType);
 
     $optionList.each(function (index, el) {
-      var value = $(el).data('attribute-value');
+      var value = $(el).data("attribute-value");
 
       // console.info(value, value.length);
-      if (selecao != 'cor') {
+      if (selecao != "cor") {
         if (value.length > 4) {
           showStatusList[index] = true;
         } else {
           showStatusList[index] = false;
         }
       } else {
-        if (value.indexOf('#') < 0) {
+        if (value.indexOf("#") < 0) {
           showStatusList[index] = true;
         } else {
           showStatusList[index] = false;
@@ -165,27 +165,27 @@ var variants = {
     });
 
     if (showStatusList.indexOf(true) >= 0) {
-      if (styleType == 'input') {
+      if (styleType == "input") {
         show = false;
-      } else if (styleType == 'dropdown') {
+      } else if (styleType == "dropdown") {
         show = true;
       }
     } else {
-      if (styleType == 'input') {
+      if (styleType == "input") {
         show = true;
-      } else if (styleType == 'dropdown') {
+      } else if (styleType == "dropdown") {
         show = false;
       }
     }
 
     if (!show) {
-      _$option.addClass('hidden');
+      _$option.addClass("hidden");
     }
   },
   setAttributeValue: function (_value, _$attribute) {
     // console.info('setAttributeValue', _value, _$attribute);
 
-    var attrName = _$attribute.data('attribute-name');
+    var attrName = _$attribute.data("attribute-name");
     var $input = _$attribute.find(
       'input[data-attribute-name="' + attrName + '"]'
     );
@@ -195,7 +195,7 @@ var variants = {
   setAttributeValueSelected: function (_value, _$attribute) {
     // console.info('setAttributeValueSelected', _value, _$attribute);
 
-    var $selected = _$attribute.find('[data-selected]');
+    var $selected = _$attribute.find("[data-selected]");
     $selected.html(_value);
   },
   markFirstOption: function () {
@@ -211,27 +211,27 @@ var variants = {
 
     // atributo com dropdown
     if (
-      $attr1.find('[data-attribute-value][data-available=true]').first()
+      $attr1.find("[data-attribute-value][data-available=true]").first()
         .length > 0
     ) {
       $attr1
-        .find('[data-attribute-value][data-available=true]')
+        .find("[data-attribute-value][data-available=true]")
         .first()
-        .trigger('click');
+        .trigger("click");
     } else {
-      $attr1.find('[data-attribute-value]').first().trigger('click');
+      $attr1.find("[data-attribute-value]").first().trigger("click");
     }
 
     if (
-      $attr2.find('[data-attribute-value][data-available=true]').first()
+      $attr2.find("[data-attribute-value][data-available=true]").first()
         .length > 0
     ) {
       $attr2
-        .find('[data-attribute-value][data-available=true]')
+        .find("[data-attribute-value][data-available=true]")
         .first()
-        .trigger('click');
+        .trigger("click");
     } else {
-      $attr2.find('[data-attribute-value]').first().trigger('click');
+      $attr2.find("[data-attribute-value]").first().trigger("click");
     }
 
     /*if ($attr3.find('[data-attribute-value][data-available=true]').first().length > 0) {
@@ -255,17 +255,17 @@ var variants = {
       //console.log('availableeee', available)
 
       if (available) {
-        attrSize.data('available', true);
-        attrSize.attr('data-available', true);
+        attrSize.data("available", true);
+        attrSize.attr("data-available", true);
 
-        attrSize.removeClass('unavailable');
-        attrSize.addClass('available');
+        attrSize.removeClass("unavailable");
+        attrSize.addClass("available");
       } else {
-        attrSize.data('available', false);
-        attrSize.attr('data-available', false);
+        attrSize.data("available", false);
+        attrSize.attr("data-available", false);
 
-        attrSize.removeClass('available');
-        attrSize.addClass('unavailable');
+        attrSize.removeClass("available");
+        attrSize.addClass("unavailable");
       }
     }
   },
@@ -319,7 +319,7 @@ var variants = {
 
     // window.componentPrice.changePrice(sku)
 
-    componentPrice[$('[data-id-product]').data('id-product')].changePrice(sku);
+    componentPrice[$("[data-id-product]").data("id-product")].changePrice(sku);
   },
   // COMPORTAMENTO DE QUANDO O USUÁRIO SELECIONA UM ATRIBUTO
   setResultVariants: function () {
@@ -336,7 +336,7 @@ var variants = {
       // atualiza o preço do produto conforme a variante selecionada
       _this.updatePrice(objVariant[0].sku);
 
-      if ($('[data-form-notify]').length > 0) {
+      if ($("[data-form-notify]").length > 0) {
         $('[data-form-notify] input[name="sku"]').val(objVariant[0].sku);
       }
 
@@ -350,21 +350,20 @@ var variants = {
       _this.setProdutoIndisponivel(objVariant[0]);
     }
 
-    if (objVariant.length > 0) {
-      $attributes.find('[data-variant-selected]').html(objVariant[0].name);
+    _this.setImagesProduct(objVariant[0] && objVariant[0]?.sku);
 
-      // PARA AS IMAGENS
-      _this.setImagesProduct(objVariant[0].sku);
+    if (objVariant.length > 0) {
+      $attributes.find("[data-variant-selected]").html(objVariant[0].name);
     }
   },
   setProdutoIndisponivel: function (_variant) {
     var _this = this;
     var $btnComprar = _this.$wrapperProduct.find(store.config.selectorBtnBuy);
-    var textUnavailable = $btnComprar.data('text-unavailable');
+    var textUnavailable = $btnComprar.data("text-unavailable");
 
-    $btnComprar.data('available', 'false');
-    $btnComprar.removeClass('available');
-    $btnComprar.addClass('unavailable');
+    $btnComprar.data("available", "false");
+    $btnComprar.removeClass("available");
+    $btnComprar.addClass("unavailable");
     $btnComprar.html(textUnavailable);
 
     // AVISE-ME QUANDO CHEGAR AQUI
@@ -373,17 +372,17 @@ var variants = {
     }
   },
   setFormNotify: function (_variant) {
-    var height = $('[data-form-notify]')
-      .find('.form-wrapper')
+    var height = $("[data-form-notify]")
+      .find(".form-wrapper")
       .outerHeight(true);
 
-    $('[data-form-notify]').addClass('active').css('height', height);
+    $("[data-form-notify]").addClass("active").css("height", height);
 
     setTimeout(function () {
-      $(document.body).trigger('sticky_kit:recalc');
+      $(document.body).trigger("sticky_kit:recalc");
     }, 500);
 
-    if ($('[data-form-notify]').length > 0) {
+    if ($("[data-form-notify]").length > 0) {
       $('[data-form-notify] input[name="sku"]').val(_variant.sku);
     }
   },
@@ -414,23 +413,23 @@ var variants = {
         if (corTamanhoResults.length > 0) {
           var available = corTamanhoResults.filter((el) => el.available);
 
-          $tamanho.removeClass('disable');
+          $tamanho.removeClass("disable");
 
           if (available) {
-            $tamanho.data('available', true);
-            $tamanho.attr('data-available', true);
+            $tamanho.data("available", true);
+            $tamanho.attr("data-available", true);
 
-            $tamanho.removeClass('unavailable');
-            $tamanho.addClass('available');
+            $tamanho.removeClass("unavailable");
+            $tamanho.addClass("available");
           } else {
-            $tamanho.data('available', false);
-            $tamanho.attr('data-available', false);
+            $tamanho.data("available", false);
+            $tamanho.attr("data-available", false);
 
-            $tamanho.removeClass('available');
-            $tamanho.addClass('unavailable');
+            $tamanho.removeClass("available");
+            $tamanho.addClass("unavailable");
           }
         } else {
-          $tamanho.addClass('disable');
+          $tamanho.addClass("disable");
         }
       }
     }
@@ -458,23 +457,23 @@ var variants = {
         if (AllAttrResults.length > 0) {
           var variantResult = AllAttrResults[0];
 
-          $attr3El.removeClass('disable');
+          $attr3El.removeClass("disable");
 
           if (variantResult.available) {
-            $attr3El.data('available', true);
-            $attr3El.attr('data-available', true);
+            $attr3El.data("available", true);
+            $attr3El.attr("data-available", true);
 
-            $attr3El.removeClass('unavailable');
-            $attr3El.addClass('available');
+            $attr3El.removeClass("unavailable");
+            $attr3El.addClass("available");
           } else {
-            $attr3El.data('available', false);
-            $attr3El.attr('data-available', false);
+            $attr3El.data("available", false);
+            $attr3El.attr("data-available", false);
 
-            $attr3El.removeClass('available');
-            $attr3El.addClass('unavailable');
+            $attr3El.removeClass("available");
+            $attr3El.addClass("unavailable");
           }
         } else {
-          $attr3El.addClass('disable');
+          $attr3El.addClass("disable");
         }
       }
     }
@@ -482,97 +481,69 @@ var variants = {
   setProdutoDisponivel: function () {
     var _this = this;
     var $btnComprar = _this.$wrapperProduct.find(store.config.selectorBtnBuy);
-    var textAvailable = $btnComprar.data('text-available');
+    var textAvailable = $btnComprar.data("text-available");
 
-    $btnComprar.data('available', 'true');
-    $btnComprar.removeClass('unavailable');
-    $btnComprar.addClass('available');
+    $btnComprar.data("available", "true");
+    $btnComprar.removeClass("unavailable");
+    $btnComprar.addClass("available");
     $btnComprar.html(textAvailable);
 
-    $('[data-form-notify]').removeClass('active').css('height', 0);
+    $("[data-form-notify]").removeClass("active").css("height", 0);
   },
   /* 
     Exibe as imagens que contém o sku passado por parâmetro
   */
-  setImagesProduct: function (_sku) {
-    var $images = template_store.product.$wrapperImages;
+  setImagesProduct: function (_sku = '') {
     var $mainImages = template_store.product.$sliderProduct;
     var $thumbsImages = template_store.product.$thumbsProduct;
     var slideProduct = template_store.product.sliderProduct[0];
-    var slideProductThumb = template_store.product.sliderProduct[1];
-    var qtdImagesSku = $mainImages.find(
-      '[data-skus-image*="' + _sku + ',"]'
-    ).length;
-    var $imagesWithoutSkus = $mainImages.find('.image-without-sku');
-    var $thumbsWithoutSkus = $thumbsImages.find('.image-without-sku');
+    var $imagesWithoutSkus = $mainImages.find('[data-skus-image=","]');
+    var $thumbsWithoutSkus = $thumbsImages.find('[data-skus-image=","]');
 
-    //console.info($mainImages.find('[data-skus-image*="' + _sku + ',"]'));
-    //console.info('[data-skus-image*="' + _sku + '"]');
+    // console.info($mainImages.find('[data-skus-image*="' + _sku + ',"]'));
+    // console.info('[data-skus-image*="' + _sku + '"]');
 
-    if (qtdImagesSku > 0) {
-      // Esconde as imagens que não contém o sku
-      $mainImages
-        .find('[data-image][data-skus-image]')
-        .removeClass('active')
-        .addClass('inactive');
+    // Esconde as imagens que não contém o sku
+    $mainImages
+      .find("[data-image][data-skus-image]")
+      .removeClass("active")
+      .addClass("inactive");
 
-      $thumbsImages
-        .find('[data-image-thumb][data-skus-image]')
-        .removeClass('active')
-        .addClass('inactive');
+    $thumbsImages
+      .find("[data-image-thumb][data-skus-image]")
+      .removeClass("active")
+      .addClass("inactive");
 
-      // Mostra as imagens que contém o sku
-      $mainImages
-        .find('[data-image][data-skus-image*="' + _sku + ',"]')
-        .addClass('active')
-        .removeClass('inactive');
+    // Mostra as imagens que contém o sku
+    $mainImages
+      .find('[data-image][data-skus-image*="' + _sku + ',"]')
+      .addClass("active")
+      .removeClass("inactive");
 
-      $thumbsImages
-        .find('[data-image-thumb][data-skus-image*="' + _sku + ',"]')
-        .addClass('active')
-        .removeClass('inactive');
+    $thumbsImages
+      .find('[data-image-thumb][data-skus-image*="' + _sku + ',"]')
+      .addClass("active")
+      .removeClass("inactive");
 
-      // As imagens sem skus selecionados são exibidas sempre
-      $imagesWithoutSkus.removeClass('inactive').addClass('active');
+    // As imagens sem skus selecionados são exibidas sempre
+    $imagesWithoutSkus.removeClass("inactive").addClass("active");
+    $thumbsWithoutSkus.removeClass("inactive").addClass("active");
 
-      $thumbsWithoutSkus.removeClass('inactive').addClass('active');
-
-      // $(document.body).trigger("sticky_kit:recalc");
-      //console.log(slideProduct)
-      //slideProductThumb.update();
-      $('.image-thumb.active')
-        .first()
-        .find('[data-slide-index]')
-        .trigger('click');
-    } else {
-      $mainImages
-        .find('[data-image][data-skus-image]')
-        .removeClass('active')
-        .addClass('inactive');
-
-      $thumbsImages
-        .find('[data-image-thumb][data-skus-image]')
-        .removeClass('active')
-        .addClass('inactive');
-
-      $imagesWithoutSkus.removeClass('inactive').addClass('active');
-
-      $thumbsWithoutSkus.removeClass('inactive').addClass('active');
-    }
+    slideProduct.slideTo($('[data-image-thumb].active').index('[data-image-thumb]:visible'));
   },
   execActionAttr: function (_attrName, _valueSelected) {
     var _this = this;
 
     if (_this.config.attr1Name == _attrName) {
-      if (typeof attr1Action == 'function') {
+      if (typeof attr1Action == "function") {
         attr1Action(_valueSelected);
       }
     } else if (_this.config.attr2Name == _attrName) {
-      if (typeof attr2Action == 'function') {
+      if (typeof attr2Action == "function") {
         attr2Action(_valueSelected);
       }
     } else if (_this.config.attr3Name == _attrName) {
-      if (typeof attr3Action == 'function') {
+      if (typeof attr3Action == "function") {
         attr3Action(_valueSelected);
       }
     }
@@ -581,24 +552,24 @@ var variants = {
     var _this = this;
 
     // DEFINE SE O QUE VAI APARECER É A OPÇÃO EM INPUT RADIO OU O DROPDOWN
-    $attributes.find('[data-prod-option]').each(function (index, el) {
+    $attributes.find("[data-prod-option]").each(function (index, el) {
       // _this.toggleOptionsStyle($(el));
     });
 
     $attributes.on(
-      'click',
-      '[data-prod-option]:not(.hidden) [data-attribute-value]',
+      "click",
+      "[data-prod-option]:not(.hidden) [data-attribute-value]",
       function (event) {
-        if ($(this).is('a')) {
+        if ($(this).is("a")) {
           event.preventDefault();
         }
 
-        var $wrapperAttribute = $(this).closest('[data-prod-option]');
+        var $wrapperAttribute = $(this).closest("[data-prod-option]");
 
-        var selecao = $wrapperAttribute.data('selecao');
-        var selecaoStyle = $wrapperAttribute.data('selecao-style');
-        var attrName = $wrapperAttribute.data('attribute-name');
-        var value = $(this).data('attribute-value');
+        var selecao = $wrapperAttribute.data("selecao");
+        var selecaoStyle = $wrapperAttribute.data("selecao-style");
+        var attrName = $wrapperAttribute.data("attribute-name");
+        var value = $(this).data("attribute-value");
 
         // console.info('selecao value', selecao, attrName, value);
 
@@ -641,24 +612,24 @@ function attr1Action(_valueSelected) {
 
   if (
     $attr2
-      .find('[data-attribute-value][data-available=true]:not(.disable)')
+      .find("[data-attribute-value][data-available=true]:not(.disable)")
       .first().length > 0
   ) {
     //console.log('THIS', $attr2.find('[data-attribute-value][data-available=true]:not(.disable)').first())
     $attr2
-      .find('[data-attribute-value][data-available=true]:not(.disable)')
+      .find("[data-attribute-value][data-available=true]:not(.disable)")
       .first()
-      .trigger('click');
+      .trigger("click");
   } else if (
-    $attr2.find('[data-attribute-value][data-available=true]').first().length >
+    $attr2.find("[data-attribute-value][data-available=true]").first().length >
     0
   ) {
     $attr2
-      .find('[data-attribute-value][data-available=true]')
+      .find("[data-attribute-value][data-available=true]")
       .first()
-      .trigger('click');
+      .trigger("click");
   } else {
-    $attr2.find('[data-attribute-value]').first().trigger('click');
+    $attr2.find("[data-attribute-value]").first().trigger("click");
   }
 }
 
@@ -673,29 +644,29 @@ function attr2Action(_valueSelected) {
 
   if (
     $attr3
-      .find('[data-attribute-value][data-available=true]:not(.disable)')
+      .find("[data-attribute-value][data-available=true]:not(.disable)")
       .first().length > 0
   ) {
     //console.log('THIS', $attr3.find('[data-attribute-value][data-available=true]:not(.disable)').first())
     $attr3
-      .find('[data-attribute-value][data-available=true]:not(.disable)')
+      .find("[data-attribute-value][data-available=true]:not(.disable)")
       .first()
-      .trigger('click');
+      .trigger("click");
   } else if (
-    $attr3.find('[data-attribute-value][data-available=true]').first().length >
+    $attr3.find("[data-attribute-value][data-available=true]").first().length >
     0
   ) {
     $attr3
-      .find('[data-attribute-value][data-available=true]')
+      .find("[data-attribute-value][data-available=true]")
       .first()
-      .trigger('click');
+      .trigger("click");
   } else {
-    $attr3.find('[data-attribute-value]').first().trigger('click');
+    $attr3.find("[data-attribute-value]").first().trigger("click");
   }
 }
 
 $(function () {
-  if (page == 'product') {
+  if (page == "product") {
     variants.init();
   }
 });

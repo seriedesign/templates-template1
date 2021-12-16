@@ -2,6 +2,7 @@
   .wrapper-thumbs {
     .image-thumb {
       cursor: pointer;
+
       &.inactive {
         display: none;
       }
@@ -10,7 +11,7 @@
 }
 
 .product-images {
-  width: 60%;
+  width: 50%;
 
   &.without-thumbs {
     .wrapper-thumbs {
@@ -28,6 +29,11 @@
     justify-content: space-between;
 
     .item-image {
+
+      &.inactive {
+        display: none;
+      }
+
       figure {
         margin: 0;
       }
@@ -42,10 +48,7 @@
   .wrapper-thumbs {
     width: 15%;
     padding-right: 1.071rem;
-    // align-self: stretch;
 
-    // display: none;
-    
     .swiper {
       max-height: 80vh;
       height: 100%;
@@ -69,34 +72,13 @@
 
   .wrapper-slider {
     width: calc(100% - 15%);
-    // width: 100%;
-
-    .button-prev,
-    .button-next {
-      position: absolute;
-      color: black;
-      background: transparent;
-      height: auto;
-      border: none;
-      padding: 0;
-      filter: drop-shadow(0px 0 4px rgba(0, 0, 0, 0.4));
-
-      &.swiper-button-disabled {
-        display: none;
-      }
-    }
-
-    .button-prev {
-    }
-
-    .button-next {
-    }
 
     .video-container{
       padding-bottom: 100%;
       height: 0;
       overflow: hidden;
       position: relative;
+
       iframe{
         position: absolute;
         width: 100%;
