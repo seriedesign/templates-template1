@@ -55,7 +55,12 @@
       window.lazyLoadOptions = {
         elements_selector: ".lazy",
         threshold: 600,
-        callback_finish: () => MagicZoom && MagicZoom.refresh(),
+        callback_loaded: (el) => {
+          const element = el.closest('.MagicZoom');
+          if (element && element.id) {
+            MagicZoom && MagicZoom.refresh(element.id);
+          }
+        },
       };
 
       window.addEventListener(

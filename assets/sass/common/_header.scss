@@ -32,13 +32,16 @@
 
   .box-logo {
     .logo {
-      width: 100%;
       max-width: 15rem;
       display: block;
       margin: 0 auto;
 
       @include media("xs") {
         max-width: 9.286rem;
+      }
+
+      img {
+        margin: auto;
       }
     }
   }
