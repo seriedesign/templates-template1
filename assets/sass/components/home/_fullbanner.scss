@@ -20,6 +20,7 @@
   &.desktop {
     img {
       min-height: 100vh;
+      object-fit: cover;
     }
 
     @include media("xs") {

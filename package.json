@@ -2,9 +2,12 @@
   "name": "template1",
   "repository": "gitlab:vnda/setup/template1",
   "version": "2.0.0",
+  "bugs": {
+    "url": "https://gitlab.com/vnda/setup/template1/-/issues"
+  },
   "config": {
     "liquid": "4.0.3",
-    "url": "https://www.template1.com.br/",
+    "url": "www.template1.com.br",
     "name_prod": "template1",
     "debug": "true"
   },
