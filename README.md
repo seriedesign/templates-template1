@@ -10,11 +10,11 @@ git pull git@gitlab.com:vnda/setup/template1.git
 ```
 - Altere o *name* do package.json com o nome do projeto
 - Crie uma página na Wiki do repositório do projeto no GitLab
+- Verifique se o `.gitmodules` está com o caminho relativo (ex.: `../../setup/template1.wiki.git`)
 - Execute o comando para adicionar a Wiki:
 
 ```bash
 npm run wiki
 ```
 
-- Dê **push** no projeto. Prontinho! :rocket:
-- Já pode excluir esse `README.md` do projeto
+- Dê **push** no projeto.

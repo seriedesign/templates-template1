@@ -39,23 +39,14 @@
   {% assign descricao_curta = product.description %}
 {% endif %}
 
-{% comment %} Pega as tags principais do produto {% endcomment %}
-{% assign tag_medidas = false %}
-
-{% for tag in product.tags %}
-  {% if tag.type == "guia-medidas" %}
-    {% assign tag_medidas = tag %}
-    {% break %}
-  {% endif %}
-{% endfor %}
-
 {% assign current_product = product %}
+{% assign tag_medidas = product.tags | where: 'type', 'guia-medidas' | first %}
 
 <div class="container-fluid">
   <div class="product-section" data-section-product>
     <div class="product-wrap">
       <div class="product-images" data-product-images>
-        {% render 'partials/product/images', product: product %}
+        {% render 'partials/product/images/images', product: product %}
       </div>
 
       <div class="product-infos">

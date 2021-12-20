@@ -1,38 +1,32 @@
 {% gtm product_impression: product %}
 
+{% assign image_urls = product.images | map: 'url' | uniq %}
 {% assign class_sold_out = '' %}
-{% assign product_flag = '' %}
+
 {% unless product.available %}
   {% assign class_sold_out = 'sold-out' %}
 {% endunless %}
 
-<article class="product-block {{ class_sold_out }}" data-product-block>
+<div class="product-block {{ class_sold_out }}" data-product-block>
   <div class="product-top">
     <a href="{{ product.url }}">
       <div class="images">
-        {% assign has_img = false %}
-        {% assign img_quantity = 0 %}
-
-        {% assign html_images_product = '' %}
-        {% assign image_urls = product.images | map: 'url' | uniq %}
 
         {% capture html_images_product %}
-          {{ html_images_product }}
-          
-          {% for image in image_urls limit: 1 %}
+          {% for image in image_urls limit: 2 %}
             {% capture srcset_image %}
               {{ image | resize: '700x' }} 800w,
               {{ image | resize: '420x' }} 480w,
               {{ image | resize: '320x' }} 320w,
               {{ image | resize: '350x' }} 350w,
-              {{ image | resize: '170x' }} 400w,
+              {{ image | resize: '170x' }} 400w
             {% endcapture %}
             
             <figure>
               <img
                 alt="{{ product.name }}" 
                 title="Foto do produto {{ product.name }}"
-                class="lazy lazy--loading"
+                class="lazy"
                 data-srcset="{{ srcset_image }}"
                 data-sizes="
                   (max-width: 1920px) 480px,
@@ -52,8 +46,8 @@
             <img
               alt="{{ product.name }}" 
               title="Foto do produto {{ product.name }}"
-              class="lazy lazy--loading"
-              data-src="//placehold.it/1000x1000"/>
+              class="lazy"
+              data-src="//placehold.it/1000x1000" />
             <div class="skeleton"></div>
           </figure>
         {% endif %}
@@ -63,11 +57,11 @@
   </div>
 
   <div class="product-bottom">
-    <h1 class="product-name">
+    <h3 class="product-name">
       <a href="{{ product.url }}">
         {{ product.name }}
       </a>
-    </h1>
+    </h3>
 
     {% component_price
       version: "v3"
@@ -76,4 +70,4 @@
       show_installments_with_interest: true
     %}
   </div>
-</article>
+</div>

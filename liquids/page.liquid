@@ -17,14 +17,13 @@
 {% else %}
   {% assign header_banner = page.slug | append: '-titulo' %}
   {% assign page_header = '' %}
-  
+
   {% load_banners position: header_banner %}
   {% for banner in loaded_banners limit: 1 %}
     {% capture page_header %}
       {{ page_header }}
-      
-      {% assign class_background = 'without-cover' %}
 
+      {% assign class_background = 'without-cover' %}
 
       {% if banner.file_url != blank %}
         <style>
@@ -78,7 +77,7 @@
           {% head %}
             <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/atendimento.css' | stylesheet_path }}" />
           {% endhead %}
-          
+
           {% render "partials/pages/atendimento", page: page, current_shop: current_shop %}
 
           {% body %}
@@ -112,7 +111,7 @@
               });
             </script>
           {% endbody %}
-          
+
         {% else %}
           {{ page.body }}
         {% endif %}
@@ -120,6 +119,6 @@
     </div>
   </div>
 
-  {% assign position_grid = 'grid-' | append: page.slug %}
+  {% assign position_grid = '-banner-grid' | prepend: page.slug %}
   {% render 'partials/home/section_banners_grid', position: position_grid %}
 {% endif %}
