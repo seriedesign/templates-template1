@@ -1,6 +1,5 @@
-var $attributes = $("[data-product-attributes]");
-
-var variants = {
+window.$attributes = $("[data-product-attributes]");
+window.variants = {
   $wrapperProduct: $(store.config.selectorWrapperProduct),
   config: {
     // pega o elemento que corresponde ao primeiro atributo
@@ -408,10 +407,10 @@ var variants = {
         var tamanho = tamanhos[i];
         var $tamanho = $('[data-attribute-value="' + tamanho + '"]');
 
-        //console.info('corTamanhoResults', corTamanhoResults);
+        // console.info('corTamanhoResults', corTamanhoResults);
 
         if (corTamanhoResults.length > 0) {
-          var available = corTamanhoResults.filter((el) => el.available);
+          var available = corTamanhoResults.some((el) => el.available);
 
           $tamanho.removeClass("disable");
 
@@ -439,11 +438,11 @@ var variants = {
       var itemsAttr3 = _this.config.itemsAttr3;
       var objFind = {};
       objFind[_this.config.attr1Name] = String(
-        $(`[name="attribute-${_this.config.attr1Name}"]:checked`).val()
+        $(`[name="selected-attribute-${_this.config.attr1Name}"]`).val()
       );
       objFind[_this.config.attr2Name] = String(_value);
 
-      // console.log('objFind', objFind)
+      // console.log('objFind', objFind);
 
       for (var i = 0; i < itemsAttr3.length; i++) {
         objFind[_this.config.attr3Name] = String(itemsAttr3[i]);
@@ -456,7 +455,7 @@ var variants = {
 
         if (AllAttrResults.length > 0) {
           var variantResult = AllAttrResults[0];
-
+          // console.log(variantResult);
           $attr3El.removeClass("disable");
 
           if (variantResult.available) {
@@ -550,11 +549,6 @@ var variants = {
   },
   init: function () {
     var _this = this;
-
-    // DEFINE SE O QUE VAI APARECER É A OPÇÃO EM INPUT RADIO OU O DROPDOWN
-    $attributes.find("[data-prod-option]").each(function (index, el) {
-      // _this.toggleOptionsStyle($(el));
-    });
 
     $attributes.on(
       "click",
