@@ -6,9 +6,9 @@
 - No diretório do repositório execute o comando:
 
 ```bash
-git pull git@gitlab.com:vnda/setup/template1.git
+git pull git@gitlab.com:vnda/setup/template1.git --allow-unrelated-histories
 ```
-- Altere o *name* do package.json com o nome do projeto
+- Altere o *name* do package.json e no .gitmodules com o nome do projeto
 - Crie uma página na Wiki do repositório do projeto no GitLab
 - Verifique se o `.gitmodules` está com o caminho relativo (ex.: `../../setup/template1.wiki.git`)
 - Execute o comando para adicionar a Wiki:
