@@ -1,6 +1,9 @@
-window.$attributes = $("[data-product-attributes]");
-window.variants = {
-  $wrapperProduct: $(store.config.selectorWrapperProduct),
+import { formatMoney } from '../components/utilities';
+
+const $attributes = $('[data-product-attributes]');
+
+const variants = {
+  $wrapperProduct: $('[data-box-produto]'),
   config: {
     // pega o elemento que corresponde ao primeiro atributo
     $attr1: "",
@@ -306,10 +309,10 @@ window.variants = {
   },
   updatePrice: function (sku) {
     // if (sale_price != price) {
-    //   var htmlPrice = '<del>' + store.formatMoney(price) + '</del> ' +
-    //                   '<ins>' + store.formatMoney(sale_price) + '</ins>';
+    //   var htmlPrice = '<del>' + formatMoney(price) + '</del> ' +
+    //                   '<ins>' + formatMoney(sale_price) + '</ins>';
     // } else {
-    //   var htmlPrice = store.formatMoney(price);
+    //   var htmlPrice = formatMoney(price);
     // }
     // $('[data-section-product] [data-update-price]').html(htmlPrice);
     // $('[data-section-product] [data-update-installments]').html(`ou em ${installments.length}x de ${store.formatMoney(installments[installments.length -1].price)}`);
@@ -357,7 +360,7 @@ window.variants = {
   },
   setProdutoIndisponivel: function (_variant) {
     var _this = this;
-    var $btnComprar = _this.$wrapperProduct.find(store.config.selectorBtnBuy);
+    var $btnComprar = _this.$wrapperProduct.find('[data-action="add-cart"]');
     var textUnavailable = $btnComprar.data("text-unavailable");
 
     $btnComprar.data("available", "false");
@@ -479,7 +482,7 @@ window.variants = {
   },
   setProdutoDisponivel: function () {
     var _this = this;
-    var $btnComprar = _this.$wrapperProduct.find(store.config.selectorBtnBuy);
+    var $btnComprar = _this.$wrapperProduct.find('[data-action="add-cart"]');
     var textAvailable = $btnComprar.data("text-available");
 
     $btnComprar.data("available", "true");
@@ -493,9 +496,9 @@ window.variants = {
     Exibe as imagens que contém o sku passado por parâmetro
   */
   setImagesProduct: function (_sku = '') {
-    var $mainImages = template_store.product.$sliderProduct;
-    var $thumbsImages = template_store.product.$thumbsProduct;
-    var slideProduct = template_store.product.sliderProduct[0];
+    var $mainImages = $('[data-section-product]').find('[data-product-images] [data-main-slider]');
+    var $thumbsImages = $('[data-section-product]').find('[data-product-images] [data-slider-thumbs]');
+    var slideProduct = window.sliderProduct[0];
     var $imagesWithoutSkus = $mainImages.find('[data-skus-image=","]');
     var $thumbsWithoutSkus = $thumbsImages.find('[data-skus-image=","]');
 
@@ -659,8 +662,4 @@ function attr2Action(_valueSelected) {
   }
 }
 
-$(function () {
-  if (page == "product") {
-    variants.init();
-  }
-});
+export default variants;
