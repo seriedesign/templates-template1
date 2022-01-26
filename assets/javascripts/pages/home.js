@@ -3,7 +3,7 @@ import ProductsSwiper from '../components/productsSwiper';
 import Swiper, { Navigation, Pagination } from 'swiper';
 Swiper.use([Navigation, Pagination]);
 
-const home = {
+const Home = {
   setFullbanner: function () {
     const fullbannerSections = document.querySelectorAll('[data-fullbanner]');
     fullbannerSections.forEach((section) => {
@@ -34,4 +34,4 @@ const home = {
   },
 };
 
-export default home
+export default Home

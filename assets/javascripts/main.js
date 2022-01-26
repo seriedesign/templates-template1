@@ -3,7 +3,7 @@ import MenuMobile from './common/menuMobile';
 import HeaderCart from './common/headerCart';
 import Popup from './components/popup';
 
-import { getPriceProd } from './components/utilities';
+import { getPriceProd, setLabels } from './components/utilities';
 
 const page = document.querySelector('body').getAttribute('data-page');
 
@@ -13,43 +13,12 @@ const page = document.querySelector('body').getAttribute('data-page');
 console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;');
 
 window.addEventListener('DOMContentLoaded', () => {
-  MenuMobile();
+  MenuMobile.init();
   Popup.init();
   getPriceProd();
   HeaderCart.init();
   Webforms.init();
-
-  $('[data-label-input]').on('focus', 'input, textarea, select', function () {
-    var $field = $(this).closest('[data-label-input]');
-    var $label = $field.find('label');
-
-    $label.addClass('on-focus');
-  });
-
-  $('[data-label-input]').on('blur', 'input, textarea, select', function () {
-    var $field = $(this).closest('[data-label-input]');
-    var $label = $field.find('label');
-
-    $label.removeClass('on-focus');
-  });
-
-  $('[data-label-input]').on(
-    'change',
-    'input, textarea, select',
-    function () {
-      var $field = $(this).closest('[data-label-input]');
-      var $label = $field.find('label');
-
-      $field.removeClass('invalid');
-      $field.removeClass('valid');
-
-      if ($(this).val() != '') {
-        $label.addClass('not-empty');
-      } else {
-        $label.removeClass('not-empty');
-      }
-    }
-  );
+  setLabels();
 
   if (page == 'home') {
     import('./pages/home')
@@ -70,7 +39,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   
   if (page == 'login') {
-    import('./pages/login')
+    import('./pages/loginPage')
       .then(({ default: LoginPage }) => { LoginPage.init() })
       .catch(error => { console.error(error) })
   }

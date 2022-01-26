@@ -1,9 +1,6 @@
 import { setMsgResponse } from '../components/utilities';
 
-// ===============================================================
-// Envio padrão dos Webforms
-// ===============================================================
-const webforms = {
+const Webforms = {
   submitForm: function(_$form, _email, _callback) {
     if (typeof _email != 'undefined' && _email != '') {
       _$form.find('[name="reply_to"]').val(_email);
@@ -161,7 +158,4 @@ const webforms = {
   }
 }
 
-export default webforms;
-
-
-
+export default Webforms;

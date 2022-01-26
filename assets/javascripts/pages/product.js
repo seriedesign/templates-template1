@@ -10,7 +10,7 @@ Swiper.use([Navigation]);
 
 window.sliderProduct = []
 
-const product = {
+const Product = {
   $sectionProduct: $('[data-section-product]'),
   $wrapperImages: $('[data-section-product]').find('[data-product-images]'),
   $sliderProduct: $('[data-section-product]').find('[data-product-images] [data-main-slider]'),
@@ -180,4 +180,4 @@ const product = {
   },
 };
 
-export default product;
+export default Product;

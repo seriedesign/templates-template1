@@ -1,4 +1,4 @@
-const popup = {
+const Popup = {
   closePopup: function (_popup) {
     $('[data-popup="' + _popup + '"]').removeClass('active');
   },
@@ -59,4 +59,4 @@ const popup = {
   }
 };
 
-export default popup;
+export default Popup;
