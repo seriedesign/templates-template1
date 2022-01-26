@@ -308,20 +308,12 @@ const Variants = {
     return objVariant;
   },
   updatePrice: function (sku) {
-    // if (sale_price != price) {
-    //   var htmlPrice = '<del>' + formatMoney(price) + '</del> ' +
-    //                   '<ins>' + formatMoney(sale_price) + '</ins>';
-    // } else {
-    //   var htmlPrice = formatMoney(price);
-    // }
-    // $('[data-section-product] [data-update-price]').html(htmlPrice);
-    // $('[data-section-product] [data-update-installments]').html(`ou em ${installments.length}x de ${store.formatMoney(installments[installments.length -1].price)}`);
+    var elemPrice = document.querySelector('[data-section-product] [data-init-price]');
+    var event = new Event('change');
 
-    // console.log('AQUI O QUE EU TO ENVIANDO', ' id: ', $('[data-id-product]').data('id-product'), ' sku: ', sku)
-
-    // window.componentPrice.changePrice(sku)
-
-    componentPrice[$("[data-id-product]").data("id-product")].changePrice(sku);
+    if (!elemPrice) return;
+    elemPrice.setAttribute('data-sku', sku);
+    elemPrice.dispatchEvent(event);
   },
   // COMPORTAMENTO DE QUANDO O USUÁRIO SELECIONA UM ATRIBUTO
   setResultVariants: function () {

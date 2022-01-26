@@ -1,9 +1,58 @@
 <nav class="product-list-filters">    
-  <form class="filters-form" id="filters-form" method="get">
-    {% render 'partials/tag/filters/sort', sort_options: sort_options %}
-    {% render 'partials/tag/filters/type', aggregations: aggregations %}
-    {% render 'partials/tag/filters/sizes', aggregations: aggregations, settings_attributes: settings_attributes %}
-    {% render 'partials/tag/filters/colors', aggregations: aggregations, settings_attributes: settings_attributes %}
-    <a href="/{{ tag.name }}">Limpar Filtros</a>
-  </form>
+  <div id="component-products-filter-vertical-root"></div>
 </nav>
+{% body %}
+  <script async src="{{ 'products-filter.v3.js' | component_path }}"></script>
+
+  {% if aggregations.types.categoria != blank %}
+    {% capture tags %}
+      tags: [
+        {
+          title: "Categoria",
+          type: "categoria",
+          style: "grid",
+          options: {{ aggregations.types.categoria | to_json }},
+        },
+      ],
+    {% endcapture %}
+  {% endif %}
+
+  <script async>
+    window.addEventListener('load', function() {
+      window.componentFilters = new Vnda.Component.ProductsFilter({
+        mode: "vertical",
+        hasSort: true,
+        filterOnClick: true,
+        resetMode: "all",
+        {{ tags }}
+        properties: [
+          {
+            title: "Tamanho",
+            property: "property2",
+            style: "list",
+            options: {{ aggregations.properties.property2 | to_json }},
+          },
+          {
+            title: "Cor",
+            property: "property1",
+            style: "colors",            
+            colorsProps: {
+              showTitle: true,
+              showColor: true,
+            },
+            options: {{ aggregations.properties.property1 | to_json }},
+          },
+          {
+            title: "Tecido",
+            property: "property3",
+            style: "list",
+            options: {{ aggregations.properties.property3 | to_json }},
+          }
+        ],
+        price: [{{ aggregations.min_price }}, {{ aggregations.max_price }}],
+        filterOnClick: true
+      });
+      componentFilters.render(document.getElementById("component-products-filter-vertical-root"));
+    });
+  </script>
+{% endbody %}

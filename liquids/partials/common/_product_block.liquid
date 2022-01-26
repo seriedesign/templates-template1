@@ -63,11 +63,14 @@
       </a>
     </h3>
 
-    {% component_price
-      version: "v3"
-      product_id: product.id
-      show_installments_without_interest: true
-      show_installments_with_interest: true
-    %}
+    <div data-was-processed="false" 
+      data-sku="" data-init-price=
+      '{ 
+        "productId": {{ product.id }}, 
+        "showInstallmentsWithoutInterest": true, 
+        "showInstallmentsWithInterest": false, 
+        "mode": "short" 
+      }'
+    ></div>
   </div>
 </div>
