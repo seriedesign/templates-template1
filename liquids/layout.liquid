@@ -25,6 +25,7 @@
 
     <link rel="stylesheet" type="text/css" href="/main.css" inline />
     <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="{{ 'mmenu.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 
     {{ content_for_head }}
   </head>
@@ -45,7 +46,6 @@
     </div>
 
     <script src="{{ 'jquery.min.js' | javascript_path }}"></script>
-    <script src="{{ 'mmenu.js' | javascript_path }}"></script>
     <script src="{{ 'main.js' | javascript_path }}"></script>
     <script async src="{{ 'price.v4.js' | component_path }}"></script>
 

@@ -11,7 +11,7 @@ module.exports = {
     }},
     {'mmenu': {
       'files': [
-        `${basePath}/mmenu-js/dist/mmenu.js`
+        `${basePath}/mmenu-js/dist/mmenu.css`
       ]
     }},
     {'vue': {
