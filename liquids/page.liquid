@@ -4,6 +4,10 @@
 {% endhead %}
 
 {% if page.slug == "onde-encontrar" %}
+  {% head %}
+    <link rel="stylesheet" href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+  {% endhead %}
+
   {% render "partials/pages/lojas", page: page %}
 {% else %}
   <div class="custom-page">

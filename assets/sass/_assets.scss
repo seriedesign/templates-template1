@@ -1,18 +1,14 @@
+@import '../sass/base/variables';
 
-@import "../sass/base/variables";
-@import "../sass/base/mixins";
+// Swiper
 
-@import "../../node_modules/mmenu-js/src/mmenu.scss";
+@import '../../node_modules/swiper/swiper-vars.scss';
 
-$themeColor: $color-accent;
-$colors: ("white" : $white, "black" : $black);
-
-@import "../../node_modules/swiper/swiper.scss";
-@import "../../node_modules/swiper/modules/navigation/navigation.scss";
-@import "../../node_modules/swiper/modules/pagination/pagination.scss";
-@import "../../node_modules/swiper/modules/effect-fade/effect-fade.scss";
-
-.swiper-button-next,
-.swiper-button-prev {
-  --swiper-navigation-size: 2.143rem;
+:root {
+  --swiper-navigation-color: $black;
+  --swiper-pagination-color: $black;
 }
+@import '../../node_modules/swiper/swiper.scss';
+@import '../../node_modules/swiper/modules/navigation/navigation.scss';
+@import '../../node_modules/swiper/modules/pagination/pagination.scss';
+@import '../../node_modules/swiper/modules/mousewheel/mousewheel.scss';

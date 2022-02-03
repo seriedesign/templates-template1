@@ -1,6 +1,7 @@
-window.$attributes = $("[data-product-attributes]");
-window.variants = {
-  $wrapperProduct: $(store.config.selectorWrapperProduct),
+const $attributes = $('[data-product-attributes]');
+
+const Variants = {
+  $wrapperProduct: $('[data-box-produto]'),
   config: {
     // pega o elemento que corresponde ao primeiro atributo
     $attr1: "",
@@ -349,7 +350,7 @@ window.variants = {
   },
   setProdutoIndisponivel: function (_variant) {
     var _this = this;
-    var $btnComprar = _this.$wrapperProduct.find(store.config.selectorBtnBuy);
+    var $btnComprar = _this.$wrapperProduct.find('[data-action="add-cart"]');
     var textUnavailable = $btnComprar.data("text-unavailable");
 
     $btnComprar.data("available", "false");
@@ -471,7 +472,7 @@ window.variants = {
   },
   setProdutoDisponivel: function () {
     var _this = this;
-    var $btnComprar = _this.$wrapperProduct.find(store.config.selectorBtnBuy);
+    var $btnComprar = _this.$wrapperProduct.find('[data-action="add-cart"]');
     var textAvailable = $btnComprar.data("text-available");
 
     $btnComprar.data("available", "true");
@@ -485,9 +486,9 @@ window.variants = {
     Exibe as imagens que contém o sku passado por parâmetro
   */
   setImagesProduct: function (_sku = '') {
-    var $mainImages = template_store.product.$sliderProduct;
-    var $thumbsImages = template_store.product.$thumbsProduct;
-    var slideProduct = template_store.product.sliderProduct[0];
+    var $mainImages = $('[data-section-product]').find('[data-product-images] [data-main-slider]');
+    var $thumbsImages = $('[data-section-product]').find('[data-product-images] [data-slider-thumbs]');
+    var slideProduct = window.sliderProduct[0];
     var $imagesWithoutSkus = $mainImages.find('[data-skus-image=","]');
     var $thumbsWithoutSkus = $thumbsImages.find('[data-skus-image=","]');
 
@@ -651,8 +652,4 @@ function attr2Action(_valueSelected) {
   }
 }
 
-$(function () {
-  if (page == "product") {
-    variants.init();
-  }
-});
+export default Variants;

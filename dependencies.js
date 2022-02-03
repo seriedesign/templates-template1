@@ -9,15 +9,9 @@ module.exports = {
         `${basePath}/jquery/dist/jquery.min.js`,
       ]
     }},
-    {'swiper': {
-      'files': [
-        `${basePath}/swiper/swiper-bundle.min.js`,
-        `${basePath}/swiper/swiper-bundle.min.css`
-      ]
-    }},
     {'mmenu': {
       'files': [
-        `${basePath}/mmenu-js/dist/mmenu.js`
+        `${basePath}/mmenu-js/dist/mmenu.css`
       ]
     }},
     {'vue': {
