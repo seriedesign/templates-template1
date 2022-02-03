@@ -1,6 +1,6 @@
 const $attributes = $('[data-product-attributes]');
 
-const variants = {
+const Variants = {
   $wrapperProduct: $('[data-box-produto]'),
   config: {
     // pega o elemento que corresponde ao primeiro atributo
@@ -652,4 +652,4 @@ function attr2Action(_valueSelected) {
   }
 }
 
-export default variants;
+export default Variants;

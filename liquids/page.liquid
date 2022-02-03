@@ -8,11 +8,6 @@
     <link rel="stylesheet" href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
   {% endhead %}
 
-  {% body %}
-    <script src="{{ 'vue.min.js' | javascript_path }}"></script>
-    <script src="{{ 'find.js' | javascript_path }}"></script>
-  {% endbody %}  
-
   {% render "partials/pages/lojas", page: page %}
 {% else %}
   <div class="custom-page">
