@@ -50,7 +50,7 @@
 
 .btn-fb {
   background: #4267b2;
-  color: #fff !important;
+  color: $white !important;
   text-align: center;
   height: 3.214rem;
   display: flex;
@@ -67,7 +67,7 @@
   &:hover,
   &:focus {
     background: #365899;
-    color: #fff;
+    color: $white;
     text-decoration: none;
   }
 }
@@ -113,12 +113,12 @@
     font-size: 13px;
     text-align: center;
     letter-spacing: 0.05em;
-    color: #000;
+    color: $black;
     line-height: 1.5em;
     padding: 0.357rem;
     margin-top: 0.357rem;
-    background-color: #f7f7f7;
-    border: 1px solid #f1f1f1;
+    background-color: $lightgray;
+    border: 1px solid $mediumgray;
     font-weight: 400;
 
     &:empty {

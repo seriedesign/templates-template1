@@ -84,7 +84,7 @@
   }
 
   .banner-link:hover + .content {
-    background-color: rgba($color-background, 0.15);
+    background-color: rgba($white, 0.15);
   }
 
   @include media("xs") {

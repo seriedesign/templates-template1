@@ -27,7 +27,7 @@
     margin: 0;
     margin-bottom: 1.714rem;
     font-size: $font-size-small;
-    color: $color-text;
+    color: $black;
     opacity: 0.57;
   }
 
@@ -59,7 +59,7 @@
   .btn-medidas {
     font-size: 1rem;
     line-height: 1.357rem;
-    color: $color-text;
+    color: $black;
     margin-bottom: 0.714rem;
     margin-top: 1.429rem;
     text-decoration: underline;
@@ -86,7 +86,7 @@
       justify-content: center;
       border-radius: 0;
       padding: 11px 8px;
-      background-color: #F5F5F5;
+      background-color: $lightgray;
 
       .qty-control {
         appearance: none;
@@ -113,9 +113,9 @@
 
   .add-to-cart-button {
     width: 55%;
-    background-color: $color-text;
+    background-color: $black;
     border: none;
-    color: $color-background;
+    color: $white;
     padding: 13px 10px;
     text-transform: uppercase;
     font-weight: normal;
@@ -129,7 +129,7 @@
     }
 
     &.unavailable {
-      background-color: #ccc;
+      background-color: $lightgray;
       cursor: not-allowed;
     }
   }
@@ -156,7 +156,7 @@
 
         li {
           font-size: 0.857rem;
-          color: #888;
+          color: $mediumgray;
           font-family: $font-family-body;
           letter-spacing: 0.05em;
           line-height: 1.4em;
@@ -165,7 +165,7 @@
 
       p {
         font-size: 1rem;
-        color: $color-text;
+        color: $black;
         font-family: $font-family-body;
         margin-top: 0;
         line-height: 1.429rem;
@@ -174,7 +174,7 @@
       h4 {
         letter-spacing: 0.15em;
         font-size: 0.857rem;
-        color: $color-text;
+        color: $black;
         margin: 0 0 5px;
         font-family: $font-family-title;
       }

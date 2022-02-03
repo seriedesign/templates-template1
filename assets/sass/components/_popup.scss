@@ -36,7 +36,7 @@
       top: 50%;
       width: 1.286rem;
       height: 4px;
-      background-color: $color-text;
+      background-color: $black;
       transform: rotate(45deg);
       margin-left: -9px;
     }
@@ -48,7 +48,7 @@
       top: 50%;
       width: 1.286rem;
       height: 4px;
-      background-color: $color-text;
+      background-color: $black;
       transform: rotate(-45deg);
       margin-left: -9px;
     }
@@ -58,7 +58,7 @@
     max-width: 800px;
     position: relative;
     margin: 0 auto;
-    background-color: #fff;
+    background-color: $white;
     border-radius: 2px;
     box-shadow: 0 0 30px -3px rgba(0, 0, 0, 0.4);
     //overflow: auto;
@@ -79,7 +79,7 @@
       max-width: 100%;
       height: auto;
       overflow: auto;
-      background-color: #fff;
+      background-color: $white;
     }
 
     .content {

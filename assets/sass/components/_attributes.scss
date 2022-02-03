@@ -5,7 +5,7 @@
     .option-title {
       font-size: 1rem;
       line-height: 1.357rem;
-      color: $color-text;
+      color: $black;
       margin-bottom: 0.714rem;
     }
 
@@ -54,7 +54,7 @@
         display: inline-block;
         padding: 2px 6px;
         border-radius: 40px;
-        border: 2px solid lighten($color-text, 10%);
+        border: 2px solid lighten($black, 10%);
         min-width: 3rem;
         text-align: center;
         transition: all 200ms ease;
@@ -67,25 +67,25 @@
         width: 2rem;
         border-radius: 50%;
         position: relative;
-        border: 2px solid white;
-        box-shadow: 0 0 5px #d1d1d1;
+        border: 2px solid $white;
+        box-shadow: 0 0 5px $lightgray;
         transition: all 200ms ease;
 
         &.is-white {
-          border-color: #bfbebe;
+          border-color: $mediumgray;
         }
 
         .tooltip {
           position: absolute;
-          white-space: nowrap;
+          $white-space: nowrap;
           bottom: 120%;
           left: 50%;
           transform: translateX(-50%) scale(0.8);
-          background-color: $color-text;
+          background-color: $black;
           border-radius: 4px;
           padding: 2px 6px;
           font-size: 0.7rem;
-          color: white;
+          color: $white;
           opacity: 0;
           transition: all 200ms ease;
         }

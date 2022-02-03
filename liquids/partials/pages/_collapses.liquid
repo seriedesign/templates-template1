@@ -1,0 +1,19 @@
+{% load_banners position: 'atendimento-conteudo' %}
+{% for banner in loaded_banners  %}
+  {% assign content_title = banner.subtitle %}
+  {% assign content_text = banner.description %}
+  {% assign content_path = banner.url %}
+
+  <section class="content-details">
+
+    <h2 id="{{ content_path | prepend: '#' }}">
+      <a href="#" data-action="toggle-content">
+        {{ content_title }}
+      </a>
+    </h2>
+
+    <div class="section-content">
+      {{ content_text }}
+    </div>
+  </section>
+{% endfor %}

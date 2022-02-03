@@ -28,7 +28,7 @@
       label {
         text-transform: uppercase;
         font-size: $font-size-small;
-        color: $color-text;
+        color: $black;
         line-height: 1.143rem;
         margin-bottom: 0.643rem;
       }
@@ -41,8 +41,8 @@
           content: "";
           width: 0.5rem;
           height: 0.5rem;
-          border-left: 2px solid $color-text;
-          border-bottom: 2px solid $color-text;
+          border-left: 2px solid $black;
+          border-bottom: 2px solid $black;
           display: inline-block;
           position: absolute;
           right: 1.429rem;
@@ -55,7 +55,7 @@
       select {
         -webkit-appearance: none;
         width: 100%;
-        border: 1px solid $color-text;
+        border: 1px solid $black;
         padding: 13px;
         display: block;
         font-size: 13px;
@@ -81,7 +81,7 @@
       flex: 0 0 calc(#{33%} - #{20px});
       margin-bottom: 1.429rem;
       padding: 150px;
-      background: #f7f7f7;
+      background: $lightgray;
       margin-left: auto;
       margin-right: auto;
 

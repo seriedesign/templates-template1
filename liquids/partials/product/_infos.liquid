@@ -7,9 +7,6 @@
       <p class="reference">
         {{ product.reference }}
       </p>
-      
-      <span style="display: none" data-id-product="{{ product.id }}"></span>
-
       <div class="wrapper-price">
         <div data-was-processed="false" 
           data-sku="" data-init-price=
@@ -21,29 +18,23 @@
           }'
         ></div>
       </div>
-
     </div>
-
     <div
       class="infos-compra"
       data-product-id="{{ product.id }}"
       data-box-produto>
-
       <form
         action="{{ cart_item_url }}"
         class="form-product"
         enctype="multipart/form-add"
         method="post"
         data-form-product>
-
         <div class="attributes" data-product-attributes>
           {% render 'partials/product/variants/variants', product: product %}
         </div>
-
         <div class="msg-response">
           <span class="msg"></span>
         </div>
-
         <div class="actions">
           <label for="quantity" class="label-quantity" data-quantity-selector>
             <div class="wrap-quantity wrap-qty">

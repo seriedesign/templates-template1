@@ -9,7 +9,7 @@
 }
 
 #menu-mobile {
-  background: white;
+  background: $white;
   display: none;
   &.mm-menu_opened {
     display: block;
@@ -19,7 +19,7 @@
       width: 100%;
     }
     input {
-      border: 1px solid#e1e1e1;
+      border: 1px solid $lightgray;
       padding: 1.071rem;
       margin: 1.071rem;
       width: calc(100% - 30px);
@@ -35,7 +35,7 @@
   }
   .mm-panel,
   .mm-navbar {
-    background: white;
+    background: $white;
   }
   .mm-listview .mm-next {
     display: flex;
@@ -46,7 +46,7 @@
       border-color: transparent;
       content: "+";
       transform: rotate(0);
-      color: black;
+      color: $black;
       font-size: 1.429rem;
       margin: 0;
       position: static;
@@ -81,13 +81,13 @@
   .mm-navbar {
     height: 4.143rem;
     line-height: 1.429rem;
-    color: black;
+    color: $black;
     border-color: transparent;
     .mm-title {
       font-style: normal;
       line-height: 4.143rem;
       font-size: 1.143rem;
-      color: black;
+      color: $black;
       padding: 0;
     }
     .mm-prev {
@@ -97,7 +97,7 @@
   .mm-arrow:after,
   .mm-next:after,
   .mm-prev:before {
-    border-color: black;
+    border-color: $black;
     width: 0.5rem;
     height: 0.5rem;
     border-width: 1px;
@@ -156,7 +156,7 @@
           margin-right: 0;
         }
         .mm-next {
-          background: black;
+          background: $black;
           &::before {
             //border: none;
           }
@@ -229,7 +229,7 @@ html.mm-opened {
     &::after {
       width: 1.786rem;
       height: 1px;
-      background-color: black;
+      background-color: $black;
       border-radius: 0;
       position: absolute;
       transition-property: transform;

@@ -4,8 +4,8 @@
 
 @import "../../node_modules/mmenu-js/src/mmenu.scss";
 
-$themeColor: #434D55;
-$colors: ("white" : white, "black" : #000000);
+$themeColor: $color-accent;
+$colors: ("white" : $white, "black" : $black);
 
 @import "../../node_modules/swiper/swiper.scss";
 @import "../../node_modules/swiper/modules/navigation/navigation.scss";

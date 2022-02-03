@@ -1,0 +1,17 @@
+.box-logo {
+  .logo {
+    max-width: 15rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include media("xs") {
+      max-width: 9.286rem;
+    }
+
+    img {
+      margin: auto;
+    }
+  }
+}

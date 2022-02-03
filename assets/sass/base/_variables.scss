@@ -1,12 +1,20 @@
 // Cores
-$color-text: #363636; // texto corrido
-$color-accent: #434d55; // links e botões
-$color-details: #000fff; // hovers, bordas, sombras e detalhes
-$color-background: #ffffff; // fundos
+$black: #414b55; 
+$white: #ffffff; 
+
+$lightgray: #efefef;
+$mediumgray: #828080;
+$darkgray: #424242;
+
+$color-accent: #0a0b0c;
+$color-details: #000fff;
+
+$sucess: #55ce55;
+$error: #ce5555;
 
 // Fontes
-$font-family-body: "Roboto", sans-serif; // texto corrido
-$font-family-title: "Berkshire Swash", cursive; // títulos
+$font-family-body: "Roboto", sans-serif;
+$font-family-title: "Berkshire Swash", cursive;
 
 $font-size-base: 14px;
 

@@ -1,0 +1,39 @@
+{% assign titulo_newsletter = '' %}
+{% load_banners position: "newsletter-rodape" %}
+{% for banner in loaded_banners limit: 1  %}
+  {% assign titulo_newsletter = banner.subtitle %}
+{% endfor %}
+
+<div class="box-newsletter">
+  {% unless titulo_newsletter == blank %}
+    <h3 class="title-footer">
+      {{ titulo_newsletter }}
+    </h3>
+  {% endunless %}
+
+  <div class="box-form">
+    {% if titulo_newsletter %}
+      <form method="post" class="form" data-webform="newsletter">
+        <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter">
+        <input type="hidden" name="reply_to" id="reply_to" value="">
+        <input name="vnda" class="form-honeypot" type="text">
+
+        <div class="field">
+          <input required type="email" placeholder="Email" name="email-newsletter">
+
+          <button type="submit" class="btn-submit">
+            ENVIAR
+          </button>
+        </div>
+
+        <div class="msg-retorno col-md-12" data-msg-retorno="">
+          <div data-msg=""></div>
+          <div class="msg-error" data-msg-error="">
+            <p>Problema ao enviar, tente novamente.</p>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+    {% render 'partials/footer/social' %}
+  </div>
+</div>
