@@ -32,7 +32,7 @@
   </div>
 {% endcapture %}
 
-{% if tag.subtitle == blank or tag.subtitle == 'posicao-superior' %}
+{% if tag.subtitle != 'posicao-inferior' %}
   {{ tag_description_html }}
 {% endif %}
 

@@ -4,7 +4,7 @@ html {
 }
 
 body {
-  color: $color-text;
+  color: $black;
   font-weight: $font-weight-base;
   font-size: 1rem;
   font-family: $font-family-body !important;
@@ -12,7 +12,7 @@ body {
 }
 
 a {
-  color: $color-text;
+  color: currentColor;
   text-decoration: none;
 }
 
@@ -20,31 +20,6 @@ a {
   display: block;
   max-width: 100%;
   height: auto;
-}
-
-.container-fluid {
-  padding-left: 5%;
-  padding-right: 5%;
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
-  max-width: 114.286rem;
-}
-
-.container {
-  margin-right: auto;
-  margin-left: auto;
-  padding-left: 0.714rem;
-  padding-right: 0.714rem;
-  width: 100%;
-
-  @include media("sm") {
-    width: 53.571rem;
-  }
-
-  @include media("md") {
-    width: 70rem;
-  }
 }
 
 .flex {
@@ -104,7 +79,7 @@ a {
 .svg-icon {
   width: 2rem;
   height: 2rem;
-  stroke: #000;
+  stroke: $black;
 }
 
 .skeleton {
@@ -165,4 +140,12 @@ a {
 
 .btn {
   @extend %btn;
+}
+
+.container-fluid {
+  @extend %container-fluid;
+}
+
+.container {
+  @extend %container;  
 }

@@ -26,18 +26,18 @@
     width: calc(100% - 105px);
     margin-right: 5%;
     font-size: 1rem;
-    border: 1px solid #000;
+    border: 1px solid $black;
   }
 
   .btn {
     margin-top: 0;
-    color: #fff;
+    color: $white;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    font-weight: 500;
-    font-size: 0.857rem;
-    font-family: ArcherPro Book, serif;
-    background-color: #ccc;
+    font-weight: $font-weight-base;
+    font-size: $font-size-small;
+    font-family: $font-family-body;
+    background-color: $lightgray;
     border: 0 solid;
   }
 

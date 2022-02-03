@@ -1,0 +1,21 @@
+{% assign img_logo = 'https://via.placeholder.com/220x40' %}
+{% load_shop_images position: "logo" %}
+{% if loaded_shop_images.size > 0 %}
+  {% assign img_logo = loaded_shop_images | first | map: 'url' | first %}
+{% endif %}
+
+<div class="box-logo">
+  {% if template == 'home' %}
+    <h1 class="logo">
+      <a href="/">
+        <img src="{{ img_logo }}" alt="{{ current_shop.name }}" />
+      </a>
+    </h1>
+  {% else %}
+    <div class="logo">
+      <a href="/">
+        <img src="{{ img_logo }}" alt="{{ current_shop.name }}" />
+      </a>
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,97 @@
+.popup-guia-medidas {
+  .table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 1.071rem;
+    background-color: $white;
+    text-align: center;
+    border-collapse: collapse;
+    font-size: 1.143rem;
+    border-bottom: 1px solid $black;
+
+    td {
+      padding: 0.357rem;
+      vertical-align: top;
+      border-top: 1px solid $black;
+    }
+
+    thead th {
+      padding: 0.357rem;
+      vertical-align: bottom;
+      border-bottom: 1px solid $black;
+    }
+
+    tbody + tbody {
+      border-top: (2 * 1px) solid $black;
+    }
+
+    .table {
+      background-color: $white;
+    }
+
+    tbody {
+      tr:first-child {
+        td {
+          border-top: 0;
+        }
+      }
+
+      tr {
+        td:first-child {
+          text-align: left;
+        }
+      }
+    }
+  }
+
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .image {
+    padding-right: 0.714rem;
+    width: 50%;
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+  }
+
+  .text {
+    padding-left: 0.714rem;
+    width: 50%;
+  }
+
+  @include media("xs") {
+    .popup-wrapper {
+      padding: 1.786rem;
+    }
+
+    .close {
+      top: 0.357rem;
+      right: 0.357rem;
+    }
+
+    .content {
+      padding: 0;
+    }
+
+    .image {
+      width: 100%;
+      margin-bottom: 1.786rem;
+      padding-right: 0;
+    }
+
+    .text {
+      width: 100%;
+      padding-left: 0;
+    }
+  }
+}

@@ -8,7 +8,7 @@
  * 2. Prevent adjustments of font size after orientation changes in iOS.
  */
 
- * {
+* {
   box-sizing: border-box;
 }
 
@@ -41,7 +41,7 @@ main {
  * `article` contexts in Chrome, Firefox, and Safari.
  */
 
-h1, h2, h3, h4, h5, h6{
+h1, h2, h3, h4, h5, h6, p{
   margin: 0;
 }
 
@@ -262,7 +262,7 @@ legend {
   display: table; /* 1 */
   max-width: 100%; /* 1 */
   padding: 0; /* 3 */
-  white-space: normal; /* 1 */
+  $white-space: normal; /* 1 */
 }
 
 /**

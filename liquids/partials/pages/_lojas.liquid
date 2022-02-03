@@ -1,9 +1,11 @@
-{% assign token_places = '' %}
-{% if environment == "production" %}
-  {% assign token_places = '740082525abe5865213179a983c843e6' %}
-{% else %}
-  {% assign token_places = 'fddb3a43b6e7b15aa0a471e7e353f37f' %}
-{% endif %}
+{% head %}
+  <link rel="stylesheet" href="{{ 'pages/institucional/lojas.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+{% endhead %}  
+
+{% body %}
+  <script src="{{ 'vue.min.js' | javascript_path }}"></script>
+  <script src="{{ 'find.js' | javascript_path }}"></script>
+{% endbody %}
 
 <article class="container container-page places">
   <header class="places-heading">
