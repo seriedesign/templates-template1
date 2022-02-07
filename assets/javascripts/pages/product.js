@@ -1,6 +1,7 @@
 import Zoom from '../components/zoom.min.js';
 
 import FormNotify from '../components/formNotify';
+import Shipping from '../components/shipping';
 import Store from '../components/store';
 import Variants from '../components/variants';
 import ProductsSwiper from '../components/productsSwiper';
@@ -150,6 +151,7 @@ const Product = {
     Variants.init();
     ProductsSwiper();
     FormNotify.init();
+    Shipping.init();
 
     var mzOptions = {
       expand: 'off', 

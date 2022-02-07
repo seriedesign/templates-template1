@@ -241,13 +241,13 @@ const Variants = {
     } */
   },
   checkFirstAttribute: function () {
-    var attributes = variants.config.itemsAttr1;
+    var attributes = Variants.config.itemsAttr1;
     for (var i = 0; i < attributes.length; i++) {
       var attribute = attributes[i];
       var attrSize = $('[data-attribute-value="' + attribute + '"]');
       var obj = {};
 
-      obj[variants.config.attr1Name] = String(attribute);
+      obj[Variants.config.attr1Name] = String(attribute);
       var results = vnda.variants.find(obj);
       var available = results.some((el) => el.available);
 
@@ -589,9 +589,9 @@ const Variants = {
 };
 
 function attr1Action(_valueSelected) {
-  var $attr1 = variants.config.$attr1;
-  var $attr2 = variants.config.$attr2;
-  var $attr3 = variants.config.$attr3;
+  var $attr1 = Variants.config.$attr1;
+  var $attr2 = Variants.config.$attr2;
+  var $attr3 = Variants.config.$attr3;
 
   //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
   //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
@@ -621,9 +621,9 @@ function attr1Action(_valueSelected) {
 }
 
 function attr2Action(_valueSelected) {
-  var $attr1 = variants.config.$attr1;
-  var $attr2 = variants.config.$attr2;
-  var $attr3 = variants.config.$attr3;
+  var $attr1 = Variants.config.$attr1;
+  var $attr2 = Variants.config.$attr2;
+  var $attr3 = Variants.config.$attr3;
 
   //console.log($attr1.find('[data-attribute-value][data-available=true]').first());
   //console.log($attr2.find('[data-attribute-value][data-available=true]').first());
