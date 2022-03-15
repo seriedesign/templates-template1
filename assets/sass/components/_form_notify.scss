@@ -11,34 +11,43 @@
   }
 
   label {
-    font-size: 13px;
+    font-size: 1rem;
     line-height: 13px;
     margin-bottom: 1.429rem;
     width: 100%;
     margin-top: 2.857rem;
   }
 
-  input {
-    line-height: 1rem;
-    padding: 0.357rem 10px;
-    background: 0 0;
-    transition: 0.3s;
-    width: calc(100% - 105px);
-    margin-right: 5%;
-    font-size: 1rem;
-    border: 1px solid $black;
+  .field {
+    display: flex;
+    width: 100%;
   }
 
-  .btn {
-    margin-top: 0;
+  input{
+    padding: 10px;
+    border: 1px solid $black;
+    border-right: none;
+    width: 75%;
+    font-size: 14px;
+    line-height: 26px;
+  }
+
+  .btn-notify {
+    background-color: $black;
+    border: none;
     color: $white;
+    padding: 13px 10px;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-weight: $font-weight-base;
-    font-size: $font-size-small;
-    font-family: $font-family-body;
-    background-color: $lightgray;
-    border: 0 solid;
+    font-weight: normal;
+    font-size: 1rem;
+    transition: all 300ms ease;
+    cursor: pointer;
+    width: 30%;
+
+    &:hover {
+      background-color: lighten($color-accent, 10%);
+      transition: all 300ms ease;
+    }
   }
 
   [data-msg-retorno] {

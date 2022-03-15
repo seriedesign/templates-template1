@@ -1,0 +1,17 @@
+{% head %}
+  <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/default.css' | stylesheet_path }}" />
+{% endhead %}
+
+{% assign position_conteudo = '-conteudo' | prepend: page.slug %}
+
+{% load_banners position: position_conteudo %}
+
+  <div class="text-wrapper">
+    {% for banner in loaded_banners limit: 1 %}
+      {% if banner.subtitle != '' %}
+        <h2 class="title">{{banner.subtitle}}</h2>
+      {% endif %}
+        {{ banner.description | replace: '<h2', '<h2 class="subtitle"' | replace: '<h1', '<h2 class="subtitle"' }}
+      {% endfor %}
+  </div>
+

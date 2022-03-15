@@ -184,7 +184,7 @@ export function validateQuantity(_val) {
 export function getClearNumber(_val) {
   // RETORNA UM NÚMERO LIMPO COMO INT
   if (!isNaN(_val)) {
-    clearNumber = parseInt(_val);
+    var clearNumber = parseInt(_val);
 
     return clearNumber;
   }

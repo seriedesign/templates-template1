@@ -1,13 +1,13 @@
 // Cores
-$black: #414b55; 
+$black: #000000; 
 $white: #ffffff; 
 
 $lightgray: #efefef;
 $mediumgray: #828080;
-$darkgray: #424242;
+$darkgray: #363636;
 
 $color-accent: #0a0b0c;
-$color-details: #000fff;
+$color-details: #92bd00;
 
 $sucess: #55ce55;
 $error: #ce5555;
@@ -17,10 +17,11 @@ $font-family-body: "Roboto", sans-serif;
 $font-family-title: "Berkshire Swash", cursive;
 
 $font-size-base: 14px;
-
-$font-size-small: 0.857rem;
-$font-size-big: 1.143rem;
-$font-size-title: 2.9rem;
-
 $font-line-height: 1.5;
-$font-weight-base: 500;
+$font-weight-base: 400;
+
+$font-size-small: 0.87rem;
+$font-size-big: 1.1rem;
+$font-size-subtitle: 1.143rem;
+$font-size-title: 2.8rem;
+

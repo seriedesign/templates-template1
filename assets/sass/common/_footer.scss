@@ -5,6 +5,7 @@
   .title-footer {
     margin: 0 0 0.857rem;
     font-weight: bold;
+    font-size: $font-size-big;
   }
 
   .footer-wrapper {
@@ -30,6 +31,10 @@
 
     .menu {
       line-height: 2;
+
+      > li a {
+        font-size: 1rem;
+      }
     }
   }
 

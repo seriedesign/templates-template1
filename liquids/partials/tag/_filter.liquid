@@ -1,8 +1,9 @@
 <nav class="product-list-filters">    
   <div id="component-products-filter-vertical-root"></div>
 </nav>
+
 {% body %}
-  <script async src="{{ 'products-filter.v3.js' | component_path }}"></script>
+  <script src="{{ 'products-filter.v6.js' | component_path }}"></script>
 
   {% if aggregations.types.categoria != blank %}
     {% capture tags %}
@@ -17,7 +18,56 @@
     {% endcapture %}
   {% endif %}
 
-  <script async>
+  {% if aggregations.properties.property1 != blank %}
+    {% capture property1 %}
+      {
+        title: "Cor",
+        property: "property1",
+        style: "colors",
+        colorsProps: {
+          showTitle: true,
+          showColor: true,
+        },
+        options: {{ aggregations.properties.property1 | to_json }}
+      },
+    {% endcapture %}
+  {% endif %}
+
+  {% if aggregations.properties.property2.size > 0 %}
+    {% capture property2 %}
+      {
+        title: "Tamanho",
+        property: "property2",
+        style: "grid",
+        gridProps: {
+          columns: 4,
+        },
+        options: {{ aggregations.properties.property2 | to_json }},
+      },
+    {% endcapture %}
+  {% endif %}
+
+  {% if aggregations.properties.property3.size > 0 %}
+    {% capture property2 %}
+      {
+        title: "Tecido",
+        property: "property3",
+        style: "grid",
+        gridProps: {
+          columns: 4,
+        },
+        options: {{ aggregations.properties.property3 | to_json }},
+      },
+    {% endcapture %}
+  {% endif %}
+
+  {% if aggregations.min_price != nil and aggregations.max_price != nil and aggregations.min_price != aggregations.max_price %}
+    {% capture price %}
+      price: [{{ aggregations.min_price }}, {{ aggregations.max_price }}],
+    {% endcapture %}
+  {% endif %}
+
+  <script>
     window.addEventListener('load', function() {
       window.componentFilters = new Vnda.Component.ProductsFilter({
         mode: "vertical",
@@ -26,30 +76,11 @@
         resetMode: "all",
         {{ tags }}
         properties: [
-          {
-            title: "Tamanho",
-            property: "property2",
-            style: "list",
-            options: {{ aggregations.properties.property2 | to_json }},
-          },
-          {
-            title: "Cor",
-            property: "property1",
-            style: "colors",            
-            colorsProps: {
-              showTitle: true,
-              showColor: true,
-            },
-            options: {{ aggregations.properties.property1 | to_json }},
-          },
-          {
-            title: "Tecido",
-            property: "property3",
-            style: "list",
-            options: {{ aggregations.properties.property3 | to_json }},
-          }
+          {{ property1 }}
+          {{ property2 }}
+          {{ property3 }}
         ],
-        price: [{{ aggregations.min_price }}, {{ aggregations.max_price }}],
+        {{ price }}
         filterOnClick: true
       });
       componentFilters.render(document.getElementById("component-products-filter-vertical-root"));

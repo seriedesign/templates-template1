@@ -7,7 +7,7 @@ const options = {
   delay: 10,
   scaleFactor: 1,
   disableAnimations: true,
-  hideElements: ['[data-popup-newsletter]'],
+  hideElements: ['#component-popup-newsletter-root'],
   preloadFunction: 'setTimeout(() => lazyLoadInstance.loadAll(), 2000)',
   launchOptions: {
 		args: [
@@ -22,8 +22,8 @@ const storeUrl = 'https://template1.vnda.dev/';
 const items = [
   [storeUrl, '01-geral'],
   [storeUrl, '02-home'],
-  [storeUrl + 'tag-teste', '03-tag'],
-  [storeUrl + 'produto/nome-do-produto-26', '04-produto'],
+  [storeUrl + 'sapatos', '03-tag'],
+  [storeUrl + 'produto/produto-teste-21', '04-produto'],
   [storeUrl + 'p/sobre', '05-sobre'],
   [storeUrl + 'p/atendimento', '06-atendimento'],
   [storeUrl + 'p/onde-encontrar', '07-onde-encontrar'],

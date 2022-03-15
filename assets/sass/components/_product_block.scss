@@ -53,10 +53,10 @@
   }
 
   .product-name {
+    font-size: 1.134rem;;
     font-family: $font-family-body;
-    line-height: 1.5rem;
-    font-size: $font-size-big;
-    margin: 0 0 12px;
+    line-height: 1.5;
+    margin: 0 0 5px;
     transition: all 300ms ease;
 
     a {
@@ -71,6 +71,10 @@
   }
 
   .cmp-price-container {
+    h2 {
+      font-size: 1.134rem;;
+    }
+
     .cmp-price-original-price-prefix,
     .cmp-price-sale-price-prefix {
       display: none;
@@ -90,12 +94,6 @@
 
     .cmp-price-installments {
       font-size: $font-size-small;
-    }
-  }
-
-  @include media("sm") {
-    .product-name {
-      font-size: 1.286rem;
     }
   }
 }

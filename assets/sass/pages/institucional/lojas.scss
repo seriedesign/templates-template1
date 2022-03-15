@@ -68,6 +68,7 @@
   
   .not-found {
     text-align: center;
+    margin-bottom: 2.34rem;
   }
 
   .results {
@@ -79,8 +80,8 @@
 
     .location {
       flex: 0 0 calc(#{33%} - #{20px});
-      margin-bottom: 1.429rem;
-      padding: 150px;
+      margin-bottom: 2.34rem;
+      padding: 2rem;
       background: $lightgray;
       margin-left: auto;
       margin-right: auto;
@@ -92,6 +93,7 @@
 
       h3 {
         margin-top: 0;
+        margin-bottom: 1rem;
       }
 
       h4 {

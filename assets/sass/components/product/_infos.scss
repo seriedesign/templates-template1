@@ -142,41 +142,106 @@
   }
 
   .secondary-infos {
-    margin-top: 2.071rem;
+    margin-top: 34px;
+    border-top: 1px solid $black;
+    border-bottom: 1px solid $black;
+
+    .descricao-curta {
+      padding: 1.2rem 0;
+    }
 
     & > div {
-      margin-bottom: 1.786rem;
+      line-height: 20px;
+      font-size: 1rem;
+      color: $darkgray;
 
-      ul,
-      ol {
-        padding-left: 0;
-        list-style: none;
-        margin-top: 0;
-
-
-        li {
-          font-size: 0.857rem;
-          color: $mediumgray;
-          font-family: $font-family-body;
-          letter-spacing: 0.05em;
-          line-height: 1.4em;
-        }
+      h2 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
       }
 
       p {
-        font-size: 1rem;
-        color: $black;
-        font-family: $font-family-body;
         margin-top: 0;
-        line-height: 1.429rem;
+        line-height: 20px;
+        font-weight: 300;
+        font-size: 0.94rem;
+      }
+    }
+
+    .tab-container {
+      margin-bottom: 10px;
+
+      &:first-child .tab-title {
+        border-top: 0;
       }
 
-      h4 {
-        letter-spacing: 0.15em;
-        font-size: 0.857rem;
-        color: $black;
-        margin: 0 0 5px;
-        font-family: $font-family-title;
+      .tab-title {
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 15px 15px 5px 0;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        position: relative;
+        border-top: 1px solid $black;
+
+        & span{
+          .icon {
+            height: 0.67rem;
+            width: 0.67rem;
+          }
+          &.plus {
+            display: block;
+          }
+          &.minus {
+            display: none;
+          }
+          &.open{
+            
+            &.plus {
+              display: none;
+            }
+            &.minus {
+              display: block;
+            }
+          }
+        }
+      }
+
+      .content {
+        display: none;
+        font-size: 14px;
+        line-height: 20px;
+        margin: 10px 0 20px 0;
+
+        img{
+          width: 100%;
+        }
+
+        table{
+          width: 100%;
+
+          * {
+            font-size: 0.87rem;
+            line-height: 30px;
+            text-align: center;
+          }
+
+          tr{
+            th{
+              border: 1px solid $black;
+
+              &:first-of-type{
+                border: none;
+              }
+            }
+
+            td {
+              border: 1px solid $black;
+            }
+          }
+        }
       }
     }
   }

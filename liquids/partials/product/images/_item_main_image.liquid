@@ -1,7 +1,12 @@
 {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
 
 <div class="item-image swiper-slide" {{ data_skus }} data-image>
-  <a class="MagicZoom" href="{{ image.url }}" data-image-product>
-    <img class="lazy" data-src="{{ image.url | resize: '1000x' }}" alt="{{ product.name }}" />
+  <a 
+  href="{{ image.url | resize: '1000x' }}" 
+  class="MagicZoom" 
+  data-options="zoomOn: click; zoomPosition: inner; expand: off" 
+  id="image-product-{{ forloop.index0 }}" 
+  data-image-product>
+    <img src="{{ image.url | resize: '800x' }}" alt="{{ product.name }}">
   </a>
 </div>
