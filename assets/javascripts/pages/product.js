@@ -144,7 +144,7 @@ const Product = {
       );
     }
   },
-  setProdutTabs: function() {
+  setProductTabs: function() {
     // Se descomentar essa parte a primeira tab iniciará aberta
     // var  tabContainer = $('[open-tab]').first().closest(".tab-container")
     // var tabContent = $(tabContainer).first().find(".content")
@@ -166,7 +166,7 @@ const Product = {
     this.showFirstImages();
     this.setGallery();
     this.setQuantityProduct();
-    this.setProdutTabs();
+    this.setProductTabs();
     Variants.init();
     ProductsSwiper();
     FormNotify.init();
