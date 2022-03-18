@@ -1,19 +1,16 @@
-{% for tag in product.tags %}
-  {% if tag.type == 'guia-de-medidas' %}
-    <span class="open-guide">{{ tag.title }}</span>  
-    <div class="overlay-modal-guide"></div>
-    <div class="modal-guide">
-      <div class="close">
-        <svg>
-          <use xlink:href="#icon-close" />
-        </svg>
+<div class="popup-guia-medidas popup" data-popup="guia-medidas">
+  <div class="popup-wrapper">
+    <button class="close" data-action="close-popup" data-popup="guia-medidas"></button>
+    <div class="content">
+      <div class="image">
+        <img class="lazy" data-src="{{ tag_medidas.image_url }}" alt="Guia de medidas" />
+        <div class="skeleton"></div>
       </div>
       <div class="text">
-        {{ tag.description }}
+        <div class="text-wrapper">          
+          {{ tag_medidas.description | replace: '<table', '<div class="table-responsive"><table class="table table-bordered"' | replace: '</table>', '</table></div>' }}
+        </div>
       </div>
-      {% if tag.image_url != nil %}
-        <img class="lazy" data-src="{{ tag.image_url }}" alt="{{ tag.title }}">
-      {% endif %}
     </div>
-  {% endif %}
-{% endfor %} 
+  </div>
+</div>

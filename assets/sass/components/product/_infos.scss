@@ -57,9 +57,10 @@
   }
 
   .btn-medidas {
-    font-size: 1rem;
+    font-size: $font-size-small;
     line-height: 1.357rem;
     color: $black;
+    margin-left: 0.714rem;
     margin-bottom: 0.714rem;
     margin-top: 1.429rem;
     text-decoration: underline;

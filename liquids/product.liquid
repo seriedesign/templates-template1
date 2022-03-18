@@ -17,7 +17,7 @@
 {% endif %}
 
 {% assign current_product = product %}
-{% assign tag_medidas = product.tags | where: 'type', 'guia-medidas' | first %}
+{% assign tag_medidas = product.tags | where: 'type', 'guia-de-medidas' | first %}
 
 <div class="container-fluid">
   <div class="product-section" data-section-product>
@@ -34,3 +34,5 @@
 
   {% render 'partials/product/section_related', current_product: current_product %}
 </div>
+
+{% render 'partials/product/popup_guia_medidas', product: product, tag_medidas: tag_medidas %}

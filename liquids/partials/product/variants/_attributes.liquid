@@ -55,8 +55,9 @@
 
     <p class="option-title">
       {{ attributes_name }}
-      {% if attributes_index == 1 %}
-        {% render 'partials/product/popup_guia_medidas' %}
+     
+      {% if tag_medidas %}
+        <button type="button" class="btn-medidas" data-action="open-popup" data-popup="guia-medidas">Ver medidas</button>
       {% endif %}
     </p>
 
