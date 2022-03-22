@@ -12,6 +12,9 @@
 
     img {
       margin: auto;
+      height: 100%;
+      min-width: 10rem;
+      object-fit: contain;
     }
   }
 }

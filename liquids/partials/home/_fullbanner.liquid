@@ -54,7 +54,7 @@
         {% endif %}
       {% else %}
         <a href="{{ banner.url }}" {{ target }}>
-          <figure>
+          <figure class="lazyload-container {{ resolution }}">
             <img class="lazy" data-src="{{ banner.file_url | resize:'2000x' }}" alt="{{ banner.title }}" />
             <div class="skeleton"></div>
           </figure>

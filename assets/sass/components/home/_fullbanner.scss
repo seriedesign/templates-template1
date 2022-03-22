@@ -5,10 +5,6 @@
     margin-bottom: 1.071rem;
   }
 
-  img {
-    width: 100%;
-  }
-
   &.mobile {
     display: none;
 
@@ -18,18 +14,23 @@
   }
 
   &.desktop {
-    img {
-      min-height: 100vh;
-      object-fit: cover;
-    }
-
     @include media("xs") {
       display: none;
     }
   }
 
+  .lazyload-container {
+    &.desktop {
+      padding-bottom: 46%;
+    }
+
+    &.mobile {
+      padding-bottom: 146%;
+    }
+  }
+
   .video-wrapper {
-    padding: 41.65% 0 0;
+    padding: 46% 0 0;
     position: relative;
 
     iframe {

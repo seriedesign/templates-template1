@@ -3,7 +3,7 @@
   {% for banner in loaded_banners %}
     <div class="banner">
       <div class="image">
-        <figure>
+        <figure class="lazyload-container square">
           <img class="lazy" data-src="{{ banner.file_url | resize: '1920x' }}" alt="{{ banner.title }}" />
           <div class="skeleton"></div>
         </figure>

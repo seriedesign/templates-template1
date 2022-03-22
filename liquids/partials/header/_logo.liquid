@@ -8,13 +8,13 @@
   {% if template == 'home' %}
     <h1 class="logo">
       <a href="/">
-        <img src="{{ img_logo }}" alt="{{ current_shop.name }}" />
+        <img class="lazy" data-src="{{ img_logo | resize: '200x' }}" alt="{{ current_shop.name }}" />
       </a>
     </h1>
   {% else %}
     <div class="logo">
       <a href="/">
-        <img src="{{ img_logo }}" alt="{{ current_shop.name }}" />
+        <img class="lazy" data-src="{{ img_logo | resize: '200x' }}" alt="{{ current_shop.name }}" />
       </a>
     </div>
   {% endif %}

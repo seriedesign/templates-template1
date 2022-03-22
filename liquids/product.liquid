@@ -27,7 +27,7 @@
       </div>
 
       <div class="product-infos">
-        {% render 'partials/product/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts, tag_medidas: tag_medidas, current_shop: current_shop %}
+        {% render 'partials/product/infos/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts, tag_medidas: tag_medidas, current_shop: current_shop %}
       </div>
     </div>
   </div>
@@ -35,4 +35,4 @@
   {% render 'partials/product/section_related', current_product: current_product %}
 </div>
 
-{% render 'partials/product/popup_guia_medidas', product: product, tag_medidas: tag_medidas %}
+{% render 'partials/product/size_guide', product: product, tag_medidas: tag_medidas %}

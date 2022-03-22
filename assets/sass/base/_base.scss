@@ -12,8 +12,7 @@ body {
 }
 
 a {
-  color: currentColor;
-  text-decoration: none;
+  transition: color 300ms ease;
 }
 
 .img-responsive {
@@ -84,6 +83,34 @@ a {
 
 .skeleton {
   @extend %skeleton;
+}
+
+/* Lazy load */
+
+.lazyload-container {
+  position: relative;
+  overflow: hidden;
+
+  &.square {
+    padding-bottom: 100%;
+  }
+
+  &.horizontal {
+    padding-bottom: 46%;
+  }
+
+  &.vertical {
+    padding-bottom: 146%;
+  }
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .lazy {
