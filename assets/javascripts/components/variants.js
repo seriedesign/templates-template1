@@ -241,10 +241,11 @@ const Variants = {
     } */
   },
   checkFirstAttribute: function () {
+    var $attr1 = this.config.$attr1;
     var attributes = Variants.config.itemsAttr1;
     for (var i = 0; i < attributes.length; i++) {
       var attribute = attributes[i];
-      var attrSize = $('[data-attribute-value="' + attribute + '"]');
+      var attrSize = $attr1.find('[data-attribute-value="' + attribute + '"]');
       var obj = {};
 
       obj[Variants.config.attr1Name] = String(attribute);
@@ -379,6 +380,10 @@ const Variants = {
     }
   },
   checkCombinations: function (_value, _attributeName) {
+    var $attr1 = this.config.$attr1;
+    var $attr2 = this.config.$attr2;
+    var $attr3 = this.config.$attr3;
+
     var _this = this;
     var obj = {};
     obj[_attributeName] = String(_value);
@@ -398,7 +403,7 @@ const Variants = {
         var corTamanhoResults = vnda.variants.find(objFind);
 
         var tamanho = tamanhos[i];
-        var $tamanho = $('[data-attribute-value="' + tamanho + '"]');
+        var $tamanho = $attr2.find('[data-attribute-value="' + tamanho + '"]');
 
         // console.info('corTamanhoResults', corTamanhoResults);
 
@@ -431,7 +436,7 @@ const Variants = {
       var itemsAttr3 = _this.config.itemsAttr3;
       var objFind = {};
       objFind[_this.config.attr1Name] = String(
-        $(`[name="selected-attribute-${_this.config.attr1Name}"]`).val()
+        $attr1.find(`[name="selected-attribute-${_this.config.attr1Name}"]`).val()
       );
       objFind[_this.config.attr2Name] = String(_value);
 
@@ -442,7 +447,7 @@ const Variants = {
         var AllAttrResults = vnda.variants.find(objFind);
 
         var selected = itemsAttr3[i];
-        var $attr3El = $('[data-attribute-value="' + selected + '"]');
+        var $attr3El = $attr3.find('[data-attribute-value="' + selected + '"]');
 
         // console.info('AllAttrResults', AllAttrResults);
 
