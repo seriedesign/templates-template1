@@ -9,11 +9,6 @@ module.exports = {
         `${basePath}/jquery/dist/jquery.min.js`,
       ]
     }},
-    {'mmenu': {
-      'files': [
-        `${basePath}/mmenu-js/dist/mmenu.css`
-      ]
-    }},
     {'vue': {
       'files': [
         `${basePath}/vue/dist/vue.min.js`

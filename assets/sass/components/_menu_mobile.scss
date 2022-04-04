@@ -10,7 +10,14 @@
 
 #menu-mobile {
   background: $white;
-  display: none;
+  z-index: 1;
+  max-width: 0;
+  transition: max-width .4s ease;
+  overflow: hidden;
+  display: unset;
+  @include media('sm') {
+    display: none;
+  }
   &.mm-menu_opened {
     display: block;
   }
@@ -29,6 +36,11 @@
   .mm-listview .mm-next::before {
     width: 60%;
     display: none;
+  }
+  .mm-panels {
+    width: 80vw;
+    min-width: 80vw;
+    visibility: visible !important;
   }
   .mm-panels > .mm-panel > .mm-navbar + .mm-listview {
     margin-top: 0;
@@ -166,8 +178,9 @@
   }
 }
 
-html.mm-opened {
+body.mm-wrapper--opened {
   #menu-mobile {
+    max-width: 80vw;
     .menu {
       display: block;
     }

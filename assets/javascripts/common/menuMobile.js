@@ -2,7 +2,8 @@ import Mmenu from 'mmenu-js';
 
 const MenuMobile = {
   init: function() {
-    $('#menu-mobile').mmenu(
+
+    const mmenu = new Mmenu('#menu-mobile',
       {
         slidingSubmenus: true,
         extensions: ['pagedim-black', 'position-front'],
@@ -15,17 +16,18 @@ const MenuMobile = {
           pageSelector: '#wrapper',
         },
       }
-    );
-    var mmenu = $('#menu-mobile').data('mmenu');
+    )
+  
     $('[data-action="open-menu-mobile"]').on('click', function (event) {
       event.preventDefault();
-      if ($('#menu-mobile').hasClass('mm-opened')) {
+  
+      if ($('#menu-mobile').hasClass('mm-menu--opened')) {
         mmenu.close();
       } else {
         mmenu.open();
       }
     });
   }
-}
+};
 
-export default MenuMobile;
+export default MenuMobile
