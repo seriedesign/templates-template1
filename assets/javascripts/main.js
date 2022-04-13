@@ -4,6 +4,7 @@ import HeaderCart from './common/headerCart';
 import Popup from './components/popup';
 
 import { getPriceProd, setLabels } from './components/utilities';
+import { setNewsletterPopup } from './components/vndaComponents';
 
 const page = document.querySelector('body').getAttribute('data-page');
 
@@ -19,6 +20,7 @@ window.addEventListener('DOMContentLoaded', () => {
   HeaderCart.init();
   Webforms.init();
   setLabels();
+  setNewsletterPopup();
 
   if (page == 'home') {
     import('./pages/home')

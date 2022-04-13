@@ -1,3 +1,5 @@
+import { setFilters } from "../components/vndaComponents";
+
 const Tag = {
   setFilterSelected: function () {
     var sPageURL = decodeURI(window.location.search.substring(1)),
@@ -23,6 +25,8 @@ const Tag = {
   },
   init: function () {
     this.setFilterSelected();
+    
+    setFilters();
   },
 };
 

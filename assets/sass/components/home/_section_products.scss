@@ -1,6 +1,7 @@
 .section-products {
   @include media('xs'){
     margin-top: 1.071rem;
+    overflow: hidden;
   }
   .section-heading{
     text-align: center;
