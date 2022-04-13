@@ -178,6 +178,10 @@
   }
 }
 
+body:not(.mm-wrapper--opened) .mm-slideout {
+  transform: none !important;
+}
+
 body.mm-wrapper--opened {
   #menu-mobile {
     max-width: 80vw;
