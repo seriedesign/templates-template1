@@ -1,9 +1,10 @@
 import Webforms from './common/webforms';
+import Header from './common/header';
 import MenuMobile from './common/menuMobile';
-import HeaderCart from './common/headerCart';
+import CartDrawer from './common/cartDrawer';
 import Popup from './components/popup';
 
-import { getPriceProd, setLabels } from './components/utilities';
+import { setLabels } from './components/utilities';
 import { setNewsletterPopup } from './components/vndaComponents';
 
 const page = document.querySelector('body').getAttribute('data-page');
@@ -14,13 +15,14 @@ const page = document.querySelector('body').getAttribute('data-page');
 console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;');
 
 window.addEventListener('DOMContentLoaded', () => {
-  MenuMobile.init();
+  Header.init();
   Popup.init();
-  getPriceProd();
-  HeaderCart.init();
+  CartDrawer.init();
   Webforms.init();
   setLabels();
   setNewsletterPopup();
+
+  if (window.innerWidth < 992) MenuMobile.init()
 
   if (page == 'home') {
     import('./pages/home')

@@ -1,46 +1,46 @@
-.header {
-  z-index: 50;
-  background-color: $white;
-  border-bottom: 1px solid $lightgray;
-  box-shadow: 0 0 20px $mediumgray;
-  letter-spacing: 0.5px;
+@import "../content/header/top_bar";
+@import "../content/header/desktop";
+@import "../content/header/mobile";
+@import "../content/header/search";
+
+#header {
   position: sticky;
+  z-index: 20;
   top: 0;
+  width: 100%;
+  background-color: var(--white);
+  transition: var(--transition);
 
-  .header-wrapper {
-    @include media("xs") {
-      position: relative;
-      padding: 0.714rem 0;
-    }
-  }
-
-  .header-topo {
-    min-height: 3.571rem;
-
-    @include media("xs") {
+  > .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    @include media('md') {
       justify-content: center;
-      padding: 0;
-      margin: 0;
+      position: relative;
     }
   }
 
-  .wrapper-center {
-    @include media("sm") {
-      padding-top: 0.5rem;
+  > .container .hamburger {
+    @include media('md') {
+      display: none;
     }
   }
 
-  .box-open-menu {
-    @include media("xs") {
+  @import "../content/header/logo";
+
+  > .container .actions {
+    display: flex;
+    align-items: center;
+    @include media('md') {
       position: absolute;
-      left: 1.071rem;
       top: 50%;
-      transform: translateY(-50%);
+      right: 5%;
+      transform: transateY(-50%)
     }
+    @import "../content/header/actions";
   }
-
-  @import "../components/header/shortcuts";
-  @import "../components/header/logo";
-  @import "../components/header/cart_header";
-  @import "../components/header/search_header";
 }

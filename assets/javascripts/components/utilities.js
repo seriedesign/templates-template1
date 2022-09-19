@@ -1,4 +1,22 @@
 // ===============================================================
+// URL ENCODE FORM DATA
+// ===============================================================
+export function urlencodeFormData(formData) {
+  let string = '';
+
+  function encode(s) {
+    return encodeURIComponent(s).replace(/%20/g, '+');
+  }
+
+  for (const pair of formData.entries()) {
+    if (typeof pair[1] == 'string') {
+      string += (string ? '&' : '') + encode(pair[0]) + '=' + encode(pair[1]);
+    }
+  }
+  return string;
+}
+
+// ===============================================================
 // MENSAGEM DE RESPOSTA
 // ===============================================================
 export function setMsgResponse(_msg, _type, _$parent) {

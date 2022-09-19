@@ -1,0 +1,38 @@
+{% assign external = '' %}
+{% if menu.external %}
+  {% assign external = 'target="_blank"' %}
+{% endif %}
+
+{% assign text_color = '' %}
+{% if menu.tooltip != blank and menu.tooltip contains '#' %}
+  {% assign text_color = menu.tooltip | prepend: 'style="color: ' | append: '; font-weight: 600"' %}
+{% endif %}
+
+<li class="item">
+  <a href="{{ menu.url }}" {{ external }} {{ text_color }}>
+    {{ menu.title }}
+  </a>
+
+  {% if menu.children.size > 0 %}
+    <div class="submenu">
+      <ul class="list">
+        {% for submenu in menu.children %}
+          <li class="item">
+            <a href="{{ submenu.url }}" {% if submenu.external %} target="_blank" {% endif %}>{{ submenu.title }}</a>
+
+            {% if submenu.children.size > 0 %}
+              <ul class="third">
+                {% for third in submenu.children %}
+                  <li class="item">
+                    <a href="{{ third.url }}" {% if third.external %} target="_blank" {% endif %}>{{ third.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      {% render "partials/content/header/banners", menu: menu %}
+    </div>
+  {% endif %}
+</li>

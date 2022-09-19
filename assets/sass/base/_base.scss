@@ -1,24 +1,87 @@
-html {
-  line-height: $font-line-height;
-  font-size: clamp($font-size-base, 1vw, 22px);
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html { 
+  font-size: 62.5%; // 1rem = 10px
+  @include media("lg") {
+    font-size: 75%; // 1rem = 12px
+  }
 }
 
 body {
-  color: $black;
-  font-weight: $font-weight-base;
-  font-size: 1rem;
-  font-family: $font-family-body !important;
+  color: var(--font-color-base);
+  line-height: var(--line-height);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
   overflow-x: hidden;
 }
 
-a {
-  transition: color 300ms ease;
+main {
+  min-height: 50vh;
 }
 
-.img-responsive {
+a {
+  color: currentColor;
+  text-decoration: none;
+}
+
+a,
+button,
+input {
+  // para remover as bordas arredondadas do safari mob
+  color: currentColor;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  -webkit-appearance: none;
+
+  &:focus {
+    //configurar
+  }
+}
+
+img {
   display: block;
   max-width: 100%;
-  height: auto;
+}
+
+.image {
+  width: 100%;
+  position: relative;
+  &::after {
+    content: '';
+    display: block;
+    padding-bottom: 100%;
+  }
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: calc(1440px + 10%);
+  padding-left: 5%;
+  padding-right: 5%;
+  width: 100%;
+}
+
+.icon {
+  color: currentColor;
+  height: 2rem;
+  width: 2rem;
 }
 
 .flex {
@@ -171,8 +234,4 @@ a {
 
 .container-fluid {
   @extend %container-fluid;
-}
-
-.container {
-  @extend %container;  
 }

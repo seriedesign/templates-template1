@@ -1,3 +1,26 @@
+{% render 'partials/content/header/top_bar' %}
+
+<header class="header" id="header">
+  <div class="container">
+
+    {% if mobile %}
+      <button aria-label="Abrir menu" class="hamburger" data-action="open-menu-mobile">
+        <svg class="icon">
+          <use href="#icon-hamburger"/>
+        </svg>
+      </button>
+    {% else %}
+      {% render 'partials/content/header/search', search_url: search_url %}
+    {% endif %}
+
+    {% render 'partials/content/header/logo', current_shop: current_shop, img_logo: img_logo, template: template, home_url: home_url %}
+    {% render 'partials/content/header/actions' %}
+  </div>
+  {% render 'partials/content/header/menu', template: template, search_url: search_url, account_url: account_url, img_logo: img_logo, home_url: home_url, mobile: mobile %}
+</header>
+
+{% comment %} 
+
 {% assign html_menu_desktop = '' %}
 {% assign html_menu_mobile = '' %}
 {% load_menus position: 'principal' %}
@@ -62,4 +85,4 @@
       </div>
     </div>
   </div>
-</header>
+</header> {% endcomment %}

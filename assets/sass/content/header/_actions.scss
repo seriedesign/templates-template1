@@ -1,0 +1,36 @@
+.header-action {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  &:not(:last-child) { margin-right: 5rem }
+
+  > .text {
+    display: none;
+    @include media('md') {
+      display: inline-block;
+      margin-right: 1rem;
+      font-size: var(--font-size-small);
+      font-weight: 500;
+    }
+  }
+
+  > .count {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--highlight-1);
+    font-size: 1rem;
+    color: var(--white);
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  &.-account {
+    display: none;
+    @include media('md') {
+      display: flex;
+    }
+  }
+}
