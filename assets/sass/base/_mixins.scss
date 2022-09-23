@@ -47,33 +47,53 @@
   max-width: 114.286rem;
 }
 
-%btn {
-  font-size: 1rem;
-  text-transform: uppercase;
-  line-height: 1.357rem;
-  color: $black;
+%button-default {
   position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--highlight-1);
   text-decoration: none;
+  &.adding { pointer-events: none }
+
   &:after {
-    content: "";
+    content: '';
     position: absolute;
     left: 0;
-    top: calc(100% + 0.536rem);
+    top: calc(100% + 0.5rem);
     height: 1px;
     width: 50%;
-    background-color: $black;
+    background-color: var(--black);
     transition: 0.5s;
   }
+
+  &:hover:after {
+    width: 100%;
+  }
+}
+
+%button-add {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border: 1px solid var(--highlight-1);
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--highlight-1);
+  text-decoration: none;
+  transition: all 0.25s;
   &:hover {
-    &:after {
-      width: 100%;
-    }
+    border-color: var(--highlight-2);
+    color: var(--highlight-2);
   }
-  &.adding {
+
+  &.-unavailable {
+    opacity: 0.5;
     pointer-events: none;
+    background-color: var(--black);
+    color: var(--white);
+    border-color: var(--black);
   }
-  &.unavailable {
-  }
+  
 }
 
 @keyframes shimmer {

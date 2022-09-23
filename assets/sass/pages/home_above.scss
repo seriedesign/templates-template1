@@ -1,8 +1,5 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-.page-home {
-  @import "../components/home/fullbanner";
-  @import "../components/home/section_banners_apoio";
-  @import "../components/home/section_banners_grid";
-}
+@import "../content/home/fullbanner";
+@import "../content/home/categories";

@@ -26,7 +26,7 @@
 
                   {% unless product.id == current_product.id %}
                     <div class="item swiper-slide" data-item>
-                      {% render 'partials/common/product_block', product: product %}
+                      {% render 'partials/components/product_block', product: product %}
                     </div>
                   {% endunless %}
                 {% endfor %}

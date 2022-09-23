@@ -3,6 +3,7 @@ import Header from './common/header';
 import MenuMobile from './common/menuMobile';
 import CartDrawer from './common/cartDrawer';
 import Popup from './components/popup';
+import ProductPurchase from './components/productPurchase';
 
 import { setLabels } from './components/utilities';
 import { setNewsletterPopup } from './components/vndaComponents';
@@ -21,6 +22,8 @@ window.addEventListener('DOMContentLoaded', () => {
   Webforms.init();
   setLabels();
   setNewsletterPopup();
+
+  ProductPurchase.init()
 
   if (window.innerWidth < 992) MenuMobile.init()
 

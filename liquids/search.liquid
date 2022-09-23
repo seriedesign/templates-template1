@@ -11,7 +11,7 @@
 
 {% capture html_products %}
   {% for product in products %}
-    {% render 'partials/common/product_block', product: product %}
+    {% render 'partials/components/product_block', product: product %}
   {% endfor %}
 {% endcapture %}
 

@@ -1,0 +1,35 @@
+{% unless extra_class %}
+  {% assign extra_class = '' %}
+{% endunless %}
+
+{% unless text_string %}
+  {% assign text_string = '<span>Adicionar ao carrinho</span>' %}
+{% endunless %}
+
+{% comment %} ========== {% endcomment %}
+
+<form class="add-to-cart" enctype="multipart/form-add" data-product-purchase data-product-id="{{ product.id }}" data-processed="false">
+  <div class="attributes" data-product-attributes>
+    {% render 'partials/content/product/variants/variants', product: product, tag_medidas: tag_medidas %}
+  </div>
+
+  <div class="actions-wrapper">
+    <input aria-label="Quantidade de itens" name="quantity" type="hidden" value="1"/>
+    <button
+      aria-label="Adicionar no carrinho"
+      type="submit"
+      class="add-to-cart-button button-add {{ extra_class }}"
+      data-text-available='{{ text_string }}'
+      data-text-unavailable="<span>Indisponível</span>"
+      data-text-added='<span>Adicionado</span><svg class="icon"><use xlink:href="#icon-check"/></svg>'
+      data-action="add-cart"
+      data-event="addToCart"
+      data-event-json='{% gtm item: product %}'>
+      {{ text_string }}
+    </button>
+  </div>
+
+  <div class="msg-response">
+    <span class="msg-error"></span>
+  </div>
+</form>
