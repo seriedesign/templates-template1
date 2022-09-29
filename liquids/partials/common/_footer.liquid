@@ -1,25 +1,16 @@
 <footer class="footer" id="footer">
-  <div class="footer-wrapper">
-    <div class="container-fluid">
-      <div class="main-part flex align-v-start align-h-center flex-wrap">
-        {% render 'partials/footer/menu' %}
-        {% render 'partials/footer/newsletter', current_shop: current_shop %}
-      </div>
+  <div class="container">
+    {% render 'partials/content/footer/menu' %}
+    {% render 'partials/content/footer/newsletter', current_shop: current_shop %}
 
-      <div class="footer-bottom flex align-v-center flex-wrap">
-        {% load_banners position: 'geral-infos-loja' %}
-        {% for banner in loaded_banners limit: 1 %}
-          <p class="copyright">
-            {{ banner.subtitle }}
-          </p>
-        {% endfor %}
+    <div class="footer-copyright">
+      {% load_banners position: 'geral-infos-loja' limit: 1 %}
+      {% for banner in loaded_banners %}
+        <p class="copyright">{{ banner.subtitle }}</p>
+      {% endfor %}
 
-        <p class="assinatura">
-          <a href="//www.vnda.com.br" rel="noopener" target="_blank">
-            Vnda - Tecnologia em E-commerce
-          </a>
-        </p>
-      </div>
+      <a href="https://www.vnda.com.br" target="_blank" class="vnda-link">Vnda - Tecnologia em Ecommerce</a>
+
     </div>
   </div>
 </footer>

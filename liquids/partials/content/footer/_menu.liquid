@@ -1,0 +1,28 @@
+{% load_menus position: 'footer' %}
+{% for menu in loaded_menus %}
+  
+  {% assign external = '' %}
+  {% if menu.external %}
+    {% assign external = 'target="_blank"' %}
+  {% endif %}
+  
+  <ul class="footer-menu">
+    <li class="item">
+      {% if menu.url != blank and menu.url != '#' %}
+        <a href="{{ menu.url }}" {{ external }} class="link -title">{{ menu.title }}</a>
+        {% else %}
+        <h3 class="link -title">{{ menu.title }}</h3>
+      {% endif %}
+    </li>
+
+    {% for submenu in menu.children %}
+      {% assign sub_external = '' %}
+      {% if submenu.external %}
+        {% assign sub_external = 'target="_blank"' %}
+      {% endif %}
+      <li class="item">
+        <a href="{{ submenu.url }}" {{ sub_external }} class="link">{{ submenu.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}
