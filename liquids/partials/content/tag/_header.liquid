@@ -1,0 +1,39 @@
+{% capture data_srcset %}
+  {{ tag.image_url | resize: '360x' }} 360w,
+  {{ tag.image_url | resize: '480x' }} 480w,
+  {{ tag.image_url | resize: '780x' }} 780w,
+  {{ tag.image_url | resize: '991x' }} 991w,
+  {{ tag.image_url | resize: '1280x' }} 1280w,
+  {{ tag.image_url | resize: '1440x' }} 1440w,
+  {{ tag.image_url }} 1920w
+{% endcapture %}
+
+{% capture data_sizes %}
+  (max-width: 360px) 360px,
+  (max-width: 480px) 480px,
+  (max-width: 767px) 780px,
+  (max-width: 991px) 991px,
+  (max-width: 1280px) 1280px,
+  (max-width: 1440px) 1440px,
+  1920px
+{% endcapture %}
+
+<section class="tag-header">
+  {% if tag.image_url != blank %}
+    <picture class="image -horizontal">
+      <img
+        srcset="{{ data_srcset | strip_newlines | strip }}"
+        sizes="{{ data_sizes | strip_newlines | strip }}"
+        alt="Foto da listagem de produtos {{ tag.title }}"
+      />
+    </picture>
+  {% endif %}
+
+  {% if tag.title != blank %}
+    <h1 class="title">{{ tag.title }}</h1>
+  {% endif %}
+
+  {% if tag.description != blank %}
+    <div class="description">{{ tag.description }}</div>
+  {% endif %}
+</section>

@@ -4,7 +4,7 @@
 @import "../components/product_block";
 
 .tag-header {
-  margin-bottom: 4rem;
+  margin-bottom: 2.5rem;
 
   > .title {
     margin-top: 4rem;
@@ -20,11 +20,112 @@
 }
 
 .list-products {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: 2rem 1rem;
   @include media('sm') {
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
+  }
+}
+
+.tag-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  @include media('md') {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+#component-products-filter-root {
+  margin-bottom: 2.5rem;
+  @include media('md') {
+    width: 25rem;
+    margin-right: 2.5rem;
+  }
+
+  // Filtro mobile
+  .vnda-products-filter-horizontal-wrapper {
+    width: 100%;
+    flex-flow: row wrap;
+    gap: 0 2.5rem;
+
+    .vnda-products-filter-horizontal-button-apply {
+      @extend %button-add;
+    }
+
+    .component-products-filter-ml-4 {
+      margin-left: unset !important;
+    }
+
+    .vnda-products-filter-horizontal-tags-container,
+    .vnda-products-filter-horizontal-properties-container,
+    .vnda-products-filter-price-filter-container,
+    .vnda-products-filter-horizontal-sort-container {
+      font-size: 1.2rem;
+    }
+
+    .vnda-products-filter-horizontal-tags-content,
+    .vnda-products-filter-horizontal-properties-content,
+    .vnda-products-filter-price-filter-content,
+    .vnda-products-filter-horizontal-sort-content {
+      margin: 0;
+      right: 0;
+      padding: 1.5rem 5%;
+      font-size: 1.4rem;
+      background-color: var(--white);
+
+      > div > div {
+        margin: 0;
+        padding: 1rem;
+      }
+
+      .component-products-filter-label-selected {
+        background-color: var(--gray-1);
+      }
+    }
+  }
+
+  // Filtro desktop
+  .vnda-products-filter-vertical {
+
+    .vnda-products-filter-vertical-button-apply {
+      @extend %button-add;
+    }
+
+    .component-products-filter-ml-4 {
+      margin-left: unset !important;
+    }
+
+    .vnda-products-filter-vertical-tags-container,
+    .vnda-products-filter-vertical-properties-container,
+    .vnda-products-filter-price-filter-container,
+    .vnda-products-filter-vertical-sort-container {
+      font-size: 1.2rem;
+    }
+
+    .vnda-products-filter-vertical-tags-content,
+    .vnda-products-filter-vertical-properties-content,
+    .vnda-products-filter-price-filter-content,
+    .vnda-products-filter-vertical-sort-content {
+      margin: 0;
+      right: 0;
+      padding: 1.5rem 0;
+      font-size: 1.4rem;
+      background-color: var(--white);
+
+      > div > div {
+        margin: 0;
+        padding: 1rem;
+      }
+
+      .component-products-filter-label-selected {
+        background-color: var(--gray-1);
+      }
+    }
   }
 }

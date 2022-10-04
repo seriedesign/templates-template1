@@ -236,12 +236,17 @@ img {
   position: relative;
   &:hover .tooltip { opacity: 1 }
 
+  &.-white .colors {
+    border: 1px solid var(--gray-2);
+  }
+
   > .colors {
     display: flex;
     width: 100%;
     height: 100%;
     border-radius: 50%;
     overflow: hidden;
+    border: 1px solid transparent;
   }
 
   > .colors .color { flex: 1 }
