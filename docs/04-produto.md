@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/04-produto.png)
+
 # PRODUTO
 
 | Ícone               | Legenda                                            |
@@ -109,3 +115,5 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 | **Tipo**      | :large_blue_circle: | `relacionado`                                                         |
 | **Imagem**    | :no_entry:          |                                                                       |
 
+
+***

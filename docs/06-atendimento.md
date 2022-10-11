@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/06-atendimento.png)
+
 # PÁGINA DE ATENDIMENTO
 
 | Ícone               | Legenda                                            |
@@ -93,3 +99,4 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 - Aceita vários banners.
 - Cada banner será uma tab.
 - O nome da âncora da URL deve ser único e nunca se repetir.
+***
