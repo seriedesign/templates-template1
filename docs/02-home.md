@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/02-home.png)
+
 # HOME
 
 | Ícone               | Legenda                                            |
@@ -213,3 +219,4 @@ Obs: cada tag de tipo `home-produtos` cria um carrossel de produtos. O campo de 
 Lorem ipsum
 
 ```
+***

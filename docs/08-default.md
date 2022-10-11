@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/08-default.png)
+
 # PÁGINA PADRÃO
 
 | Ícone               | Legenda                                            |
@@ -110,3 +116,5 @@ Posem ser cadastradas quantas páginas padrão quiser, apenas substituir o slug.
 | **URL**       | :large_blue_circle: | Link de direcionamento                                          |
 | **Posição**   | :black_circle:      | `[slug-da-pagina]-banner-grid`. Ex: `pagina-padrao-banner-grid` |
 | **Cor**       | :no_entry:          |                                                                 |
+
+***

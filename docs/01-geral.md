@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/01-geral.png)
+
 # GERAL
 
 | Ícone               | Legenda                                            |
@@ -237,3 +243,5 @@ Obs:
 | **URL**       | :no_entry:          |                                                        |
 | **Posição**   | :black_circle:      | `newsletter-rodape`                                    |
 | **Cor**       | :no_entry:          |                                                        |v
+
+***

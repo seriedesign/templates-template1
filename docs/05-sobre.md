@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/05-sobre.png)
+
 # PÁGINA DE SOBRE
 
 | Ícone               | Legenda                                            |
@@ -104,3 +110,5 @@
 | **URL**       | :large_blue_circle: | Link de direcionamento                                 |
 | **Posição**   | :black_circle:      | `sobre-banner-grid`                                    |
 | **Cor**       | :no_entry:          |                                                        |
+
+***

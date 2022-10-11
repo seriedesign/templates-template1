@@ -1,3 +1,9 @@
+
+
+
+- ![Computer](../images/prints/computer.png)
+  - ![Print](../images/prints/07-onde-encontrar.png)
+
 # PÁGINA ONDE ENCONTRAR
 
 | Ícone               | Legenda                                            |
@@ -35,3 +41,5 @@
 | **Cep**                       | :large_blue_circle: | Cep do local                              |
 | **Email**                     | :large_blue_circle: | Email do local                            |
 | **Telefone principal**        | :large_blue_circle: | Telefone principal do local               |
+
+***
