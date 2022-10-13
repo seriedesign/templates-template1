@@ -25,5 +25,15 @@
     {% if pagination.count == 0 %}
       <p class="no-products">Não encontramos nenhum produto :/</p>
     {% endif %}
+
+    {% render 'partials/content/tag/pagination', pagination: pagination %}
   </div>
 </section>
+
+{% body %}
+  <script>
+    {% for product in products %}
+      productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+    {% endfor %}
+  </script>
+{% endbody %}

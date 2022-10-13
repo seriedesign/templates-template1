@@ -69,10 +69,15 @@
     
     <script src="{{ 'main.js' | javascript_path }}"></script>
 
+    {% assign threshold = 600 %}
+    {% if mobile %}
+      {% assign threshold = 400 %}
+    {% endif %}
+
     <script>
       window.lazyLoadOptions = {
         elements_selector: ".lazy",
-        threshold: 600,
+        threshold: {{ threshold }},
         callback_loaded: (el) => {
           const element = el.closest('.MagicZoom');
           if (element && element.id) {

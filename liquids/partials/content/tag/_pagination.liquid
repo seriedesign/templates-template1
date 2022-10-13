@@ -1,0 +1,146 @@
+{% comment %}
+
+- Estrutura de exibição:
+
+[<<] [<] *[p-2] [p-1] [p] [p+1] [p+2]* [>] [>>]
+
+- *: só aparecem quando necessário, quando estiver nos limites, para manter 3 páginas sempre na lista
+
+{% endcomment %}
+
+{% assign html_pagination = '' %}
+
+{% if pagination.total_pages > 1 %}
+  <ul class="tag-pagination">
+
+    {% comment %} [<<] Voltar para a primeira página {% endcomment %}
+    {% if pagination.total_pages > 3 and pagination.current_page > 2 %}
+      <li class="item -first">
+        <a
+          class="link"
+          href="{{ pagination.pages[0].url }}"
+          aria-label="Ir para a primeira página"
+          title="Primeira página">
+          &lt;&lt;
+        </a>
+      </li>
+    {% endif %}
+
+    {% comment %} [<] Voltar para a página anterior {% endcomment %}
+    {% if pagination.total_pages > 3 and pagination.prev_url and pagination.current_page != 1 %}
+      <li class="item -prev">
+        <a
+          class="link"
+          href="{{ pagination.prev_url }}"
+          aria-label="Ir para a página anterior"
+          title="Página anterior">
+          &lt;
+        </a>
+      </li>
+    {% endif %}
+
+    {% comment %} Até 3 páginas, exibe link para todas {% endcomment %}
+    {% if pagination.total_pages < 4 %}
+      {% for page in pagination.pages %}
+
+        {% assign current_class = '' %}
+        {% if pagination.current_page == page.number %}
+          {% assign current_class = '-current' %}
+        {% endif %}
+        
+        <li class="item {{ current_class }}">
+          <a
+            class="link"
+            href="{{ page.url }}"
+            aria-label="Ir para a página {{ page.number }}"
+            title="Página {{ page.number }}">
+            {{ page.number }}
+          </a>
+        </li>
+      {% endfor %}
+
+    {% else %}
+      {% comment %} Acima de 3, quebra a exibição de 3 em 3 {% endcomment %}
+      {% for page in pagination.pages %}
+
+        {% comment %} [p-2] {% endcomment %}
+        {% assign check = pagination.current_page | minus: 2 %}
+        {% if pagination.current_page == pagination.total_pages and page.number == check %}
+          <li class="item">
+            <a
+              class="link"
+              href="{{ page.url }}"
+              aria-label="Ir para a página {{ page.number }}"
+              title="Página {{ page.number }}">
+              {{ page.number }}
+            </a>
+          </li>
+        {% endif %}
+
+        {% comment %} [p-1] [p] [p+1] {% endcomment %}
+        {% assign previous_page = pagination.current_page | minus: 1 %}
+        {% assign next_page = pagination.current_page | plus: 1 %}
+        {% if page.number == previous_page or page.number == next_page or page.number == pagination.current_page %}
+
+          {% assign current_class = '' %}
+          {% if page.number == pagination.current_page %}
+            {% assign current_class = '-current' %}
+          {% endif %}
+
+          <li class="item {{ current_class }}">
+            <a
+              class="link"
+              href="{{ page.url }}"
+              aria-label="Ir para a página {{ page.number }}"
+              title="Página {{ page.number }}">
+              {{ page.number }}
+            </a>
+          </li>
+        {% endif %}
+
+        {% comment %} [p+2] {% endcomment %}
+        {% assign check = pagination.current_page | plus: 2 %}
+        {% if pagination.current_page == 1 and page.number == check %}
+          <li class="item">
+            <a
+              class="link"
+              href="{{ page.url }}"
+              aria-label="Ir para a página {{ page.number }}"
+              title="Página {{ page.number }}">
+              {{ page.number }}
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+
+    {% endif %}
+
+    {% comment %} [>] Ir para a próxima página {% endcomment %}
+    {% if pagination.total_pages > 3 and pagination.next_url and pagination.current_page != pagination.total_pages %}
+      <li class="item -next">
+        <a
+          class="link"
+          href="{{ pagination.next_url }}"
+          aria-label="Ir para a próxima página"
+          title="Próxima página">
+          &gt;
+        </a>
+      </li>
+    {% endif %}
+
+    {% comment %} [>>] Ir para a última página {% endcomment %}
+    {% assign check = pagination.total_pages | minus: 1 %}
+    {% if pagination.total_pages > 3 and pagination.current_page < check %}
+      {% assign index = check %}
+      <li class="item -last">
+        <a
+          class="link"
+          href="{{ pagination.pages[index].url }}"
+          aria-label="Ir para a última página"
+          title="Última">
+          &gt;&gt;
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+{% endif %}
