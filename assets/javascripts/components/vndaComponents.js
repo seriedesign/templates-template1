@@ -83,7 +83,7 @@ export function setFilters() {
   let property2 = aggregations.properties.property2.length > 0 && {
     title: 'Tamanho',
     property: 'property2',
-    style: 'list',
+    style: 'grid',
     options: aggregations.properties.property2,
   };
 
