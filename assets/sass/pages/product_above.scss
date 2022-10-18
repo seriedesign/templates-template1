@@ -1,29 +1,32 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-.page-product {
-  @import "../components/attributes";
+@import "../content/product/images";
+@import "../content/product/attributes";
 
-  .product-section {
-    width: 100%;
-    margin-bottom: 5.357rem;
-    padding-top: 3.214rem;
+// .page-product {
+//   @import "../components/attributes";
 
-    @include media("xs") {
-      padding-top: 0;
-      margin-bottom: 0;
-    }
+//   .product-section {
+//     width: 100%;
+//     margin-bottom: 5.357rem;
+//     padding-top: 3.214rem;
 
-    .product-wrap {
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
+//     @include media("xs") {
+//       padding-top: 0;
+//       margin-bottom: 0;
+//     }
 
-    @import "../components/product/images";
-    @import "../components/product/infos";
-    @import "../components/form_notify";
-  }
-}
+//     .product-wrap {
+//       position: relative;
+//       display: flex;
+//       align-items: flex-start;
+//       justify-content: space-between;
+//       flex-wrap: wrap;
+//     }
+
+//     @import "../components/product/images";
+//     @import "../components/product/infos";
+//     @import "../components/form_notify";
+//   }
+// }

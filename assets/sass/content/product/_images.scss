@@ -1,0 +1,17 @@
+.product-images {
+  width: 100%;
+
+  > .main-slider .swiper-slide {
+    cursor: zoom-in;
+    &.-zoomed { cursor: zoom-out }
+  }
+
+  > .main-slider .swiper-slide .image {
+    overflow: unset;
+    &::after { padding-bottom: 110% }
+  }
+
+  > .main-slider .image img {
+    object-fit: cover !important;
+  }
+}
