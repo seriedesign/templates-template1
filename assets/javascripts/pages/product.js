@@ -1,10 +1,6 @@
 import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
 import Store from '../components/store';
-import Variants from '../components/variants';
-import ProductsSwiper from '../components/productsSwiper';
-
-import { validateQuantity, getClearNumber } from '../components/utilities';
 
 import Swiper, { Navigation, Lazy, Zoom } from 'swiper';
 Swiper.use([Navigation, Lazy, Zoom]);
@@ -52,8 +48,6 @@ const Product = {
             }
           })
 
-          console.log('imagesWithSku', imagesWithSku);
-
           imagesWithSku.forEach((image) => {
             image.classList.remove('-inactive');
             image.classList.add('-active');
@@ -77,28 +71,28 @@ const Product = {
   setGallery: function () {
     const _this = this;
 
-    const thumbs = new Swiper('.swiper[data-slider-thumbs]', {
-      slidesPerView: 5,
-      spaceBetween: 10,
-      speed: 1000,
-      autoHeight: true,
-      preloadImages: false,
-      lazy: true,
-      watchSlidesProgress: true,
-      watchOverflow: true,
-      navigation: {
-        nextEl: '.swiper[data-slider-thumbs] .swiper-button-next',
-        prevEl: '.swiper[data-slider-thumbs] .swiper-button-prev',
-      },
-    });
+    // const thumbs = new Swiper('.swiper[data-slider-thumbs]', {
+    //   slidesPerView: 5,
+    //   spaceBetween: 10,
+    //   speed: 1000,
+    //   autoHeight: true,
+    //   preloadImages: false,
+    //   lazy: true,
+    //   watchSlidesProgress: true,
+    //   watchOverflow: true,
+    //   navigation: {
+    //     nextEl: '.swiper[data-slider-thumbs] .swiper-button-next',
+    //     prevEl: '.swiper[data-slider-thumbs] .swiper-button-prev',
+    //   },
+    // });
 
     const gallery = new Swiper('[data-main-slider]', {
       slidesPerView: 1,
       speed: 1000,
       watchOverflow: true,
-      thumbs: {
-        swiper: thumbs,
-      },
+      // thumbs: {
+      //   swiper: thumbs,
+      // },
       navigation: {
         nextEl: '[data-main-slider] .swiper-button-next',
         prevEl: '[data-main-slider] .swiper-button-prev',
@@ -171,79 +165,15 @@ const Product = {
         })
       })
     }
-    
 
     // Salva instâncias dos swipers para uso por outros componentes
     window.sliderProduct.push(gallery);
-    window.sliderProduct.push(thumbs);
+    // window.sliderProduct.push(thumbs);
   },
-  setQuantityProduct: function () {
-    var quantityInput = document.querySelectorAll('[data-quantity-selector]');
-
-    if (quantityInput) {
-      // console.log('1oieeeee entrouu');
-      $(document).on(
-        'click',
-        '[data-quantity-selector] [data-plus-quantity]',
-        function () {
-          var $box = $(this).closest('[data-quantity-selector]');
-          var $input = $box.find('input[name="quantity"]');
-          var val = $input.val();
-
-          console.log('maisssss');
-
-          if (validateQuantity(val)) {
-            var clearNumber = getClearNumber(val);
-            $input.val(parseInt(clearNumber) + 1);
-          }
-        }
-      );
-
-      $(document).on(
-        'click',
-        '[data-quantity-selector] [data-minus-quantity]',
-        function () {
-          var $box = $(this).closest('[data-quantity-selector]');
-          var $input = $box.find('input[name="quantity"]');
-          var val = $input.val();
-
-          console.log('menosssss');
-
-          if (validateQuantity(val)) {
-            var clearNumber = getClearNumber(val);
-            if (parseInt(clearNumber) - 1 > 0) {
-              $input.val(parseInt(clearNumber) - 1);
-            }
-          }
-        }
-      );
-    }
-  },
-  setProductTabs: function() {
-    // Se descomentar essa parte a primeira tab iniciará aberta
-    // var  tabContainer = $('[open-tab]').first().closest(".tab-container")
-    // var tabContent = $(tabContainer).first().find(".content")
-    // var btnSpan = $('[open-tab]').first().find("span");
-
-    // $(tabContent).slideToggle();
-    // $(btnSpan).toggleClass("open");
-
-    $('[open-tab]').on('click', function() {
-      var  tabContainer = $(this).closest(".tab-container")
-      var tabContent = $(tabContainer).find(".content")
-      var btnSpan = $(this).find("span");
-
-      $(tabContent).slideToggle();
-      $(btnSpan).toggleClass("open");
-    })
-  },
+ 
   init: function () {
     this.showFirstImages();
     this.setGallery();
-    this.setQuantityProduct();
-    this.setProductTabs();
-    Variants.init();
-    ProductsSwiper();
     FormNotify.init();
     Shipping.init();
 

@@ -366,7 +366,7 @@ const ProductPurchase = {
 
       // atualiza sliders
       sliders[0].update();
-      sliders[1].update();
+      if (sliders[1]) sliders[1].update();
 
       // troca pro primeiro slide visivel
       sliders[0].slideTo(0);
