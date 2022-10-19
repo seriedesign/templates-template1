@@ -1,5 +1,91 @@
 .product-infos {
   margin-top: 4rem;
+  margin-bottom: 4rem;
   padding-left: 5%;
   padding-right: 5%;
 }
+
+.product-name {
+  width: 100%;
+  text-align: center;
+  font-size: 2.4rem;
+  font-family: var(--font-family-title);
+  margin: 0;
+}
+
+.product-reference {
+  font-size: 1.2rem;
+  color: var(--gray-2);
+  text-align: center;
+}
+
+.product-price {
+  min-height: 5rem;
+  margin: 2.5rem 0;
+
+  h2 { text-align: center }
+
+  .cmp-price-sold-out {
+    text-align: center;
+  }
+
+  .cmp-price-installments {
+    text-align: center;
+    font-size: 1.2rem;
+  }
+}
+
+.prod-option {
+  margin-bottom: 1.5rem;
+  > .option-title { text-align: center }
+  > .inner { justify-content: center }
+}
+
+.actions-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.quantity-selector {
+  margin-right: 1rem;
+  background-color: var(--gray-1);
+
+  > .quantity {
+    display: flex;
+    justify-content: center;
+  }
+
+  > .quantity .control {
+    width: 4.5rem;
+    height: 4.5rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    transition: color 0.1s, background-color 0.2s;
+    &:active {
+      background-color: var(--black);
+      color: var(--white);
+    }
+  }
+
+  > .quantity .input {
+    display: inline-block;
+    width: 7rem;
+    height: 4.5rem;
+    text-align: center;
+    background-color: transparent;
+    font-size: 1.6rem;
+  }
+}
+
+.add-to-cart-button {
+  flex: 1;
+  height: 4.5rem;
+  background-color: var(--black);
+  color: var(--white);
+  padding: 1rem;
+}
+
+@import "./form_notify";
+@import "./shipping";
+@import "./description";

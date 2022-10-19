@@ -2,6 +2,8 @@ import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
 import Store from '../components/store';
 
+import { slideToggle } from '../components/utilities';
+
 import Swiper, { Navigation, Lazy, Zoom } from 'swiper';
 Swiper.use([Navigation, Lazy, Zoom]);
 
@@ -170,32 +172,26 @@ const Product = {
     window.sliderProduct.push(gallery);
     // window.sliderProduct.push(thumbs);
   },
+
+  setDescriptionTabs: function() {
+    const descriptionTabs = document.querySelectorAll('[data-description-tab]');
+
+    if (descriptionTabs.length > 0) descriptionTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tab.classList.toggle('-open');
+        const contentWrapper = tab.parentElement.querySelector('.tab-content');
+        const content = contentWrapper.querySelector('.text');
+        slideToggle(contentWrapper, content)
+      })
+    })
+  },
  
   init: function () {
     this.showFirstImages();
     this.setGallery();
+    this.setDescriptionTabs();
     FormNotify.init();
     Shipping.init();
-
-    $(document).on('submit', '[data-form-product]', function (event) {
-        event.preventDefault();
-
-        var $form = $(this);
-        var $parent = $form.closest('[data-box-produto]');
-
-        var $btnComprar = $parent.find('[data-action="add-cart"]');
-
-        var respValidated = Store.validateFormProduct($form);
-        var $boxResponse = $parent.find('.msg-response');
-
-        if (respValidated.validated) {
-          Store.addItem($form, $parent);
-        } else {
-          //console.info('não foi');
-          Store.setRespValidateProduct(respValidated, $form, $boxResponse);
-        }
-      }
-    );
   },
 };
 

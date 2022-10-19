@@ -16,6 +16,9 @@
     ></div>
   </div>
 
-  {% render 'partials/content/product/purchase', product: product %}
+  {% render 'partials/content/product/purchase', product: product, show_qtd_selector: true %}
+  {% render 'partials/content/product/form_notify', product: product, current_shop: current_shop %}
+  {% render 'partials/content/product/shipping' %}
+  {% render 'partials/content/product/infos/description', product: product %}
 
 </div>

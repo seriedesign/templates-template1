@@ -1,4 +1,23 @@
 // ===============================================================
+// SERIALIZE ARRAY
+// ===============================================================
+export function serializeArray(form) {
+  // Create a new FormData object
+  const formData = new FormData(form);
+
+  // Create an array to hold the name/value pairs
+  const pairs = [];
+
+  // Add each name/value pair to the array
+  for (const [name, value] of formData) {
+    pairs.push({ name, value });
+  }
+
+  // Return the array
+  return pairs;
+}
+
+// ===============================================================
 // URL ENCODE FORM DATA
 // ===============================================================
 export function urlencodeFormData(formData) {
@@ -80,6 +99,37 @@ export function getPriceProd() {
     });
   }
 };
+
+// ===============================================================
+// SLIDE TOGGLE
+// ===============================================================
+export function slideToggle(contentWrapper, content, duration = 500) {
+  let initialHeight = window.getComputedStyle(contentWrapper).height;
+
+  if (initialHeight == '0px') {
+    return slideDown(contentWrapper, content, duration);
+  } else {
+    return slideUp(contentWrapper, duration);
+  }
+}
+
+// ===============================================================
+// SLIDE UP
+// ===============================================================
+export function slideUp(contentWrapper, duration = 500) {
+  contentWrapper.style.height = '0px';
+  contentWrapper.style.transition = `height ${duration} ease`;
+}
+
+// ===============================================================
+// SLIDE DOWN
+// ===============================================================
+export function slideDown(contentWrapper, content, duration = 500) {
+  let innerHeight = content.clientHeight;
+
+  contentWrapper.style.height = `${innerHeight}px`;
+  contentWrapper.style.transition = `height ${duration} ease`;
+}
 
 // ===============================================================
 // DEBOUNCE
