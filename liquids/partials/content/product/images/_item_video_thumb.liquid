@@ -1,14 +1,24 @@
-{% assign class_without_sku = '' %}
-{% assign data_skus = '' %}
+{% assign video_variants_ids = video.variant_ids %}
+{% assign video_skus = '' %}
+{% assign parameters = '' %}
 
-{% if image.skus == blank %}
+{% for variant in product.variants %}
+  {% if video_variants_ids contains variant.id %}
+    {% assign video_skus = video_skus | append: variant.sku | append: ',' %}
+  {% endif %}
+{% endfor %}
+
+{% if video_skus == blank %}
   {% assign class_without_sku = 'image-without-sku' %}
+  {% assign class_inactive = '' %}
 {% else %}
-  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
+  {% assign class_without_sku = '' %}
+  {% assign class_inactive = '-inactive' %}
 {% endif %}
 
-<div class="image-thumb {{ class_without_sku }} inactive swiper-slide" {{ data_skus }} data-image-thumb data-index="{{ qnt_images }}">
-  <figure>
-    <img class="lazy" data-src="{{ video.thumbnail_url }}" alt="{{ product.name }}">
+<div class="image-thumb {{ class_without_sku }} {{ class_inactive }} swiper-slide" data-skus-image="{{ video_skus }}" data-image-thumb data-index="{{ qnt_images }}">
+  <figure class="image -square">
+    <img class="swiper-lazy" data-src="{{ video.thumbnail_url | resize: '150x150'}}" alt="{{ product.name }}"/>
+    <div class="skeleton"></div>
   </figure>
 </div>

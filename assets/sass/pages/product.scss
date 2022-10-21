@@ -1,10 +1,6 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-@import "../vendor/zoom/zoom";
-@import "../components/list_products";
+@import "../components/product_block";
+@import "../content/product/section_related";
 @import "../components/product/size_guide";
-
-.mz-zoom-window {
-  z-index: 0 !important;
-}

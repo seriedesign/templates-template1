@@ -3,6 +3,12 @@
   margin-bottom: 4rem;
   padding-left: 5%;
   padding-right: 5%;
+  @include media('sm') {
+    width: 50%;
+    padding-right: 0;
+    margin-top: 0;
+    > * { max-width: 42rem }
+  }
 }
 
 .product-name {
@@ -11,34 +17,77 @@
   font-size: 2.4rem;
   font-family: var(--font-family-title);
   margin: 0;
+  @include media('sm') {
+    text-align: left;
+    font-size: 3.2rem;
+  }
 }
 
 .product-reference {
   font-size: 1.2rem;
   color: var(--gray-2);
   text-align: center;
+  @include media('sm') {
+    text-align: left;
+  }
 }
 
-.product-price {
+.product-infos .product-price {
   min-height: 5rem;
   margin: 2.5rem 0;
 
-  h2 { text-align: center }
+  h2 {
+    text-align: center;
+    @include media('sm') {
+      text-align: left;
+    }
+  }
+
+  .cmp-price-original-price-prefix,
+  .cmp-price-sale-price-prefix {
+    display: none;
+  }
+
+  .cmp-price-original-price {
+    font-size: 1.4rem;
+    opacity: 0.7;
+    margin-right: 1rem;
+  }
+
+  .cmp-price-sale-price {
+    text-decoration: unset;
+  }
 
   .cmp-price-sold-out {
     text-align: center;
+    @include media('sm') {
+      text-align: left;
+    }
   }
 
   .cmp-price-installments {
     text-align: center;
     font-size: 1.2rem;
+    @include media('sm') {
+      text-align: left;
+    }
   }
 }
 
-.prod-option {
+.product-infos .prod-option {
   margin-bottom: 1.5rem;
-  > .option-title { text-align: center }
-  > .inner { justify-content: center }
+  > .option-title {
+    text-align: center;
+    @include media('sm') {
+      text-align: left;
+    }
+  }
+  > .inner {
+    justify-content: center;
+    @include media('sm') {
+      justify-content: flex-start;
+    }
+  }
 }
 
 .actions-wrapper {
@@ -70,7 +119,7 @@
 
   > .quantity .input {
     display: inline-block;
-    width: 7rem;
+    width: 5rem;
     height: 4.5rem;
     text-align: center;
     background-color: transparent;
@@ -78,7 +127,7 @@
   }
 }
 
-.add-to-cart-button {
+.product-infos .add-to-cart-button {
   flex: 1;
   height: 4.5rem;
   background-color: var(--black);

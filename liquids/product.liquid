@@ -26,9 +26,7 @@
   {% render 'partials/content/product/infos/infos', product: product %}
 </section>
 
-{% comment %} <div class="container-fluid">
-  {% render 'partials/product/section_related', current_product: current_product %}
-</div> {% endcomment %}
+{% render 'partials/content/product/section_related', current_product: current_product %}
 
 {% render 'partials/product/size_guide', product: product, tag_medidas: tag_medidas %}
 

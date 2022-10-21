@@ -1,12 +1,40 @@
 .product-images {
   width: 100%;
+  @import "../../components/flag";
+
+  @include media('sm') {
+    width: 50%;
+    display: flex;
+  }
+
+  > .slider-thumbs {
+    width: 15%;
+    margin-right: 1rem;
+  }
+
+  > .slider-thumbs .swiper-slide .image {
+    pointer-events: none;
+    img { pointer-events: none }
+  }
+
+  > .main-slider {
+    @include media('sm') {
+      width: calc(85% - 1rem);
+    }
+  }
+
+  > .slider-thumbs .swiper-slide,
+  > .main-slider .swiper-slide {
+    &.-inactive { display: none }
+  }
 
   > .main-slider .swiper-slide {
     cursor: zoom-in;
     &.-zoomed { cursor: zoom-out }
   }
 
-  > .main-slider .swiper-slide .image {
+  > .main-slider .swiper-slide .image,
+  > .main-slider .swiper-slide .video {
     overflow: unset;
     &::after { padding-bottom: 110% }
   }

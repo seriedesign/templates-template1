@@ -18,7 +18,7 @@
     }
   }
 
-  &:hover .images figure img:nth-child(2) {
+  &:hover .images .image img:nth-child(2) {
     opacity: 1;
   }
 
@@ -31,9 +31,10 @@
   > .images {
     margin-bottom: 1rem;
     position: relative;
+    @import "./flag";
   }
 
-  > .images figure {
+  > .images .image {
     transition: var(--transition);
     img:nth-child(2) { opacity: 0 }
   }
@@ -69,6 +70,7 @@
 
   > .add-to-cart .actions-wrapper {
     text-align: center;
+    .button-add { width: 100% }
   }
 
   @import "./price";

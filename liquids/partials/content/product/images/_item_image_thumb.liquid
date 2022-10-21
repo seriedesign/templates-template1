@@ -1,8 +1,22 @@
-{% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
+{% assign data_skus = '' %}
+{% assign class_without_skus = '' %}
+{% assign class_inactive = '-inactive' %}
 
-<div class="image-thumb swiper-slide" {{ data_skus }} data-image-thumb>
-  <figure>
-    <img class="lazy" data-src="{{ image.url | resize: '100x100' }}" alt="{{ product.name }}" />
+{% if image.skus.size > 0 %}
+  {% assign data_skus = image.skus | join: ',' %}
+{% else %}
+  {% assign class_without_skus = 'image-without-sku' %}
+  {% assign class_inactive = '' %}
+{% endif %}
+
+<div class="image-thumb {{ class_without_skus }} {{ class_inactive }} swiper-slide" data-sku-images="{{ data_skus }}" data-image-thumb>
+  <figure class="image -square">
+    {% if forloop.index > 5 %}
+      <img src="{{ image.url | resize: '100x100' }}" alt="{{ product.name }}" />
+    {% else %}
+      <img class="swiper-lazy" data-src="{{ image.url | resize: '100x100' }}" alt="{{ product.name }}" />
+      <div class="skeleton"></div>
+    {% endif %}
   </figure>
 </div>
 

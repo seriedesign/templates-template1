@@ -4,8 +4,8 @@ import Store from '../components/store';
 
 import { slideToggle } from '../components/utilities';
 
-import Swiper, { Navigation, Lazy, Zoom } from 'swiper';
-Swiper.use([Navigation, Lazy, Zoom]);
+import Swiper, { Navigation, Lazy, Zoom, Thumbs } from 'swiper';
+Swiper.use([Navigation, Lazy, Zoom, Thumbs]);
 
 window.sliderProduct = []
 
@@ -71,30 +71,28 @@ const Product = {
     }
   },
   setGallery: function () {
-    const _this = this;
-
-    // const thumbs = new Swiper('.swiper[data-slider-thumbs]', {
-    //   slidesPerView: 5,
-    //   spaceBetween: 10,
-    //   speed: 1000,
-    //   autoHeight: true,
-    //   preloadImages: false,
-    //   lazy: true,
-    //   watchSlidesProgress: true,
-    //   watchOverflow: true,
-    //   navigation: {
-    //     nextEl: '.swiper[data-slider-thumbs] .swiper-button-next',
-    //     prevEl: '.swiper[data-slider-thumbs] .swiper-button-prev',
-    //   },
-    // });
+    const thumbs = new Swiper('[data-slider-thumbs]', {
+      direction: 'vertical',
+      slidesPerView: 5,
+      spaceBetween: 10,
+      speed: 1000,
+      watchSlidesProgress: true,
+      watchOverflow: true,
+      preloadImages: false,
+      lazy: {
+        checkInView: true,
+        loadOnTransitionStart: true,
+        loadPrevNext: false
+      }
+    });
 
     const gallery = new Swiper('[data-main-slider]', {
       slidesPerView: 1,
       speed: 1000,
       watchOverflow: true,
-      // thumbs: {
-      //   swiper: thumbs,
-      // },
+      thumbs: {
+        swiper: thumbs,
+      },
       navigation: {
         nextEl: '[data-main-slider] .swiper-button-next',
         prevEl: '[data-main-slider] .swiper-button-prev',
@@ -116,9 +114,7 @@ const Product = {
 
       if (element.getAttribute('data-image-thumb') != null) {
         let slideIndex = 0;
-        const allVisibleThumbs = document.querySelectorAll(
-          '[data-image-thumb].-active, [data-image-thumb].image-without-sku'
-        );
+        const allVisibleThumbs = document.querySelectorAll('[data-image-thumb].-active, [data-image-thumb].image-without-sku');
 
         for (let index = 0; index < allVisibleThumbs.length; index++) {
           const thumb = allVisibleThumbs[index];
@@ -170,7 +166,7 @@ const Product = {
 
     // Salva instâncias dos swipers para uso por outros componentes
     window.sliderProduct.push(gallery);
-    // window.sliderProduct.push(thumbs);
+    window.sliderProduct.push(thumbs);
   },
 
   setDescriptionTabs: function() {
@@ -185,6 +181,31 @@ const Product = {
       })
     })
   },
+
+  setRelatedProducts: function() {
+    const relatedProducts = new Swiper('[data-related-products] .swiper', {
+      slidesPerView: 1,
+      spaceBetween: 10,
+      watchOverflow: true,
+      navigation: {
+        prevEl: '[data-related-products] .swiper-button-prev',
+        nextEl: '[data-related-products] .swiper-button-next',
+        disabledClass: '-disabled'
+      },
+      preloadImages: false,
+      lazy: {
+        checkInView: true,
+        loadPrevNext: false,
+        loadOnTransitionStart: true
+      },
+      breakpoints: {
+        480: { slidesPerView: 2 },
+        991: { slidesPerView: 3 },
+        1280: { slidesPerView: 3, spaceBetween: 20 },
+        1400: { slidesPerView: 4 }
+      }
+    })
+  },
  
   init: function () {
     this.showFirstImages();
@@ -192,6 +213,7 @@ const Product = {
     this.setDescriptionTabs();
     FormNotify.init();
     Shipping.init();
+    this.setRelatedProducts();
   },
 };
 
