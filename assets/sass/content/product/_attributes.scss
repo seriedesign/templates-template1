@@ -13,7 +13,7 @@
     display: flex;
     flex-flow: row wrap;
     justify-content: flex-start;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.5rem;
   }
 
@@ -68,5 +68,12 @@
     font-size: 1.2rem;
     text-align: center;
     transition: all 0.2s ease;
+  }
+
+  > .inner .btn-medidas {
+    font-size: 1.2rem;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-left: 1rem;
   }
 }

@@ -1,0 +1,20 @@
+<div class="size-popup" data-size-popup>
+  <span class="background"></span>
+
+  <div class="content">
+
+    <button class="close" data-close-size-popup>&times;</button>
+
+    {% if tag_medidas.image_url != blank %}
+      <figure class="image -vertical">
+        <img class="lazy" data-src="{{ tag_medidas.image_url | resize: '780x' }}" alt="Imagem da tabela de medidas"/>
+        <div class="skeleton"></div>
+      </figure>
+    {% endif %}
+
+    <div class="text-wrapper">
+      {{ tag_medidas.description }}
+    </div>
+
+  </div>
+</div>

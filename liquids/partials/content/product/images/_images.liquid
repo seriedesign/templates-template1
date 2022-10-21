@@ -35,8 +35,6 @@
 
 <div class="product-images" data-product-images>
 
-  {% render 'partials/components/flag', product: product %}
-
   {% unless mobile %}
     <div class="slider-thumbs swiper" data-slider-thumbs>
       <div class="swiper-wrapper">
@@ -51,10 +49,9 @@
       {{ html_product_images }}
       {{ html_product_videos }}
     </div>
-
-    {% render 'partials/common/flag', product: product %}
     <button type="button" class="swiper-button-next"></button>
     <button type="button" class="swiper-button-prev"></button>
+    {% render 'partials/components/flag', product: product %}
   </div>
 
 </div>

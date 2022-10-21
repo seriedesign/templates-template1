@@ -206,6 +206,11 @@ const Product = {
       }
     })
   },
+
+  setPopupSizes: function() {
+    const popup = document.querySelectorAll('[data-size-popup]');
+    const togglers = document.querySelectorAll('[data-]')
+  },
  
   init: function () {
     this.showFirstImages();
