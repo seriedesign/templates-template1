@@ -1,79 +1,51 @@
 @import "../../base/mixins";
 
-.contact {
-  display: grid;
-  gap: 4rem;
-  grid-template-columns: 1fr;
+.section-contact {
+  max-width: 70rem;
   margin-top: 4rem;
+  margin-bottom: 4rem;
 
-  @include media("md") {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  > .content {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
-
-  > .content .image.-custom::after {
-    margin-bottom: 66%;
-  }
-
-  > .content .description {
-    margin-top: 2rem;
-
-    //@import "../../content/footer/social";
-  }
-
-  > .content .description .title-contact {
-    font-size: var(--font-size-title);
-    font-weight: var(--font-weight-title);
-    margin-bottom: 2rem;
-  }
-
-  > .content .description .subtitle-contact {
-    font-size: var(--font-size-subtitle);
-    font-weight: var(--font-weight-subtitle);
-    line-height: 1;
-    margin-bottom: 1rem;
-  }
-
-  > .content .description .text {
-    line-height: 2;
-    margin-bottom: 2rem;
-  }
-
-  > .form-wrapper {
-    width: 100%;
-  }
-
-  .form-wrapper .title {
+  > .title {
     font-size: 2.6rem;
     font-weight: var(--font-weight-title);
     line-height: 1;
     margin-bottom: 3rem;
+    text-align: center;
   }
 
-  > .form-wrapper .label {
+  > .form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    @include media('sm') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  > .form .label {
     display: block;
     font-size: 1.2rem;
-    margin-bottom: 2rem;
     text-transform: uppercase;
-  }
-  .form-wrapper .label span {
-    display: block;
-    margin-bottom: 0.3rem;
+    &.-large { grid-column: 1 / -1 }
+
+    span {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
   }
 
-  > .form-wrapper .input,
-  .text-area {
+  > .form .input,
+  > .form .text-area {
     border-color: var(--highlight-1);
     width: 100%;
     resize: vertical;
   }
 
-  > .form-wrapper .button-default {
+  > .form .text-area {
+    min-height: 15rem;
+  }
+
+  > .form .button-add {
     width: 100%;
   }
 }

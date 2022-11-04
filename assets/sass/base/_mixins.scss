@@ -47,6 +47,19 @@
   max-width: 114.286rem;
 }
 
+%input {
+  background: transparent;
+  border: 1px solid var(--white);
+  font-size: var(--font-size-small);
+  height: 4.2rem;
+  padding: 1rem;
+
+  &::placeholder {
+    color: currentColor;
+    opacity: 0.8;
+  }
+}
+
 %button-default {
   position: relative;
   display: inline-block;

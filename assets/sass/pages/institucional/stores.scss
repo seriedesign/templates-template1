@@ -16,6 +16,7 @@
     margin-bottom: 2rem;
 
     > .store-finder-geo-button {
+      cursor: pointer;
       @include media("sm") {
         margin-right: 2rem;
       }
@@ -23,7 +24,6 @@
 
     > .store-finder-input {
       border: 1px solid var(--gray-2);
-      border-radius: 5px;
       width: 100%;
       height: 4.2rem;
       margin-top: 2rem;
@@ -45,7 +45,6 @@
     .box-select {
       height: 4.2rem;
       border: 1px solid var(--gray-2);
-      border-radius: 5px;
       min-width: 24rem;
       flex: 1;
 
@@ -265,6 +264,8 @@
 
         .address-focus-map {
           width: 100%;
+          cursor: pointer;
+          text-align: center;
         }
       }
     }

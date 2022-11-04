@@ -32,11 +32,11 @@
 
     <div class="text {{ no_image }} {% if background %} -white {% endif %}" {% if banner.color != blank %} style="--color: {{ banner.color }}" {% endif %}>
       {% if banner.subtitle and banner.subtitle != blank %}
-        <span class="upper-title">{{ banner.subtitle }}</span>
+        <span class="title">{{ banner.subtitle }}</span>
       {% endif %}
 
       {% if banner.description != blank %}
-        {{ banner.description | replate: '<h1', '<h2 class="title"' | replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+        {{ banner.description }}
       {% endif %}
     </div>
   </section>

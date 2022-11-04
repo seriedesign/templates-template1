@@ -1,5 +1,72 @@
 @import "../../base/mixins";
 
-@import "./components/content";
-@import "./components/syde_by_side";
-@import "./components/review";
+.section-content {
+  max-width: 80rem;
+  line-height: 1.5;
+  *:not(:last-child) { margin-bottom: 1rem }
+
+  > .title {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    line-height: 1;
+  }
+
+  h2, h3, h4, h5, h6 {
+    font-size: 1.6rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  ul li {
+    list-style: disc inside none;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.section-banners {
+  margin-bottom: 4rem;
+
+  > .banner {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4rem;
+    @include media('md') {
+      flex-direction: row;
+      align-items: center;
+      &:nth-child(even) {
+        flex-direction: row-reverse;
+        > .content {
+          padding: 0 2.5rem 0 0 !important;
+        }
+      };
+    }
+  }
+
+  > .banner .image {
+    width: 100%;
+    @include media('md') {
+      width: 50%;
+    }
+  }
+
+  > .banner .content {
+    flex: 1;
+    padding: 1rem 0;
+    @include media('md') {
+      padding: 0 0 0 2.5rem;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-family-title);
+      font-size: 2.4rem;
+      line-height: 1;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .button-add {
+      margin-top: 2rem;
+    }
+  }
+}

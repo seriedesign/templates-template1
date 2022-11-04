@@ -368,7 +368,7 @@ window.storeFinder = {
           <p class="address-line"> ${_place.address_line_1}, ${_place.neighborhood} - ${_place.city} - ${_place.state} </p>
           <p class="address-phone">${_place.first_phone}</p>
           <a class="address-website" href="${_place.home_page}" aria-label="Website ${_place.name}" >Website</p>
-          <a class="address-focus-map button-default" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}"><svg class="icon"><use xlink:href="#arrow-next"/></svg> Mostrar no mapa</a>
+          <a class="address-focus-map button-add" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}">Mostrar no mapa</a>
         </div>
     `;
 
@@ -383,8 +383,8 @@ window.storeFinder = {
       window.mapPlaces.setCenter(initialLatLang);
     } else {
       window.mapPlaces.setCenter({
-        lat: _options.latitude,
-        lng: _options.longitude,
+        lat: Number(_options.latitude),
+        lng: Number(_options.longitude),
       });
       window.mapPlaces.setZoom(zoom);
     }
@@ -473,7 +473,7 @@ window.storeFinder = {
       var point = i + 1 < 9 ? [4, 33] : i + 1 < 100 ? [8, 33] : [12, 33];
 
       var marker = new MarkerWithLabel({
-        position: { lat: place.latitude, lng: place.longitude },
+        position: { lat: Number(place.latitude), lng: Number(place.longitude) },
         map: window.mapPlaces,
         draggable: false,
         placeId: place.id,

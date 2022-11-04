@@ -184,6 +184,11 @@ img {
   margin-bottom: 1rem;
 }
 
+.input,
+.text-area {
+  @extend %input;
+}
+
 .button-default {
   @extend %button-default;
 }
