@@ -259,34 +259,3 @@ export function getClearNumber(_val) {
 
   return false;
 };
-
-export function setLabels() {
-  $('[data-label-input]').on('focus', 'input, textarea, select', function () {
-    var $field = $(this).closest('[data-label-input]');
-    var $label = $field.find('label');
-
-    $label.addClass('on-focus');
-  });
-
-  $('[data-label-input]').on('blur', 'input, textarea, select', function () {
-    var $field = $(this).closest('[data-label-input]');
-    var $label = $field.find('label');
-
-    $label.removeClass('on-focus');
-  });
-
-  $('[data-label-input]').on('change', 'input, textarea, select', function () {
-      var $field = $(this).closest('[data-label-input]');
-      var $label = $field.find('label');
-
-      $field.removeClass('invalid');
-      $field.removeClass('valid');
-
-      if ($(this).val() != '') {
-        $label.addClass('not-empty');
-      } else {
-        $label.removeClass('not-empty');
-      }
-    }
-  );
-}

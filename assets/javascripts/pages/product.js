@@ -183,33 +183,50 @@ const Product = {
   },
 
   setRelatedProducts: function() {
-    const relatedProducts = new Swiper('[data-related-products] .swiper', {
-      slidesPerView: 1,
-      spaceBetween: 10,
-      watchOverflow: true,
-      navigation: {
-        prevEl: '[data-related-products] .swiper-button-prev',
-        nextEl: '[data-related-products] .swiper-button-next',
-        disabledClass: '-disabled'
-      },
-      preloadImages: false,
-      lazy: {
-        checkInView: true,
-        loadPrevNext: false,
-        loadOnTransitionStart: true
-      },
-      breakpoints: {
-        480: { slidesPerView: 2 },
-        991: { slidesPerView: 3 },
-        1280: { slidesPerView: 3, spaceBetween: 20 },
-        1400: { slidesPerView: 4 }
-      }
+    const sections = document.querySelectorAll('[data-related-products]');
+
+    sections.forEach(section => {
+      const swiper = section.querySelector('.swiper');
+      const prev = section.querySelector('.swiper-button-prev');
+      const next = section.querySelector('.swiper-button-next');
+
+      const relatedProducts = new Swiper(swiper, {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        watchOverflow: true,
+        navigation: {
+          prevEl: prev,
+          nextEl: next,
+          disabledClass: '-disabled'
+        },
+        preloadImages: false,
+        lazy: {
+          checkInView: true,
+          loadPrevNext: false,
+          loadOnTransitionStart: true
+        },
+        breakpoints: {
+          480: { slidesPerView: 2 },
+          991: { slidesPerView: 3 },
+          1280: { slidesPerView: 3, spaceBetween: 20 },
+          1400: { slidesPerView: 4 }
+        }
+      })
     })
   },
 
   setPopupSizes: function() {
-    const popup = document.querySelectorAll('[data-size-popup]');
-    const togglers = document.querySelectorAll('[data-]')
+    const popup = document.querySelector('[data-size-popup]');
+    const togglers = document.querySelectorAll('[data-toggle-sizes]');
+
+    if (popup != null && togglers.length > 0) {
+      togglers.forEach(button => {
+        button.addEventListener('click', () => {
+          console.log('click')
+          popup.classList.toggle('-active')
+        })
+      })
+    }
   },
  
   init: function () {
@@ -219,6 +236,7 @@ const Product = {
     FormNotify.init();
     Shipping.init();
     this.setRelatedProducts();
+    this.setPopupSizes();
   },
 };
 

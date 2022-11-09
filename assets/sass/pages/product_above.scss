@@ -3,6 +3,7 @@
 
 @import "../content/product/images";
 @import "../content/product/infos";
+@import "../content/product/size_guide";
 
 .section-product {
   @include media('sm') {

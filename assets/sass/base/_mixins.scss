@@ -23,33 +23,16 @@
 }
 
 %container {
-  margin-right: auto;
   margin-left: auto;
-  padding-left: 0.714rem;
-  padding-right: 0.714rem;
-  width: 100%;
-
-  @include media("sm") {
-    width: 53.571rem;
-  }
-
-  @include media("md") {
-    width: 70rem;
-  }
-}
-
-%container-fluid {  
+  margin-right: auto;
+  max-width: calc(1440px + 10%);
   padding-left: 5%;
   padding-right: 5%;
-  margin-left: auto;
-  margin-right: auto;
   width: 100%;
-  max-width: 114.286rem;
 }
 
 %input {
   background: transparent;
-  border: 1px solid var(--white);
   font-size: var(--font-size-small);
   height: 4.2rem;
   padding: 1rem;

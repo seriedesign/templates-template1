@@ -2,10 +2,8 @@ import Webforms from './common/webforms';
 import Header from './common/header';
 import MenuMobile from './common/menuMobile';
 import CartDrawer from './common/cartDrawer';
-import Popup from './components/popup';
 import ProductPurchase from './components/productPurchase';
 
-import { setLabels } from './components/utilities';
 import { setNewsletterPopup } from './components/vndaComponents';
 
 const page = document.querySelector('body').getAttribute('data-page');
@@ -17,10 +15,8 @@ console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px
 
 window.addEventListener('DOMContentLoaded', () => {
   Header.init();
-  Popup.init();
   CartDrawer.init();
   Webforms.init();
-  setLabels();
   setNewsletterPopup();
 
   ProductPurchase.init()

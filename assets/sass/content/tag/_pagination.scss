@@ -19,7 +19,7 @@
     color: var(--gray-2);
     cursor: pointer;
     transition: color 0.2s;
-    &:hover { color: $black }
+    &:hover { color: var(--black) }
   }
 
   > .item.-current > .link {
