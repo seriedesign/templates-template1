@@ -30,7 +30,12 @@
 
   > .main-slider .swiper-slide {
     cursor: zoom-in;
-    &.-zoomed { cursor: zoom-out }
+    &.-zoomed {
+      cursor: zoom-out;
+      .image {
+        transition: transform 0.05s linear !important;
+      }
+    }
   }
 
   > .main-slider .swiper-slide .image,

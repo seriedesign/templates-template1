@@ -1,6 +1,5 @@
 import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
-import Store from '../components/store';
 
 import { slideToggle } from '../components/utilities';
 
@@ -134,29 +133,50 @@ const Product = {
 
     // Ajusta acompanhamento do mouse do zoom no desktop
     if (window.innerWidth > 991) {
+      // Ao trocar de slide, remove o zoom de qualquer slide que possa ter ele
       gallery.on('slideChangeTransitionEnd', () => {
         gallery.zoom.out();
-        gallery.slides.forEach(slide => { slide.classList.remove('-zoomed')})
+        gallery.slides.forEach(slide => { slide.classList.remove('-zoomed') })
       })
+
+      // Ação que acompanha o movimento do mouse por cima do slide
       gallery.slides.forEach(slide => {
         slide.addEventListener('mousemove', event => {
           if (slide.classList.contains('-zoomed')) {
             const swiperEl = document.querySelector('[data-main-slider]');
-            const zoomLevel = gallery.zoom.scale;
             const zoomContainer = slide.querySelector('.swiper-zoom-container');
+            const zoomedImage = slide.querySelector('.swiper-zoom-target');
 
-            const maxX = ((zoomContainer.clientWidth * zoomLevel) - slide.clientWidth) / 2;
-            const maxY = ((zoomContainer.clientHeight * zoomLevel) - slide.clientHeight) / 2;
-            const mouseX = (event.clientX - swiperEl.getBoundingClientRect().left) - (slide.clientWidth / 2);
-            const mouseY = (event.clientY - swiperEl.getBoundingClientRect().top) - (slide.clientHeight / 2);
+            // Utiliza o container pra calcular o percentual de moviento do mouse na superfície do swiper
+            // z=0 y=0 é o centro, o máximo que cada eixo movimenta é até 50%
+            const middleX = zoomContainer.clientWidth / 2;
+            const middleY = zoomContainer.clientHeight / 2;
+            const mouseX = (event.clientX - swiperEl.getBoundingClientRect().left) - middleX;
+            const mouseY = (event.clientY - swiperEl.getBoundingClientRect().top) - middleY;
+            const percentX = (mouseX * 100 / middleX) / 2;
+            const percentY = (mouseY * 100 / middleY) / 2;
 
-            let moveX = mouseX * zoomLevel * -1;
-            let moveY = mouseY * zoomLevel * -1;
+            // Com o percentual, calcula qual é o valor dele em pixels, com base na imagem ampliada.
+            // Este valor é usado, inicialmente, para mover a imagem conforme o mouse move
+            const imagePixelsX = zoomedImage.getBoundingClientRect().width * percentX / 100;
+            const imagePixelsY = zoomedImage.getBoundingClientRect().height * percentY / 100;
+            let moveX = imagePixelsX;
+            let moveY = imagePixelsY;
 
-            if (moveX > maxX) moveX = maxX;
-            if (moveX < maxX * -1) moveX = maxX * -1;
-            if (moveY > maxY) moveY = maxY;
-            if (moveY < maxY * -1) moveY = maxY * -1;
+            // Limitador, não deixa a imagem passar da área máxima dela fora do container
+            const limitX = (zoomedImage.getBoundingClientRect().width - zoomContainer.clientWidth) / 2;
+            const limitY = (zoomedImage.getBoundingClientRect().height - zoomContainer.clientHeight) / 2;
+
+            if (moveX > limitX) moveX = limitX;
+            if (moveX < limitX * -1) moveX = limitX * -1;
+
+            if (moveY > limitY) moveY = limitY;
+            if (moveY < limitY * -1) moveY = limitY * -1;
+
+            // Modifica a direção do trajeto, com base na posição do mouse
+            //direção esquerda/topo == negativo || direção direita/baixo = positivo
+            if (mouseX < middleX) moveX = moveX * -1;
+            if (mouseY < middleY) moveY = moveY * -1;
 
             zoomContainer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0px)`
           }
