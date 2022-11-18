@@ -29,6 +29,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2rem 1rem;
+  margin-bottom: 4rem;
   @include media('sm') {
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
@@ -36,6 +37,10 @@
   }
 
   > .no-products { grid-column: 1 / -1 }
+
+  > .product-block .actions-wrapper {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tag-main {

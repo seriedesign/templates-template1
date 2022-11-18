@@ -19,7 +19,13 @@
 @import '../../node_modules/swiper/modules/mousewheel/mousewheel.scss';
 @import '../../node_modules/swiper/modules/zoom/zoom.scss';
 
-.swiper-button-prev::after,
-.swiper-button-next::after {
-  font-size: 3.2rem
+.swiper-button-prev,
+.swiper-button-next {
+  transition: opacity 0.2s;
+  &.-disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &::after { font-size: 2.4rem }
 }

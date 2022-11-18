@@ -17,21 +17,19 @@
       <figure class="image -square">
         {% for image in image_urls limit: 2 %}
           {% capture data_srcset %}
-            {{ image | resize: '300x' }} 350w,
-            {{ image | resize: '400x' }} 767w,
-            {{ image | resize: '500x' }} 991w,
-            {{ image | resize: '600x' }} 1440w,
-            {{ image | resize: '800x' }} 1920w,
-            {{ image }} 2000w
+            {{ image | resize: '350x' }} 350w,
+            {{ image | resize: '420x' }} 420w,
+            {{ image | resize: '480x' }} 480w,
+            {{ image | resize: '767x' }} 767w
           {% endcapture %}
     
           {% capture data_sizes %}
             (max-width: 350px) 350px,
-            (max-width: 767px) 767px,
-            (max-width: 991px) 991px,
-            (max-width: 1440px) 1440px,
-            (max-width: 1920px) 1920px,
-            (min-width: 1921px) 2000px
+            (max-width: 480px) 480px,
+            (max-width: 991px) 350px,
+            (max-width: 1280px) 420px,
+            (max-width: 1440px) 480px,
+            767px
           {% endcapture %}
 
           <img
@@ -73,7 +71,7 @@
     Retirar ou comentar caso não for utilizado
   {% endcomment %}
   {% if product.available %}
-    {% render 'partials/content/product/purchase', product: product %}
+    {% render 'partials/content/product/purchase', product: product, view_more: true %}
   {% endif %}
   
 </div>

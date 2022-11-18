@@ -28,5 +28,8 @@
   > .field .button-add {
     background-color: var(--black);
     color: var(--white);
+    &:hover {
+      border-color: var(--black);
+    }
   }
 }

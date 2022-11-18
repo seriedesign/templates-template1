@@ -13,23 +13,18 @@
 {% capture data_srcset %}
   {{ image.url | resize: '360x' }} 360w,
   {{ image.url | resize: '480x' }} 480w,
-  {{ image.url | resize: '780x' }} 780w,
-  {{ image.url | resize: '991x' }} 991w,
-  {{ image.url | resize: '1280x' }} 1280w,
-  {{ image.url | resize: '1440x' }} 1440w,
-  {{ image.url | resize: '1920x' }} 1920w,
-  {{ image.url }} 2000w
+  {{ image.url | resize: '550x' }} 550w,
+  {{ image.url | resize: '780x' }} 780w
 {% endcapture %}
 
 {% capture data_sizes %}
   (max-width: 360px) 360px,
   (max-width: 480px) 480px,
   (max-width: 767px) 780px,
-  (max-width: 991px) 991px,
-  (max-width: 1280px) 1280px,
-  (max-width: 1440px) 1440px,
-  (max-width: 1920px) 1920px,
-  2000px
+  (max-width: 991px) 360px,
+  (max-width: 1280px) 480px,
+  (max-width: 1440px) 550px,
+  780px
 {% endcapture %}
 
 <div class="item-image {{ class_without_skus }} {{ class_inactive }} swiper-slide" data-sku-images="{{ data_skus }}" data-image>

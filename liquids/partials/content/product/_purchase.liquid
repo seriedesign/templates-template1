@@ -6,6 +6,10 @@
   {% assign text_string = '<span>Adicionar ao carrinho</span>' %}
 {% endunless %}
 
+{% unless view_more %}
+  {% assign view_more = false %}
+{% endunless %}
+
 {% comment %} ========== {% endcomment %}
 
 <form class="add-to-cart" enctype="multipart/form-add" data-product-purchase data-product-id="{{ product.id }}" data-processed="false">
@@ -26,6 +30,10 @@
       </div>
     {% else %}
       <input aria-label="Quantidade de itens" name="quantity" type="hidden" value="1"/>
+    {% endif %}
+
+    {% if view_more %}
+      <a href="{{ product.url }}" class="button-add more-details">+ DETALHES</a>
     {% endif %}
 
     <button

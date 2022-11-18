@@ -153,40 +153,40 @@ export function setFilters() {
 // LOGIN
 // ===============================================================
 export function setLogin() {
-  window.addEventListener('load', () => {
+  // Seleciona o elemento
+  const root = document.querySelector('#component-login-static-root');
 
-    // Seleciona o elemento
-    const root = document.querySelector('#component-login-static-root');
+  // Define link para o Facebook
+  let facebook_connect_url = root.getAttribute('data-facebook');
 
-    // Define link para o Facebook
-    let facebook_connect_url = root.getAttribute('data-facebook');
-
-    // Inicia o componente
-    window.componentLogin = {}
-    window.componentLogin['static'] = new Vnda.Component.Login({
-      mode: 'static',
-      formProps: {
-        login: {
-          buttons: {
-            facebook: {
-              link: facebook_connect_url,
-            },
+  // Inicia o componente
+  window.componentLogin = {}
+  window.componentLogin['static'] = new Vnda.Component.Login({
+    mode: 'static',
+    formProps: {
+      login: {
+        buttons: {
+          facebook: {
+            link: facebook_connect_url,
           },
-          hasFacebook: false
         },
-        register: {
-          buttons: {
-            facebook: {
-              link: facebook_connect_url,
-            },
+        hasFacebook: false
+      },
+      register: {
+        buttons: {
+          facebook: {
+            link: facebook_connect_url,
           },
-          hasFacebook: false
-        }
+        },
+        hasFacebook: false
       }
-    });
-    
-    // Renderiza o componente
-    componentLogin['static'].render(root);
-
+    }
   });
+  
+  // Renderiza o componente
+  componentLogin['static'].render(root);
+
+  // Esconde o loader
+  const loader = document.querySelector('.loader');
+  if (loader) loader.classList.add('-hidden')
 }

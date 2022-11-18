@@ -70,7 +70,37 @@
 
   > .add-to-cart .actions-wrapper {
     text-align: center;
-    .button-add { width: 100% }
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    @include media('md') {
+      grid-template-columns: 1fr;
+    }
+
+    .add-to-cart-button,
+    .more-details {
+      font-size: 1.2rem;
+      padding: 1rem 0.5rem;
+    }
+
+    .add-to-cart-button {
+      @include media('md') {
+        width: 100%;
+        font-size: 1.4rem;
+        padding: 1rem 2.5rem;
+      }
+    }
+
+    .more-details {
+      @include media('md') {
+        position: absolute;
+        z-index: 2;
+        top: 1rem;
+        right: 1rem;
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+      }
+    }
   }
 
   @import "./price";
