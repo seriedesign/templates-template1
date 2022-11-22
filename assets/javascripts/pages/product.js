@@ -70,6 +70,7 @@ const Product = {
     }
   },
   setGallery: function () {
+    // Cria swipers thumb e principal
     const thumbs = new Swiper('[data-slider-thumbs]', {
       direction: 'vertical',
       slidesPerView: 5,
@@ -107,7 +108,7 @@ const Product = {
       }
     });
 
-    // Ajusta troca de thumbs
+    // Troca de thumbs com clique nas thumbs. Considera imagens que são escondidas conforme variante ativa
     window.addEventListener('click', (event) => {
       const element = event.target;
 
@@ -131,8 +132,23 @@ const Product = {
       }
     });
 
-    // Ajusta acompanhamento do mouse do zoom no desktop
+    // Salva instâncias dos swipers para uso por outros componentes
+    window.sliderProduct.push(gallery);
+    if (Product.thumbsProduct != null) window.sliderProduct.push(thumbs);
+  },
+
+  setZoom: function() {
+
+    const gallery = window.sliderProduct[0];
+
+    // Adiciona acompanhamento do mouse ao zoom do Swiper, no Desktop
     if (window.innerWidth > 991) {
+
+      // Zoom sem clique - descomentar caso precise de zoom no hover, e não no clique
+      // Product.sliderProduct.classList.add('-hover-zoom');
+      // Product.sliderProduct.addEventListener('mouseenter', () => { gallery.zoom.in() })
+      // Product.sliderProduct.addEventListener('mouseleave', () => { gallery.zoom.out() })
+
       // Ao trocar de slide, remove o zoom de qualquer slide que possa ter ele
       gallery.on('slideChangeTransitionEnd', () => {
         gallery.zoom.out();
@@ -183,10 +199,6 @@ const Product = {
         })
       })
     }
-
-    // Salva instâncias dos swipers para uso por outros componentes
-    window.sliderProduct.push(gallery);
-    window.sliderProduct.push(thumbs);
   },
 
   setDescriptionTabs: function() {
@@ -252,6 +264,7 @@ const Product = {
   init: function () {
     this.showFirstImages();
     this.setGallery();
+    this.setZoom();
     this.setDescriptionTabs();
     FormNotify.init();
     Shipping.init();
