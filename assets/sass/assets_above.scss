@@ -1,3 +1,31 @@
-@import "../../node_modules/mmenu-js/src/variables";
-@import "../../node_modules/mmenu-js/src/mixins";
-@import "../../node_modules/mmenu-js/src/mmenu.scss";
+@import '../sass/base/variables';
+
+// Mmenu Light
+@import "../../node_modules/mmenu-light/src/mmenu-light.scss";
+
+// Swiper
+
+@import '../../node_modules/swiper/swiper-vars.scss';
+
+:root {
+  --swiper-navigation-color: var(--black);
+  --swiper-pagination-color: var(--black);
+}
+
+@import '../../node_modules/swiper/swiper.scss';
+@import '../../node_modules/swiper/modules/navigation/navigation.scss';
+@import '../../node_modules/swiper/modules/pagination/pagination.scss';
+@import '../../node_modules/swiper/modules/lazy/lazy.scss';
+@import '../../node_modules/swiper/modules/mousewheel/mousewheel.scss';
+@import '../../node_modules/swiper/modules/zoom/zoom.scss';
+
+.swiper-button-prev,
+.swiper-button-next {
+  transition: opacity 0.2s;
+  &.-disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &::after { font-size: 2.4rem }
+}

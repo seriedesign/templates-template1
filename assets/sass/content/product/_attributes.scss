@@ -1,0 +1,79 @@
+.prod-option {
+  margin-bottom: 1.5rem;
+
+  > .option-title {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--black);
+  }
+
+  > .inner {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  > .inner .input { display: none }
+
+  // Atributo selecionado
+  > .inner .input:checked + .label,
+  > .inner .label:hover {
+
+    .text {
+      color: var(--highlight-2);
+      border-color: var(--highlight-2);
+    }
+  }
+
+  > .inner .label {
+    cursor: pointer;
+    &.-disabled { display: none }
+
+    &.-unavailable {
+      .text {
+        opacity: 0.5;
+        background: linear-gradient(45deg, rgba(0,0,0,0) 48%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 52%);
+      }
+
+      .color-block .colors {
+        opacity: 0.5;
+        position: relative;
+        &::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 120%;
+          height: 1px;
+          background-color: var(--white);
+          transform: translate(-50%, -50%) rotate(45deg);
+        }
+      }
+    }
+  }
+
+  > .inner .label .text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 3rem;
+    height: 3rem;
+    padding: 0 0.5rem;
+    border-radius: 40px;
+    border: 1px solid var(--black);
+    font-size: 1.2rem;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  > .inner .btn-medidas {
+    font-size: 1.2rem;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-left: 1rem;
+  }
+}

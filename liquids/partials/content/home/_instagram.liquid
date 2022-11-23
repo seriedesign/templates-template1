@@ -1,0 +1,59 @@
+{% assign html_instagram_posts = '' %}
+{% assign count = 0 %}
+
+{% load_posts from: 'instagram' %}
+
+{% comment %} <script>console.log({{ loaded_posts | json }})</script> {% endcomment %}
+
+{% for post in loaded_posts %}
+  
+  {% if count == 5 %}
+    {% break %}
+  {% endif %}
+
+  {% unless post.image contains '.mp4' %}
+    {% unless post.permalink == null %}
+      {% capture html_instagram_posts %}
+        {{ html_instagram_posts }}
+        <div class="post">
+          <a href="{{ post.permalink }}" rel="external" target="_blank" class="link">
+            <figure class="image -square">
+              <img class="lazy" data-src="{{ post.image }}" alt="{{ post.title }}" />
+              <div class="skeleton"></div>
+            </figure>
+          </a>
+        </div>
+      {% endcapture %}
+      {% assign count = count | plus: 1 %}
+    {% endunless %}
+  {% endunless %}
+{% endfor %}
+
+{% comment %} Placeholders para staging {% endcomment %}
+{% if html_instagram_posts == blank and environment != 'production' %}
+  {% capture html_instagram_posts %}
+    {% for i in (1..6) %}
+      <div class="post">
+        <a href="#" class="link">
+          <figure class="image -square">
+            <img class="lazy" data-src="http://via.placeholder.com/320" alt="Placeholder instagram" />
+            <div class="skeleton"></div>
+          </figure>
+        </a>
+      </div>
+    {% endfor %}
+  {% endcapture %}
+{% endif %}
+
+{% if html_instagram_posts != blank %}
+  <section class="section-instagram">
+    {% load_banners position: 'home-texto-instagram' limit: 1 %}
+    {% for banner in loaded_banners %}
+      <div class="text container">{{ banner.description }}</div>
+    {% endfor %}
+
+    <div class="posts">
+      {{ html_instagram_posts }}
+    </div>
+  </section>
+{% endif %}

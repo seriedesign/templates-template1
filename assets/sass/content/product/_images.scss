@@ -1,0 +1,90 @@
+@keyframes fadeOut {
+  from { opacity: 0.7 }
+  to { opacity: 1 }
+}
+
+.product-images {
+  width: 100%;
+  @import "../../components/flag";
+
+  @include media('sm') {
+    width: 50%;
+    display: flex;
+  }
+
+  > .slider-thumbs {
+    width: 15%;
+    margin-right: 1rem;
+    @include media('xs') {
+      display: none;
+    }
+  }
+
+  > .slider-thumbs .swiper-slide .image {
+    pointer-events: none;
+    img { pointer-events: none }
+  }
+
+  > .main-slider {
+    @include media('sm') {
+      width: calc(85% - 1rem);
+    }
+
+    // Label do zoom
+    &.swiper-initialized::after {
+      content: 'Toque duas vezes para zoom';
+      position: absolute;
+      z-index: 5;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border-radius: 10px;
+      background-color: var(--gray-2);
+      opacity: 0.7;
+      font-size: 1.2rem;
+      color: var(--white);
+      white-space: nowrap;
+      animation: fadeOut 1s 3s forwards;
+      @include media('md') {
+        content: 'Clique duas vezes para zoom';
+      }
+    }
+
+    &.-hover-zoom {
+      &::after {
+        @include media('md') {
+          content: 'Passe o mouse para zoom';
+        }
+      }
+      
+      .swiper-slide.-zoomed { cursor: zoom-in !important }
+    }
+  }
+
+  > .slider-thumbs .swiper-slide,
+  > .main-slider .swiper-slide {
+    &.-inactive { display: none }
+  }
+
+  > .main-slider .swiper-slide {
+    cursor: zoom-in;
+    &.-zoomed {
+      cursor: zoom-out;
+      .image {
+        transition: transform 0.05s linear !important;
+      }
+    }
+  }
+
+  > .main-slider .swiper-slide .image,
+  > .main-slider .swiper-slide .video {
+    overflow: unset;
+    &::after { padding-bottom: 110% }
+  }
+
+  > .main-slider .image img {
+    object-fit: cover !important;
+  }
+}

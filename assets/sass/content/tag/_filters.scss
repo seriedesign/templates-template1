@@ -1,0 +1,96 @@
+#component-products-filter-root {
+  margin-bottom: 2.5rem;
+  @include media('md') {
+    width: 25rem;
+    margin-right: 2.5rem;
+  }
+
+  // Filtro mobile
+  .vnda-products-filter-horizontal-wrapper {
+    width: 100%;
+    flex-flow: row wrap;
+    gap: 0 2.5rem;
+
+    .vnda-products-filter-horizontal-button-apply {
+      @extend %button-add;
+    }
+
+    .component-products-filter-ml-4 {
+      margin-left: unset !important;
+    }
+
+    .component-products-filter-mr-4 {
+      margin-right: unset !important;
+    }
+
+    .vnda-products-filter-horizontal-tags-container,
+    .vnda-products-filter-horizontal-properties-container,
+    .vnda-products-filter-price-filter-container,
+    .vnda-products-filter-horizontal-sort-container {
+      font-size: 1.2rem;
+    }
+
+    .vnda-products-filter-horizontal-tags-content,
+    .vnda-products-filter-horizontal-properties-content,
+    .vnda-products-filter-price-filter-content,
+    .vnda-products-filter-horizontal-sort-content {
+      margin: 0;
+      right: 0;
+      padding: 1.5rem 0;
+      font-size: 1.4rem;
+      background-color: var(--white);
+      box-shadow: 0 0 10px rgba(0,0,0,0.25);
+
+      > div > div {
+        margin: 0;
+        padding: 1rem;
+      }
+
+      .component-products-filter-label-selected {
+        background-color: var(--gray-1);
+      }
+    }
+  }
+
+  // Filtro desktop
+  .vnda-products-filter-vertical {
+
+    .vnda-products-filter-vertical-button-apply {
+      @extend %button-add;
+    }
+
+    .component-products-filter-ml-4 {
+      margin-left: unset !important;
+    }
+
+    .vnda-products-filter-vertical-tags-container,
+    .vnda-products-filter-vertical-properties-container,
+    .vnda-products-filter-price-filter-container,
+    .vnda-products-filter-vertical-sort-container {
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--gray-1);
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    .vnda-products-filter-vertical-tags-content,
+    .vnda-products-filter-vertical-properties-content,
+    .vnda-products-filter-price-filter-content,
+    .vnda-products-filter-vertical-sort-content {
+      margin: 0;
+      right: 0;
+      padding: 1.5rem 0;
+      font-size: 1.4rem;
+      background-color: var(--white);
+
+      > div > div {
+        margin: 0;
+        padding: 1rem;
+      }
+
+      .component-products-filter-label-selected {
+        background-color: var(--gray-1);
+      }
+    }
+  }
+}

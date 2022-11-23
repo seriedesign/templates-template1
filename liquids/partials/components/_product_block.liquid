@@ -1,0 +1,77 @@
+{% gtm product_impression: product %}
+
+{% assign image_urls = product.images | map: 'url' | uniq %}
+{% assign class_sold_out = '' %}
+
+{% unless product.available %}
+  {% assign class_sold_out = 'sold-out' %}
+{% endunless %}
+
+{% if product.discount_rule != null and product.discount_rule.type == 'percentage' %}
+  {% assign discount_amount = product.discount_rule.amount %}
+{% endif %}
+
+<div class="product-block {{ class_sold_out }}" data-product-box>
+  <div class="images">
+    <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
+      <figure class="image -square">
+        {% for image in image_urls limit: 2 %}
+          {% capture data_srcset %}
+            {{ image | resize: '350x' }} 350w,
+            {{ image | resize: '420x' }} 420w,
+            {{ image | resize: '480x' }} 480w,
+            {{ image | resize: '767x' }} 767w
+          {% endcapture %}
+    
+          {% capture data_sizes %}
+            (max-width: 350px) 350px,
+            (max-width: 480px) 480px,
+            (max-width: 991px) 350px,
+            (max-width: 1280px) 420px,
+            (max-width: 1440px) 480px,
+            767px
+          {% endcapture %}
+
+          <img
+            class="{{ lazy | default: 'lazy' }}"
+            data-srcset="{{ data_srcset | strip_newlines | strip }}"
+            sizes="{{ data_sizes | strip_newlines | strip }}"
+            alt="Foto do produto {{ product.name }}"
+          />
+        {% endfor %}
+        <div class="skeleton"></div>
+      </figure>
+      {% render 'partials/components/flag', product: product %}
+    </a>
+  </div>
+
+  <div class="description">
+    <h3 class="name">
+      <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
+        {{ product.name }}
+      </a>
+    </h3>
+
+    {% capture price_settings %}
+      {
+        "productId": {{ product.id }},
+        "showInstallmentsWithoutInterest": true,
+        "showInstallmentsWithInterest": false, 
+        "mode": "medium",
+        "htmlTag": "p"
+      }
+    {% endcapture %}
+
+    <div class="price-wrapper" data-was-processed="false" data-sku="" data-init-price='{{ price_settings }}'>
+    </div>
+  </div>
+
+  {% comment %}
+    Renderiza attributos para compra rápida
+    Retirar ou comentar caso não for utilizado
+  {% endcomment %}
+  {% if product.available %}
+    {% render 'partials/content/product/purchase', product: product, view_more: true %}
+  {% endif %}
+  
+</div>

@@ -1,0 +1,19 @@
+<form class="notify-when-arrives" data-form-notify>
+  <input type="hidden" name="key" value="{{ current_shop.subdomain }}-avise-me">
+  <input type="hidden" name="sku" value="{{ product.variants[0].sku }}">
+  <input type="hidden" name="nome" value="{{ product.name }}">
+  <input type="hidden" name="url" value="{{ product.url }}">
+  <input type="hidden" name="referencia" value="{{ product.reference }}">
+
+  <label class="label" for="email-notify-when-arrives">Avise-me quando chegar</label>
+
+  <div class="field">
+    <input class="input" id="email-notify-when-arrives" name="email" placeholder="seu email" required type="email">
+    <button aria-label="Enviar e-mail para receber o aviso de disponível" class="action button-add" type="submit">Enviar</button>
+  </div>
+
+  <div class="msg-response" data-msg-retorno>
+    <p class="msg-error" data-msg-error>Problema ao enviar, tente novamente.</p>
+    <p class="msg-success" data-msg-success>Você receberá um e-mail quando o produto estiver disponível</p>
+  </div>
+</form>

@@ -1,161 +1,103 @@
-import { setMsgResponse } from '../components/utilities';
+import { serializeArray } from '../components/utilities';
 
 const Webforms = {
-  submitForm: function(_$form, _email, _callback) {
-    if (typeof _email != 'undefined' && _email != '') {
-      _$form.find('[name="reply_to"]').val(_email);
-    } else {
-      _$form.find('[name="reply_to"]').val(_$form.find('[name="email"]').val());
+  submitForm: async function(form, email) {
+    const formData = serializeArray(form);
+    const textBtnDefault = form.querySelector('.action').innerHTML;
+
+    if (typeof email == 'undefined' || email == '') {
+      email = form.querySelector('[name="email"]').value;
     }
 
-    if (!_$form.hasClass('sending')) {
-      $.ajax({
-        url: '/webform',
-        type: 'POST',
-        data: _$form.serialize(),
-        beforeSend: function () {
-          _$form.removeClass('error');
-          _$form.addClass('sending');
-        },
-      })
-      .done(function () {
-        // console.info('foi');
-        // setMsgResponse('Mensagem enviada com sucesso!', 'success', _$form);
-        _$form.addClass('sended');
-        _$form
-          .find('[data-msg-retorno] [data-msg-success]')
-          .addClass('visible');
-        _$form
-          .find('[data-msg-retorno] [data-msg-error]')
-          .removeClass('visible');
-        _$form.find('button[type=submit]').text('Enviado');
+    form.querySelector('[name="reply_to"]').value = email;
 
-        setTimeout(function () {
-          _$form.removeClass('sended');
-          _$form.find('button[type=submit]').text('Enviar');
-        }, 3500);
+    if (!form.classList.contains('sending')) {
+      
+      form.classList.add('sending');
+      form.classList.remove('error');
+      form.querySelector('.action').innerHTML = 'Enviando';
 
-        _$form[0].reset();
+      try {
+        const response = await fetch('/webform', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          },
+          data: formData
+        })
 
-        if (typeof _callback == 'function') {
-          _callback('success');
-        }
-      })
-      .fail(function () {
-        // console.info('foi, mas deu ruim');
-        _$form.addClass('error');
-        _$form
-          .find('[data-msg-retorno] [data-msg-success]')
-          .removeClass('visible');
-        _$form
-          .find('[data-msg-retorno] [data-msg-error]')
-          .addClass('visible');
-        _$form.find('button[type=submit]').text('Falha ao enviar');
+        if (response.ok) {
+          console.info('Formulário enviado com sucesso');
+          form.classList.add('sent');
+          form.querySelector('.msg-success').classList.add('-visible');
+          form.querySelector('.action').innerHTML = 'Enviado';
+          form.reset();
 
-        setTimeout(function () {
-          _$form.find('button[type=submit]').text('Enviar');
-        }, 3500);
+          setTimeout(function () {
+            form.classList.remove('sent');
+            form.querySelector('.msg-success').classList.remove('-visible');
+            form.querySelector('.action').innerHTML = textBtnDefault;
+          }, 3500);
+        } else {
 
-        if (typeof _callback == 'function') {
-          _callback('error');
+          const text = await response.text();
+
+          console.error(`Ocorreu um erro no envio do formulário. Erro ${response.status}`);
+          console.error(text);
+
+          form.classList.add('error');
+          form.querySelector('.msg-error').classList.add('-visible');
+          form.querySelector('.action').innerHTML = 'Enviado';
+
+          setTimeout(function () {
+            form.classList.remove('error');
+            form.querySelector('.msg-error').classList.remove('-visible');
+            form.querySelector('.action').innerHTML = textBtnDefault;
+          }, 3500);
+
         }
 
-        // setMsgResponse('Houve um problema ao enviar sua mensagem, tente novamente! Ou entre em contato conosco pelo telefone (21) 99644-6925 ', 'error', $form);
-      })
-      .always(function () {
-        //console.log("complete");
-        _$form.removeClass('sending');
-      });
+      } catch (error) {
+        console.error('Erro ao enviar o webform');
+        console.log(error);
+
+        form.classList.add('error');
+        form.querySelector('.msg-error').classList.add('-visible');
+        form.querySelector('.action').innerHTML = 'Enviado';
+
+        setTimeout(function () {
+          form.classList.remove('error');
+          form.querySelector('.msg-error').classList.remove('-visible');
+          form.querySelector('.action').innerHTML = textBtnDefault;
+        }, 3500);
+      }
+
+      form.classList.remove('sending');
     }
   },
-
-  validateFormNewsletter: function (_$form) {
-    var validated = true;
-    var errorsTxt = [];
-
-    if (_$form.find('[name="email-newsletter"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe seu email!');
-    }
-
-    return { validated: validated, errors: errorsTxt };
-  },
-
-  validateFormContato: function (_$form) {
-    var validated = true;
-    var errorsTxt = [];
-
-    if (_$form.find('[name="email"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe seu email!');
-    }
-
-    if (_$form.find('[name="nome"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe seu nome');
-    }
-
-    if (_$form.find('[name="telefone"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe seu nome');
-    }
-
-    if (_$form.find('[name="mensagem"]').val() == '') {
-      validated = false;
-      errorsTxt.push('Informe uma mensagem');
-    }
-
-    return { validated: validated, errors: errorsTxt };
-  },
-
-  init: function() {
-
+  init: function () {
     const _this = this;
+    const webforms = document.querySelectorAll('[data-webform]');
 
-    $('[data-webform]').on('submit', function (event) {
-      event.preventDefault();
+    if (webforms.length > 0) webforms.forEach(webform => {
 
-      var honeyPot = $(this).find('[name="vnda"]');
-
-      if (honeyPot.length > 0) {
-        if (honeyPot.val() != '') {
-          console.info('ROBOT DETECTED');
-          return false;
+      webform.addEventListener('submit', event => {
+        event.preventDefault();
+  
+        let honeyPot = webform.querySelector('[name="vnda"');
+  
+        if (honeyPot.length > 0) {
+          if (honeyPot.value != '') {
+            console.info('ROBOT DETECTED');
+            return false;
+          }
         }
-      }
+  
+        _this.submitForm(webform);
+      });
 
-      if ($(this).data('webform') == 'contato') {
-        var respValidated = _this.validateFormContato($(this));
-        var htmlErrors = '';
-
-        //console.info('FORM DE CONTATO', respValidated);
-
-        if (respValidated.validated) {
-          _this.submitForm($(this), false, function () {
-            setMsgResponse(false, 'clear', $(this));
-          });
-        } else {
-          setMsgResponse(respValidated.errors, 'error', $(this));
-        }
-      } else if ($(this).data('webform') == 'newsletter') {
-        var respValidated = _this.validateFormNewsletter($(this));
-        var htmlErrors = '';
-
-        //console.info('FORM DE NEWSLETTER', respValidated);
-
-        if (respValidated.validated) {
-          _this.submitForm($(this), false, function () {
-            setMsgResponse(false, 'clear', $(this));
-            showPromoCode();
-          });
-        } else {
-          setMsgResponse(respValidated.errors, 'error', $(this));
-        }
-      } else {
-        _this.submitForm($(this));
-      }
-    });
-  }
-}
+    })
+  },
+};
 
 export default Webforms;

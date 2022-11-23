@@ -1,6 +1,4 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-.page-tag {
-  @import "../components/pagination";
-}
+@import "../content/tag/pagination";

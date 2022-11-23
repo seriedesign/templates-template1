@@ -10,9 +10,17 @@
 {% endcomment %}
 {% assign color_white = '' %}
 {% if color_hexa contains '#fff' %}
-  {% assign color_white = 'is-white' %}
+  {% assign color_white = '-white' %}
 {% endif %}
 
-<span class="color {{ color_white }}" style="background: {{ color_hexa }};">
+<div class="color-block {{ color_white }}">
+
+  <div class="colors">
+    {% assign colors = color_hexa | split: ',' %}
+    {% for color in colors %}
+      <span class="color" style="background-color: {{ color }}"></span>
+    {% endfor %}
+  </div>
+
   <span class="tooltip">{{ color_name }}</span>
-</span>
+</div>

@@ -1,0 +1,28 @@
+.tag-pagination {
+  grid-column: 1 / -1;
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  @include media('md') {
+    margin-top: 5rem;
+  }
+
+  > .item { margin: 0.2rem 0.4rem }
+
+  > .item .link {
+    display: inline-block;
+    padding: 0.4rem 0.7rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gray-2);
+    cursor: pointer;
+    transition: color 0.2s;
+    &:hover { color: var(--black) }
+  }
+
+  > .item.-current > .link {
+    color: var(--black);
+  }
+}

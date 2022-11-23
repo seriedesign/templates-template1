@@ -1,0 +1,23 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0.5rem 5%;
+  background: var(--bg-top-bar, var(--highlight-1));
+  color: var(--white);
+  text-align: center;
+  position: relative;
+
+  > .close {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 5%;
+    border: none;
+    background-color: transparent;
+    color: var(--white);
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+}

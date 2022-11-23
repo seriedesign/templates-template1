@@ -1,0 +1,28 @@
+{% assign short_description = product.description %}
+{% assign description_tabs = '' %}
+{% if product.description contains '<hr/>' %}
+  {% assign short_description = product.description | split: '<hr/>' | first %}
+  {% assign description_tabs = product.description | split: '<hr/>' %}
+{% endif %}
+
+<div class="product-description">
+  {{ short_description }}
+</div>
+
+{% if description_tabs.size > 0 %}
+  {% for tab in description_tabs %}
+    {% if forloop.first %}
+      {% continue %}
+    {% endif %}
+
+    {% assign tab_title = tab | split: '</h2>' | first | strip_html %}
+    {% assign tab_content = tab | split: '</h2>' | last %}
+
+    <div class="description-tab">
+      <button type="button" class="button" data-description-tab>{{ tab_title }}</button>
+      <div class="tab-content">
+        <div class="text">{{ tab_content }}</div>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}

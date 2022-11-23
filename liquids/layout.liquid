@@ -19,17 +19,43 @@
     <link rel="stylesheet" href="{{ 'style.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 
     {{ content_for_head }}
+
+    <script>
+      window.filterRange = [];
+      window.productVariants = {};
+    </script>
   </head>
 
   {% assign template_class = 'page-'| append: template | replace: '/','-' | replace: '_','-' %}
+
+  {% assign img_logo = 'https://via.placeholder.com/410x210' %}
+
+  {% load_shop_images  position: "logo" %}
+
+  {% if loaded_shop_images.size > 0 %}
+    {% assign img_logo = loaded_shop_images | first | map: 'url' | first %}
+  {% endif %}
+
   <body class="{{ template_class }}" data-page="{{ template }}">
 
     <div class="wrapper" id="wrapper">
-      {% render 'partials/common/top_bar' %}
-      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, logout_url: logout_url, cart_url: cart_url, current_shop: current_shop %}
+      
+      {% render 'partials/common/header',
+        home_url: home_url,
+        template: template,
+        search_url: search_url,
+        account_url: account_url,
+        logout_url: logout_url,
+        cart_url: cart_url,
+        current_shop: current_shop,
+        img_logo: img_logo,
+        mobile: mobile
+      %}
+      
       <main>
         {{ yield }}
       </main>
+      
       {% render 'partials/common/footer', current_shop: current_shop %}
       {% render 'partials/common/popup_newsletter', current_shop: current_shop %}
       {% render 'partials/common/cart_drawer' %}
@@ -43,10 +69,15 @@
     
     <script src="{{ 'main.js' | javascript_path }}"></script>
 
+    {% assign threshold = 600 %}
+    {% if mobile %}
+      {% assign threshold = 400 %}
+    {% endif %}
+
     <script>
       window.lazyLoadOptions = {
         elements_selector: ".lazy",
-        threshold: 600,
+        threshold: {{ threshold }},
         callback_loaded: (el) => {
           const element = el.closest('.MagicZoom');
           if (element && element.id) {
