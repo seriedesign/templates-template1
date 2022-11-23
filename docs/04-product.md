@@ -1,18 +1,19 @@
-
-
-
-
-
 - ![Computer](../images/prints/computer.png)
-  - ![Print](../images/prints/04-produto.png)
+  - ![Print](../images/prints/produto.png)
 
-# PRODUTO
 
 | Ícone               | Legenda                                            |
 | ------------------- | -------------------------------------------------- |
 | :large_blue_circle: | Campo funcional                                    |
 | :no_entry:          | Não possui o campo ou apenas para controle interno |
 | :black_circle:      | Campo obrigatório no admin                         |
+
+&nbsp;
+
+&nbsp;
+  
+
+## PRODUTO
 
 &nbsp;
 
@@ -42,7 +43,7 @@ Ad duis nulla consectetur magna consequat incididunt non sit eu culpa officia co
 
 - - -
 
-## Título 1
+##Título 1
 
 Ad duis nulla consectetur magna consequat incididunt non sit eu culpa officia consequat eiusmod. In dolor excepteur excepteur adipisicing....
 
@@ -50,7 +51,7 @@ Ad duis nulla consectetur magna consequat incididunt non sit eu culpa officia co
 
 - - -
 
-## Título 2
+##Título 2
 
 Ad duis nulla consectetur magna consequat incididunt non sit eu culpa officia consequat eiusmod. In dolor excepteur excepteur adipisicing....
 
@@ -72,6 +73,8 @@ Tamanho do produto
 
 &nbsp;
 
+&nbsp;
+
 ## GUIA DE MEDIDAS
 
 ***Informações:***
@@ -90,8 +93,10 @@ Tamanho do produto
 | **Título**    | :large_blue_circle: | Não será exibido no front                                   |
 | **Subtítulo** | :no_entry:          |                                                             |
 | **Descrição** | :no_entry:          | Conteúdo da coluna da direita da popup                      |
-| **Tipo**      | :large_blue_circle: | `guia-de-medidas`                                              |
+| **Tipo**      | :large_blue_circle: | `guia-de-medidas`                                           |
 | **Imagem**    | :no_entry:          | Imagem da coluna da erquerda da popup                       |
+
+&nbsp;
 
 &nbsp;
 
@@ -116,6 +121,3 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 | **Descrição** | :no_entry:          |                                                                       |
 | **Tipo**      | :large_blue_circle: | `relacionado`                                                         |
 | **Imagem**    | :no_entry:          |                                                                       |
-
-
-***

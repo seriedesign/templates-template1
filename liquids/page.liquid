@@ -12,5 +12,5 @@
 {% elsif page.slug == 'perguntas-frequentes'  %}
   {% render "partials/pages/faq", page: page %}
 {% else %}
-  {% render "partials/pages/custom", page: page, current_shop: current_shop %}
+  {% render "partials/pages/default", page: page, current_shop: current_shop %}
 {% endif %}

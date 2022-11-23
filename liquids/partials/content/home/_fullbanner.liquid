@@ -94,7 +94,7 @@
 
               <div class="text {{ position_text }}" {% if banner.color != blank %} style="--fb-color: {{ banner.color }}" {% endif %}>
                 {% if banner.description != blank %}
-                  {{ banner.description | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+                  {{ banner.description | replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
                 {% endif %}
 
                 {% if banner.url != blank and btn_text != blank %}

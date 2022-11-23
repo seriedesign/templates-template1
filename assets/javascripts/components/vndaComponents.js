@@ -93,7 +93,7 @@ export function setFilters() {
 
   // Define filtros do terceiro atributo
   let property3 = aggregations.properties.property3.length > 0 && {
-    title: 'Fragrância',
+    title: 'Tecido',
     property: 'property3',
     style: 'list',
     options: aggregations.properties.property3,

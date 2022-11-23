@@ -1,12 +1,6 @@
-
-
-
-
-
 - ![Computer](../images/prints/computer.png)
-  - ![Print](../images/prints/08-default.png)
+  - ![Print](../images/prints/default.png)
 
-# PÁGINA PADRÃO
 
 | Ícone               | Legenda                                            |
 | ------------------- | -------------------------------------------------- |
@@ -16,32 +10,13 @@
 
 &nbsp;
 
-***Observações:***
-
-Posem ser cadastradas quantas páginas padrão quiser, apenas substituir o slug. E cadastrar os banners com o slug da página.
-
 &nbsp;
+  
 
-***Informações:***
+## ESTRUTURA DE PÁGINA PADRÃO
 
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Páginas                                                          |
-| **Onde será exibido**           | Página padrão                                                    |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/paginas/editar?id=pagina-padrao) / [Página](https://template1.vnda.dev/p/pagina-padrao) |
 
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação                                             |
-| ------------- | ------------------- | ------------------------------------------------------ |
-| **Titulo**    | :black_circle:      | Titulo da página                                       |
-| **Url**       | :black_circle:      | `pagina-padrao`                                        |
-| **Descrição** | :no_entry:          |                                                        |
-| **Descrição** | :black_circle:      | `.`                                                    |
-
-&nbsp;
-
-## TOPO
+## TÍTULO
 
 ***Informações:***
 
