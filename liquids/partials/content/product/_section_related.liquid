@@ -1,0 +1,42 @@
+{% for tag in current_product.tags %}
+  {% if tag.type == 'relacionado' %}
+    {% load_products tag: tag.name per_page: 12 %}
+
+    {% if pagination.count > 0 %}
+
+      <section class="related-products section container" data-related-products>
+
+        {% if tag.title != blank %}
+          <h2 class="title">{{ tag.title }}</h2>
+        {% endif %}
+
+        {% if tag.subtitle != blank %}
+          <p class="subtitle">{{ tag.subtitle }}</p>
+        {% endif %}
+
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            {% for product in products %}
+              {% unless product.id == current_product.id %}
+                <div class="swiper-slide" data-item>
+                  {% render 'partials/components/product_block', product: product, lazy: 'swiper-lazy' %}
+                </div>
+              {% endunless %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <button type="button" class="swiper-button-prev"></button>
+        <button type="button" class="swiper-button-next"></button>
+      </section>
+
+      {% body %}
+        <script>
+          {% for product in products %}
+            productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+          {% endfor %}
+        </script>
+      {% endbody %}
+    {% endif %}
+  {% endif %}
+{% endfor %}

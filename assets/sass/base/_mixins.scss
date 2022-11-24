@@ -8,7 +8,7 @@
       @content;
     }
   } @else if $point == "lg" {
-    @media (min-width: 1200px) {
+    @media (min-width: 1440px) {
       @content;
     }
   } @else if $point == "xs" {
@@ -23,57 +23,73 @@
 }
 
 %container {
-  margin-right: auto;
   margin-left: auto;
-  padding-left: 0.714rem;
-  padding-right: 0.714rem;
-  width: 100%;
-
-  @include media("sm") {
-    width: 53.571rem;
-  }
-
-  @include media("md") {
-    width: 70rem;
-  }
-}
-
-%container-fluid {  
+  margin-right: auto;
+  max-width: calc(1440px + 10%);
   padding-left: 5%;
   padding-right: 5%;
-  margin-left: auto;
-  margin-right: auto;
   width: 100%;
-  max-width: 114.286rem;
 }
 
-%btn {
-  font-size: 1rem;
-  text-transform: uppercase;
-  line-height: 1.357rem;
-  color: $black;
+%input {
+  background: transparent;
+  font-size: var(--font-size-small);
+  height: 4.2rem;
+  padding: 1rem;
+
+  &::placeholder {
+    color: currentColor;
+    opacity: 0.8;
+  }
+}
+
+%button-default {
   position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--highlight-1);
   text-decoration: none;
+  &.adding { pointer-events: none }
+
   &:after {
-    content: "";
+    content: '';
     position: absolute;
     left: 0;
-    top: calc(100% + 0.536rem);
+    top: calc(100% + 0.5rem);
     height: 1px;
     width: 50%;
-    background-color: $black;
+    background-color: var(--black);
     transition: 0.5s;
   }
+
+  &:hover:after {
+    width: 100%;
+  }
+}
+
+%button-add {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border: 1px solid var(--highlight-1);
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--highlight-1);
+  text-decoration: none;
+  transition: all 0.25s;
   &:hover {
-    &:after {
-      width: 100%;
-    }
+    border-color: var(--highlight-2);
+    color: var(--highlight-2);
   }
-  &.adding {
+
+  &.-unavailable {
+    opacity: 0.5;
     pointer-events: none;
+    background-color: var(--black);
+    color: var(--white);
+    border-color: var(--black);
   }
-  &.unavailable {
-  }
+  
 }
 
 @keyframes shimmer {
@@ -83,7 +99,7 @@
 }
 
 %skeleton {
-  background-color: $lightgray;
+  background-color: #efefef;
   position: absolute;
   top: 0;
   bottom: 0;
@@ -106,10 +122,10 @@
     transform: translateX(-100%);
     background-image: linear-gradient(
       90deg,
-      rgba($white, 0) 0,
-      rgba($white, 0.2) 30%,
-      rgba($white, 0.5) 40%,
-      rgba($white, 0)
+      rgba(#fff, 0) 0,
+      rgba(#fff, 0.2) 30%,
+      rgba(#fff, 0.5) 40%,
+      rgba(#fff, 0)
     );
   }
 }

@@ -1,213 +1,275 @@
-import Zoom from '../components/zoom.min.js';
-
 import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
-import Store from '../components/store';
-import Variants from '../components/variants';
-import ProductsSwiper from '../components/productsSwiper';
 
-import { validateQuantity, getClearNumber } from '../components/utilities';
+import { slideToggle } from '../components/utilities';
 
-import Swiper, { Navigation } from 'swiper';
-Swiper.use([Navigation]);
+import Swiper, { Navigation, Lazy, Zoom, Thumbs } from 'swiper';
+Swiper.use([Navigation, Lazy, Zoom, Thumbs]);
 
 window.sliderProduct = []
 
 const Product = {
-  $sectionProduct: $('[data-section-product]'),
-  $wrapperImages: $('[data-section-product]').find('[data-product-images]'),
-  $sliderProduct: $('[data-section-product]').find('[data-product-images] [data-main-slider]'),
-  $thumbsProduct: $('[data-section-product]').find('[data-product-images] [data-slider-thumbs]'),
-  /* 
-    Exibe as primeiras imagens do produto
-    ** Importante para quando houver imagem por sku **
-  */
+  sectionProduct: document.querySelector('[data-section-product]'),
+  wrapperImages: document.querySelector('[data-product-images]'),
+  sliderProduct: document.querySelector('[data-product-images] [data-main-slider]'),
+  thumbsProduct: document.querySelector('[data-product-images] [data-slider-thumbs]'),
+  
+  // Exibe as primeiras imagens do produto ** Importante para quando houver imagem por sku **
   showFirstImages: function () {
-    var _this = this;
-    var variants = vnda.variants.all();
-    var $imagesWithoutSkus = _this.$sliderProduct.find('.image-without-sku');
-    var $thumbsWithoutSkus = _this.$thumbsProduct.find('.image-without-sku');
+    const _this = this;
+    const id = document.querySelector('[data-section-product]').getAttribute('data-product');
+    const variants = window.productVariants[id];
+    const imagesWithoutSkus = _this.sliderProduct.querySelectorAll('.image-without-sku');
 
-    if ($imagesWithoutSkus.length > 0) {
-      /* 
-        Todas as imagens sem skus são exibidas sempre
-      */
+    let thumbsWithoutSkus = [];
+    if (_this.thumbsProduct) thumbsWithoutSkus = _this.thumbsProduct.querySelectorAll('.image-without-sku');
 
-      $imagesWithoutSkus.removeClass('inactive').addClass('active');
+    if (imagesWithoutSkus && imagesWithoutSkus.length > 0) {
+      // Todas as imagens sem skus são exibidas sempre
+      imagesWithoutSkus.forEach(image => {
+        image.classList.remove('-inactive')
+        image.classList.add('-active')
+      });
+      thumbsWithoutSkus.forEach(thumb => {
+        thumb.classList.remove('-inactive');
+        thumb.classList.add('-active')
+      })
 
-      $thumbsWithoutSkus.removeClass('inactive').addClass('active');
     } else {
-      /* 
-        Percorre todas as variantes
-      */
-      for (var i = 0; i < variants.length; i++) {
+      // Percorre todas as variantes
+      for (let i = 0; i < variants.length; i++) {
         if (variants[i].main) {
           //console.info(variants[i]);
 
-          // Procura a imagem que contém o sku e a exibe
-          _this.$sliderProduct
-            .find('[data-image][data-skus-image*="' + variants[i].sku + '"]')
-            .addClass('active')
-            .removeClass('inactive');
+          // Procura imagens que contém o SKU da variante
+          const images = _this.sliderProduct.querySelectorAll('[data-image]');
+          const imagesWithSku = images.filter(image => {
+            if (image.getAttribute('data-skus-image').includes(variants[i].sku)) {
+              return image
+            }
+          })
 
-          _this.$thumbsProduct
-            .find(
-              '[data-image-thumb][data-skus-image*="' + variants[i].sku + '"]'
-            )
-            .addClass('active')
-            .removeClass('inactive');
+          imagesWithSku.forEach((image) => {
+            image.classList.remove('-inactive');
+            image.classList.add('-active');
+          });
+
+          const thumbs = _this.thumbsProduct.querySelectorAll('[data-image-thumb]');
+          const thumbsWithSku = thumbs.filter(thumb => {
+            if (thumb.getAttribute('data-skus-image').includes(variants[i].sku)) {
+              return thumb
+            }
+          })
+
+          thumbsWithSku.forEach((thumb) => {
+            thumb.classList.remove('-inactive');
+            thumb.classList.add('-active');
+          });
         }
       }
     }
   },
   setGallery: function () {
-    var _this = this;
-    var qtdImages = _this.$sliderProduct.find('[data-image]').length;
-
-    if (qtdImages <= 1) {
-      _this.$wrapperImages.addClass('without-thumbs');
-    } else {
-      _this.$wrapperImages.removeClass('without-thumbs');
-    }
-
-    var gallery = new Swiper('.swiper[data-main-slider]', {
-      slidesPerView: 1,
-      spaceBetween: 0,
-      watchOverflow: true,
-      simulateTouch: false,
-      navigation: {
-        nextEl: '.swiper[data-main-slider] .swiper-button-next',
-        prevEl: '.swiper[data-main-slider] .swiper-button-prev',
-      },
-    });
-
-    var galleryThumbs = new Swiper('.swiper[data-slider-thumbs]', {
-      spaceBetween: 10,
-      slidesPerView: 5,
-      freeMode: true,
-      watchSlidesVisibility: true,
-      watchSlidesProgress: true,
-      simulateTouch: true,
-      watchOverflow: true,
+    // Cria swipers thumb e principal
+    const thumbs = new Swiper('[data-slider-thumbs]', {
       direction: 'vertical',
-      navigation: {
-        nextEl: '.swiper[data-slider-thumbs] .swiper-button-next',
-        prevEl: '.swiper[data-slider-thumbs] .swiper-button-prev',
+      slidesPerView: 5,
+      spaceBetween: 10,
+      speed: 1000,
+      watchSlidesProgress: true,
+      watchOverflow: true,
+      preloadImages: false,
+      lazy: {
+        checkInView: true,
+        loadOnTransitionStart: true,
+        loadPrevNext: false
+      }
+    });
+
+    const gallery = new Swiper('[data-main-slider]', {
+      slidesPerView: 1,
+      speed: 1000,
+      watchOverflow: true,
+      thumbs: {
+        swiper: thumbs,
       },
+      navigation: {
+        nextEl: '[data-main-slider] .swiper-button-next',
+        prevEl: '[data-main-slider] .swiper-button-prev',
+      },
+      preloadImages: false,
+      lazy: {
+        checkInView: true,
+        loadOnTransitionStart: true
+      },
+      zoom: {
+        maxRatio: 2,
+        zoomedSlideClass: '-zoomed'
+      }
     });
 
+    // Troca de thumbs com clique nas thumbs. Considera imagens que são escondidas conforme variante ativa
+    window.addEventListener('click', (event) => {
+      const element = event.target;
+
+      if (element.getAttribute('data-image-thumb') != null) {
+        let slideIndex = 0;
+        const allVisibleThumbs = document.querySelectorAll('[data-image-thumb].-active, [data-image-thumb].image-without-sku');
+
+        for (let index = 0; index < allVisibleThumbs.length; index++) {
+          const thumb = allVisibleThumbs[index];
+          if (thumb === element) {
+            slideIndex = index;
+            break;
+          }
+        }
+
+        const allThumbs = document.querySelectorAll('[data-image-thumb]');
+        allThumbs.forEach(thumb => thumb.classList.remove('-selected'))
+        element.classList.add('-selected');
+        
+        gallery.slideTo(slideIndex);
+      }
+    });
+
+    // Salva instâncias dos swipers para uso por outros componentes
     window.sliderProduct.push(gallery);
-
-    $(document).on('click', '[data-image-thumb]:visible', function () {
-      gallery.slideTo($(this).index('[data-image-thumb]:visible'))
-    });
+    if (Product.thumbsProduct != null) window.sliderProduct.push(thumbs);
   },
-  setQuantityProduct: function () {
-    var quantityInput = document.querySelectorAll('[data-quantity-selector]');
 
-    if (quantityInput) {
-      // console.log('1oieeeee entrouu');
-      $(document).on(
-        'click',
-        '[data-quantity-selector] [data-plus-quantity]',
-        function () {
-          var $box = $(this).closest('[data-quantity-selector]');
-          var $input = $box.find('input[name="quantity"]');
-          var val = $input.val();
+  setZoom: function() {
 
-          console.log('maisssss');
+    const gallery = window.sliderProduct[0];
 
-          if (validateQuantity(val)) {
-            var clearNumber = getClearNumber(val);
-            $input.val(parseInt(clearNumber) + 1);
+    // Adiciona acompanhamento do mouse ao zoom do Swiper, no Desktop
+    if (window.innerWidth > 991) {
+
+      // Zoom sem clique - descomentar caso precise de zoom no hover, e não no clique
+      // Product.sliderProduct.classList.add('-hover-zoom');
+      // Product.sliderProduct.addEventListener('mouseenter', () => { gallery.zoom.in() })
+      // Product.sliderProduct.addEventListener('mouseleave', () => { gallery.zoom.out() })
+
+      // Ao trocar de slide, remove o zoom de qualquer slide que possa ter ele
+      gallery.on('slideChangeTransitionEnd', () => {
+        gallery.zoom.out();
+        gallery.slides.forEach(slide => { slide.classList.remove('-zoomed') })
+      })
+
+      // Ação que acompanha o movimento do mouse por cima do slide
+      gallery.slides.forEach(slide => {
+        slide.addEventListener('mousemove', event => {
+          if (slide.classList.contains('-zoomed')) {
+            const swiperEl = document.querySelector('[data-main-slider]');
+            const zoomContainer = slide.querySelector('.swiper-zoom-container');
+            const zoomedImage = slide.querySelector('.swiper-zoom-target');
+
+            // Utiliza o container pra calcular o percentual de moviento do mouse na superfície do swiper
+            // z=0 y=0 é o centro, o máximo que cada eixo movimenta é até 50%
+            const middleX = zoomContainer.clientWidth / 2;
+            const middleY = zoomContainer.clientHeight / 2;
+            const mouseX = (event.clientX - swiperEl.getBoundingClientRect().left) - middleX;
+            const mouseY = (event.clientY - swiperEl.getBoundingClientRect().top) - middleY;
+            const percentX = (mouseX * 100 / middleX) / 2;
+            const percentY = (mouseY * 100 / middleY) / 2;
+
+            // Com o percentual, calcula qual é o valor dele em pixels, com base na imagem ampliada.
+            // Este valor é usado, inicialmente, para mover a imagem conforme o mouse move
+            const imagePixelsX = zoomedImage.getBoundingClientRect().width * percentX / 100;
+            const imagePixelsY = zoomedImage.getBoundingClientRect().height * percentY / 100;
+            let moveX = imagePixelsX;
+            let moveY = imagePixelsY;
+
+            // Limitador, não deixa a imagem passar da área máxima dela fora do container
+            const limitX = (zoomedImage.getBoundingClientRect().width - zoomContainer.clientWidth) / 2;
+            const limitY = (zoomedImage.getBoundingClientRect().height - zoomContainer.clientHeight) / 2;
+
+            if (moveX > limitX) moveX = limitX;
+            if (moveX < limitX * -1) moveX = limitX * -1;
+
+            if (moveY > limitY) moveY = limitY;
+            if (moveY < limitY * -1) moveY = limitY * -1;
+
+            // Modifica a direção do trajeto, com base na posição do mouse
+            //direção esquerda/topo == negativo || direção direita/baixo = positivo
+            if (mouseX < middleX) moveX = moveX * -1;
+            if (mouseY < middleY) moveY = moveY * -1;
+
+            zoomContainer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0px)`
           }
-        }
-      );
-
-      $(document).on(
-        'click',
-        '[data-quantity-selector] [data-minus-quantity]',
-        function () {
-          var $box = $(this).closest('[data-quantity-selector]');
-          var $input = $box.find('input[name="quantity"]');
-          var val = $input.val();
-
-          console.log('menosssss');
-
-          if (validateQuantity(val)) {
-            var clearNumber = getClearNumber(val);
-            if (parseInt(clearNumber) - 1 > 0) {
-              $input.val(parseInt(clearNumber) - 1);
-            }
-          }
-        }
-      );
+        })
+      })
     }
   },
-  setProductTabs: function() {
-    // Se descomentar essa parte a primeira tab iniciará aberta
-    // var  tabContainer = $('[open-tab]').first().closest(".tab-container")
-    // var tabContent = $(tabContainer).first().find(".content")
-    // var btnSpan = $('[open-tab]').first().find("span");
 
-    // $(tabContent).slideToggle();
-    // $(btnSpan).toggleClass("open");
+  setDescriptionTabs: function() {
+    const descriptionTabs = document.querySelectorAll('[data-description-tab]');
 
-    $('[open-tab]').on('click', function() {
-      var  tabContainer = $(this).closest(".tab-container")
-      var tabContent = $(tabContainer).find(".content")
-      var btnSpan = $(this).find("span");
-
-      $(tabContent).slideToggle();
-      $(btnSpan).toggleClass("open");
+    if (descriptionTabs.length > 0) descriptionTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tab.classList.toggle('-open');
+        const contentWrapper = tab.parentElement.querySelector('.tab-content');
+        const content = contentWrapper.querySelector('.text');
+        slideToggle(contentWrapper, content)
+      })
     })
   },
+
+  setRelatedProducts: function() {
+    const sections = document.querySelectorAll('[data-related-products]');
+
+    sections.forEach(section => {
+      const swiper = section.querySelector('.swiper');
+      const prev = section.querySelector('.swiper-button-prev');
+      const next = section.querySelector('.swiper-button-next');
+
+      const relatedProducts = new Swiper(swiper, {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        watchOverflow: true,
+        navigation: {
+          prevEl: prev,
+          nextEl: next,
+          disabledClass: '-disabled'
+        },
+        preloadImages: false,
+        lazy: {
+          checkInView: true,
+          loadPrevNext: false,
+          loadOnTransitionStart: true
+        },
+        breakpoints: {
+          480: { slidesPerView: 2 },
+          991: { slidesPerView: 3 },
+          1280: { slidesPerView: 3, spaceBetween: 20 },
+          1400: { slidesPerView: 4 }
+        }
+      })
+    })
+  },
+
+  setPopupSizes: function() {
+    const popup = document.querySelector('[data-size-popup]');
+    const togglers = document.querySelectorAll('[data-toggle-sizes]');
+
+    if (popup != null && togglers.length > 0) {
+      togglers.forEach(button => {
+        button.addEventListener('click', () => {
+          console.log('click')
+          popup.classList.toggle('-active')
+        })
+      })
+    }
+  },
+ 
   init: function () {
     this.showFirstImages();
     this.setGallery();
-    this.setQuantityProduct();
-    this.setProductTabs();
-    Variants.init();
-    ProductsSwiper();
+    this.setZoom();
+    this.setDescriptionTabs();
     FormNotify.init();
     Shipping.init();
-
-    var mzOptions = {
-      expand: 'off', 
-      zoomOn: 'click',
-      zoomPosition: 'inner', 
-      expandZoomMode: 'off',
-      textHoverZoomHint: '',
-      textClickZoomHint: 'Clique para dar zoom'
-    };
-    var mzMobileOptions = {
-      zoomWidth: 30, 
-      zoomOn: 'click', 
-      zoomPosition: 'inner', 
-      expand: 'off', 
-      expandZoomMode: 'off',
-      textClickZoomHint: 'Dois toques para o zoom'
-    };
-
-    $(document).on('submit', '[data-form-product]', function (event) {
-        event.preventDefault();
-
-        var $form = $(this);
-        var $parent = $form.closest('[data-box-produto]');
-
-        var $btnComprar = $parent.find('[data-action="add-cart"]');
-
-        var respValidated = Store.validateFormProduct($form);
-        var $boxResponse = $parent.find('.msg-response');
-
-        if (respValidated.validated) {
-          Store.addItem($form, $parent);
-        } else {
-          //console.info('não foi');
-          Store.setRespValidateProduct(respValidated, $form, $boxResponse);
-        }
-      }
-    );
+    this.setRelatedProducts();
+    this.setPopupSizes();
   },
 };
 

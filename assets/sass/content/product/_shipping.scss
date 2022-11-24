@@ -1,0 +1,77 @@
+.product-shipping {
+  width: 100%;
+  margin-top: 3rem;
+
+  > .form .label {
+    display: inline-block;
+    width: 100%;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+
+  > .form .field {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--black);
+  }
+
+  > .form .input {
+    flex: 1;
+    display: inline-block;
+    padding: 1rem;
+  }
+
+  > .form .button-add {
+    background-color: var(--black);
+    color: var(--white);
+    &:hover {
+      border-color: var(--black);
+    }
+  }
+
+  > .list-shipping {
+    width: 100%;
+    margin: 3rem 0;
+
+    h4 {
+      
+    }
+
+    ul li {
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      span {
+        display: block;
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  > .list-shipping .street {
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    line-height: 1.5;
+  }
+
+  > .list-shipping .method {
+    display: flex;
+    justify-content: space-between;
+    flex-flow: row wrap;
+    font-size: 1.4rem;
+    line-height: 1.5;
+  }
+
+  > .list-shipping .type,
+  > .list-shipping .price {
+    font-weight: 600;
+  }
+
+  > .list-shipping .text {
+    display: inline-block;
+    width: 100%;
+    text-align: left;
+  }
+}

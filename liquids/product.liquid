@@ -6,6 +6,8 @@
   <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
 
+{% comment %} ========== {% endcomment %}
+
 {% assign descricao_curta = '' %}
 {% assign descricao_parts = false %}
 
@@ -19,20 +21,19 @@
 {% assign current_product = product %}
 {% assign tag_medidas = product.tags | where: 'type', 'guia-de-medidas' | first %}
 
-<div class="container-fluid">
-  <div class="product-section" data-section-product>
-    <div class="product-wrap">
-      <div class="product-images" data-product-images>
-        {% render 'partials/product/images/images', product: product %}
-      </div>
+<section class="section-product" data-section-product data-product-box>
+  {% render 'partials/content/product/images/images', product: product %}
+  {% render 'partials/content/product/infos/infos', product: product, tag_medidas: tag_medidas %}
+</section>
 
-      <div class="product-infos">
-        {% render 'partials/product/infos/infos', product: product, descricao_curta: descricao_curta, descricao_parts: descricao_parts, tag_medidas: tag_medidas, current_shop: current_shop %}
-      </div>
-    </div>
-  </div>
+{% render 'partials/content/product/section_related', current_product: current_product %}
 
-  {% render 'partials/product/section_related', current_product: current_product %}
-</div>
+{% render 'partials/content/product/size_guide', product: product, tag_medidas: tag_medidas %}
 
-{% render 'partials/product/size_guide', product: product, tag_medidas: tag_medidas %}
+{% comment %} ========== {% endcomment %}
+
+{% body %}
+  <script>
+    productVariants['{{ product.id }}'] = {{ product.variants | to_json }};
+  </script>
+{% endbody %}

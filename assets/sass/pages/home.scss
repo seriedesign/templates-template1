@@ -1,12 +1,7 @@
 @import "../base/variables";
 @import "../base/mixins";
 
-.page-home {
-  @import "../components/home/section_products";
-  @import "../components/list_products";
-  @import "../components/home/instagram";
-
-  .footer {
-    padding-top: 0;
-  }
-}
+@import "../content/home/content_banners";
+@import "../components/product_block";
+@import "../content/home/products";
+@import "../content/home/instagram";

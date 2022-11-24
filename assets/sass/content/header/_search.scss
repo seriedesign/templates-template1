@@ -1,0 +1,29 @@
+.header-search {
+  display: none;
+  @include media('md') {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--black);
+  }
+
+  > .input {
+    border: 0 solid transparent;
+    width: 17.5rem;
+    letter-spacing: 0.5px;
+    font-size: var(--font-size-small);
+    box-shadow: 0 2px 0 transparent;
+    transition: all 0.5s ease;
+    font-weight: 500;
+    &::placeholder { color: var(--black) }
+
+    &:focus {
+      outline: none;
+      &::placeholder { color: var(--highlight-1) }
+    }
+  }
+}

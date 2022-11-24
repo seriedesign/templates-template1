@@ -1,0 +1,11 @@
+{% load_banners position: 'geral-faixa-topo' limit: 1 %}
+
+{% for banner in loaded_banners %}
+  <div class="top-bar" {% if banner.color != blank %} style="--bg-top-bar: {{ banner.color }};" {% endif %}>
+    {{ banner.description }}
+
+    <button type="button" aria-label="Fechar faixa topo" class="close" onclick="this.parentNode.remove();" >
+      &times;
+    </button>
+  </div>
+{% endfor %}

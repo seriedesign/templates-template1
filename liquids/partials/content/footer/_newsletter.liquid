@@ -1,0 +1,32 @@
+<div class="footer-newsletter">
+
+  {% load_banners position: 'rodape-newsletter' limit: 1 %}
+  {% for banner in loaded_banners %}
+    {% if banner.subtitle != blank %}
+      <h3 class="text">{{ banner.subtitle }}</h3>
+    {% endif %}
+  {% endfor %}
+
+  <form class="form" data-webform="newsletter">
+    <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter"/>
+    <input type="hidden" name="reply_to" id="reply_to" value=""/>
+    <input type="text" name="vnda" style="display: none !important" type="text"/>
+
+    <div class="field">
+      <input type="email" class="input" placeholder="Email" name="email" required/>
+      <button type="submit" class="action button" aria-label="Cadastrar e-mail na newsletter">ENVIAR</button>
+    </div>
+
+    <div class="msg-retorno" data-msg-retorno="">
+      <div data-msg=""></div>
+      <div class="msg-success" data-msg-success>
+        <p>Cadastrado com sucesso!</p>
+      </div>
+      <div class="msg-error" data-msg-error>
+        <p>Problema ao enviar, tente novamente.</p>
+      </div>
+    </div>
+  </form>
+
+  {% render 'partials/components/social' %}
+</div>

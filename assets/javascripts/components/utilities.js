@@ -1,4 +1,41 @@
 // ===============================================================
+// SERIALIZE ARRAY
+// ===============================================================
+export function serializeArray(form) {
+  // Create a new FormData object
+  const formData = new FormData(form);
+
+  // Create an array to hold the name/value pairs
+  const pairs = [];
+
+  // Add each name/value pair to the array
+  for (const [name, value] of formData) {
+    pairs.push({ name, value });
+  }
+
+  // Return the array
+  return pairs;
+}
+
+// ===============================================================
+// URL ENCODE FORM DATA
+// ===============================================================
+export function urlencodeFormData(formData) {
+  let string = '';
+
+  function encode(s) {
+    return encodeURIComponent(s).replace(/%20/g, '+');
+  }
+
+  for (const pair of formData.entries()) {
+    if (typeof pair[1] == 'string') {
+      string += (string ? '&' : '') + encode(pair[0]) + '=' + encode(pair[1]);
+    }
+  }
+  return string;
+}
+
+// ===============================================================
 // MENSAGEM DE RESPOSTA
 // ===============================================================
 export function setMsgResponse(_msg, _type, _$parent) {
@@ -62,6 +99,37 @@ export function getPriceProd() {
     });
   }
 };
+
+// ===============================================================
+// SLIDE TOGGLE
+// ===============================================================
+export function slideToggle(contentWrapper, content, duration = 500) {
+  let initialHeight = window.getComputedStyle(contentWrapper).height;
+
+  if (initialHeight == '0px') {
+    return slideDown(contentWrapper, content, duration);
+  } else {
+    return slideUp(contentWrapper, duration);
+  }
+}
+
+// ===============================================================
+// SLIDE UP
+// ===============================================================
+export function slideUp(contentWrapper, duration = 500) {
+  contentWrapper.style.height = '0px';
+  contentWrapper.style.transition = `height ${duration} ease`;
+}
+
+// ===============================================================
+// SLIDE DOWN
+// ===============================================================
+export function slideDown(contentWrapper, content, duration = 500) {
+  let innerHeight = content.clientHeight;
+
+  contentWrapper.style.height = `${innerHeight}px`;
+  contentWrapper.style.transition = `height ${duration} ease`;
+}
 
 // ===============================================================
 // DEBOUNCE
@@ -191,34 +259,3 @@ export function getClearNumber(_val) {
 
   return false;
 };
-
-export function setLabels() {
-  $('[data-label-input]').on('focus', 'input, textarea, select', function () {
-    var $field = $(this).closest('[data-label-input]');
-    var $label = $field.find('label');
-
-    $label.addClass('on-focus');
-  });
-
-  $('[data-label-input]').on('blur', 'input, textarea, select', function () {
-    var $field = $(this).closest('[data-label-input]');
-    var $label = $field.find('label');
-
-    $label.removeClass('on-focus');
-  });
-
-  $('[data-label-input]').on('change', 'input, textarea, select', function () {
-      var $field = $(this).closest('[data-label-input]');
-      var $label = $field.find('label');
-
-      $field.removeClass('invalid');
-      $field.removeClass('valid');
-
-      if ($(this).val() != '') {
-        $label.addClass('not-empty');
-      } else {
-        $label.removeClass('not-empty');
-      }
-    }
-  );
-}

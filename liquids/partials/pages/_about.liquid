@@ -1,0 +1,66 @@
+{% head %}
+  <link href="pages/institucional/about.css" inline rel="stylesheet" type="text/css">
+{% endhead %}
+
+{% render 'partials/pages/components/page_fullbanner', page: page, position: 'sobre-titulo', background: false, type: '-custom' %}
+
+{% load_banners position: 'sobre-conteudo' limit: 1 %}
+{% for banner in loaded_banners %}
+  <section class="section-content container">
+
+    {% if banner.subtitle != blank %}
+      <h1 class="title">{{ banner.subtitle }}</h1>
+    {% endif %}
+
+    {{ banner.description }}
+  </section>
+{% endfor %}
+
+<section class="section-banners container">
+  {% load_banners position: 'sobre-banner-grid' %}
+  {% for banner in loaded_banners %}
+
+    {% capture data_srcset %}
+      {{ banner.file_url | resize: '360x' }} 360w,
+      {{ banner.file_url | resize: '480x' }} 480w,
+      {{ banner.file_url | resize: '575x' }} 575w,
+      {{ banner.file_url | resize: '650x' }} 650w,
+      {{ banner.file_url | resize: '780x' }} 780w,
+      {{ banner.file_url | resize: '860x' }} 860w,
+      {{ banner.file_url | resize: '991x' }} 991w
+    {% endcapture %}
+    
+    {% capture data_sizes %}
+      (max-width: 360px) 360px,
+      (max-width: 480px) 480px,
+      (max-width: 767px) 780px,
+      (max-width: 991px) 991px,
+      (max-width: 1280px) 575px,
+      (max-width: 1440px) 650px,
+      860px
+    {% endcapture %}
+
+    <div class="banner">
+      {% if banner.file_url != blank %}
+        <figure class="image -horizontal">
+          <img
+            class="lazy"
+            data-srcset="{{ data_srcset | strip_newlines | strip }}"
+            data-sizes="{{ data_sizes | strip_newlines | strip }}"
+            alt="{{ banner.title }}"
+          />
+          <div class="skeleton"></div>
+        </figure>
+
+        <div class="content">
+          {{ banner.description }}
+
+          {% if banner.url != blank and banner.subtitle != blank %}
+            <a href="{{ banner.url }}" class="button-add">{{ banner.subtitle }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+  {% endfor %}
+</section>

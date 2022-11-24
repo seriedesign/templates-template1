@@ -1,36 +1,53 @@
-const Pages = {
-    setCollapsesAtendimento: function(){
-        $('[data-action="toggle-content"]').on('click', function(event) {
-            event.preventDefault();
-      
-            $('.section-content').slideUp();
-      
-            var parent = $(this).parent('h2'),
-                answer = parent.siblings('.section-content');
-      
-            if(parent.hasClass('active')) {
-              parent.removeClass('active');
-              answer.slideUp();
-            } else {
-              $('h2').removeClass('active');
-              answer.slideDown();
-              parent.addClass('active');
-            }
-          });
-      
-          $(document).ready(function () {
-            if(location.hash != null && location.hash != "") {
-              $('.section-content').slideUp();
-      
-              $('h2').removeClass('active');
-              $(location.hash).addClass('active');
-              $(location.hash).siblings('.section-content').slideDown();
-            }
-        });
-    },
-    init: function () {
-        this.setCollapsesAtendimento();
-    },
+import { slideToggle, slideDown } from '../components/utilities';
+
+const Page = {
+  accordionsFaq: function () {
+    var collapseWrapper;
+    var contentWrapper;
+    var content;
+
+    // No primeiro load verifica se tem o id do collapse na url e abre ela
+    // console.log(document.location.hash);
+
+    let urlCollapseId = document.location.hash;
+
+    if (urlCollapseId) {
+      collapseWrapper = document.querySelector(urlCollapseId);
+      contentWrapper = collapseWrapper.querySelector('.content-wrapper');
+      content = collapseWrapper.querySelector('.content');
+
+      // Da scroll na página até o collapse
+      window.scrollTo({
+        top: contentWrapper.offsetTop - 300,
+        behavior: 'smooth',
+      });
+
+      // Abre o collapse
+      slideDown(contentWrapper, content, 300);
+    }
+
+    // Lida com o clique nos collapses
+    var collapseButtons = document.querySelectorAll('[open-collapse]');
+
+    collapseButtons.forEach((button) => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        collapseWrapper = button.closest('[data-collapse]');
+        contentWrapper = collapseWrapper.querySelector('.content-wrapper');
+        content = collapseWrapper.querySelector('.content');
+
+        collapseWrapper.classList.toggle('-open');
+
+        slideToggle(contentWrapper, content, 300);
+      });
+    });
+  },
+  init: function () {
+    var _this = this;
+
+    _this.accordionsFaq();
+  },
 };
 
-export default Pages;
+export default Page;

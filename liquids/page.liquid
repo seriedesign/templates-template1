@@ -1,24 +1,16 @@
 {% head %}
   {% opengraphfor page %}
-  <link rel="stylesheet" type="text/css" href="/pages/pages_above.css" inline>
+  <link href="pages/page_above.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
 
 {% if page.slug == "onde-encontrar" %}
-  {% render "partials/pages/lojas", page: page %}
+  {% render "partials/pages/stores", page: page %}
+{% elsif page.slug == 'atendimento'  %}
+  {% render "partials/pages/contact", page: page, current_shop: current_shop %}
+{% elsif page.slug == 'sobre'  %}
+  {% render "partials/pages/about", page: page %}
+{% elsif page.slug == 'perguntas-frequentes'  %}
+  {% render "partials/pages/faq", page: page %}
 {% else %}
-  <div class="custom-page">
-    {% render "partials/pages/header", page: page, current_shop: current_shop %}
-    <div class="container-fluid">
-      <div class="page-content">
-        {% if page.slug == "atendimento" %}
-          {% render "partials/pages/atendimento", page: page, current_shop: current_shop %}
-        {% else %}
-          {% render "partials/pages/default", page: page, current_shop: current_shop %}
-        {% endif %}
-      </div>
-    </div>
-  </div>
-
-  {% assign position_grid = '-banner-grid' | prepend: page.slug %}
-  {% render 'partials/home/section_banners_grid', position: position_grid %}
+  {% render "partials/pages/default", page: page, current_shop: current_shop %}
 {% endif %}

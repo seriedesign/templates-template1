@@ -1,0 +1,12 @@
+.logo {
+  img {
+    width: 15rem;
+    object-fit: contain;
+    @include media('md') {
+      width: 20rem;
+    }
+    @include media('lg') {
+      width: 16.67rem;
+    }
+  }
+}
