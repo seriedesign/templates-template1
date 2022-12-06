@@ -7,25 +7,28 @@
     {% endif %}
   {% endfor %}
 
-  <form class="form" data-webform="newsletter">
-    <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter"/>
-    <input type="hidden" name="reply_to" id="reply_to" value=""/>
-    <input type="text" name="vnda" style="display: none !important" type="text"/>
+  <form class="form" data-webform="newsletter" id="newsletter-form">
+    <fieldset form="newsletter-form">
+      <input type="hidden" name="key" value="{{ current_shop.subdomain }}-newsletter"/>
+      <input type="hidden" name="reply_to" id="reply_to" value=""/>
 
-    <div class="field">
-      <input type="email" class="input" placeholder="Email" name="email" required/>
-      <button type="submit" class="action button" aria-label="Cadastrar e-mail na newsletter">ENVIAR</button>
-    </div>
+      <input type="text" name="vnda" tabindex="-1" autocomplete="off" required />
 
-    <div class="msg-retorno" data-msg-retorno="">
-      <div data-msg=""></div>
-      <div class="msg-success" data-msg-success>
-        <p>Cadastrado com sucesso!</p>
+      <div class="field">
+        <input type="email" class="input" placeholder="Email" name="email" required/>
+        <button type="button" class="action button" aria-label="Cadastrar e-mail na newsletter">ENVIAR</button>
       </div>
-      <div class="msg-error" data-msg-error>
-        <p>Problema ao enviar, tente novamente.</p>
+
+      <div class="messages" data-msg-retorno>
+        <p class="msg-received" data-msg></p>
+        <p class="msg-received msg-success" data-msg-success>
+          Obrigado! Enviado com sucesso.
+        </p>
+        <p class="msg-received msg-error" data-msg-error>
+          Problema ao enviar, tente novamente.
+        </p>
       </div>
-    </div>
+    </fieldset>
   </form>
 
   {% render 'partials/components/social' %}

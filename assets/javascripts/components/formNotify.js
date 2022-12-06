@@ -34,7 +34,7 @@ const FormNotify = {
 
           form.classList.add('error');
           form.querySelector('.msg-error').classList.add('-visible');
-          form.querySelector('.action').innerHTML = 'Enviado';
+          form.querySelector('.action').innerHTML = 'Falha ao enviar';
 
           setTimeout(() => {
             form.classList.remove('error');
@@ -49,7 +49,7 @@ const FormNotify = {
 
         form.classList.add('error');
         form.querySelector('.msg-error').classList.add('-visible');
-        form.querySelector('.action').innerHTML = 'Enviado';
+        form.querySelector('.action').innerHTML = 'Falha ao enviar';
 
         setTimeout(() => {
           form.classList.remove('error');
@@ -101,7 +101,7 @@ const FormNotify = {
 
         form.classList.add('error');
         form.querySelector('.msg-error').classList.add('-visible');
-        form.querySelector('.action').innerHTML = 'Enviado';
+        form.querySelector('.action').innerHTML = 'Falha ao enviar';
 
         setTimeout(() => {
           form.classList.remove('error');
