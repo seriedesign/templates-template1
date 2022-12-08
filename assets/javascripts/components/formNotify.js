@@ -117,18 +117,6 @@ const FormNotify = {
       console.error(error);
     }
   },
-  
-  init: function () {
-    const _this = this;
-
-    const notifyform = document.querySelector('[data-form-notify]');
-
-    notifyform.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      _this.submitNotify(notifyform);
-    });
-  },
 };
 
 export default FormNotify;
