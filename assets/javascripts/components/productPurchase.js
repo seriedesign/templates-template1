@@ -341,8 +341,6 @@ const ProductPurchase = {
           if (imageSkus != null && imageSkus != '') arrSkus = imageSkus.split(',');
           let hasChanged = false;
 
-          // console.log("----", imageSkus)
-
           // Mostra as imagens que contém o sku
           for (const arrSku of arrSkus) {
             if (arrSku != '' && arrSku === sku) {

@@ -44,7 +44,6 @@ const Product = {
           // Procura imagens que contém o SKU da variante
           const images = Array.from(_this.sliderProduct.querySelectorAll('[data-image]'));
           const imagesWithSku = images.filter(image => {
-            console.log("image...: ",image.getAttribute('data-skus-image'))
             if (image.getAttribute('data-skus-image').includes(variants[i].sku)) {
               return image
             }
@@ -57,7 +56,6 @@ const Product = {
 
           const thumbs = Array.from(_this.thumbsProduct.querySelectorAll('[data-image-thumb]'));
           const thumbsWithSku = thumbs.filter(thumb => {
-            console.log("thumb...: ",thumb.getAttribute('data-skus-image'))
             if (thumb.getAttribute('data-skus-image').includes(variants[i].sku)) {
               return thumb
             }
