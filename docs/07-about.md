@@ -1,3 +1,5 @@
+
+
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/sobre.png)
 
@@ -122,3 +124,5 @@
 | **URL**       | :large_blue_circle: | Link de direcionamento                                 |
 | **Posição**   | :black_circle:      | `sobre-banner-grid`                                    |
 | **Cor**       | :large_blue_circle: | Selecionar a cor do texto e do botão                   |
+
+***

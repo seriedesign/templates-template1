@@ -1,3 +1,5 @@
+
+
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/perguntas-frequentes.png)
 
@@ -92,3 +94,5 @@
 | **URL**       | :large_blue_circle: | ID da pergunta. Use um nome único, sem caracteres especiais e espaços |
 | **Posição**   | :black_circle:      | `perguntas-frequentes-item`                            |
 | **Cor**       | :no_entry:          |                                                        |
+
+***

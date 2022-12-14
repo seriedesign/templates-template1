@@ -9,7 +9,7 @@
   {% assign class_inactive = '' %}
 {% endif %}
 
-<div class="image-thumb {{ class_without_skus }} {{ class_inactive }} swiper-slide" data-sku-images="{{ data_skus }}" data-image-thumb>
+<div class="image-thumb {{ class_without_skus }} {{ class_inactive }} swiper-slide" data-skus-image="{{ data_skus }}" data-image-thumb>
   <figure class="image -square">
     {% if forloop.index > 5 %}
       <img src="{{ image.url | resize: '100x100' }}" alt="{{ product.name }}" />

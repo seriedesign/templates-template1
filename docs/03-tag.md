@@ -1,3 +1,5 @@
+
+
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/tag.png)
 
@@ -138,3 +140,5 @@ Estes filtros são padrão da plataforma, gerados de forma automática:
 | **URL**       | :large_blue_circle: | Link de direcionamento                                 |
 | **Posição**   | :black_circle:      | `filtro-preco`                                         |
 | **Cor**       | :large_blue_circle: | Selecionar a cor do texto e do botão                   |
+
+***

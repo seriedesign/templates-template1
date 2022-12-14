@@ -21,7 +21,7 @@
 {% assign current_product = product %}
 {% assign tag_medidas = product.tags | where: 'type', 'guia-de-medidas' | first %}
 
-<section class="section-product" data-section-product data-product-box>
+<section class="section-product" data-section-product data-product-box data-product="{{ product.id }}">
   {% render 'partials/content/product/images/images', product: product %}
   {% render 'partials/content/product/infos/infos', product: product, tag_medidas: tag_medidas %}
 </section>
