@@ -1,3 +1,6 @@
+
+
+
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/home.png)
 
@@ -196,3 +199,5 @@ Descrição do banner alinhado à esquerda.
 | **URL**       | :no_entry:          |                                                        |
 | **Posição**   | :black_circle:      | `home-texto-instagram`                                 |
 | **Cor**       | :no_entry:          |                                                        |
+
+***

@@ -1,3 +1,6 @@
+
+
+
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/produto.png)
 
@@ -121,3 +124,5 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 | **Descrição** | :no_entry:          |                                                                       |
 | **Tipo**      | :large_blue_circle: | `relacionado`                                                         |
 | **Imagem**    | :no_entry:          |                                                                       |
+
+***

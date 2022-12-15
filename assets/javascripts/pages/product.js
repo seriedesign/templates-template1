@@ -42,7 +42,7 @@ const Product = {
           //console.info(variants[i]);
 
           // Procura imagens que contém o SKU da variante
-          const images = _this.sliderProduct.querySelectorAll('[data-image]');
+          const images = Array.from(_this.sliderProduct.querySelectorAll('[data-image]'));
           const imagesWithSku = images.filter(image => {
             if (image.getAttribute('data-skus-image').includes(variants[i].sku)) {
               return image
@@ -54,7 +54,7 @@ const Product = {
             image.classList.add('-active');
           });
 
-          const thumbs = _this.thumbsProduct.querySelectorAll('[data-image-thumb]');
+          const thumbs = Array.from(_this.thumbsProduct.querySelectorAll('[data-image-thumb]'));
           const thumbsWithSku = thumbs.filter(thumb => {
             if (thumb.getAttribute('data-skus-image').includes(variants[i].sku)) {
               return thumb
@@ -90,6 +90,7 @@ const Product = {
       slidesPerView: 1,
       speed: 1000,
       watchOverflow: true,
+      watchSlidesProgress: true,
       thumbs: {
         swiper: thumbs,
       },

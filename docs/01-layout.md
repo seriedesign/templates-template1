@@ -1,3 +1,6 @@
+
+
+
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/home.png)
 
@@ -300,3 +303,5 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | **Cor**       | :large_blue_circle: | Opcional, se selecionado irá mudar a cor de fundo da popup |
 
 **Obs**: Caso deseje trocar o texto após o envio do formulário, separar os dois textos com `---` o campo descrição. O segundo texto (abaixo da divisão) será exibido somente se o formulário de newsletter for enviado corretamente.
+
+***
