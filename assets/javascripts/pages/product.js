@@ -1,4 +1,3 @@
-import FormNotify from '../components/formNotify';
 import Shipping from '../components/shipping';
 
 import { slideToggle } from '../components/utilities';
@@ -267,7 +266,6 @@ const Product = {
     this.setGallery();
     this.setZoom();
     this.setDescriptionTabs();
-    FormNotify.init();
     Shipping.init();
     this.setRelatedProducts();
     this.setPopupSizes();

@@ -3,7 +3,7 @@
   margin-top: 4rem;
   &.-active { display: block }
 
-  > .label {
+  > fieldset .label {
     display: inline-block;
     width: 100%;
     text-align: center;
@@ -12,20 +12,20 @@
     margin-bottom: 2rem;
   }
 
-  > .field {
+  > fieldset .field {
     width: 100%;
     display: flex;
     align-items: center;
     border: 1px solid var(--black);
   }
 
-  > .field .input {
+  > fieldset .field .input {
     flex: 1;
     display: inline-block;
     padding: 1rem;
   }
 
-  > .field .button-add {
+  > fieldset .field .button-add {
     background-color: var(--black);
     color: var(--white);
     &:hover {
