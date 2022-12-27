@@ -3,43 +3,43 @@
 // ===============================================================
 export function setNewsletterPopup() {
   window.addEventListener('load', () => {
-
     // Seleciona o elemento
     const root = document.querySelector('#component-popup-newsletter-root');
 
-    // Define propriedades do componente
-    let maxWidth = window.data_popup.maxWidth;
-    let imageUrl = window.data_popup.imageUrl;
-    let title = window.data_popup.title;
-    let description = window.data_popup.description;
-    let subdomain = window.data_popup.subdomain;
-    let successMessage = window.data_popup.success;
+    if (root) {
+      // Define propriedades do componente
+      let maxWidth = window.data_popup.maxWidth;
+      let imageUrl = window.data_popup.imageUrl;
+      let title = window.data_popup.title;
+      let description = window.data_popup.description;
+      let subdomain = window.data_popup.subdomain;
+      let successMessage = window.data_popup.success;
 
-    // Inicia o componente
-    const componentNewsletterPopup = new Vnda.Component.NewsletterPopup({
-      maxWidth: maxWidth,
-      maxHeight: 500,
-      imageUrl: imageUrl,
-      imagePosition: 'left',
-      popupPosition: 'center',
-      title: title,
-      description: description,
-      textBtnSubmit: 'Enviar',
-      classBtnSubmit: 'btn-newsletter',
-      formKey: `${subdomain}-newsletter`,
-      hasNameField: false,
-      hasLastNameField: false,
-      hasDateOfBirthField: false,
-      hasPhoneField: false,
-      successMessage: successMessage,
-      delay: 500,
-      frequency: '7',
-      language: 'pt-BR'
-    });
+      // Inicia o componente
+      const componentNewsletterPopup = new Vnda.Component.NewsletterPopup({
+        maxWidth: maxWidth,
+        maxHeight: 500,
+        imageUrl: imageUrl,
+        imagePosition: 'left',
+        popupPosition: 'center',
+        title: title,
+        description: description,
+        textBtnSubmit: 'Enviar',
+        classBtnSubmit: 'btn-newsletter',
+        formKey: `${subdomain}-newsletter`,
+        hasNameField: false,
+        hasLastNameField: false,
+        hasDateOfBirthField: false,
+        hasPhoneField: false,
+        successMessage: successMessage,
+        delay: 500,
+        frequency: '7',
+        language: 'pt-BR',
+      });
 
-    // Renderiza o componente
-    componentNewsletterPopup.render(root);
-    
+      // Renderiza o componente
+      componentNewsletterPopup.render(root);
+    }
   });
 }
 
@@ -53,100 +53,102 @@ export function setFilters() {
   // Seleciona o elemento
   var root = document.querySelector('#component-products-filter-root');
 
-  // Define filtros de categoria
-  let tags = aggregations.types.categoria && [
-    {
-      title: 'Categoria',
-      type: 'categoria',
+  if (root) {
+    // Define filtros de categoria
+    let tags = aggregations.types.categoria && [
+      {
+        title: 'Categoria',
+        type: 'categoria',
+        style: 'list',
+        options: aggregations.types.categoria,
+      },
+    ];
+
+    // Define filtros do primeiro atributo
+    let property1 = aggregations.properties.property1.length > 0 && {
+      title: 'Cor',
+      property: 'property1',
+      style: 'colors',
+      colorsProps: {
+        showTitle: true,
+        showColor: true,
+      },
+      options: aggregations.properties.property1,
+    };
+
+    if (property1) {
+      properties.push(property1);
+    }
+
+    // Define filtros do segundo atributo
+    let property2 = aggregations.properties.property2.length > 0 && {
+      title: 'Tamanho',
+      property: 'property2',
+      style: 'grid',
+      options: aggregations.properties.property2,
+    };
+
+    if (property2) {
+      properties.push(property2);
+    }
+
+    // Define filtros do terceiro atributo
+    let property3 = aggregations.properties.property3.length > 0 && {
+      title: 'Tecido',
+      property: 'property3',
       style: 'list',
-      options: aggregations.types.categoria,
-    },
-  ];
+      options: aggregations.properties.property3,
+    };
 
-  // Define filtros do primeiro atributo
-  let property1 = aggregations.properties.property1.length > 0 && {
-    title: 'Cor',
-    property: 'property1',
-    style: 'colors',
-    colorsProps: {
-      showTitle: true,
-      showColor: true,
-    },
-    options: aggregations.properties.property1,
-  };
+    if (property3) {
+      properties.push(property3);
+    }
 
-  if (property1) {
-    properties.push(property1);
-  }
+    // Define os ranges dos preçõs
+    let mode = 'horizontal';
+    if (window.innerWidth >= 992) mode = 'vertical';
 
-  // Define filtros do segundo atributo
-  let property2 = aggregations.properties.property2.length > 0 && {
-    title: 'Tamanho',
-    property: 'property2',
-    style: 'grid',
-    options: aggregations.properties.property2,
-  };
-
-  if (property2) {
-    properties.push(property2);
-  }
-
-  // Define filtros do terceiro atributo
-  let property3 = aggregations.properties.property3.length > 0 && {
-    title: 'Tecido',
-    property: 'property3',
-    style: 'list',
-    options: aggregations.properties.property3,
-  };
-
-  if (property3) {
-    properties.push(property3);
-  }
-
-  // Define os ranges dos preçõs
-  let mode = 'horizontal';
-  if (window.innerWidth >=992) mode = 'vertical'
-
-  if (filterRange.length > 0) {
-    const convertedPrices = filterRange.map((range) => {
-      var itens = [];
-      range.map((item) => {
-        itens.push(parseFloat(item));
+    if (filterRange.length > 0) {
+      const convertedPrices = filterRange.map((range) => {
+        var itens = [];
+        range.map((item) => {
+          itens.push(parseFloat(item));
+        });
+        return itens;
       });
-      return itens;
+
+      filterRange = convertedPrices.sort((a, b) => a[0] - b[0]);
+    } else {
+      filterRange = [
+        [1, 99.99],
+        [100, 199.99],
+        [200, 399.99],
+        [300, 399.99],
+        [400, 499.99],
+      ];
+    }
+
+    // Inicia o componente
+    componentFilters = new Vnda.Component.ProductsFilter({
+      mode: mode,
+      hasSort: true,
+      filterOnClick: false,
+      resetMode: 'all',
+      // tags type "categoria"
+      tags: tags,
+      // properties
+      properties: properties,
+      // price
+      price: [aggregations.min_price, aggregations.max_price],
+      priceProps: {
+        mode: 'options',
+        options: filterRange,
+      },
     });
 
-    filterRange = convertedPrices.sort((a, b) => a[0] - b[0]);
-  } else {
-    filterRange = [
-      [1, 99.99],
-      [100, 199.99],
-      [200, 399.99],
-      [300, 399.99],
-      [400, 499.99],
-    ];
+    // Renderiza o componente
+    componentFilters.render(root);
   }
-
-  // Inicia o componente
-  componentFilters = new Vnda.Component.ProductsFilter({
-    mode: mode,
-    hasSort: true,
-    filterOnClick: false,
-    resetMode: 'all',
-    // tags type "categoria"
-    tags: tags,
-    // properties
-    properties: properties,
-    // price
-    price: [aggregations.min_price, aggregations.max_price],
-    priceProps: {
-      mode: 'options',
-      options: filterRange,
-    },
-  });
-
-  // Renderiza o componente
-  componentFilters.render(root);
 }
 
 // ===============================================================
@@ -156,37 +158,39 @@ export function setLogin() {
   // Seleciona o elemento
   const root = document.querySelector('#component-login-static-root');
 
-  // Define link para o Facebook
-  let facebook_connect_url = root.getAttribute('data-facebook');
+  if (root) {
+    // Define link para o Facebook
+    let facebook_connect_url = root.getAttribute('data-facebook');
 
-  // Inicia o componente
-  window.componentLogin = {}
-  window.componentLogin['static'] = new Vnda.Component.Login({
-    mode: 'static',
-    formProps: {
-      login: {
-        buttons: {
-          facebook: {
-            link: facebook_connect_url,
+    // Inicia o componente
+    window.componentLogin = {};
+    window.componentLogin['static'] = new Vnda.Component.Login({
+      mode: 'static',
+      formProps: {
+        login: {
+          buttons: {
+            facebook: {
+              link: facebook_connect_url,
+            },
           },
+          hasFacebook: false,
         },
-        hasFacebook: false
+        register: {
+          buttons: {
+            facebook: {
+              link: facebook_connect_url,
+            },
+          },
+          hasFacebook: false,
+        },
       },
-      register: {
-        buttons: {
-          facebook: {
-            link: facebook_connect_url,
-          },
-        },
-        hasFacebook: false
-      }
-    }
-  });
-  
-  // Renderiza o componente
-  componentLogin['static'].render(root);
+    });
 
-  // Esconde o loader
-  const loader = document.querySelector('.loader');
-  if (loader) loader.classList.add('-hidden')
+    // Renderiza o componente
+    componentLogin['static'].render(root);
+
+    // Esconde o loader
+    const loader = document.querySelector('.loader');
+    if (loader) loader.classList.add('-hidden');
+  }
 }
