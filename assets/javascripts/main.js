@@ -6,8 +6,6 @@ import ProductPurchase from './components/productPurchase';
 
 import { setNewsletterPopup } from './components/vndaComponents';
 
-const page = document.querySelector('body').getAttribute('data-page');
-
 // ==========================================
 // Inicialização
 // ==========================================
@@ -18,9 +16,6 @@ window.addEventListener('DOMContentLoaded', () => {
   CartDrawer.init();
   Webforms.init();
   setNewsletterPopup();
-
   ProductPurchase.init()
-
   if (window.innerWidth < 992) MenuMobile.init()
-
 });
