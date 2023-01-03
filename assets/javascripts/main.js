@@ -23,33 +23,4 @@ window.addEventListener('DOMContentLoaded', () => {
 
   if (window.innerWidth < 992) MenuMobile.init()
 
-  if (page == 'home') {
-    import('./pages/home')
-      .then(({ default: Home }) => { Home.init() })
-      .catch(error => { console.error(error) })
-  }
-
-  if (page == 'product') {
-    import('./pages/product')
-      .then(({ default: Product }) => { Product.init() })
-      .catch(error => { console.error(error) })
-  }
-  
-  if (page == 'tag') {
-    import('./pages/tag')
-      .then(({ default: Tag }) => { Tag.init() })
-      .catch(error => { console.error(error) })
-  }
-  
-  if (page == 'login') {
-    import('./pages/loginPage')
-      .then(({ default: LoginPage }) => { LoginPage.init() })
-      .catch(error => { console.error(error) })
-  }
-
-  if (page == 'page') {
-    import('./pages/pages')
-      .then(({ default: Pages }) => { Pages.init() })
-      .catch(error => { console.error(error) })
-  }
 });

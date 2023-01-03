@@ -6,6 +6,10 @@
   <link rel="stylesheet" href="{{ 'pages/product.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
 {% endhead %}
 
+{% body %}
+  <script src="{{ 'product.js' | javascript_path }}"></script>
+{% endbody %}
+
 {% comment %} ========== {% endcomment %}
 
 {% assign descricao_curta = '' %}
