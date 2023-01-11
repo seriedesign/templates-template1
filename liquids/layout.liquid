@@ -39,7 +39,11 @@
   <body class="{{ template_class }}" data-page="{{ template }}">
 
     <div class="wrapper" id="wrapper">
-      
+    
+      {% if mobile %}
+        {% include 'partials/content/header/menu_mobile', img_logo: img_logo %}
+      {% endif %}
+
       {% render 'partials/common/header',
         home_url: home_url,
         template: template,
@@ -97,3 +101,4 @@
     <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script>
   </body>
 </html>
+
