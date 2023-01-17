@@ -2,75 +2,118 @@ import Shipping from '../components/shipping';
 
 import { slideToggle } from '../components/utilities';
 
-import Swiper, { Navigation, Lazy, Zoom, Thumbs } from 'swiper';
-Swiper.use([Navigation, Lazy, Zoom, Thumbs]);
-
-window.sliderProduct = []
+import Swiper, { Manipulation, Navigation, Lazy, Zoom, Thumbs } from 'swiper';
+Swiper.use([Manipulation, Navigation, Lazy, Zoom, Thumbs]);
 
 const Product = {
-  sectionProduct: document.querySelector('[data-section-product]'),
-  wrapperImages: document.querySelector('[data-product-images]'),
-  sliderProduct: document.querySelector('[data-product-images] [data-main-slider]'),
-  thumbsProduct: document.querySelector('[data-product-images] [data-slider-thumbs]'),
-  
-  // Exibe as primeiras imagens do produto ** Importante para quando houver imagem por sku **
-  showFirstImages: function () {
-    const _this = this;
-    const id = document.querySelector('[data-section-product]').getAttribute('data-product');
-    const variants = window.productVariants[id];
-    const imagesWithoutSkus = _this.sliderProduct.querySelectorAll('.image-without-sku');
-
-    let thumbsWithoutSkus = [];
-    if (_this.thumbsProduct) thumbsWithoutSkus = _this.thumbsProduct.querySelectorAll('.image-without-sku');
-
-    if (imagesWithoutSkus && imagesWithoutSkus.length > 0) {
-      // Todas as imagens sem skus são exibidas sempre
-      imagesWithoutSkus.forEach(image => {
-        image.classList.remove('-inactive')
-        image.classList.add('-active')
-      });
-      thumbsWithoutSkus.forEach(thumb => {
-        thumb.classList.remove('-inactive');
-        thumb.classList.add('-active')
-      })
-
-    } else {
-      // Percorre todas as variantes
-      for (let i = 0; i < variants.length; i++) {
-        if (variants[i].main) {
-          //console.info(variants[i]);
-
-          // Procura imagens que contém o SKU da variante
-          const images = Array.from(_this.sliderProduct.querySelectorAll('[data-image]'));
-          const imagesWithSku = images.filter(image => {
-            if (image.getAttribute('data-skus-image').includes(variants[i].sku)) {
-              return image
-            }
-          })
-
-          imagesWithSku.forEach((image) => {
-            image.classList.remove('-inactive');
-            image.classList.add('-active');
-          });
-
-          const thumbs = Array.from(_this.thumbsProduct.querySelectorAll('[data-image-thumb]'));
-          const thumbsWithSku = thumbs.filter(thumb => {
-            if (thumb.getAttribute('data-skus-image').includes(variants[i].sku)) {
-              return thumb
-            }
-          })
-
-          thumbsWithSku.forEach((thumb) => {
-            thumb.classList.remove('-inactive');
-            thumb.classList.add('-active');
-          });
-        }
-      }
-    }
+  mainSlider: {
+    element: document.querySelector('[data-main-slider]'),
+    swiper: false
   },
+  thumbsSlider: {
+    element: document.querySelector('[data-slider-thumbs]'),
+    swiper: false
+  },
+  sectionProduct: document.querySelector('[data-section-product]'),
+  imagesWithoutSkus: [],
+  thumbsWithoutSkus: [],
+  imagesWithSkus: {},
+  thumbsWithSkus: {},
+
+  setImages: function () {
+    const mainProdId = window.mainProduct;
+    const variants = window.productVariants[mainProdId];
+    let skus = []
+    if (variants) skus = variants.map(variant => variant.sku)
+
+    // Armazena os slides de imagens com e sem SKU
+    Product.setImagesWithSkus(skus);
+    Product.setImagesWithoutSkus();
+
+    // Altera as imagens conforme troca de SKU selecionado
+    Product.sectionProduct.addEventListener('vnda:sku-change', event => {
+      Product.updateImages(event.detail.sku);
+    })
+
+    // Exibe as imagens do SKU da primeira variante
+    const sku = Product.sectionProduct.querySelector('[data-product-purchase] [name="sku"]').value
+    Product.updateImages(sku)
+  },
+
+  setImagesWithoutSkus: function() {
+    const thumbsElement = Product.thumbsSlider.element;
+    const mainElement = Product.mainSlider.element;
+
+    if (thumbsElement)
+      Product.thumbsWithoutSkus = thumbsElement.querySelectorAll('[data-without-sku]')
+    
+    if (mainElement)
+      Product.imagesWithoutSkus = mainElement.querySelectorAll('[data-without-sku]')
+  },
+
+  setImagesWithSkus: function(skus) {
+    const thumbsElement = Product.thumbsSlider.element;
+    const mainElement = Product.mainSlider.element;
+
+    // Busca todas as imagens marcadas com SKU
+    const images = [
+      ...thumbsElement.querySelectorAll('[data-with-sku]'),
+      ...mainElement.querySelectorAll('[data-with-sku]')
+    ]
+
+    // Separa as imagens dentro por SKU, dentro de Thumbs e Main
+    skus.forEach(sku => {
+
+      Product.imagesWithSkus[sku] = [];
+      Product.thumbsWithSkus[sku] = [];
+
+      images.forEach(image => {
+        const imageSkus = image.getAttribute('data-skus');
+        let type = 'main';
+        if (image.getAttribute('data-image-thumb') != null) type = 'thumb';
+
+        if (imageSkus.includes(sku)) {
+          (type == 'main') ?
+            Product.imagesWithSkus[sku].push(image) :
+            Product.thumbsWithSkus[sku].push(image)
+        }
+      })
+    })
+  },
+
+  updateImages: function (sku) {
+    const thumbs = Product.thumbsSlider.swiper;
+    const main = Product.mainSlider.swiper;
+    const skuThumbs = Product.thumbsWithSkus[sku];
+    const skuImages = Product.imagesWithSkus[sku];
+
+    // Adiciona/Remove imagens do swiper thumbs
+    // de acordo com sku selecionado
+    thumbs.removeAllSlides();
+    thumbs.appendSlide(Product.thumbsWithoutSkus);
+    if (skuThumbs) thumbs.appendSlide(skuThumbs);
+
+    // Adiciona/Remove imagens do swiper principal
+    // de acordo com sku selecionado
+    main.removeAllSlides();
+    main.appendSlide(Product.imagesWithoutSkus);
+    if (skuImages) main.appendSlide(skuImages);
+
+    // Atualiza o swiper após a remoção/adicão de slides
+    thumbs.update();
+    main.update();
+    main.thumbs.update();
+    thumbs.lazy.load();
+    main.lazy.load();
+
+    // Muda para o primeiro slide
+    thumbs.slideTo(0);
+    main.slideTo(0);
+  },
+
   setGallery: function () {
     // Cria swipers thumb e principal
-    const thumbs = new Swiper('[data-slider-thumbs]', {
+    const thumbs = new Swiper(Product.thumbsSlider.element, {
       direction: 'vertical',
       slidesPerView: 5,
       spaceBetween: 10,
@@ -85,7 +128,7 @@ const Product = {
       }
     });
 
-    const gallery = new Swiper('[data-main-slider]', {
+    const main = new Swiper(Product.mainSlider.element, {
       slidesPerView: 1,
       speed: 1000,
       watchOverflow: true,
@@ -108,38 +151,13 @@ const Product = {
       }
     });
 
-    // Troca de thumbs com clique nas thumbs. Considera imagens que são escondidas conforme variante ativa
-    window.addEventListener('click', (event) => {
-      const element = event.target;
-
-      if (element.getAttribute('data-image-thumb') != null) {
-        let slideIndex = 0;
-        const allVisibleThumbs = document.querySelectorAll('[data-image-thumb].-active, [data-image-thumb].image-without-sku');
-
-        for (let index = 0; index < allVisibleThumbs.length; index++) {
-          const thumb = allVisibleThumbs[index];
-          if (thumb === element) {
-            slideIndex = index;
-            break;
-          }
-        }
-
-        const allThumbs = document.querySelectorAll('[data-image-thumb]');
-        allThumbs.forEach(thumb => thumb.classList.remove('-selected'))
-        element.classList.add('-selected');
-        
-        gallery.slideTo(slideIndex);
-      }
-    });
-
-    // Salva instâncias dos swipers para uso por outros componentes
-    window.sliderProduct.push(gallery);
-    if (Product.thumbsProduct != null) window.sliderProduct.push(thumbs);
+    Product.thumbsSlider.swiper = thumbs;
+    Product.mainSlider.swiper = main;
   },
 
   setZoom: function() {
 
-    const gallery = window.sliderProduct[0];
+    const gallery = Product.mainSlider.swiper;
 
     // Adiciona acompanhamento do mouse ao zoom do Swiper, no Desktop
     if (window.innerWidth > 991) {
@@ -262,8 +280,8 @@ const Product = {
   },
  
   init: function () {
-    this.showFirstImages();
     this.setGallery();
+    this.setImages();
     this.setZoom();
     this.setDescriptionTabs();
     Shipping.init();

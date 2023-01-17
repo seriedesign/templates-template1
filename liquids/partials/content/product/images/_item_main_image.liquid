@@ -1,13 +1,11 @@
-
+{% assign sku_status = '' %}
 {% assign data_skus = '' %}
-{% assign class_without_skus = '' %}
-{% assign class_inactive = '-inactive' %}
 
-{% if image.skus.size > 0 %}
-  {% assign data_skus = image.skus | join: ',' %}
+{% if image.skus == blank %}
+  {% assign sku_status = 'data-without-sku' %}
 {% else %}
-  {% assign class_without_skus = 'image-without-sku' %}
-  {% assign class_inactive = '' %}
+  {% assign sku_status = 'data-with-sku' %}
+  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus="' | append: ',"' %}
 {% endif %}
 
 {% capture data_srcset %}
@@ -27,7 +25,7 @@
   780px
 {% endcapture %}
 
-<div class="item-image {{ class_without_skus }} {{ class_inactive }} swiper-slide" data-skus-image="{{ data_skus }}" data-image>
+<div class="item-image image-{{ forloop.index0 }} swiper-slide" id="image-{{ forloop.index0 }}" {{ sku_status }}  {{ data_skus }} data-image>
   <figure class="image swiper-zoom-container">
     {% if forloop.first %}
       <img
