@@ -13,18 +13,20 @@
 
   {% unless post.image contains '.mp4' %}
     {% unless post.permalink == null %}
-      {% capture html_instagram_posts %}
-        {{ html_instagram_posts }}
-        <div class="post">
-          <a href="{{ post.permalink }}" rel="external" target="_blank" class="link">
-            <figure class="image -square">
-              <img class="lazy" data-src="{{ post.image }}" alt="{{ post.title }}" />
-              <div class="skeleton"></div>
-            </figure>
-          </a>
-        </div>
-      {% endcapture %}
-      {% assign count = count | plus: 1 %}
+      {% unless post.permalink contains 'reel' %}
+        {% capture html_instagram_posts %}
+          {{ html_instagram_posts }}
+          <div class="post">
+            <a href="{{ post.permalink }}" rel="external" target="_blank" class="link">
+              <figure class="image -square">
+                <img class="lazy" data-src="{{ post.image }}" alt="{{ post.title }}" />
+                <div class="skeleton"></div>
+              </figure>
+            </a>
+          </div>
+        {% endcapture %}
+        {% assign count = count | plus: 1 %}
+      {% endunless %}
     {% endunless %}
   {% endunless %}
 {% endfor %}
