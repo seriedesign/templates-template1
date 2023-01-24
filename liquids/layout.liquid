@@ -23,6 +23,9 @@
     <script>
       window.filterRange = [];
       window.productVariants = {};
+
+      // Variável que guarda os scritps/stylesheets a serem carregados no final do arquivo
+      window.deferredSources = [];
     </script>
   </head>
 
@@ -99,6 +102,39 @@
       );
     </script>
     <script async src="{{ 'lazyload.min.js' | javascript_path }}"></script>
+
+    <script>
+      window.loadDeferredScripts = () => {
+        const sources = window.deferredSources;
+        sources.length > 0 && sources.forEach(source => {
+          let htmlTag;
+
+          if (source.includes('.js')) {
+            htmlTag = document.createElement('script');
+            htmlTag.setAttribute('src', source)
+
+          } else if (source.includes('.css')) {
+            htmlTag = document.createElement('link');
+            htmlTag.setAttribute('rel', 'stylesheet')
+            htmlTag.setAttribute('type', 'text/css')
+            htmlTag.setAttribute('href', source)
+          }
+
+          //identificador cart drawer
+          if(source.includes("cart-drawer")) {
+            htmlTag.setAttribute("data-cart-drawer-source", "");
+          }
+
+          document.body.appendChild(htmlTag)
+        })
+      }
+
+      window.setTimeout(()=> {
+        if(document.querySelectorAll("[data-cart-drawer-source]").length == 0) {
+          loadDeferredScripts();
+        }
+      }, 5000) 
+    </script>
   </body>
 </html>
 

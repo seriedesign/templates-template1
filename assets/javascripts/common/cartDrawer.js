@@ -69,8 +69,22 @@ const CartDrawer = {
   init: function () {
     const _this = this;
 
+    const interval = setInterval(() => {
+
+      if (Vnda && Vnda.Component && Vnda.Component.CartDrawer) {
+        _this.setCartDrawer();
+
+        const button = document.querySelector('[data-toggle-cart]');
+        button && button.removeAttribute('href');
+
+        clearInterval(interval);
+      }
+
+    }, 500)
+
     _this.updateCartCount();
-    _this.setCartDrawer();
+    // _this.setCartDrawer();
+
     _this.handleOpen();
   },
 };

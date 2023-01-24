@@ -17,8 +17,10 @@
 
 <div id="component-cart-drawer-root"></div>
 
-<link rel="stylesheet" href="{{ 'cart-drawer.v16.css' | component_path }}">
-<script src="{{ 'cart-drawer.v16.js' | component_path }}"></script>
+<script>
+  window.deferredSources.push("{{'cart-drawer.v17.css' | component_path }}")
+  window.deferredSources.push("{{'cart-drawer.v17.js' | component_path }}")
+</script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function(event) {
