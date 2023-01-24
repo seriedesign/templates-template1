@@ -15,7 +15,13 @@ window.addEventListener('DOMContentLoaded', () => {
   Header.init();
   CartDrawer.init();
   Webforms.init();
-  setNewsletterPopup();
   ProductPurchase.init()
   if (window.innerWidth < 992) MenuMobile.init()
+
+  const interval = setInterval(() => {
+    if (Vnda && Vnda.Component && Vnda.Component.NewsletterPopup) {
+      setNewsletterPopup();
+      clearInterval(interval);
+    }
+  }, 500)
 });

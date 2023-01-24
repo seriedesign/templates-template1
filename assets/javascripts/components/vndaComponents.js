@@ -2,45 +2,43 @@
 // NEWSLETTER POPUP
 // ===============================================================
 export function setNewsletterPopup() {
-  window.addEventListener('load', () => {
-    // Seleciona o elemento
-    const root = document.querySelector('#component-popup-newsletter-root');
+  // Seleciona o elemento
+  const root = document.querySelector('#component-popup-newsletter-root');
 
-    if (root) {
-      // Define propriedades do componente
-      let maxWidth = window.data_popup.maxWidth;
-      let imageUrl = window.data_popup.imageUrl;
-      let title = window.data_popup.title;
-      let description = window.data_popup.description;
-      let subdomain = window.data_popup.subdomain;
-      let successMessage = window.data_popup.success;
+  if (root) {
+    // Define propriedades do componente
+    let maxWidth = window.data_popup.maxWidth;
+    let imageUrl = window.data_popup.imageUrl;
+    let title = window.data_popup.title;
+    let description = window.data_popup.description;
+    let subdomain = window.data_popup.subdomain;
+    let successMessage = window.data_popup.success;
 
-      // Inicia o componente
-      const componentNewsletterPopup = new Vnda.Component.NewsletterPopup({
-        maxWidth: maxWidth,
-        maxHeight: 500,
-        imageUrl: imageUrl,
-        imagePosition: 'left',
-        popupPosition: 'center',
-        title: title,
-        description: description,
-        textBtnSubmit: 'Enviar',
-        classBtnSubmit: 'btn-newsletter',
-        formKey: `${subdomain}-newsletter`,
-        hasNameField: false,
-        hasLastNameField: false,
-        hasDateOfBirthField: false,
-        hasPhoneField: false,
-        successMessage: successMessage,
-        delay: 500,
-        frequency: '7',
-        language: 'pt-BR',
-      });
+    // Inicia o componente
+    const componentNewsletterPopup = new Vnda.Component.NewsletterPopup({
+      maxWidth: maxWidth,
+      maxHeight: 500,
+      imageUrl: imageUrl,
+      imagePosition: 'left',
+      popupPosition: 'center',
+      title: title,
+      description: description,
+      textBtnSubmit: 'Enviar',
+      classBtnSubmit: 'btn-newsletter',
+      formKey: `${subdomain}-newsletter`,
+      hasNameField: false,
+      hasLastNameField: false,
+      hasDateOfBirthField: false,
+      hasPhoneField: false,
+      successMessage: successMessage,
+      delay: 500,
+      frequency: '7',
+      language: 'pt-BR',
+    });
 
-      // Renderiza o componente
-      componentNewsletterPopup.render(root);
-    }
-  });
+    // Renderiza o componente
+    componentNewsletterPopup.render(root);
+  }
 }
 
 // ===============================================================
