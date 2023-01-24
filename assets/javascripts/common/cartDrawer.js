@@ -73,6 +73,7 @@ const CartDrawer = {
 
       if (Vnda && Vnda.Component && Vnda.Component.CartDrawer) {
         _this.setCartDrawer();
+        _this.updateCartCount();
 
         const button = document.querySelector('[data-toggle-cart]');
         button && button.removeAttribute('href');
@@ -81,9 +82,6 @@ const CartDrawer = {
       }
 
     }, 500)
-
-    _this.updateCartCount();
-    // _this.setCartDrawer();
 
     _this.handleOpen();
   },
