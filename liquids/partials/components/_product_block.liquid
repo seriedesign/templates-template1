@@ -33,9 +33,9 @@
           {% endcapture %}
 
           <img
-            class="{{ lazy | default: 'lazy' }}"
+            class="lazy"
             data-srcset="{{ data_srcset | strip_newlines | strip }}"
-            sizes="{{ data_sizes | strip_newlines | strip }}"
+            data-sizes="{{ data_sizes | strip_newlines | strip }}"
             alt="Foto do produto {{ product.name }}"
           />
         {% endfor %}

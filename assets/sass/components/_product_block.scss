@@ -20,6 +20,7 @@
 
   &:hover .images .image img:nth-child(2) {
     opacity: 1;
+    display: flex !important;
   }
 
   &.sold-out {
@@ -36,7 +37,14 @@
 
   > .images .image {
     transition: var(--transition);
-    img:nth-child(2) { opacity: 0 }
+    img:nth-child(2) { 
+      opacity: 0;
+      
+      display: none;
+      &.loaded{
+        display: flex;
+      }
+    }
   }
 
   > .description {

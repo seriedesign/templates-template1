@@ -133,9 +133,9 @@
 
           document.body.appendChild(htmlTag)
         })
-        document.body.removeEventListener('mousemove')
       }
 
+      
       if (document.body.scrollWidth <= 991) {
         window.addEventListener('load', () => {
           setTimeout(() => { loadDeferredScripts() }, 2500);

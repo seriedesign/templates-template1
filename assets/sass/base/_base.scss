@@ -140,7 +140,7 @@ img {
   &.loaded {
     opacity: 1;
 
-    & + .skeleton {
+    & + .skeleton, ~ .skeleton {
       opacity: 0;
       visibility: hidden;
     }
