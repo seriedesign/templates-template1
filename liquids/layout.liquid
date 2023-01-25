@@ -89,7 +89,7 @@
     <script>
       window.lazyLoadOptions = {
         elements_selector: ".lazy",
-        threshold: {{ threshold }},
+        threshold: 150,
         callback_loaded: (el) => {
           const element = el.closest('.MagicZoom');
           if (element && element.id) {
@@ -110,6 +110,7 @@
 
     <script>
       window.loadDeferredScripts = () => {
+        console.log('Loading Deferred')
         const sources = window.deferredSources;
         sources.length > 0 && sources.forEach(source => {
           let htmlTag;
@@ -132,13 +133,21 @@
 
           document.body.appendChild(htmlTag)
         })
+        document.body.removeEventListener('mousemove')
       }
 
-      window.setTimeout(()=> {
-        if(document.querySelectorAll("[data-cart-drawer-source]").length == 0) {
-          loadDeferredScripts();
-        }
-      }, 5000) 
+      if (document.body.scrollWidth <= 991) {
+        window.addEventListener('load', () => {
+          setTimeout(() => { loadDeferredScripts() }, 2500);
+        });
+      } else {
+        document.body.addEventListener('mousemove', () => {
+          if(document.querySelectorAll("[data-cart-drawer-source]").length == 0) {
+            loadDeferredScripts();
+          }
+        });
+      }
+
     </script>
   </body>
 </html>

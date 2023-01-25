@@ -23,5 +23,5 @@ window.addEventListener('DOMContentLoaded', () => {
       setNewsletterPopup();
       clearInterval(interval);
     }
-  }, 500)
+  }, 1000)
 });
