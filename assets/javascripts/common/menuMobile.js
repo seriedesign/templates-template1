@@ -2,7 +2,7 @@ const MenuMobile = {
   setMenuMobile: function () {
     const btnOpenMenu = document.querySelector('[data-action="open-menu-mobile"]');
     const menuMobile = document.getElementById('menu-mobile');
-    const btnSubmenus = document.querySelectorAll('[data-target]');
+    const btnSubmenus = document.querySelectorAll('[data-menu-mobile]');
     const wrapper = document.getElementById('wrapper');
     const overlay = document.createElement('div');
     const btnCloseMenu = document.querySelector('[data-action="close-menu-mobile"]');
@@ -12,7 +12,7 @@ const MenuMobile = {
     btnSubmenus.forEach(el => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
-        const target = document.querySelector(e.currentTarget.dataset.target);
+        const target = document.querySelector(e.currentTarget.dataset.menuMobile);
         const panel = e.currentTarget.closest('.opened');
 
         if (e.currentTarget.classList.contains('next')) {

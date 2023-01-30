@@ -15,7 +15,7 @@
     {% if menu.children %}
       <li class="item hasSub">
         {% assign submenuID = "#mm-" | append: forloop.index %}
-        <a class="next" href="{{ submenuID }}" data-target="{{ submenuID }}">
+        <a class="next" href="{{ submenuID }}" data-menu-mobile="{{ submenuID }}">
           <svg class="icon">
             <use xlink:href="#icon-angle-right" />
           </svg>
@@ -26,15 +26,15 @@
           {{ html_submenu }}
           <div class="submenu panel hidden" id="{{ submenuID | remove: '#' }}">
             <div class="navbar">
-              <a class="btn prev" href="#mm-0" data-target="#mm-0">
+              <a class="btn prev" href="#mm-0" data-menu-mobile="#mm-0">
                 <svg class="icon">
                   <use xlink:href="#icon-angle-left" />
                 </svg>
               </a>
               <a class="title"
-                href="#mm-0" data-target="#mm-0">{{ menu.title }}</a>
+                href="#mm-0" data-menu-mobile="#mm-0">{{ menu.title }}</a>
               </div>
-            <ul class="menu flex listview">
+            <ul class="menu listview">
               {% for sub_item in menu.children %}
                 {% assign subsubmenuID = submenuID | append: '--' | append: forloop.index %}
                 {% assign target = '' %}
@@ -44,7 +44,7 @@
 
                 {% if sub_item.children %}
                   <li>
-                    <a class="next" href="#{{ subsubmenuID }}" data-target="{{ subsubmenuID }}">
+                    <a class="next" href="#{{ subsubmenuID }}" data-menu-mobile="{{ subsubmenuID }}">
                       <svg class="icon">
                         <use xlink:href="#icon-angle-right" />
                       </svg>
@@ -54,15 +54,15 @@
                       {{ html_subsubmenu }}
                       <div class="subsubmenu panel hidden" id="{{ subsubmenuID | remove: '#' }}">
                         <div class="navbar">
-                          <a class="btn prev" href="{{ submenuID }}" data-target="{{ submenuID }}">
+                          <a class="btn prev" href="{{ submenuID }}" data-menu-mobile="{{ submenuID }}">
                             <svg class="icon">
                               <use xlink:href="#icon-angle-left" />
                             </svg>
                           </a>
                           <a class="title"
-                            href="{{ submenuID }}" data-target="{{ submenuID }}">{{ sub_item.title }}</a>
+                            href="{{ submenuID }}" data-menu-mobile="{{ submenuID }}">{{ sub_item.title }}</a>
                           </div>
-                          <ul class="menu flex listview">
+                          <ul class="menu listview">
                             {% for subsub_item in sub_item.children %}
                               {% assign subsubsubmenuID = subsubmenuID | append: '--' | append: forloop.index %}
                               {% assign target = '' %}
@@ -72,7 +72,7 @@
               
                               {% if subsub_item.children %}
                                 <li>
-                                  <a class="next" href="#{{ subsubsubmenuID }}" data-target="{{ subsubsubmenuID }}">
+                                  <a class="next" href="#{{ subsubsubmenuID }}" data-menu-mobile="{{ subsubsubmenuID }}">
                                     <svg class="icon">
                                       <use xlink:href="#icon-angle-right" />
                                     </svg>
@@ -82,15 +82,15 @@
                                     {{ html_subsubsubmenu }}
                                     <div class="subsubsubmenu panel hidden" id="{{ subsubsubmenuID | remove: '#' }}">
                                       <div class="navbar">
-                                        <a class="btn prev" href="{{ subsubmenuID }}" data-target="{{ subsubmenuID }}">
+                                        <a class="btn prev" href="{{ subsubmenuID }}" data-MenuMobile="{{ subsubmenuID }}">
                                           <svg class="icon">
                                             <use xlink:href="#icon-angle-left" />
                                           </svg>
                                         </a>
                                         <a class="title"
-                                          href="{{ subsubmenuID }}" data-target="{{ subsubmenuID }}">{{ subsub_item.title }}</a>
+                                          href="{{ subsubmenuID }}" data-MenuMobile="{{ subsubmenuID }}">{{ subsub_item.title }}</a>
                                         </div>
-                                        <ul class="menu flex listview">
+                                        <ul class="menu  listview">
                                           {% for subsubsub_item in subsub_item.children %}
                                             {% assign target = '' %}
                                             {% if subsubsub_item.external %}
