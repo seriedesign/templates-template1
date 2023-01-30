@@ -30,9 +30,9 @@
                 <svg class="icon">
                   <use xlink:href="#icon-angle-left" />
                 </svg>
+                <span class="title">{{ menu.title }}</span>
               </a>
-              <a class="title"
-                href="#mm-0" data-menu-mobile="#mm-0">{{ menu.title }}</a>
+              
               </div>
             <ul class="menu listview">
               {% for sub_item in menu.children %}
@@ -58,9 +58,8 @@
                             <svg class="icon">
                               <use xlink:href="#icon-angle-left" />
                             </svg>
+                            <span class="title">{{ sub_item.title }}</span>
                           </a>
-                          <a class="title"
-                            href="{{ submenuID }}" data-menu-mobile="{{ submenuID }}">{{ sub_item.title }}</a>
                           </div>
                           <ul class="menu listview">
                             {% for subsub_item in sub_item.children %}

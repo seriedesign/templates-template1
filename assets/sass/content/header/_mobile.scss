@@ -62,10 +62,10 @@ body {
     justify-content: center;
     line-height: 20px;
     background: white;
-    color: #204468;
+    color: var(--black);
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     margin: 0 -20px;
-    padding: 15px 40px;
+    // padding: 15px 40px;
     position: relative;
     &.first-tab{
       padding: 15px 20px;
@@ -80,27 +80,30 @@ body {
       text-overflow: ellipsis;
       overflow: hidden;
       white-space: nowrap;
-      color: #204468;
+      color: var(--black);
       margin-bottom: 0;
     }
 
     .prev {
       height: 100%;
-      position: absolute;
-      top: 0;
+      
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 10px 0;
-      width: 40px;
-      left: 0;
+      
       padding-left: 20px;
       background-color: #fff;
       color: rgba(0, 0, 0, 0.3);
-
+      
       .icon {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
         width: 18px;
         height: 18px;
+        // width: 40px;
+        left: 20px;
       }
     }
   }
