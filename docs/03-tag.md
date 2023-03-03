@@ -1,9 +1,5 @@
-
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/tag.png)
-
 
 | Ícone               | Legenda                                            |
 | ------------------- | -------------------------------------------------- |
@@ -15,14 +11,11 @@
 
 &nbsp;
   
-
 ## LISTAGEM
 
-
 &nbsp;
 
 &nbsp;
-
 
 ## TÍTULO, IMAGEM E DESCRIÇÃO DA LISTAGEM
 
@@ -102,7 +95,6 @@ Gerado de forma automática. Terceiro atributo, cadastrado nas variantes dos pro
 &nbsp;
 
 &nbsp;
-
 
 ## FILTRO DE ORDENAÇÃO
 

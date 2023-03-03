@@ -1,6 +1,3 @@
-
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/onde-encontrar.png)
 
@@ -15,7 +12,6 @@
 
 &nbsp;
   
-
 ## PÁGINA ONDE ENCONTRAR
 
 ***Informações:***
@@ -35,7 +31,6 @@
 | **Descrição** | :no_entry:          | SEO - resumo, exibido abaixo do título, nos resultados da busca do Google     |
 | **Conteúdo**  | :black_circle:      | Colocar somente um ponto (`.`). Ver abaixo como que gera o conteúdo da página |
 
-
 &nbsp;
 
 &nbsp;
@@ -51,13 +46,11 @@
 | **Onde será exibido**           | Título principal da página, exibido abaixo do cabeçalho do site  |
 | **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/banner/editar?id=57) / [Página](https://template1.vnda.dev/p/onde-encontrar) |
 
-
 ***Orientações sobre os campos:***
-
 
 | Campo         | Funcional?          | Orientação                                             |
 | ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920x270 pixels                      |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920x400 pixels                      |
 | **Título**    | :black_circle:      | Alt da imagem (SEO)                                    |
 | **Subtítulo** | :no_entry:          | Título principal da página                             |
 | **Descrição** | :large_blue_circle: | Texto exibido abaixo do título, em markdown            |
@@ -69,7 +62,6 @@
 &nbsp;
 
 &nbsp;
-
 
 ## LOCAIS
 

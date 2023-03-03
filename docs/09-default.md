@@ -54,7 +54,7 @@
 | Dúvida                          | Instrução                                                        |
 | ------------------------------- | ---------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Banner principal abaixo do header, ocupa 100% da largura da tela |
+| **Onde será exibido**           | Banner de texto                                                  |
 | **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/midias/editar?id=47)    |
 
 
@@ -73,28 +73,3 @@
 | **Cor**       | :no_entry:          |                                                           |
 
 &nbsp;
-
-## BANNERS LADO A LADO
-
-***Informações:***
-
-| Dúvida                          | Instrução                                                      |
-| ------------------------------- | -------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                        |
-| **Onde será exibido**           | Banners que intercalam o lado. Abaixo dos banners de apoio     |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/midias/editar?id=40)  |
-
-***Orientações sobre os campos:***
-
-| Campo         | Funcional?          | Orientação                                                      |
-| ------------- | ------------------- | --------------------------------------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 968x529 pixels                                |
-| **Título**    | :black_circle:      | Alt da imagem                                                   |
-| **Subtítulo** | :large_blue_circle: | Título do botão                                                 |
-| **Descrição** | :large_blue_circle: | Texto que fica ao lado da imagem em Mardown                     |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba          |
-| **URL**       | :large_blue_circle: | Link de direcionamento                                          |
-| **Posição**   | :black_circle:      | `[slug-da-pagina]-banner-grid`. Ex: `pagina-padrao-banner-grid` |
-| **Cor**       | :no_entry:          |                                                                 |
-
-***

@@ -57,7 +57,7 @@
 
 | Campo         | Funcional?          | Orientação                                             |
 | ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920x270 pixels                      |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920x400 pixels                      |
 | **Título**    | :black_circle:      | Alt da imagem (SEO)                                    |
 | **Subtítulo** | :no_entry:          | Título principal da página                             |
 | **Descrição** | :large_blue_circle: | Texto exibido abaixo do título, em markdown            |
