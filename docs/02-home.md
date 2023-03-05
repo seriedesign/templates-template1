@@ -33,7 +33,7 @@
 
 | Campo               | Funcional?          | Orientação                                                    |
 | ------------------- | ------------------- | ------------------------------------------------------------- |
-| **Imagem**          | :large_blue_circle: | Desktop: Dimensão sugerida 2280x1048 pixels | Mobile: Dimensão sugerida 800x1070 pixels                            |
+| **Imagem**          | :large_blue_circle: | Desktop: Dimensão sugerida 2280x1048 pixels / Mobile: Dimensão sugerida 800x1160 pixels                            |
 | **Título**          | :black_circle:      | Alt da imagem                                                 |
 | **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo! |
 | **Descrição**       | :large_blue_circle: | Título e descrição do banner                                  |
