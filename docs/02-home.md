@@ -1,6 +1,3 @@
-
-
-
 - ![Computer](../images/prints/computer.png)
   - ![Print](../images/prints/home.png)
 
@@ -14,9 +11,7 @@
 
 &nbsp;
   
-
 ## HOME
-
 
 &nbsp;
 
@@ -38,7 +33,7 @@
 
 | Campo               | Funcional?          | Orientação                                                    |
 | ------------------- | ------------------- | ------------------------------------------------------------- |
-| **Imagem**          | :large_blue_circle: | Dimensão sugerida 2280x1200 pixels                            |
+| **Imagem**          | :large_blue_circle: | Desktop: Dimensão sugerida 2280x1048 pixels / Mobile: Dimensão sugerida 800x1160 pixels                            |
 | **Título**          | :black_circle:      | Alt da imagem                                                 |
 | **Subtítulo**       | :large_blue_circle: | Título do botão e posição do texto do banner. Opções a baixo! |
 | **Descrição**       | :large_blue_circle: | Título e descrição do banner                                  |
@@ -133,7 +128,7 @@ Descrição do banner alinhado à esquerda.
 
 | Campo         | Funcional?          | Orientação                                             |
 | ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1040x690 pixels                      |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1000x460 pixels                      |
 | **Título**    | :black_circle:      | Alt da imagem (SEO)                                    |
 | **Subtítulo** | :large_blue_circle: | Texto do botão Call to Action                          |
 | **Descrição** | :large_blue_circle: | Texto exibido ao lado da imagem, em Markdown           |
