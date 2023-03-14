@@ -4,7 +4,7 @@ import MenuMobile from './common/menuMobile';
 import CartDrawer from './common/cartDrawer';
 import ProductPurchase from './components/productPurchase';
 
-import { setNewsletterPopup } from './components/vndaComponents';
+import { NewsletterComponent, PriceComponent } from './components/vndaComponents';
 
 // ==========================================
 // Inicialização
@@ -12,10 +12,11 @@ import { setNewsletterPopup } from './components/vndaComponents';
 console.log('%cVnda - Tecnologia em Ecommerce', 'color: #f88d5b; font-size: 15px; font-family: "Verdana", sans-serif; font-weight: bold;');
 
 window.addEventListener('DOMContentLoaded', () => {
-  Header.init();
-  CartDrawer.init();
-  Webforms.init();
-  setNewsletterPopup();
+  Header.init()
+  CartDrawer.init()
+  Webforms.init()
+  PriceComponent.init()
   ProductPurchase.init()
+  NewsletterComponent.init()
   if (window.innerWidth < 992) MenuMobile.init()
 });

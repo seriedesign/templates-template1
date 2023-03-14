@@ -1,15 +1,12 @@
-{% load_banners position: 'newsletter-popup' %}
-{% for banner in loaded_banners limit: 1 %}
-  <link rel="stylesheet" href="{{ 'newsletter-popup.v2.css' | component_path }}">
+{% load_banners position: 'newsletter-popup' limit: 1 %}
 
-  <script src="{{ 'newsletter-popup.v2.js' | component_path }}"></script>
-
+{% for banner in loaded_banners %}
   {% assign successMessage = 'Obrigado!' %}
   {% assign b_description = banner.description | strip_html | strip %}
 
   {% if banner.description contains '<hr/>' %}
     {% assign successMessage = banner.description | split: '<hr/>' | last | strip_html | strip %}
-    {% assign description = banner.description | split: '<hr/>' | first | strip_html | strip %}
+    {% assign b_description = banner.description | split: '<hr/>' | first | strip_html | strip %}
   {% endif %}
 
   {% assign imageUrl = '' %}
@@ -19,18 +16,19 @@
     {% assign imageUrl = banner.file_url | resize: '350x' %}
     {% assign maxWidth = 700 %}
   {% endif %}
- 
+
   <script>
-    window.data_popup = {
+    window.popupNewsletterSettings = {
+      script: "{{ 'newsletter-popup.v2.js' | component_path }}",
+      styles: "{{ 'newsletter-popup.v2.css' | component_path }}",
       maxWidth: '{{ maxWidth }}',
       imageUrl: '{{ imageUrl }}',
       title: '{{ banner.subtitle }}',
-      description: '{{ description }}',
+      description: '{{ b_description }}',
       subdomain: '{{ current_shop.subdomain }}',
       success: '{{ successMessage }}'
     }
   </script>
 
   <div id="component-popup-newsletter-root"></div>
-  
 {% endfor %}
