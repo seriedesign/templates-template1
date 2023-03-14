@@ -1,8 +1,8 @@
-import { setFilters } from "../components/vndaComponents";
+import { FilterComponent } from "../components/vndaComponents";
 
 const Tag = {
   init: function () {
-    setFilters();
+    FilterComponent.init();
   },
 };
 
