@@ -43,10 +43,7 @@
     }
   }
 
-  .cmp-price-original-price-prefix,
-  .cmp-price-sale-price-prefix {
-    display: none;
-  }
+  .prefix { display: none }
 
   .cmp-price-original-price {
     font-size: 1.4rem;
@@ -54,7 +51,7 @@
     margin-right: 1rem;
   }
 
-  .cmp-price-sale-price {
+  .cmp-price-sale-price ins {
     text-decoration: unset;
   }
 
