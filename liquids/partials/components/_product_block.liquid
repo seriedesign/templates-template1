@@ -11,6 +11,18 @@
   {% assign discount_amount = product.discount_rule.amount %}
 {% endif %}
 
+{% capture price_settings %}
+  {
+    "productId": {{ product.id }},
+    "showInstallmentsWithoutInterest": true,
+    "showInstallmentsWithInterest": false, 
+    "mode": "medium",
+    "htmlTag": "p"
+  }
+{% endcapture %}
+
+{% comment %} ========== {% endcomment %}
+
 <div class="product-block {{ class_sold_out }}" data-product-box>
   <div class="images">
     <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
@@ -51,16 +63,6 @@
         {{ product.name }}
       </a>
     </h3>
-
-    {% capture price_settings %}
-      {
-        "productId": {{ product.id }},
-        "showInstallmentsWithoutInterest": true,
-        "showInstallmentsWithInterest": false, 
-        "mode": "medium",
-        "htmlTag": "p"
-      }
-    {% endcapture %}
 
     <div class="price-wrapper" data-was-processed="false" data-sku="" data-init-price='{{ price_settings }}'>
     </div>
