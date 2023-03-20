@@ -124,7 +124,8 @@ const Product = {
       lazy: {
         checkInView: true,
         loadOnTransitionStart: true,
-        loadPrevNext: false
+        loadPrevNext: true,
+        loadPrevNextAmount: 1
       }
     });
 

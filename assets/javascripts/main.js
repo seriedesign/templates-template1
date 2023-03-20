@@ -6,6 +6,15 @@ import ProductPurchase from './components/productPurchase';
 
 import { NewsletterComponent, PriceComponent } from './components/vndaComponents';
 
+window.lazyLoadOptions = {
+  elements_selector: ".lazy",
+  threshold: (window.innerWidth < 1024) ? 400 : 700
+};
+
+window.addEventListener("LazyLoad::Initialized", event => {
+  window.lazyLoadInstance = event.detail.instance
+}, false);
+
 // ==========================================
 // Inicialização
 // ==========================================

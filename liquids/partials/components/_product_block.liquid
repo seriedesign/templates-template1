@@ -24,38 +24,33 @@
 {% comment %} ========== {% endcomment %}
 
 <div class="product-block {{ class_sold_out }}" data-product-box>
-  <div class="images">
-    <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
-      <figure class="image -square">
-        {% for image in image_urls limit: 2 %}
-          {% capture data_srcset %}
-            {{ image | resize: '350x' }} 350w,
-            {{ image | resize: '420x' }} 420w,
-            {{ image | resize: '480x' }} 480w,
-            {{ image | resize: '767x' }} 767w
-          {% endcapture %}
-    
-          {% capture data_sizes %}
-            (max-width: 350px) 350px,
-            (max-width: 480px) 480px,
-            (max-width: 991px) 350px,
-            (max-width: 1280px) 420px,
-            (max-width: 1440px) 480px,
-            767px
-          {% endcapture %}
+  <a class="images" aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
+    {% for image in image_urls limit: 2 %}
+      {% capture data_srcset %}
+        {{ image | resize: '350x' }} 350w,
+        {{ image | resize: '420x' }} 420w,
+        {{ image | resize: '480x' }} 480w,
+        {{ image | resize: '767x' }} 767w
+      {% endcapture %}
 
-          <img
-            class="{{ lazy | default: 'lazy' }}"
-            data-srcset="{{ data_srcset | strip_newlines | strip }}"
-            sizes="{{ data_sizes | strip_newlines | strip }}"
-            alt="Foto do produto {{ product.name }}"
-          />
-        {% endfor %}
-        <div class="skeleton"></div>
-      </figure>
-      {% render 'partials/components/flag', product: product %}
-    </a>
-  </div>
+      {% capture data_sizes %}
+        (max-width: 350px) 350px,
+        (max-width: 480px) 480px,
+        (max-width: 991px) 350px,
+        (max-width: 1280px) 420px,
+        (max-width: 1440px) 480px,
+        767px
+      {% endcapture %}
+
+      <img
+        class="image {{ lazy | default: 'lazy' }}"
+        data-srcset="{{ data_srcset | strip_newlines | strip }}"
+        sizes="{{ data_sizes | strip_newlines | strip }}"
+        alt="Foto do produto {{ product.name }}"
+      />
+    {% endfor %}
+    {% render 'partials/components/flag', product: product %}
+  </a>
 
   <div class="description">
     <h3 class="name">

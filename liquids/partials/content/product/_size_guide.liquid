@@ -6,9 +6,8 @@
     <button class="close" data-toggle-sizes>&times;</button>
 
     {% if tag_medidas.image_url != blank %}
-      <figure class="image -vertical">
+      <figure class="image">
         <img class="lazy" data-src="{{ tag_medidas.image_url | resize: '780x' }}" alt="Imagem da tabela de medidas"/>
-        <div class="skeleton"></div>
       </figure>
     {% endif %}
 

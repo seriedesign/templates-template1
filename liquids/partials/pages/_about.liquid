@@ -42,14 +42,13 @@
 
     <div class="banner">
       {% if banner.file_url != blank %}
-        <figure class="image -horizontal">
+        <figure class="image">
           <img
             class="lazy"
             data-srcset="{{ data_srcset | strip_newlines | strip }}"
             data-sizes="{{ data_sizes | strip_newlines | strip }}"
             alt="{{ banner.title }}"
           />
-          <div class="skeleton"></div>
         </figure>
 
         <div class="content">

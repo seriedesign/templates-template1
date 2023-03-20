@@ -36,14 +36,13 @@
   {% capture html_banners %}
     {{ html_banners }}
     <div class="banner">
-      <figure class="image -horizontal">
+      <figure class="image">
         <img
           class="lazy"
           data-srcset="{{ data_srcset | strip_newlines | strip }}"
           data-sizes="{{ data_sizes | strip_newlines | strip }}"
           alt="{{ banner.title }}"
         />
-        <div class="skeleton"></div>
       </figure>
 
       <div class="text" style="color: {{ color_text }}">

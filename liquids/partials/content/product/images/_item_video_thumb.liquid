@@ -5,12 +5,9 @@
   {% assign sku_status = 'data-without-sku' %}
 {% else %}
   {% assign sku_status = 'data-with-sku' %}
-  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus-image="' | append: ',"' %}
+  {% assign data_skus = image.skus | join: ',' | prepend: 'data-skus="' | append: ',"' %}
 {% endif %}
 
-<div class="image-thumb swiper-slide" {{ without_sku }} {{ data_skus }} data-image-thumb>
-  <figure class="image -square">
-    <img class="swiper-lazy" data-src="{{ video.thumbnail_url | resize: '150x150'}}" alt="{{ product.name }}"/>
-    <div class="skeleton"></div>
-  </figure>
+<div class="image-thumb swiper-slide" {{ sku_status }} {{ data_skus }} data-image-thumb>
+  <img class="image swiper-lazy" data-src="{{ video.thumbnail_url | resize: '150x150'}}" alt="{{ product.name }}"/>
 </div>

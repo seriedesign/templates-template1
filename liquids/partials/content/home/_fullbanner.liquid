@@ -1,7 +1,7 @@
 {% load_banners position: position %}
 
 {% if loaded_banners.size > 0 %}
-  <section class="section fullbanner {{ resolution }} {{ aux }}" data-fullbanner>
+  <section class="section fullbanner {{ aux }}" data-fullbanner>
     <div class="swiper">
       <div class="swiper-wrapper">
         {% for banner in loaded_banners %}
@@ -9,6 +9,11 @@
           {% assign external = '' %}
           {% assign btn_text = banner.subtitle %}
           {% assign position_text = 'center-center' %}
+          {% assign direction_class = '-horizontal' %}
+
+          {% if mobile %}
+            {% assign direction_class = '-vertical' %}
+          {% endif %}
 
           {% if banner.subtitle contains '|' %}
             {% assign btn_text = banner.subtitle | split: '|' | first %}
@@ -39,7 +44,7 @@
             1920px
           {% endcapture %}
 
-          <div class="swiper-slide">
+          <div class="swiper-slide {{ direction_class }}">
             {% if banner.url contains "youtube" or banner.url contains "vimeo" %}
 
               {% comment %} BANNER COM VIDEO {% endcomment %}
@@ -52,20 +57,15 @@
                 {% assign video_url = video_code | prepend: "https://player.vimeo.com/video/" | append: "?autoplay=1&title=0&byline=0&portrait=0&&loop=1&background=1&muted=1" %}
               {% endif %}
 
-              {% if video_url %}
-                <div class="video {% if resolution contains 'mobile' %}-vertical {% else %} -horizontal {% endif %}">
-                  <iframe
-                    aria-label="{{ banner.title }}"
-                    alt="{{ banner.title }}"
-                    class="swiper-lazy"
-                    data-src="{{ video_url }}"
-                    frameborder="0"
-                    allow="autoplay;  picture-in-picture"
-                    allowfullscreen>
-                  </iframe>
-                  <div class="skeleton"></div>
-                </div>
-              {% endif %}
+              <iframe
+                aria-label="{{ banner.title }}"
+                alt="{{ banner.title }}"
+                class="video swiper-lazy"
+                data-src="{{ video_url }}"
+                frameborder="0"
+                allow="autoplay;  picture-in-picture"
+                allowfullscreen>
+              </iframe>
 
             {% else %}
 
@@ -74,23 +74,21 @@
               {% endif %}
 
               {% comment %} BANNER SIMPLES, COM IMAGEM {% endcomment %}
-              <figure class="image {% if mobile %} -vertical {% else %} -horizontal {% endif %}">
-                {% if forloop.first %}
-                  <img
-                    alt="{{ banner.title }}"
-                    srcset="{{ data_srcset | strip_newlines | strip }}"
-                    sizes="{{ data_sizes | strip_newlines | strip }}"
-                  />
-                {% else %}
-                  <img
-                    class="swiper-lazy"
-                    alt="{{ banner.title }}"
-                    data-srcset="{{ data_srcset | strip_newlines | strip }}"
-                    sizes="{{ data_sizes | strip_newlines | strip }}"
-                  />
-                  <div class="skeleton"></div>
-                {% endif %}
-              </figure>
+              {% if forloop.first %}
+                <img
+                  class="image"
+                  alt="{{ banner.title }}"
+                  srcset="{{ data_srcset | strip_newlines | strip }}"
+                  sizes="{{ data_sizes | strip_newlines | strip }}"
+                />
+              {% else %}
+                <img
+                  class="image swiper-lazy"
+                  alt="{{ banner.title }}"
+                  data-srcset="{{ data_srcset | strip_newlines | strip }}"
+                  sizes="{{ data_sizes | strip_newlines | strip }}"
+                />
+              {% endif %}
 
               <div class="text {{ position_text }}" {% if banner.color != blank %} style="--fb-color: {{ banner.color }}" {% endif %}>
                 {% if banner.description != blank %}

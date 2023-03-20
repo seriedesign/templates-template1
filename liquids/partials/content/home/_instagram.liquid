@@ -16,14 +16,9 @@
       {% unless post.permalink contains 'reel' %}
         {% capture html_instagram_posts %}
           {{ html_instagram_posts }}
-          <div class="post">
-            <a href="{{ post.permalink }}" rel="external" target="_blank" class="link">
-              <figure class="image -square">
-                <img class="lazy" data-src="{{ post.image }}" alt="{{ post.title }}" />
-                <div class="skeleton"></div>
-              </figure>
-            </a>
-          </div>
+          <a class="post" href="{{ post.permalink }}" rel="external" target="_blank" class="link">
+            <img class="lazy" data-src="{{ post.image }}" alt="{{ post.title }}" />
+          </a>
         {% endcapture %}
         {% assign count = count | plus: 1 %}
       {% endunless %}
@@ -35,14 +30,9 @@
 {% if html_instagram_posts == blank and environment != 'production' %}
   {% capture html_instagram_posts %}
     {% for i in (1..6) %}
-      <div class="post">
-        <a href="#" class="link">
-          <figure class="image -square">
-            <img class="lazy" data-src="http://via.placeholder.com/320" alt="Placeholder instagram" />
-            <div class="skeleton"></div>
-          </figure>
-        </a>
-      </div>
+      <a class="post" href="#" class="link">
+        <img class="lazy" data-src="http://via.placeholder.com/320" alt="Placeholder instagram" />
+      </a>
     {% endfor %}
   {% endcapture %}
 {% endif %}

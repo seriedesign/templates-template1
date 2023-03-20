@@ -39,15 +39,12 @@
         <a href="{{ banner.url }}" class="link" {{ external }}>
       {% endif %}
 
-      <figure class="image -square">
-        <img
-          class="lazy"
-          data-srcset="{{ data_srcset | strip_newlines | strip }}"
-          data-sizes="{{ data_sizes | strip_newlines | strip }}"
-          alt="{{ banner.title }}"
-        />
-        <div class="skeleton"></div>
-      </figure>
+      <img
+        class="image lazy"
+        data-srcset="{{ data_srcset | strip_newlines | strip }}"
+        data-sizes="{{ data_sizes | strip_newlines | strip }}"
+        alt="{{ banner.title }}"
+      />
 
       {% if banner.description != blank %}
         <div class="text" style="color: {{ color_text }}">

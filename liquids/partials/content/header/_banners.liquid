@@ -5,13 +5,10 @@
   <div class="banners">
     {% for banner in loaded_banners %}
       <div class="banner">
-        <a href="{{ banner.url }}" {% if banner.external %}target="_blank"{% endif %}>
-          <figure class="image">
-            <img data-src="{{ banner.file_url | resize: '400x'}}" alt="{{ banner.title }}"/>
-            <div class="skeleton"></div>
-          </figure>
-          <div class="description">{{ banner.description }}</div>
+        <a href="{{ banner.url }}" class="image" {% if banner.external %} target="_blank"{% endif %}>
+          <img data-src="{{ banner.file_url | resize: '400x'}}" alt="{{ banner.title }}"/>
         </a>
+        <div class="description">{{ banner.description }}</div>
       </div>
     {% endfor %}
   </div>

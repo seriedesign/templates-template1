@@ -13,14 +13,15 @@
   {% assign color_white = '-white' %}
 {% endif %}
 
-<div class="color-block {{ color_white }}">
-
-  <div class="colors">
-    {% assign colors = color_hexa | split: ',' %}
+{% assign colors = color_hexa | split: ',' %}
+{% if colors.size > 1 %}
+  <div class="colors {{ color_white }}">
     {% for color in colors %}
       <span class="color" style="background-color: {{ color }}"></span>
     {% endfor %}
   </div>
+{% else %}
+  <span class="colors {{ color_white }}" style="background-color: {{ color_hexa }}"></span>
+{% endif %}
 
-  <span class="tooltip">{{ color_name }}</span>
-</div>
+<span class="tooltip">{{ color_name }}</span>

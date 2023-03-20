@@ -65,73 +65,6 @@ img {
   margin-bottom: 6rem;
 }
 
-.skeleton {
-  @extend %skeleton;
-}
-
-.image {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-
-  &::after {
-    content: "";
-    display: block;
-  }
-
-  &.-square::after {
-    padding-bottom: 100%;
-  }
-
-  &.-horizontal::after {
-    padding-bottom: 46%;
-  }
-
-  &.-vertical::after {
-    padding-bottom: 146%;
-  }
-
-  > img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-.video {
-  overflow: hidden;
-  position: relative;
-
-  &::after {
-    content: "";
-    display: block;
-  }
-
-  &.-square::after {
-    padding-bottom: 100%;
-  }
-
-  &.-horizontal::after {
-    padding-bottom: 46%;
-  }
-
-  &.-vertical::after {
-    padding-bottom: 146%;
-  }
-
-  > iframe {
-    height: 100%;
-    left: 0;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    width: 100%;
-  }
-}
-
 /* Vanilla Lazy Load */
 .lazy {
   opacity: 0;
@@ -185,47 +118,6 @@ img {
 
 .button-add {
   @extend %button-add;
-}
-
-.color-block {
-  width: 3rem;
-  height: 3rem;
-  position: relative;
-  &:hover .tooltip { opacity: 1 }
-
-  &.-white .colors {
-    border: 1px solid var(--gray-2);
-  }
-
-  > .colors {
-    display: flex;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 1px solid transparent;
-  }
-
-  > .colors .color { flex: 1 }
-
-  > .tooltip {
-    position: absolute;
-    z-index: 2;
-    left: 50%;
-    top: -20px;
-    transform: translateX(-50%);
-    display: inline-block;
-    padding: 4px 6px;
-    border-radius: 2px;
-    font-size: 1rem;
-    background-color: var(--black);
-    color: var(--white);
-    line-height: 1;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-  }
 }
 
 //Webforms - Antispam

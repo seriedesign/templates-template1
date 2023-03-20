@@ -50,8 +50,9 @@ const Home = {
         preloadImages: false,
         lazy: {
           checkInView: true,
-          loadPrevNext: false,
-          loadOnTransitionStart: true,
+          loadPrevNext: true,
+          loadPrevNextAmount: 2,
+          loadOnTransitionStart: true
         },
         navigation: {
           nextEl: next,
