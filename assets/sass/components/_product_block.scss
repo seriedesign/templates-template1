@@ -34,9 +34,9 @@
     @import "./flag";
   }
 
-  > .images .image {
+  > .images img {
     transition: var(--transition);
-    img:nth-child(2) { opacity: 0 }
+    &:nth-child(2) { opacity: 0 }
   }
 
   > .description {
