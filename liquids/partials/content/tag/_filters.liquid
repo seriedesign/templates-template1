@@ -13,18 +13,13 @@
 {% comment %} =============================== {% endcomment %}
 {% assign patterns_list = '' %}
 {% assign patterns = '' %}
-{% assign attributes_to_check = '' %}
 
-{% comment %} Adiciona attr de cor para buscar estampa {% endcomment %}
-{% comment %} Replique para outros atributos com estampa {% endcomment %}
-{% for color in aggregations.properties.property1 %}
-  {% capture attributes_to_check %}
-    {{ attributes_to_check }},
-    {{ color | to_json }}
-  {% endcapture %}
-{% endfor %}
-
-{% assign attributes_to_check = attributes_to_check | prepend: '[' | append: ']' | remove_first: ',' | from_json %}
+{% comment %}
+  Adiciona atributo de cor para verificar estampas.
+  Para adicionar mais atributos, use o filtro concat
+  https://shopify.dev/docs/api/liquid/filters/array-filters#concat
+{% endcomment %}
+{% assign attributes_to_check = aggregations.properties.property1 %}
 
 {% for attribute in attributes_to_check %}
   {% if attribute.value contains '|' %}

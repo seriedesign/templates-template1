@@ -121,6 +121,7 @@ export const FilterComponent = {
         property: 'property2',
         style: 'grid',
         options: aggregations.properties.property2,
+        patterns: settings.patterns
       });
 
       // Filtros Atributo 3
@@ -129,6 +130,7 @@ export const FilterComponent = {
         property: 'property3',
         style: 'list',
         options: aggregations.properties.property3,
+        patterns: settings.patterns
       });
 
     }
