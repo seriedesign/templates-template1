@@ -112,6 +112,7 @@ export const FilterComponent = {
           showColor: true,
         },
         options: aggregations.properties.property1,
+        patterns: settings.patterns
       })
 
       // Filtros Atributo 2
