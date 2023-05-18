@@ -39,7 +39,7 @@
   h2 {
     text-align: center;
     @include media('sm') {
-      text-align: left;
+      text-align: left !important;
     }
   }
 

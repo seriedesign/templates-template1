@@ -1,17 +1,17 @@
 @keyframes fadeOut {
   from { opacity: 0.7 }
-  to { opacity: 1 }
+  to { opacity: 0 }
 }
 
 .product-images {
   width: 100%;
   position: relative;
-  @import "../../components/flag";
-
   @include media('sm') {
     width: 50%;
     display: flex;
   }
+
+  @import "../../components/flag";
 
   > .slider-thumbs {
     width: 15%;
@@ -26,7 +26,16 @@
     }
   }
 
-  > .slider-thumbs .swiper-slide .image {
+  > .slider-thumbs .swiper-slide {
+    width: 100%;
+    height: fit-content;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    cursor: pointer;
+    &.swiper-slide-thumb-active { opacity: 1 }
+  }
+
+  > .slider-thumbs .image {
     pointer-events: none;
     img { pointer-events: none }
   }
@@ -54,12 +63,13 @@
       font-size: 1.2rem;
       color: var(--white);
       white-space: nowrap;
-      animation: fadeOut 1s 3s forwards;
+      animation: fadeOut 2s 5s forwards;
       @include media('md') {
         content: 'Clique duas vezes para zoom';
       }
     }
 
+    // Texto do label quando está definido como zoom no hover
     &.-hover-zoom {
       &::after {
         @include media('md') {
@@ -69,11 +79,6 @@
       
       .swiper-slide.-zoomed { cursor: zoom-in !important }
     }
-  }
-
-  > .slider-thumbs .swiper-slide,
-  > .main-slider .swiper-slide {
-    &.-inactive { display: none }
   }
 
   > .main-slider .swiper-slide {
@@ -86,13 +91,20 @@
     }
   }
 
+  > .main-slider .image img {
+    object-fit: cover !important;
+  }
+
+  // Garante funcionamento do zoom, e ajusta proporção
   > .main-slider .swiper-slide .image,
   > .main-slider .swiper-slide .video {
     overflow: unset;
     &::after { padding-bottom: 110% }
   }
 
-  > .main-slider .image img {
-    object-fit: cover !important;
+  // Slides inativos/escondidos conforme troca de SKU
+  > .slider-thumbs .swiper-slide,
+  > .main-slider .swiper-slide {
+    &.-inactive { display: none }
   }
 }
