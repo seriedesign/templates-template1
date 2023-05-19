@@ -2,16 +2,17 @@
   <link rel="stylesheet" type="text/css" href="{{ 'pages/institucional/custom.css' | stylesheet_path }}" />
 {% endhead %}
 
+{% assign fullbanner_position = page.slug | append: '-titulo' %}
 {% assign position_conteudo = '-conteudo' | prepend: page.slug %}
 
+{% render 'partials/pages/components/page_fullbanner', page: page, position: fullbanner_position, background: false, type: '-custom' %}
+
 {% load_banners position: position_conteudo %}
-
-  <div class="text-wrapper">
-    {% for banner in loaded_banners limit: 1 %}
-      {% if banner.subtitle != '' %}
-        <h2 class="title">{{banner.subtitle}}</h2>
-      {% endif %}
-        {{ banner.description | replace: '<h2', '<h2 class="subtitle"' | replace: '<h1', '<h2 class="subtitle"' }}
-      {% endfor %}
-  </div>
-
+{% for banner in loaded_banners %}
+  <section class="content-text container">
+    {% if banner.subtitle != blank %}
+      <h1 class="title">{{ banner.subtitle }}</h1>
+    {% endif %}
+    {{ banner.description }}
+  </section>
+{% endfor %}

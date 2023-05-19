@@ -115,7 +115,7 @@ const Product = {
     // Cria swipers thumb e principal
     const thumbs = new Swiper(Product.thumbsSlider.element, {
       direction: 'vertical',
-      slidesPerView: 5,
+      slidesPerView: 'auto',
       spaceBetween: 10,
       speed: 1000,
       watchSlidesProgress: true,
