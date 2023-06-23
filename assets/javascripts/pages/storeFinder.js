@@ -368,7 +368,7 @@ window.storeFinder = {
           <p class="address-line"> ${_place.address_line_1}, ${_place.neighborhood} - ${_place.city} - ${_place.state} </p>
           <p class="address-phone">${_place.first_phone}</p>
           <a class="address-website" href="${_place.home_page}" aria-label="Website ${_place.name}" >Website</p>
-          <a class="address-focus-map button-add" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}">Mostrar no mapa</a>
+          <a class="address-focus-map button-default" aria-label="Ver localização ${_place.name}" type="button" data-place data-place-id="${_place.id}"><svg class="icon"><use xlink:href="#arrow-next"/></svg> Mostrar no mapa</a>
         </div>
     `;
 

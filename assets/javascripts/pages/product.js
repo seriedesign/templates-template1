@@ -1,9 +1,8 @@
 import Shipping from '../components/shipping';
-
-import { slideToggle } from '../components/utilities';
-
-import Swiper, { Manipulation, Navigation, Lazy, Zoom, Thumbs } from 'swiper';
-Swiper.use([Manipulation, Navigation, Lazy, Zoom, Thumbs]);
+import setGallery from './product/setGallery';
+import setDescriptionTabs from './product/productTabs';
+import setPopupSizes from './product/setPopupSizes';
+//addImports
 
 const Product = {
   mainSlider: {
@@ -111,50 +110,6 @@ const Product = {
     main.slideTo(0);
   },
 
-  setGallery: function () {
-    // Cria swipers thumb e principal
-    const thumbs = new Swiper(Product.thumbsSlider.element, {
-      direction: 'vertical',
-      slidesPerView: 'auto',
-      spaceBetween: 10,
-      speed: 1000,
-      watchSlidesProgress: true,
-      watchOverflow: true,
-      preloadImages: false,
-      lazy: {
-        checkInView: true,
-        loadOnTransitionStart: true,
-        loadPrevNext: false
-      }
-    });
-
-    const main = new Swiper(Product.mainSlider.element, {
-      slidesPerView: 1,
-      speed: 1000,
-      watchOverflow: true,
-      watchSlidesProgress: true,
-      thumbs: {
-        swiper: thumbs,
-      },
-      navigation: {
-        nextEl: '[data-main-slider] .swiper-button-next',
-        prevEl: '[data-main-slider] .swiper-button-prev',
-      },
-      preloadImages: false,
-      lazy: {
-        checkInView: true,
-        loadOnTransitionStart: true
-      },
-      zoom: {
-        maxRatio: 2,
-        zoomedSlideClass: '-zoomed'
-      }
-    });
-
-    Product.thumbsSlider.swiper = thumbs;
-    Product.mainSlider.swiper = main;
-  },
-
   setZoom: function() {
 
     const gallery = Product.mainSlider.swiper;
@@ -219,77 +174,20 @@ const Product = {
     }
   },
 
-  setDescriptionTabs: function() {
-    const descriptionTabs = document.querySelectorAll('[data-description-tab]');
-
-    if (descriptionTabs.length > 0) descriptionTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tab.classList.toggle('-open');
-        const contentWrapper = tab.parentElement.querySelector('.tab-content');
-        const content = contentWrapper.querySelector('.text');
-        slideToggle(contentWrapper, content)
-      })
-    })
-  },
-
-  setRelatedProducts: function() {
-    const sections = document.querySelectorAll('[data-related-products]');
-
-    sections.forEach(section => {
-      const swiper = section.querySelector('.swiper');
-      const prev = section.querySelector('.swiper-button-prev');
-      const next = section.querySelector('.swiper-button-next');
-
-      const relatedProducts = new Swiper(swiper, {
-        slidesPerView: 1,
-        spaceBetween: 10,
-        watchOverflow: true,
-        navigation: {
-          prevEl: prev,
-          nextEl: next,
-          disabledClass: '-disabled'
-        },
-        preloadImages: false,
-        lazy: {
-          checkInView: true,
-          loadPrevNext: false,
-          loadOnTransitionStart: true
-        },
-        breakpoints: {
-          480: { slidesPerView: 2 },
-          991: { slidesPerView: 3 },
-          1280: { slidesPerView: 3, spaceBetween: 20 },
-          1400: { slidesPerView: 4 }
-        }
-      })
-    })
-  },
-
-  setPopupSizes: function() {
-    const popup = document.querySelector('[data-size-popup]');
-    const togglers = document.querySelectorAll('[data-toggle-sizes]');
-
-    if (popup != null && togglers.length > 0) {
-      togglers.forEach(button => {
-        button.addEventListener('click', () => {
-          console.log('click')
-          popup.classList.toggle('-active')
-        })
-      })
-    }
-  },
- 
   init: function () {
-    this.setGallery();
-    this.setImages();
-    this.setZoom();
-    this.setDescriptionTabs();
+    const _this = this;
+
+    setGallery(Product)
+    setDescriptionTabs()
+    setPopupSizes()
+    //calls
+
+    _this.setImages();
+    _this.setZoom();
     Shipping.init();
-    this.setRelatedProducts();
-    this.setPopupSizes();
   },
 };
 
 window.addEventListener('DOMContentLoaded', () => {
-  Product.init()
+  Product.init();
 })

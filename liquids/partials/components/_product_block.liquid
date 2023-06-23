@@ -51,6 +51,7 @@
             alt="Foto do produto {{ product.name }}"
           />
         {% endfor %}
+        <div class="skeleton"></div>
       </figure>
       {% render 'partials/components/flag', product: product %}
     </a>
@@ -63,7 +64,7 @@
       </a>
     </h3>
 
-    <div class="price-wrapper" data-was-processed="false" data-sku="" data-init-price='{{ price_settings }}'>
+    <div class="price-wrapper" data-was-processed="false" data-sku="" data-init-price='{{ price_settings }}' data-price="{{ product.price }}" data-discount-percent="{{ discount_amount | default: 0 }}">
     </div>
   </div>
 
@@ -72,7 +73,7 @@
     Retirar ou comentar caso não for utilizado
   {% endcomment %}
   {% if product.available %}
-    {% render 'partials/content/product/purchase', product: product, view_more: true %}
+    {% render 'partials/content/product/purchase', product: product, show_button: true, extra_class: '-add' %}
   {% endif %}
   
 </div>

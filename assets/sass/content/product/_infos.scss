@@ -1,3 +1,15 @@
+.section-product {
+  @include media('sm') {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 5%;
+    padding-right: 5%;
+    margin: 4rem auto;
+    max-width: 160rem;
+  }
+}
+
 .product-infos {
   margin-top: 4rem;
   margin-bottom: 4rem;
@@ -137,6 +149,12 @@
   }
 }
 
+.related-products {
+  position: relative;
+}
+
+
 @import "./form_notify";
 @import "./shipping";
 @import "./description";
+@import "./size_guide";

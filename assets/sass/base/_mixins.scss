@@ -22,18 +22,12 @@
   }
 }
 
-%container {
-  margin-left: auto;
-  margin-right: auto;
-  max-width: calc(1440px + 10%);
-  padding-left: 5%;
-  padding-right: 5%;
-  width: 100%;
-}
-
 %input {
   background: transparent;
+  border: 1px solid var(--white);
+  border-radius: 0.3rem;
   font-size: var(--font-size-small);
+  font-weight: var(--font-weight-base);
   height: 4.2rem;
   padding: 1rem;
 
@@ -43,60 +37,6 @@
   }
 }
 
-%button-default {
-  position: relative;
-  display: inline-block;
-  text-transform: uppercase;
-  line-height: 1.5;
-  color: var(--highlight-1);
-  text-decoration: none;
-  &.adding { pointer-events: none }
-
-  &:after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: calc(100% + 0.5rem);
-    height: 1px;
-    width: 50%;
-    background-color: var(--black);
-    transition: 0.5s;
-  }
-
-  &:hover:after {
-    width: 100%;
-  }
-}
-
-%button-add {
-  display: inline-block;
-  padding: 1rem 2.5rem;
-  border: 1px solid var(--highlight-1);
-  text-transform: uppercase;
-  line-height: 1.5;
-  color: var(--highlight-1);
-  text-decoration: none;
-  transition: all 0.25s;
-  &:hover {
-    border-color: var(--highlight-2);
-    color: var(--highlight-2);
-  }
-
-  &.-unavailable {
-    opacity: 0.5;
-    pointer-events: none;
-    background-color: var(--black);
-    color: var(--white);
-    border-color: var(--black);
-  }
-
-  &.-adding {
-    opacity: 0.7;
-    pointer-events: none;
-  }
-
-}
-
 @keyframes shimmer {
   100% {
     transform: translateX(100%);
@@ -104,7 +44,7 @@
 }
 
 %skeleton {
-  background-color: #efefef;
+  background-color: #dddbdd;
   position: absolute;
   top: 0;
   bottom: 0;
@@ -114,7 +54,7 @@
   height: 100%;
   overflow: hidden;
   z-index: 0;
-  
+
   &::after {
     content: "";
     position: absolute;
@@ -125,12 +65,8 @@
     z-index: -1;
     animation: shimmer 2s infinite;
     transform: translateX(-100%);
-    background-image: linear-gradient(
-      90deg,
-      rgba(#fff, 0) 0,
-      rgba(#fff, 0.2) 30%,
-      rgba(#fff, 0.5) 40%,
-      rgba(#fff, 0)
-    );
+    background-image: linear-gradient(90deg, rgba(#fff, 0) 0, rgba(#fff, 0.2) 30%, rgba(#fff, 0.5) 40%, rgba(#fff, 0));
   }
 }
+
+@import "./buttons";

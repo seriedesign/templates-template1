@@ -23,7 +23,7 @@
 
     &:focus {
       outline: none;
-      &::placeholder { color: var(--highlight-1) }
+      &::placeholder { color: var(--primary-color) }
     }
   }
 }

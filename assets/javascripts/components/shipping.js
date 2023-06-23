@@ -3,7 +3,9 @@ import { formatMoney, urlencodeFormData } from '../components/utilities';
 const Shipping = {
   handleShipping: async function (form) {
     const sku = document.querySelector('[data-product-box] [name="sku"]').value;
-    const quantity = document.querySelector('[data-product-box] [name="quantity"]').value;
+    const quantity = document.querySelector(
+      '[data-product-box] [name="quantity"]'
+    ).value;
     const zip = form.querySelector('.input').value.replace('-', '');
     const buttonSubmit = form.querySelector('.action');
 
@@ -54,17 +56,19 @@ const Shipping = {
 
             let result = `<h4 class="street">${address.street_name}, ${address.neighborhood} - ${address.city}/${address.state}</h4>`;
 
-            result += '<ul class="list">';
+            result += '<ul class="shipping-list">';
 
             methods.forEach((method) => {
               let price = method.price;
               price = price == 0 ? 'Grátis' : formatMoney(price);
 
               result += `
-                <li class="method">
-                  <p class="type">${method.name}</p>
-                  <p class="price">${price}</p>
-                  <span class="text">${method.description}</span>
+                <li class="shipping-list-item">
+                  <div class="method">
+                    <p class="type">${method.name}</p>
+                    <p class="price">${price}</p>
+                  </div>
+                  <span class="prazo">${method.description}</span>
                 </li>
               `;
             });
@@ -92,7 +96,7 @@ const Shipping = {
   init: function () {
     const _this = this;
 
-    const form = document.querySelector('[data-shipping-calculator]');
+    const form = document.querySelector('[name="shipping-form"]');
     const inputValue = form.querySelector('.input');
 
     inputValue.addEventListener('input', (event) => {

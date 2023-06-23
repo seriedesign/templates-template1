@@ -16,7 +16,7 @@
     ></div>
   </div>
 
-  {% render 'partials/content/product/purchase', product: product, show_qtd_selector: true, tag_medidas: tag_medidas %}
+  {% render 'partials/content/product/purchase', product: product, show_button: true, show_qtd_selector: true, extra_class: '-add' tag_medidas: tag_medidas %}
   {% render 'partials/content/product/form_notify', product: product, current_shop: current_shop %}
   {% render 'partials/content/product/shipping' %}
   {% render 'partials/content/product/infos/description', product: product %}

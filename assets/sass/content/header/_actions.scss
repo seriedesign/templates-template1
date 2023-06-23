@@ -20,7 +20,7 @@
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background-color: var(--highlight-1);
+    background-color: var(--primary-color);
     font-size: 1rem;
     color: var(--white);
     line-height: 1;
@@ -32,9 +32,5 @@
     @include media('md') {
       display: flex;
     }
-  }
-
-  &.-cart.-loading {
-    opacity: 0.4;
   }
 }

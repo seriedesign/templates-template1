@@ -19,7 +19,7 @@
 
   .handle {
     background-color: transparent;
-    border: 1px solid var(--highlight-1);
+    border: 1px solid var(--primary-color);
     border-radius: 4px;
     cursor: pointer;
     font-size: 1.4rem;
@@ -30,7 +30,7 @@
     transition: var(--transition);
 
     &::after {
-      color: var(--highlight-1);
+      color: var(--primary-color);
       content: "+";
       font-size: 2rem;
       right: 1rem;

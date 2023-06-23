@@ -1,22 +1,6 @@
-@import "../base/variables";
 @import "../base/mixins";
 
 @import "../content/product/images";
 @import "../content/product/infos";
-@import "../content/product/size_guide";
+@import "../components/flag";
 
-.section-product {
-  @include media('sm') {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding-left: 5%;
-    padding-right: 5%;
-    margin: 4rem auto;
-    max-width: 160rem;
-  }
-}
-
-.related-products {
-  position: relative;
-}

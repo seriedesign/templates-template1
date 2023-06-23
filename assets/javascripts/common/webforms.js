@@ -1,7 +1,7 @@
 import { serializeArray } from '../components/utilities';
 
 const Webforms = {
-  submitWebForm: async function(form, email) {
+  submitWebForm: async function (form, email) {
     const formData = serializeArray(form);
     const textBtnDefault = form.querySelector('.action').innerHTML;
 
@@ -12,7 +12,7 @@ const Webforms = {
     form.querySelector('[name="reply_to"]').value = email;
 
     if (!form.classList.contains('sending')) {
-      
+
       form.classList.add('sending');
       form.classList.remove('error');
       form.querySelector('.action').innerHTML = 'Enviando';
