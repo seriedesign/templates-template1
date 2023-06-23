@@ -1,5 +1,10 @@
+
+
+
 - ![Computer](../images/prints/computer.png)
-  - ![Print](../images/prints/tag.png)
+  - ![Print](../images/prints/03-tag.png)
+
+# TAG
 
 | Ícone               | Legenda                                            |
 | ------------------- | -------------------------------------------------- |
@@ -9,96 +14,68 @@
 
 &nbsp;
 
-&nbsp;
-  
-## LISTAGEM
+**_Informações:_**
+
+| Dúvida                       | Instrução                                                         |
+| ---------------------------- | ----------------------------------------------------------------- |
+| **Onde cadastrar**           | Tags                                                              |
+| **Onde será exibido**        | Página de listagem do produto                                     |
+| **Cadastro exemplo**         | [Admin](https://template5.vnda.dev/admin/tags/editar?id=produtos) |
+| **Página para visualização** | [Página](https://template5.vnda.dev/produtos)                     |
 
 &nbsp;
 
-&nbsp;
-
-## TÍTULO, IMAGEM E DESCRIÇÃO DA LISTAGEM
-
-
-***Informações:***
-
-| Dúvida                          | Instrução                              |
-| ------------------------------- | -------------------------------------- |
-| **Onde cadastrar**              | Tags (**na própria tag responsável pela listagem**) |
-| **Onde será exibido**           | Conteúdo de cabeçalho para a Listagem de produtos da tag |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/tags/editar?id=tag-teste) / [Página](https://template1.vnda.dev/tag-teste) |
-
-
-***Informações sobre os campos***
-
+**_Informações sobre os campos_**
 
 | Campo         | Funcional?          | Orientação                                                  |
 | ------------- | ------------------- | ----------------------------------------------------------- |
 | **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem |
-| **Título**    | :large_blue_circle: | Título da tag, exibido abaixo da imagem (se esta for adicionada abaixo) |
-| **Subtítulo** | :no_entry:          |                                                             |
-| **Descrição** | :large_blue_circle: | Opcional. Texto descritivo, exibido abaixo do título da listagem |
-| **Tipo**      | :no_entry:          |                                                             |
-| **Imagem**    | :large_blue_circle: | Imagem exibida no topo da listagem. Dimensões sugeridas: 1920x400 pixels |
+| **Título**    | :large_blue_circle: | Não utilizado no front                                      |
+| **Subtítulo** | :large_blue_circle: | Upper title a cima do título                                |
+| **Descrição** | :large_blue_circle: | Breve descrição                                             |
+| **Tipo**      | :large_blue_circle: |                                                             |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 2280x660 pixels                           |
 
 &nbsp;
 
-&nbsp;
+## FILTRO
 
-
-## FILTRO DE COR
-
-Gerado de forma automática. Primeiro atributo, cadastrado nas variantes dos produtos.
+### ATRIBUTO 1 - COR
 
 &nbsp;
 
-&nbsp;
-
-## FILTRO DE TAMANHO
-
-Gerado de forma automática. Segundo atributo, cadastrado nas variantes dos produtos.
+Primeiro atributo dos produtos da lista.
 
 &nbsp;
 
-&nbsp;
+### ATRIBUTO 2 - TAMANHO
 
-## FILTRO DE TECIDO
-
-Gerado de forma automática. Terceiro atributo, cadastrado nas variantes dos produtos.
+Segundo atributo dos produtos da lista.
 
 &nbsp;
 
-&nbsp;
+### ATRIBUTO 3 - ESCOLHER NOME
 
-## FILTRO DE CATEGORIA
+Terceiro atributo dos produtos da lista.
 
-***Informações:***
+**_Observação:_**
 
-| Dúvida                          | Instrução                              |
-| ------------------------------- | -------------------------------------- |
-| **Onde cadastrar**              | Tags                                   |
-| **Onde será exibido**           | Opções de categorias para filtragem dos produtos. Criar quantas tags de categoria forem necessárias e adicionar nos produtos correspondentes a cada uma delas |
-
-
-***Informações sobre os campos***
-
-
-| Campo         | Funcional?          | Orientação                                                  |
-| ------------- | ------------------- | ----------------------------------------------------------- |
-| **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem |
-| **Título**    | :large_blue_circle: | Inserir o texto que será exibido no filtro e na listagem    |
-| **Subtítulo** | :no_entry:          |                                                             |
-| **Descrição** | :no_entry:          |                                                             |
-| **Tipo**      | :large_blue_circle: | `categoria`                                                 |
-| **Imagem**    | :no_entry:          |                                                             |
+Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título correto no filtro.
 
 &nbsp;
 
+### CATEGORIA
+
+**_Informações sobre os campos_**
+
+| Campo        | Funcional?          | Orientação  |
+| ------------ | ------------------- | ----------- |
+| **Tag Tipo** | :large_blue_circle: | `categoria` |
+
 &nbsp;
 
-## FILTRO DE ORDENAÇÃO
+### ORDENAÇÃO
 
-Estes filtros são padrão da plataforma, gerados de forma automática:
 - Mais recentes
 - Mais antigos
 - Menor preço
@@ -106,32 +83,58 @@ Estes filtros são padrão da plataforma, gerados de forma automática:
 
 &nbsp;
 
+### PREÇO
+
+Menor e maior preço dos produtos da tag.
+
 &nbsp;
 
-## FILTRO DE PREÇO
+## TAG FLAG
 
+**_Informações:_**
 
-***Informações:***
+| Dúvida                          | Instrução                                                           |
+| ------------------------------- | ------------------------------------------------------------------- |
+| **Onde cadastrar**              | Tags                                                                |
+| **Onde será exibido**           | Como uma **_flag_** no produto da listagem e na interna             |
+| **Cadastro exemplo em staging** | [Admin](https://template5.vnda.dev/admin/tags/editar?id=flag-teste) |
 
-| Dúvida                          | Instrução                                                        |
-| ------------------------------- | ---------------------------------------------------------------- |
-| **Onde cadastrar**              | Banners                                                          |
-| **Onde será exibido**           | Opções de faixa de preço, exibidos nos filtros da listagem       |
-| **Cadastro exemplo em staging** | [Admin](#) / [Página](https://template1.vnda.dev/tag-teste) |
+&nbsp;
 
+**_Informações sobre os campos_**
 
-***Orientações sobre os campos:***
+| Campo         | Funcional?          | Orientação                             |
+| ------------- | ------------------- | -------------------------------------- |
+| **Nome**      | :black_circle:      | Inserir nome da tag                    |
+| **Título**    | :no_entry:          | Texto da flag                          |
+| **Subtítulo** | :no_entry:          | Cor do texto, fundo, e posição da flag |
+| **Descrição** | :no_entry:          |                                        |
+| **Tipo**      | :large_blue_circle: | `flag`                                 |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida: 150x50 pixels       |
 
+&nbsp;
 
-| Campo         | Funcional?          | Orientação                                             |
-| ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 2280x1200 pixels                     |
-| **Título**    | :black_circle:      | Alt da imagem (SEO)                                    |
-| **Subtítulo** | :no_entry:          |                                                        |
-| **Descrição** | :large_blue_circle: | Texto que fica sobre a imagem em Mardown               |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
-| **URL**       | :large_blue_circle: | Link de direcionamento                                 |
-| **Posição**   | :black_circle:      | `filtro-preco`                                         |
-| **Cor**       | :large_blue_circle: | Selecionar a cor do texto e do botão                   |
+**_Exemplo de cadastro da descrição_**
+
+```md
+texto: \#fff
+
+fundo: \#07081C
+
+posição: topo direita
+```
+
+**OBSERVAÇÃO**: Obrgatório remover a barra antes do jogo da velha (hashtag).
+
+&nbsp;
+
+**_Posições disponíveis_**
+
+- topo direita
+- topo centro
+- topo esquerda
+- base direita
+- base centro
+- base esquerda
 
 ***

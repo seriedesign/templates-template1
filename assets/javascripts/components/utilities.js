@@ -30,6 +30,20 @@ export function addAsset(source, onloadCallback) {
 }
 
 // ===============================================================
+// BUSCA O CARRINHO ATIVO
+// ===============================================================
+export async function getCart() {
+  try {
+    const response = await fetch('/carrinho');
+    const cart = await response.json();
+    return cart;
+  } catch (error) {
+    console.error('Erro ao buscar os dados do carrinho');
+    console.error(error);
+  }
+}
+
+// ===============================================================
 // SERIALIZE ARRAY
 // ===============================================================
 export function serializeArray(form) {
@@ -72,71 +86,6 @@ export function urlencodeFormData(formData) {
 }
 
 // ===============================================================
-// MENSAGEM DE RESPOSTA
-// ===============================================================
-export function setMsgResponse(_msg, _type, _$parent) {
-  /*
-    O tipo pode conter um dos 3 valores: success, warning, error ou CLEAR.
-    O type CLEAR limpa as mensagens e faz sumir a mensagem
-    O elemento _$parent precisa ter uma div [data-msg-retorno], com uma div [data-msg] dentro,
-    para exibir a mensagem corretamente no local
-  */
-
-  // Verifica se não há mais de uma mensagem
-  // caso tenha, gera um html para cada mensagem
-  if (Array.isArray(_msg)) {
-    var msgArr = _msg;
-    _msg = '';
-    for (var i = msgArr.length - 1; i >= 0; i--) {
-      _msg += '<span class="msg error">' + msgArr[i] + '</span>';
-    }
-  }
-
-  _$parent
-    .find('[data-msg-retorno]')
-    .removeClass('success')
-    .removeClass('warning')
-    .removeClass('error');
-
-  _$parent.find('[data-msg-retorno] [data-msg]').empty();
-
-  if (_type != 'clear') {
-    _$parent.find('[data-msg-retorno]').addClass(_type);
-    _$parent.find('[data-msg-retorno] [data-msg]').html(_msg);
-  }
-};
-
-// ===============================================================
-// PREÇO POR AJAX
-// ===============================================================
-export function getPriceProd() {
-  var selector = '[data-update-price]';
-  var attr = 'update-price';
-
-  if ($(selector).length > 0) {
-    $(selector).each(function (index, value) {
-      var $this = $(this);
-      var prodId = $(this).data(attr);
-      var url = '/produto/preco/' + prodId;
-
-      if (prodId != '' && prodId != null) {
-        $.ajax({
-          url: url,
-          type: 'GET',
-        })
-          .done(function (resp) {
-            // console.info(resp);
-            $this.html(resp);
-          })
-          .fail(function (resp) {
-            console.error(resp);
-          });
-      }
-    });
-  }
-};
-
-// ===============================================================
 // SLIDE TOGGLE
 // ===============================================================
 export function slideToggle(contentWrapper, content, duration = 500) {
@@ -165,6 +114,54 @@ export function slideDown(contentWrapper, content, duration = 500) {
 
   contentWrapper.style.height = `${innerHeight}px`;
   contentWrapper.style.transition = `height ${duration} ease`;
+}
+
+// ===============================================================
+// UPDATE DISCOUNT IN PRODUCT BLOCK
+// ===============================================================
+export function updatePriceBlock() {
+  const priceEls = document.querySelectorAll('[data-init-price]');
+
+  if (priceEls == null) return;
+
+  priceEls.forEach((priceEl) => {
+    const discount = priceEl.dataset.discountPercent;
+
+    priceEl.dispatchEvent(new Event('change'));
+
+    // discount
+    if (discount != '0') {
+      priceEl.style.setProperty('--discount', `'-${discount}%'`);
+    }
+  });
+}
+
+// ===============================================================
+// PREÇO POR AJAX
+// ===============================================================
+export function getPriceProd() {
+  var selectors = document.querySelectorAll('[data-update-price]');
+  var attr = 'update-price';
+
+  if (selectors.length() > 0) {
+    selectors.forEach((selector) => {
+      var prodId = selector.dataset(attr);
+      var url = '/produto/preco/' + prodId;
+
+      if (prodId != '' && prodId != null) {
+        $.ajax({
+          url: url,
+          type: 'GET',
+        })
+          .done((resp) => {
+            selector.innerHTML = resp;
+          })
+          .fail((resp) => {
+            console.error(resp);
+          });
+      }
+    });
+  }
 }
 
 // ===============================================================
@@ -210,7 +207,7 @@ export function debounce(func, wait, immediate) {
 
     if (callNow) func.apply(context, args);
   };
-};
+}
 
 // ===============================================================
 // THROTTLE
@@ -252,7 +249,7 @@ export function throttle(fn, threshhold, scope) {
       fn.apply(context, args);
     }
   };
-};
+}
 
 // ===============================================================
 // FORMAT MONEY
@@ -266,6 +263,18 @@ export function formatMoney(value) {
       .replace('.', ',')
       .replace(/(\d)(?=(\d{3})+\,)/g, '$1.')
   );
+}
+
+// ===============================================================
+// FORMAT VALUE
+// ===============================================================
+
+export const formatValue = function (value = '') {
+  let parsedValue = value;
+  if (typeof value === 'number') {
+    parsedValue = value.toFixed(2).toString();
+  }
+  return parsedValue.replace('.', ',');
 };
 
 // ===============================================================
@@ -280,7 +289,7 @@ export function validateQuantity(_val) {
   }
 
   return false;
-};
+}
 
 // ===============================================================
 // CLEAR NUMBER
@@ -294,4 +303,4 @@ export function getClearNumber(_val) {
   }
 
   return false;
-};
+}

@@ -7,7 +7,7 @@
       <div class="banner">
         <a href="{{ banner.url }}" {% if banner.external %}target="_blank"{% endif %}>
           <figure class="image">
-            <img data-src="{{ banner.file_url | resize: '400x'}}" alt="{{ banner.title }}"/>
+            <img class="lazy" data-src="{{ banner.file_url | resize: '400x'}}" alt="{{ banner.title }}"/>
             <div class="skeleton"></div>
           </figure>
           <div class="description">{{ banner.description }}</div>

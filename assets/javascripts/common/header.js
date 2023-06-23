@@ -1,28 +1,43 @@
 const Header = {
-  handleMenuImages: function() {
-    // carrega as imagens dos menus somente quando dá hover no menu
-    const menus = document.querySelectorAll('.menu-desktop .item');
+  lastScrollTop: -1,
+  scrollTop: window.pageYOffset,
+  header: document.querySelector('#header'),
 
-    if (menus.length > 0) menus.forEach(menu => {
-      menu.addEventListener('mouseenter', () => {
-        const images = document.querySelectorAll('[data-src]');
+  setScroll: function (scrollTop, lastScrollTop) {
+    const _this = this;
 
-        if (images.length > 0) images.forEach(image => {
-          image.setAttribute('src', image.getAttribute('data-src'));
-          image.classList.add('lazy')
-          image.classList.add('loaded')
-          image.removeAttribute('data-src')
-        })
-      })
-    })
-
-
+    if (scrollTop <= 0) {
+      _this.header.classList.add('scroll-up');
+      _this.header.classList.remove('scroll-down');
+      _this.header.classList.add('on-top');
+    } else {
+      if (_this.header.classList.contains('on-top')) {
+        _this.header.classList.remove('on-top');
+      }
+      if (scrollTop > lastScrollTop) {
+        _this.header.classList.add('scroll-down');
+        _this.header.classList.remove('scroll-up');
+      } else {
+        _this.header.classList.add('scroll-up');
+        _this.header.classList.remove('scroll-down');
+      }
+    }
   },
 
-  init: function() {
-    this.handleMenuImages()
-  }
+  init: function () {
+    const _this = this;
+    const { lastScrollTop, scrollTop } = _this;
 
-}
+    _this.setScroll(scrollTop, lastScrollTop);
 
-export default Header
+    // cuida quando a página scrolla pra atualizar o header
+    window.addEventListener('scroll', function () {
+      const newSt = window.pageYOffset;
+
+      _this.setScroll(newSt, lastScrollTop);
+      _this.lastScrollTop = newSt;
+    });
+  },
+};
+
+export default Header;

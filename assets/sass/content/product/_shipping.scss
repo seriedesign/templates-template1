@@ -23,9 +23,11 @@
     padding: 1rem;
   }
 
-  > .form .button-add {
+  > .form .button-default {
     background-color: var(--black);
     color: var(--white);
+    padding: 1rem 2.5rem;
+    height: 4.2rem;
     &:hover {
       border-color: var(--black);
     }

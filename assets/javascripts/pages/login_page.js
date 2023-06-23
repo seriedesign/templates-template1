@@ -1,4 +1,4 @@
-import { setLogin } from "../components/vndaComponents";
+import { setLogin } from '../components/vndaComponents';
 
 const LoginPage = {
   init: function () {
@@ -7,5 +7,5 @@ const LoginPage = {
 };
 
 window.addEventListener('DOMContentLoaded', () => {
-  LoginPage.init()
+  LoginPage.init();
 })

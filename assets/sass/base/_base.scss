@@ -1,23 +1,18 @@
-*,
-*::before,
-*::after {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
-
-html { 
+html {
+  color: var(--font-color-base);
   font-size: 62.5%; // 1rem = 10px
+  line-height: var(--line-height);
+
   @include media("lg") {
     font-size: 75%; // 1rem = 12px
   }
 }
 
 body {
-  color: var(--font-color-base);
-  line-height: var(--line-height);
-  font-size: var(--font-size-base);
-  font-family: var(--font-family-base);
+  font-size: var(--font-size-base) !important;
+  font-family: var(--font-family-base) !important;
+  font-weight: var(--font-weight-base) !important;
+
   overflow-x: hidden;
 }
 
@@ -34,7 +29,6 @@ a,
 button,
 input {
   // para remover as bordas arredondadas do safari mob
-  color: currentColor;
   border: 0;
   border-radius: 0;
   padding: 0;
@@ -50,27 +44,26 @@ img {
   max-width: 100%;
 }
 
-.container {
-  @extend %container;
-}
-
-.icon {
-  color: currentColor;
-  height: 2rem;
-  width: 2rem;
-}
-
+/* Section and Containers Formatter */
 .section {
-  position: relative;
   margin-bottom: 6rem;
 }
 
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: calc(1368px + 10%);
+  padding-left: 5%;
+  padding-right: 5%;
+  width: 100%;
+}
+
+/* Images e Videos Config */
 .skeleton {
   @extend %skeleton;
 }
 
 .image {
-  width: 100%;
   overflow: hidden;
   position: relative;
 
@@ -92,12 +85,12 @@ img {
   }
 
   > img {
+    height: 100%;
+    left: 0;
+    object-fit: cover;
     position: absolute;
     top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 }
 
@@ -151,10 +144,9 @@ img {
 .swiper-lazy {
   opacity: 0;
   transition: var(--transition);
-
+  
   &.swiper-lazy-loaded {
     opacity: 1;
-    
     & + .skeleton {
       opacity: 0;
       visibility: hidden;
@@ -162,16 +154,68 @@ img {
   }
 }
 
+/* Text Formatter */
+.upper-title {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-subtitle);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
 .title {
   font-family: var(--font-family-title);
   font-size: var(--font-size-title);
+  font-weight: var(--font-weight-title);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: var(--font-size-subtitle);
+  font-weight: var(--font-weight-subtitle);
   line-height: 1.2;
   margin-bottom: 1rem;
 }
 
 .description {
   font-size: var(--font-size-base);
+  font-weight: var(--font-weight-base);
   margin-bottom: 1rem;
+}
+
+.divider {
+  align-self: stretch;
+  background-color: var(--primary-color);
+  height: 1px;
+  margin: 3rem 0;
+}
+
+.breadcrumb .breadcrumb-list {
+  display: flex;
+  flex-direction: row;
+}
+
+.breadcrumb .breadcrumb-list-item {
+  color: var(--secondary-color);
+  font-size: 1.3rem;
+  margin-right: 2rem;
+
+  &:last-child {
+    color: var(--primary-color);
+    margin-right: auto;
+  }
+}
+
+.breadcrumb .breadcrumb-link > span {
+  margin-left: 2rem;
+
+  .icon {
+    color: var(--primary-color);
+    height: 1rem;
+    stroke: var(--primary-color);
+    width: 1rem;
+  }
 }
 
 .input,
@@ -183,9 +227,28 @@ img {
   @extend %button-default;
 }
 
-.button-add {
-  @extend %button-add;
+.button-white {
+  @extend %button-white;
 }
+
+.icon {
+  color: currentColor;
+  height: 2rem;
+  width: 2rem;
+}
+
+// .msg-response {
+//   .msg-success,
+//   .msg-error {
+//     display: none;
+//     font-size: 1.2rem;
+//     margin-top: 1rem;
+
+//     &.-visible {
+//       display: block;
+//     }
+//   }
+// }
 
 //Webforms - Antispam
 form[data-webform] {
@@ -205,28 +268,18 @@ form[data-webform] {
 
     input,
     textarea {
-      &.-emphasis::placeholder { color: var(--highlight-2) !important }
+      &.-emphasis::placeholder { color: var(--red) !important }
     }
   }
 
   [data-msg-retorno] {
     width: 100%;
-    height: 2.5rem;
-    position: relative;
 
-    [data-msg-success],
-    [data-msg-error] {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      &.-visible { opacity: 1 }
+    .msg-received {
+      display: none;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      &.-visible { display: block }
     }
   }
 }

@@ -11,7 +11,7 @@
     width: 80%;
     max-width: calc(32.5rem + 2rem);
     padding: 3rem 1rem;
-    color: var(--fb-color, --highlight-1);
+    color: var(--fb-color, --primary-color);
     text-align: left;
 
     @include media("sm") {

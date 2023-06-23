@@ -16,7 +16,7 @@
 
   .text {
     align-items: center;
-    color: var(--highlight-1);
+    color: var(--primary-color);
     background-color: var(--gray-1);
     display: flex;
     flex-direction: column;
@@ -49,7 +49,7 @@
   }
 
   &.-imageless .text {
-    color: var(--highlight-1);
+    color: var(--primary-color);
     height: 100%;
   }
 }

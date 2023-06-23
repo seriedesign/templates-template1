@@ -16,4 +16,3 @@ audit:
 include:
   - project: "vnda/setup/cadastros"
     file: "/.gitlab-ci.yml"
-

@@ -136,7 +136,9 @@ const ProductPurchase = {
           if (input.checked) {
             input.checked = false;
             setTimeout(() => {
-              const firstAvailable = currentProduct.querySelector(`label[data-attribute-index="${index}"]:not(.-disabled)`);
+              const firstAvailable = currentProduct.querySelector(
+                `label[data-attribute-index="${index}"]:not(.-disabled)`
+              );
               if (firstAvailable) firstAvailable.click();
             }, 50);
           }
@@ -217,6 +219,9 @@ const ProductPurchase = {
         } else {
           ProductPurchase.setUnavailable(currentProduct, true, variant.sku);
         }
+
+        // Atualiza as últimas quantidades disponíveis
+        ProductPurchase.setLastUnits(currentProduct, variant);
 
         // Atualiza o preço do componente
         ProductPurchase.updatePrice(currentProduct, variant);
@@ -318,6 +323,10 @@ const ProductPurchase = {
       // possui somente uma variante e não possui atributos,
       // define como disponível/indisponível com base na variante em si
       if (currentProduct.querySelectorAll('.prod-option').length === 0) {
+
+        // Atualiza as últimas quantidades disponíveis
+        ProductPurchase.setLastUnits(currentProduct, variants[0]);
+        
         return variants[0].available
           ? ProductPurchase.setAvailable(currentProduct)
           : ProductPurchase.setUnavailable(currentProduct, true, variants[0].sku);
@@ -411,6 +420,28 @@ const ProductPurchase = {
     }
   },
 
+  // Configura a mesagem de ultimas unidades disponíveis
+  setLastUnits: function (currentProduct, variant) {
+    const lastUnitsWrapper = currentProduct.querySelector('.last-units');
+    const availableQuantity = variant.quantity;
+
+    if (availableQuantity <= 5) {
+      if (!availableQuantity) {
+        lastUnitsWrapper.innerHTML = '';
+        lastUnitsWrapper.classList.remove('-visible');
+      } else if (availableQuantity > 1) {
+        lastUnitsWrapper.innerHTML = `Últimas ${availableQuantity} unidades disponíveis`;
+        lastUnitsWrapper.classList.add('-visible');
+      } else {
+        lastUnitsWrapper.innerHTML = 'Última unidade disponível';
+        lastUnitsWrapper.classList.add('-visible');
+      }
+    } else {
+      lastUnitsWrapper.innerHTML = '';
+      lastUnitsWrapper.classList.remove('-visible');
+    }
+  },
+
   // Configura o seletor de quantidade e suas mensagens
   setQuantitySelector: function (currentProduct) {
     const error = currentProduct.querySelector('.msg-response .msg-error');
@@ -477,6 +508,81 @@ const ProductPurchase = {
     });
   },
 
+  // Lida com popup de compra rápida, retirar ou comentar caso não for utilizado
+  popupPurchase: {
+    popupEl: document.querySelector('[data-popup-purchase]'),
+    currentOpenProduct: false,
+
+    open: function (productBox) {
+      // Salva o produto atual para referência futura
+      ProductPurchase.popupPurchase.currentOpenProduct = productBox;
+
+      // Clona elementos do produto e referencia o form de compra dele
+      const clonedImages = productBox.querySelector('.images').cloneNode(true);
+      const clonedName = productBox.querySelector('.name').cloneNode(true);
+      const clonedPrice = productBox.querySelector('.price').cloneNode();
+      const purchaseForm = productBox.querySelector('[data-product-purchase]');
+
+      // Joga os elementos do produto dentro do popup
+      const contentBox = this.popupEl.querySelector('.product');
+      const leftBox = document.createElement('div');
+      const rightBox = document.createElement('div');
+
+      const moreLink = document.createElement('a')
+      moreLink.classList.add('more-link')
+      moreLink.innerText = 'Mais detalhes'
+      moreLink.setAttribute('href', productBox.querySelector('a').getAttribute('href'))
+
+      let priceWrapper = document.createElement('div');
+      priceWrapper.classList.add('price-wrapper');
+      priceWrapper.appendChild(clonedPrice);
+
+      leftBox.appendChild(clonedImages);
+      rightBox.appendChild(clonedName);
+      rightBox.appendChild(priceWrapper);
+      rightBox.appendChild(purchaseForm);
+      rightBox.appendChild(moreLink)
+
+      contentBox.appendChild(leftBox);
+      contentBox.appendChild(rightBox);
+
+      // Atualiza o componente de preço dentro do popup e exibe
+      clonedPrice.setAttribute('data-was-processed', false);
+      window.Vnda.Component.Price.update();
+
+      this.popupEl.classList.add('-active');
+    },
+
+    close: function () {
+      // CHAMAR UMA ÚNICA VEZ
+      // Instancia funcionamento ao clicar no botão de fechar o popup
+      const popup = this.popupEl;
+      const closeButtons = popup.querySelectorAll('[data-close-popup-purchase]');
+
+      closeButtons.forEach((button) => {
+        if (button.getAttribute('data-processed') == 'false') {
+          button.addEventListener('click', () => {
+            popup.classList.remove('-active');
+
+            setTimeout(() => {
+              // Retorna o formulário para o produto correspondente
+              const purchaseForm = popup.querySelector('[data-product-purchase]');
+              ProductPurchase.popupPurchase.currentOpenProduct.appendChild(purchaseForm);
+              ProductPurchase.popupPurchase.currentOpenProduct = false;
+
+              // Limpa os dados do produto do popup
+              const popupProductEl = popup.querySelector('.product');
+              while (popupProductEl.firstChild) {
+                popupProductEl.removeChild(popupProductEl.firstChild);
+              }
+            }, 300);
+          });
+          button.setAttribute('data-processed', true);
+        }
+      });
+    },
+  },
+
   init: function (update) {
     const triggerUpdate = update || false;
     if (triggerUpdate) {
@@ -485,6 +591,9 @@ const ProductPurchase = {
     }
 
     const { products, checkCombinations, checkSelection, markFirstVariant, submitForm, setQuantitySelector } = this;
+
+    // Instancia funcionamento de fechar o popup de compra rápida, retirar ou comentar caso não for utilizado
+    ProductPurchase.popupPurchase.close();
 
     if (products.length > 0)
       products.forEach((product) => {
@@ -510,8 +619,18 @@ const ProductPurchase = {
           markFirstVariant(product);
           submitForm(product);
           product.setAttribute('data-processed', true);
+
+          // Abre o popup de compra rápida, retirar ou comentar caso não for utilizado
+          const openPopupPurchaseButton = product.parentElement.querySelector('[data-open-popup-purchase]');
+          if (openPopupPurchaseButton != null) {
+            openPopupPurchaseButton.addEventListener('click', () => {
+              ProductPurchase.popupPurchase.open(product.parentElement);
+            });
+          }
         }
       });
+
+      window.ProductPurchase = ProductPurchase
   },
 };
 

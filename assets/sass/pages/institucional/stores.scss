@@ -143,7 +143,7 @@
 
     .found-total {
       align-items: center;
-      background-color: var(--highlight-1);
+      background-color: var(--primary-color);
       border-radius: 2px;
       color: var(--white);
       display: flex;
@@ -216,7 +216,7 @@
         width: 100%;
 
         .address-title {
-          color: var(--highlight-1);
+          color: var(--primary-color);
           font-size: 1.9rem;
           margin-bottom: 1.5rem;
         }

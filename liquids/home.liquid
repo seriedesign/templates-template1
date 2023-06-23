@@ -6,11 +6,12 @@
     <meta name="description" content="{{ tag.description }}">
     <meta name="image" content="{{ tag.image_url }}"/>
     <meta meta="url" content="{{ home_url }}"/>
+
     <title>{{ tag.title }}</title>
   {% endif %}
 
-  <link rel="stylesheet" type="text/css" href="/pages/home_above.css" inline>
-  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'" />
+  <link href="pages/home_above.css" inline rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{{ 'pages/home.css' | stylesheet_path }}" media="print" onload="this.media='all'"/>
 {% endhead %}
 
 {% body %}
@@ -24,8 +25,7 @@
 {% else %}
   {% render 'partials/content/home/fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}
 {% endif %}
-
-{% render 'partials/content/home/categories' %}
-{% render 'partials/content/home/content_banners' %}
-{% render 'partials/content/home/products' %}
+{% render 'partials/content/home/section_banners_apoio', position: 'home-banner-apoio', limit: 3 %}
+{% render 'partials/content/home/highlight', position: 'home-banner-grid', limit: 6 %}
+{% render 'partials/components/carousel', tag_name: 'home-produtos' %}
 {% render 'partials/content/home/instagram', environment: environment %}
