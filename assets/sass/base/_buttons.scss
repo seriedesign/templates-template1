@@ -1,72 +1,72 @@
 %button-default {
-    position: relative;
-    display: inline-block;
-    text-transform: uppercase;
-    line-height: 1.5;
-    color: var(--primary-color);
-    text-decoration: none;
-    transition: var(--transition);
-    &.-adding { pointer-events: none }
+  position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: var(--transition);
+  &.-adding { pointer-events: none }
 
-    &.-unavailable {
-      opacity: 0.5;
-      pointer-events: none;
+  &.-unavailable {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &:not(.-add) {
+    &:after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: calc(100% + 0.5rem);
+      height: 1px;
+      width: 50%;
+      background-color: var(--black);
+      transition: 0.5s;
     }
   
-    &:not(.-add) {
-      &:after {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: calc(100% + 0.5rem);
-        height: 1px;
-        width: 50%;
-        background-color: var(--black);
-        transition: 0.5s;
-      }
-    
-      &:hover:after {
-        width: 100%;
-      }
-    }
-
-    &.-add {
-      border: 1px solid var(--primary-color);
-      &:hover {
-        border-color: var(--secondary-color);
-        color: var(--secondary-color);
-      }
+    &:hover:after {
+      width: 100%;
     }
   }
-  
-  %button-white {
-    align-items: center;
-    background-color: white;
-    border: 1px solid var(--white);
-    border-radius: 0.3rem;
-    color: var(--primary-color);
-    display: flex;
-    font-weight: var(--font-size-button);
-    font-weight: var(--font-weight-button);
-    height: 4.2rem;
-    justify-content: center;
-    padding: 0.5rem 2rem;
-    text-transform: uppercase;
-    transition: var(--transition);
-  
+
+  &.-add {
+    border: 1px solid var(--primary-color);
     &:hover {
-      background-color: transparent;
-      color: var(--white);
-    }
-  
-    &.-outlined {
-      background-color: transparent;
-      border: 1px solid var(--white);
-      color: var(--white);
-  
-      &:hover {
-        background-color: var(--white);
-        color: var(--primary-color);
-      }
+      border-color: var(--secondary-color);
+      color: var(--secondary-color);
     }
   }
+}
+
+%button-white {
+  align-items: center;
+  background-color: white;
+  border: 1px solid var(--white);
+  border-radius: 0.3rem;
+  color: var(--primary-color);
+  display: flex;
+  font-weight: var(--font-size-button);
+  font-weight: var(--font-weight-button);
+  height: 4.2rem;
+  justify-content: center;
+  padding: 0.5rem 2rem;
+  text-transform: uppercase;
+  transition: var(--transition);
+
+  &:hover {
+    background-color: transparent;
+    color: var(--white);
+  }
+
+  &.-outlined {
+    background-color: transparent;
+    border: 1px solid var(--white);
+    color: var(--white);
+
+    &:hover {
+      background-color: var(--white);
+      color: var(--primary-color);
+    }
+  }
+}

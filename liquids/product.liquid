@@ -17,7 +17,7 @@
 {% assign tag_medidas = product.tags | where: 'type', 'guia-de-medidas' | first %}
 {% assign relacionado =  product.tags | where: 'type', 'relacionado' | first %}
 
-{% render 'partials/content/product/product_section', product: product %}
+{% render 'partials/content/product/product_section', product: product, tag_medidas: tag_medidas %}
 
 {% render 'partials/content/product/size_guide', product: product, tag_medidas: tag_medidas %}
 
@@ -29,7 +29,7 @@
   </script>
 {% endbody %}
 {% render 'partials/content/product/banner', current_product: product %}
-
+{% render 'partials/content/product/group_shop', current_product: product %}
 {% if relacionado %}
   {% render 'partials/components/carousel', tag_name: relacionado.name, current_product: product %}
 {% endif %}

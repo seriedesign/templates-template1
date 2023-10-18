@@ -8,13 +8,10 @@ const options = {
   scaleFactor: 1,
   disableAnimations: true,
   hideElements: ['#component-popup-newsletter-root'],
-  preloadFunction: 'setTimeout(() => lazyLoadInstance.loadAll(), 2000)',
+  preloadFunction: 'setTimeout(() => lazyLoadInstance.loadAll(), 1500)',
   launchOptions: {
-		args: [
-			'--no-sandbox',
-			'--disable-setuid-sandbox'
-		]
-	}
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  },
 };
 
 const storeUrl = 'https://template1.vnda.dev/';
@@ -22,16 +19,18 @@ const storeUrl = 'https://template1.vnda.dev/';
 const items = [
   [storeUrl, '01-geral'],
   [storeUrl, '02-home'],
-  [storeUrl + 'sapatos', '03-tag'],
-  [storeUrl + 'produto/produto-teste-21', '04-produto'],
-  [storeUrl + 'p/sobre', '05-sobre'],
-  [storeUrl + 'p/atendimento', '06-atendimento'],
+  [storeUrl + 'produtos', '03-tag'],
+  [storeUrl + 'produto/nome-do-produto-1-323', '04-produto'],
+  [storeUrl + 'p/sobre-nos', '05-sobre'],
+  [storeUrl + 'p/fale-conosco', '06-fale-conosco'],
   [storeUrl + 'p/onde-encontrar', '07-onde-encontrar'],
-  [storeUrl + 'p/pagina-padrao', '08-default']
+  [storeUrl + 'p/pagina-padrao', '08-pagina-padrao'],
 ];
 
 (async () => {
-  await Promise.all(items.map(([url, filename]) => {
-    return captureWebsite.file(url, `./assets/images/prints/${filename}.png`, options);
-  }));
+  await Promise.all(
+    items.map(([url, filename]) => {
+      return captureWebsite.file(url, `./assets/images/prints/${filename}.png`, options);
+    })
+  );
 })();

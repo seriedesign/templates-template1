@@ -1,8 +1,13 @@
 import Shipping from '../components/shipping';
+import GroupShop from '../components/groupShop.js';
+import Customizations from './product/customizations';
+
 import setGallery from './product/setGallery';
 import setDescriptionTabs from './product/productTabs';
 import setPopupSizes from './product/setPopupSizes';
 //addImports
+
+import { updatePriceBlock } from '../components/utilities';
 
 const Product = {
   mainSlider: {
@@ -178,13 +183,16 @@ const Product = {
     const _this = this;
 
     setGallery(Product)
-    setDescriptionTabs()
-    setPopupSizes()
-    //calls
+setDescriptionTabs()
+setPopupSizes()
+//calls
 
     _this.setImages();
     _this.setZoom();
+    Customizations.init();
     Shipping.init();
+    updatePriceBlock();
+    GroupShop.init();
   },
 };
 
