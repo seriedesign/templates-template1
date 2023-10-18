@@ -1,9 +1,11 @@
 .content-text {
-  margin-top: 2.5rem;
-  margin-bottom: 2.5rem;
-  max-width: 102.4rem;
+  max-width: 920px;
 
-  > .title {
+  @include media("lg") {
+    max-width: 1298px;
+  }
+
+  > .title-wrapper .title {
     margin-bottom: 3rem;
     text-align: center;
   }
@@ -17,8 +19,9 @@
   > h4,
   > h5,
   > h6 {
-    font-size: 2.4rem;
-    margin-bottom: 1.6rem;
+    font-size: var(--font-size-big);
+    font-weight: var(--font-weight-base);
+    margin-bottom: 1rem;
   }
 
   > ul,
@@ -28,10 +31,13 @@
 
   > ul li {
     list-style: inside;
-    &:not(:last-child) { margin-bottom: 0.5rem }
+
+    &:not(:last-child) {
+      margin-bottom: 0.5rem;
+    }
   }
 
   > p:not(:last-child) {
-    margin-bottom: 1.6rem;
+    margin-bottom: 1.5rem;
   }
 }

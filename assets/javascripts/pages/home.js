@@ -1,14 +1,14 @@
 import setFullbanner from './home/fullbanner';
 import setCarousel from '../components/carousel';
-import { updatePriceBlock } from '../components/utilities.js';
+import setInstagram from './home/instagram';
 //addImports
 
 const Home = {
   init: function () {
     setFullbanner()
-    setCarousel();
-    updatePriceBlock()
-    //calls
+setCarousel();
+setInstagram()
+//calls
   },
 };
 
