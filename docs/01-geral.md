@@ -250,5 +250,3 @@ Exemplo de texto:
 ```
 
 ***
-
-***
