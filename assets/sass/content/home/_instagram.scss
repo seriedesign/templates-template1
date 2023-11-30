@@ -1,25 +1,20 @@
-.instagram {
+.section-instagram {
+  margin-top: 5rem;
+  > .text {
+    text-align: center;
+    margin-bottom: 2.5rem;
 
-  @include media('md') {
-    margin-bottom: 0;
-  }
-
-  .header {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  > .swiper {
-    padding-bottom: 6rem;
-
-    @include media('md') {
-      padding-bottom: 0;
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-family-title);
+      font-size: var(--font-size-title);
     }
+  }
 
-    .swiper-pagination {
-      bottom: 2rem;
+  > .posts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    @include media('sm') {
+      grid-template-columns: repeat(6, 1fr);
     }
   }
 }

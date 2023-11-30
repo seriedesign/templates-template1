@@ -167,28 +167,39 @@ left-bottom
 
 &nbsp;
 
-## TEXTO INSTAGRAM
+## TÍTULO INSTAGRAM
 
-***Informações:***
+**_Informações:_**
 
-| Dúvida                          | Instrução                                                     |
-| :------------------------------ | :------------------------------------------------------------ |
-| **Onde cadastrar**              | Banners                                                       |
-| **Onde será exibido**           | Texto da seção do Instagram                                   |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/midias/editar?id=43) |
+| Dúvida                          | Instrução                                           |
+| ------------------------------- | --------------------------------------------------- |
+| **Onde cadastrar**              | Banners                                             |
+| **Onde será exibido**           | Título da seção do instagem                         |
+| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/midias/73) |
 
-***Orientações sobre os campos:***
+&nbsp;
 
-| Campo         | Funcional?     | Orientação             |
-| ------------- | -------------- | ---------------------- |
-| **Imagem**    | :no_entry:     |                        |
-| **Título**    | :black_circle: | Controle interno       |
-| **Subtítulo** | :no_entry:     |                        |
-| **Descrição** | :no_entry:     | Texto em Markdown      |
-| **Externo?**  | :no_entry:     |                        |
-| **URL**       | :no_entry:     |                        |
-| **Posição**   | :black_circle: | `home-texto-instagram` |
-| **Cor**       | :no_entry:     |                        |
+**_Orientações sobre os campos:_**
+
+| Campo         | Funcional?          | Orientação                                             |
+| ------------- | ------------------- | ------------------------------------------------------ |
+| **Imagem**    | :no_entry:          |                                                        |
+| **Título**    | :black_circle:      | Não exibido no front                                   |
+| **Subtítulo** | :large_blue_circle: | @ do instagram                                         |
+| **Descrição** | :large_blue_circle: | Breve descrição                                        |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
+| **URL**       | :black_circle:      | Link de direcionamento para o instagram                |
+| **Posição**   | :black_circle:      | `home-instagram-título`                                |
+| **Cor**       | :no_entry:          |                                                        |
+
+&nbsp;
+
+**_Observações:_**
+
+As imagens utilizadas no ambiente de desenvolvimento e pré produção, são apenas para demarcar a seção.
+Para está seção aparecer em produção é necessário realizar a integração com o instagram. Caso deseje está opção, entrar em contato com o atendimento.
+
+***
 
 
 ***
