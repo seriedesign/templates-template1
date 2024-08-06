@@ -112,38 +112,6 @@ Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título c
 
 &nbsp;
 
-## BANNER EXTRA
-
-**_Observações:_**
-
-Inserir a tag nos produtos em que deseja que tenham esse banner a baixo do produto.
-
-&nbsp;
-
-**_Informações:_**
-
-| Dúvida                | Instrução                                                                       |
-| --------------------- | ------------------------------------------------------------------------------- |
-| **Onde cadastrar**    | Tags                                                                            |
-| **Onde será exibido** | Banner extra com imagem e texto ao lado a baixo das infos do produto            |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/admin/tags/editar?id=banner-produto-exemplo) |
-
-&nbsp;
-
-**_Informações sobre os campos_**
-
-| Campo         | Funcional?          | Orientação                                                  |
-| ------------- | ------------------- | ----------------------------------------------------------- |
-| **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem |
-| **Título**    | :large_blue_circle: | Título                                                      |
-| **Subtítulo** | :large_blue_circle: | Upper title a cima do título                                |
-| **Descrição** | :large_blue_circle: | Breve descrição                                             |
-| **Tipo**      | :black_circle:      | `banner`                                                    |
-| **Imagem**    | :black_circle:      | Dimensão sugerida 1000x680 pixels                           |
-
-
-&nbsp;
-
 ## SEÇÃO COMPRE JUNTO (até 3 produtos)
 
 **_Observações_**
@@ -196,14 +164,20 @@ São um grupo de produtos agrupados por tag que são exibidos no final da págin
 
 **_Informações sobre os campos_**
 
-| Campo         | Funcional?          | Orientação                                      |
-| ------------- | ------------------- | ----------------------------------------------- |
-| **Nome**      | :black_circle:      | Inserir nome da tag                             |
-| **Título**    | :large_blue_circle: | Inserir o título da sessão                      |
-| **Subtítulo** | :large_blue_circle: | Texto do botão para a listagem dos relacionados |
-| **Descrição** | :no_entry:          |                                                 |
-| **Tipo**      | :black_circle:      | `relacionado`                                   |
-| **Imagem**    | :no_entry:          |                                                 |
+| Campo         | Funcional?          | Orientação                 |
+| ------------- | ------------------- | -------------------------- |
+| **Nome**      | :black_circle:      | Inserir nome da tag        |
+| **Título**    | :large_blue_circle: | Inserir o título da sessão |
+| **Subtítulo** | :no_entry:          |                            |
+| **Descrição** | :no_entry:          |                            |
+| **Tipo**      | :black_circle:      | `relacionado`       |
+| **Imagem**    | :no_entry:          |                            |
+
+&nbsp;
+
+**_Observação:_**
+
+Os relacionados são carregados através da primeira tag do tipo `categoria` encontrada no produto. Caso o produto possua uma tag do tipo `relacionado`, essa tag tem prioridade no carregamento e é utilizada no lugar.
 
 
 ***

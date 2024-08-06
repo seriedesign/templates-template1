@@ -1,0 +1,93 @@
+.banner-linha {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+
+  @include media("md") {
+    gap: 2.4rem;
+    flex-direction: row;
+    align-items: unset;
+  }
+
+  > .category-item {
+    position: relative;
+    width: 100%;
+    display: block;
+
+    @include media("md") {
+      width: calc(100% / 3);
+    }
+  }
+
+  > .category-item .image.-custom::after {
+    padding-bottom: 125%;
+  }
+
+  > .category-item img {
+    transition: var(--transition);
+  }
+
+  > .category-item:hover .image img {
+    @include media("md") {
+      filter: brightness(0.8);
+      transform: scale(1.1);
+    }
+  }
+
+  > .category-item .text {
+    padding: 1.6rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--white);
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+  > .category-item .text > *:not(:last-child) {
+    margin-bottom: 1.6rem;
+  }
+
+  > .category-item .upper-title:not(:last-child) {
+    margin-bottom: 0.8rem;
+  }
+
+  > .category-item .title {
+    color: inherit;
+  }
+
+  > .category-item .description {
+    font-size: var(--font-size-base);
+    margin-bottom: 0;
+  }
+
+  > .category-item .button-default {
+    width: fit-content;
+  }
+
+  > .category-item:not(.-imageless) .button-default:not(:hover) {
+    color: var(--white);
+    border-color: var(--white);
+  }
+
+  > .category-item.-imageless::before {
+    content: "";
+    position: relative;
+    display: block;
+    width: 100%;
+    padding-bottom: 125%;
+  }
+
+  > .category-item.-imageless .text {
+    color: var(--font-color-base);
+    background-color: var(--gray-1);
+  }
+}

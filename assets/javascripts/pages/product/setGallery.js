@@ -1,24 +1,20 @@
-import Swiper, { Manipulation, Navigation, Lazy, Zoom, Thumbs } from 'swiper';
-Swiper.use([Manipulation, Navigation, Lazy, Zoom, Thumbs]);
+import Swiper from 'swiper';
+import { Manipulation, Navigation, Pagination, Zoom, Thumbs } from 'swiper/modules';
 
 export default function setGallery(Product) {
-  // Cria swipers thumb e principal
   const thumbs = new Swiper(Product.thumbsSlider.element, {
+    modules: [Manipulation],
     direction: 'vertical',
     slidesPerView: 'auto',
-    spaceBetween: 10,
+    spaceBetween: 8,
     speed: 1000,
     watchSlidesProgress: true,
     watchOverflow: true,
     preloadImages: false,
-    lazy: {
-      checkInView: true,
-      loadOnTransitionStart: true,
-      loadPrevNext: false
-    }
   });
 
   const main = new Swiper(Product.mainSlider.element, {
+    modules: [Manipulation, Navigation, Pagination, Zoom, Thumbs],
     slidesPerView: 1,
     speed: 1000,
     watchOverflow: true,
@@ -30,15 +26,16 @@ export default function setGallery(Product) {
       nextEl: '[data-main-slider] .swiper-button-next',
       prevEl: '[data-main-slider] .swiper-button-prev',
     },
-    preloadImages: false,
-    lazy: {
-      checkInView: true,
-      loadOnTransitionStart: true
+    pagination: {
+      el: '[data-product-images] .swiper-pagination',
+      clickable: true,
+      type: 'bullets',
     },
+    preloadImages: false,
     zoom: {
       maxRatio: 2,
-      zoomedSlideClass: '-zoomed'
-    }
+      zoomedSlideClass: '-zoomed',
+    },
   });
 
   Product.thumbsSlider.swiper = thumbs;

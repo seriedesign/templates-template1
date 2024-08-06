@@ -1,6 +1,6 @@
 
 - ![Computer](../images/prints/computer.png)
-- ![Print](../images/prints/06-onde_encontrar.png)
+  - ![Print](../images/prints/06-onde_encontrar.png)
 
 # ONDE ENCONTRAR
 
@@ -38,35 +38,49 @@
 
 **_Informações:_**
 
-| Dúvida                | Instrução                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| **Onde cadastrar**    | Banners                                                       |
-| **Onde será exibido** | Topo do layout padrão das páginas institucionais              |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/)                          |
+| Dúvida                | Instrução                                        |
+| --------------------- | ------------------------------------------------ |
+| **Onde cadastrar**    | Banners                                          |
+| **Onde será exibido** | Topo do layout padrão das páginas institucionais |
+| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/)         |
 
 **_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação                        |
-| ------------- | ------------------- | --------------------------------- |
-| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1920x310 pixels |
-| **Título**    | :black_circle:      | Alt da imagem                     |
-| **Subtítulo** | :large_blue_circle: | Upper title a cima do título      |
-| **Descrição** | :large_blue_circle: | Texto do banner em markdown       |
-| **Externo?**  | :no_entry:          |                                   |
-| **URL**       | :no_entry:          |                                   |
-| **Posição**   | :black_circle:      | `onde-encontrar-banner-principal`   |
-| **Cor**       | :large_blue_circle: | Cor do texto                      |
+| Campo               | Funcional?          | Orientação                                                          |
+| ------------------- | ------------------- | ------------------------------------------------------------------- |
+| **Imagem**          | :large_blue_circle: | Dimensão sugerida Desktop: 2200x364 pixels, Mobile: 1000x483 pixels |
+| **Título**          | :black_circle:      | Alt da imagem                                                       |
+| **Subtítulo**       | :large_blue_circle: | Posição do texto. Opções abaixo                                     |
+| **Descrição**       | :large_blue_circle: | Texto do banner em markdown. Exemplo abaixo                         |
+| **Externo?**        | :no_entry:          |                                                                     |
+| **URL**             | :no_entry:          |                                                                     |
+| **Posição Desktop** | :black_circle:      | `onde-encontrar-banner-principal`                              |
+| **Posição Mobile**  | :black_circle:      | `onde-encontrar-banner-principal-mobile`                       |
+| **Cor**             | :large_blue_circle: | Cor do texto                                                        |
 
 &nbsp;
+
+**_Posições disponíveis:_**
+
+- left
+- center
+- right
+
+left: alinhado à esquerda
+center: centralizado
+right: alinhado à direita
 
 **_Exemplo Descrição do Banner:_**
 
 ```md
-\#\# Título do Banner
+\#\#\# Upper title
+
+\# Título do Banner
 
 Breve descrição do banner.
 ```
 
 **OBSERVAÇÃO**: Obrigatório remover as barras antes dos jogos da velha (hashtag).
+
 
 ***
