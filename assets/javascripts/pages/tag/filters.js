@@ -4,7 +4,7 @@ export const FilterComponent = {
     root: document.querySelector('#component-products-filter-root'),
     mobileButton: document.querySelector('#open-filter-mobile'),
     settings: window.filterSettings || false,
-    showPriceSlider: false,
+    showPriceSlider: true,
     instance: false,
 
     sortArrayValues: function(array, property) {
@@ -73,7 +73,7 @@ export const FilterComponent = {
         if (aggregations.properties.property2.length > 0) properties.push({
           title: 'Tamanho',
           property: 'property2',
-          style: 'grid',
+          style: 'list',
           options: FilterComponent.sortArrayValues(aggregations.properties.property2, 'value'),
           patterns: settings.patterns
         });
@@ -175,7 +175,7 @@ export const FilterComponent = {
   
       // mobile: monta ao clicar no botão
       // desktop: monta ao carregar a página
-      if (window.innerWidth <= 1024) {
+      if (window.innerWidth <= 991) {
         if (mobileButton) mobileButton.addEventListener('click', () => {
           FilterComponent.show()
         })

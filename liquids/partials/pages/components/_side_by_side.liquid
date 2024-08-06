@@ -19,8 +19,7 @@
         {% endcapture %}
 
         <figure class="image -square">
-          <img class="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ tag.title }}"/>
-          <div class="skeleton"></div>
+          <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ tag.title }}"/>
         </figure>
       {% endif %}
 

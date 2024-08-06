@@ -1,0 +1,36 @@
+.product-section {
+  width: 100%;
+  padding: 0;
+
+  @include media("md") {
+    padding-top: 4rem;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  > .product-wrap {
+    display: flex;
+    flex-direction: column;
+
+    @include media("md") {
+      flex-direction: row;
+    }
+  }
+
+  > .product-wrap .right-container {
+    padding: 2.4rem 5% 0;
+
+    @include media("md") {
+      padding-top: 0;
+      padding-left: 2.4rem;
+      padding-right: 0;
+      width: calc(40% - 2.4rem);
+    }
+  }
+
+  > .product-wrap .left-container {
+    @include media("md") {
+      width: 60%;
+    }
+  }
+}

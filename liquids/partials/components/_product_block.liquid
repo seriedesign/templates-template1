@@ -11,6 +11,26 @@
   {% assign discount_amount = product.discount_rule.amount %}
 {% endif %}
 
+{% assign show_qtd_selector = false %}
+{% if mobile %}
+  {% assign show_qtd_selector = true %}
+{% endif %}
+
+{% assign img_limit = 2 %}
+{% if mobile %}
+  {% assign img_limit = 1 %}
+{% endif %}
+
+{% unless imgs_without_lazy %}
+  {% assign imgs_without_lazy = 0 %}
+{% endunless %}
+
+{% unless forloop_index %}
+  {% assign forloop_index = 99 %}
+{% endunless %}
+
+{% assign customs_tag = product.tags | where: 'type', 'personalizacao' | first %}
+
 {% capture price_settings %}
   {
     "productId": {{ product.id }},
@@ -21,13 +41,21 @@
   }
 {% endcapture %}
 
+{% comment %} Definição do modelo de compra rápida {% endcomment %}
+{% comment %} Valores: hover/popup {% endcomment %}
+{% comment %} Remover o data-attribute "data-quickview-type" por completo caso não utilize a compra rápida {% endcomment %}
+{% assign quickview_type = 'hover' %}
+{% if mobile %}
+  {% assign quickview_type = 'popup' %}
+{% endif %}
+
 {% comment %} ========== {% endcomment %}
 
-<div class="product-block {{ class_sold_out }}" data-product-box>
+<div class="product-block {{ class_sold_out }}" data-product-box="{{ product.id }}" data-quickview-type="{{ quickview_type }}">
   <div class="images">
     <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}">
       <figure class="image -square">
-        {% for image in image_urls limit: 2 %}
+        {% for image in image_urls limit: img_limit %}
           {% capture data_srcset %}
             {{ image | resize: '350x' }} 350w,
             {{ image | resize: '420x' }} 420w,
@@ -44,14 +72,12 @@
             767px
           {% endcapture %}
 
-          <img
-            class="{{ lazy | default: 'lazy' }}"
-            data-srcset="{{ data_srcset | strip_newlines | strip }}"
-            sizes="{{ data_sizes | strip_newlines | strip }}"
-            alt="Foto do produto {{ product.name }}"
-          />
+          {% if forloop_index <= imgs_without_lazy %}
+            <img srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}" alt="Foto do produto {{ product.name }}"/>
+          {% else %}
+            <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" sizes="{{ data_sizes | strip_newlines | strip }}" alt="Foto do produto {{ product.name }}"/>
+          {% endif %}
         {% endfor %}
-        <div class="skeleton"></div>
       </figure>
       {% render 'partials/components/flag', product: product %}
     </a>
@@ -64,16 +90,22 @@
       </a>
     </h3>
 
-    <div class="price-wrapper" data-was-processed="false" data-sku="" data-init-price='{{ price_settings }}' data-price="{{ product.price }}" data-discount-percent="{{ discount_amount | default: 0 }}">
+    <div class="price-wrapper">
+      <div class="product-price price {% if discount_amount %} -discount {% endif %}" data-was-processed="false" data-sku="" data-init-price='{{ price_settings }}' data-price="{{ product.price }}" data-discount-percent="{{ discount_amount | default: 0 }}"></div>
     </div>
-  </div>
 
-  {% comment %}
-    Renderiza attributos para compra rápida
-    Retirar ou comentar caso não for utilizado
-  {% endcomment %}
-  {% if product.available %}
-    {% render 'partials/content/product/purchase', product: product, show_button: true, extra_class: '-add' %}
-  {% endif %}
-  
+    {% if mobile and product.available and customs_tag == nil and quickview_type == 'popup' %}
+      <button aria-label="Adicionar produto ao carrinho" class="button-default" data-open-popup-quickview type="button">
+        <span class="text">Comprar</span>
+      </button>
+    {% elsif mobile and product.available and customs_tag != nil %}
+      <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="button-default">
+        <span class="text">Personalize</span>
+      </a>
+    {% elsif mobile and quickview_type == 'popup' %}
+      <button aria-label="Produto indisponível" class="button-default -unavailable" data-open-popup-quickview type="button">
+        <span class="text">Indisponível</span>
+      </button>
+    {% endif %}
+  </div>  
 </div>

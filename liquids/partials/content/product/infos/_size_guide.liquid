@@ -1,0 +1,32 @@
+{% assign no_image = '-no-image' %}
+{% assign no_description = '-no-description' %}
+
+{% if tag_medidas.image_url != blank %}
+  {% assign no_image = '' %}
+{% endif %}
+
+{% if tag_medidas.description != blank %}
+  {% assign no_description = '' %}
+{% endif %}
+
+<div class="popup-guia-medidas popup" data-popup="guia-de-medidas" data-size-popup>
+  <div class="background" data-action="toggle-popup"></div>
+  <div class="popup-wrapper {{ no_image }} {{ no_description }}">
+    <button aria-label="Fechar guia de medidas" class="close" data-action="toggle-popup" data-popup="guia-de-medidas"></button>
+    <div class="content {{ no_image }} {{ no_description }}">
+      {% if no_image == '' %}
+        <div class="image">
+          <img class="lazy" data-src="{{ tag_medidas.image_url | resize: '900x' }}" alt="Guia de medidas"/>
+          <div class="skeleton"></div>
+        </div>
+      {% endif %}
+      {% if no_description == '' %}
+        <div class="text">
+          <div class="text-wrapper">
+            {{ tag_medidas.description | replace: '<table', '<div class="table-responsive"><table class="table table-bordered"' | replace: '</table>', '</table></div>' | replace: '<h2', '<h2 class="title"' }}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

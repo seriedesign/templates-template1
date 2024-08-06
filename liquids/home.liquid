@@ -3,7 +3,7 @@
     <meta property="og:description" content="{{ tag.description }}">
     <meta property="og:image" content="{{ tag.image_url }}"/>
     <meta property="og:url" content="{{ home_url }}"/>
-    <meta name="description" content="{{ tag.description }}">
+    <meta name="description" content="{{ tag.description | strip_html }}">
     <meta name="image" content="{{ tag.image_url }}"/>
     <meta meta="url" content="{{ home_url }}"/>
 
@@ -21,11 +21,21 @@
 {% comment %} ========== {% endcomment %}
 
 {% if mobile %}
-  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile %}
+  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile %}
 {% else %}
-  {% render 'partials/content/home/fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}
+  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}
 {% endif %}
-{% render 'partials/content/home/section_banners_apoio', position: 'home-banner-apoio', limit: 3 %}
-{% render 'partials/content/home/highlight', position: 'home-banner-grid', limit: 6 %}
-{% render 'partials/components/carousel', tag_name: 'home-produtos' %}
-{% render 'partials/content/home/instagram', environment: environment %}
+{% render 'partials/content/home/icons_vertical', position: 'home-icones-vertical' %}
+{% render 'partials/content/home/home_banner_linha', position: 'home-banner-linha' %}
+{% render 'partials/content/home/4_banners_alternados', position: 'home-banner-espelhado', background: false, limit: 6 %}
+{% render 'partials/content/home/3_category_tabs', menu_position: 'home-produtos', position_title: 'home-titulo-tabs', mobile: mobile %}
+{% render 'partials/components/carousel', tag_name: 'home-produtos', mobile: mobile %}
+{% render 'partials/content/home/brands_carousel', position: 'home-marcas', mobile: mobile %}
+{% render 'partials/content/home/home_sobre_nos', position: 'home-sobre-nos' %}
+{% if mobile %}
+  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video-mobile' %}
+{% else %}
+  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video' %}
+{% endif %}
+
+{% render 'partials/content/home/1_instagram', environment: environment %}

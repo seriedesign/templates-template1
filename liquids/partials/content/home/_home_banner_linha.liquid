@@ -1,0 +1,73 @@
+{% load_banners position: position limit: 3 %}
+
+{% if loaded_banners.size > 0 %}
+  <section class="section banner-linha container">
+    {% for banner in loaded_banners %}
+
+      {% assign imageless = '-imageless' %}
+      {% if banner.file_url != blank %}
+        {% assign imageless = '' %}
+      {% endif %}
+
+      {% assign show_cta = false %}
+      {% if banner.subtitle != blank and banner.url != blank %}
+        {% assign show_cta = true %}
+      {% endif %}
+
+      {% if banner.url != blank %}
+        <a aria-label="Ir para {{ banner.title }}" class="category-item {{ imageless }}" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
+      {% else %}
+        <div class="category-item {{ imageless }}">
+      {% endif %}
+        {% if banner.file_url != blank %}
+          {% capture data_srcset %}
+            {{ banner.file_url | resize: '345x' }}
+            375w,
+            {{ banner.file_url | resize: '390x' }}
+            425w,
+            {{ banner.file_url | resize: '700x' }}
+            767w,
+            {{ banner.file_url | resize: '900x' }}
+            991w,
+            {{ banner.file_url | resize: '390x' }}
+            1280w,
+            {{ banner.file_url | resize: '480x' }}
+            1440w
+          {% endcapture %}
+
+          {% capture data_sizes %}
+            (max-width: 375px) 375px,
+            (max-width: 425px) 425px,
+            (max-width: 767px) 767px,
+            (max-width: 991px) 991px,
+            (max-width: 1280px) 1280px,
+            (min-width: 1440px) 1440px,
+          {% endcapture %}
+
+          <figure class="image -custom">
+            <img class="lazy" loading="lazy" data-srcset="{{ data_srcset | strip_newlines | strip }}" data-sizes="{{ data_sizes | strip_newlines | strip }}" alt="{{ banner.title }}"/>
+          </figure>
+        {% endif %}
+
+        {% if banner.description != blank or show_cta %}
+          <div class="text">
+            {% if banner.description != blank %}
+              {{ banner.description | replace: '<h1', '<h2' | replace: '<h3', '<h3 class="upper-title"'| replace: '<h2', '<h2 class="title"' | replace: '<p', '<p class="description"' }}
+            {% endif %}
+
+            {% if show_cta %}
+              <button aria-label="{{ banner.subtitle }}" class="button-default -outlined">
+                {{ banner.subtitle }}
+              </button>
+            {% endif %}
+          </div>
+        {% endif %}
+
+      {% if banner.url != blank %}
+        </a>
+      {% else %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </section>
+{% endif %}

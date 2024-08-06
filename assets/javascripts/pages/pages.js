@@ -1,11 +1,15 @@
-import setFaq from './pages/setFaq';
-//addImports
+import setFaq from './pages/faq';
+import setTopBar from "../components/topBar";
+import handleTermsTabs from './pages/abas';
 
 const Page = {
   init: function () {
     var _this = this;
+
+    setTopBar();
     setFaq()
-//calls
+    handleTermsTabs();
+
   },
 };
 

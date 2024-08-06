@@ -1,18 +1,32 @@
-{% assign banner_position = menu.title | downcase | replace: " ", "-" | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ã", "a" | replace: "ẽ", "e" | replace: "ç", "c" | prepend: "geral-menu-" %}
+<div class="banner-menu">
+  {% for banner in loaded_banners %}
 
-{% load_banners position: banner_position limit: 3 %}
-{% if loaded_banners.size > 0 %}
-  <div class="banners">
-    {% for banner in loaded_banners %}
+    {% if banner.url != blank %}
+      <a href="{{ banner.url }}" class="banner" {% if banner.external %} target="_blank" {% endif %} aria-label="Acessar o conteúdo de {{ menu.title }}">
+    {% else %}
       <div class="banner">
-        <a href="{{ banner.url }}" {% if banner.external %}target="_blank"{% endif %}>
-          <figure class="image">
-            <img class="lazy" data-src="{{ banner.file_url | resize: '400x'}}" alt="{{ banner.title }}"/>
-            <div class="skeleton"></div>
-          </figure>
-          <div class="description">{{ banner.description }}</div>
-        </a>
+    {% endif %}
+
+      <figure class="image -custom">
+        <img
+          class="lazy"
+          loading="lazy"
+          data-src="{{ banner.file_url | resize: '520x' }}"
+          alt="{{ banner.title }}"
+        />
+      </figure>
+
+      {% if banner.description != blank %}
+        <div class="text">
+          {{ banner.description }}
+        </div>
+      {% endif %}
+
+    {% if banner.url != blank %}
+      </a>
+    {% else %}
       </div>
-    {% endfor %}
-  </div>
-{% endif %}
+    {% endif %}
+    
+  {% endfor %}
+</div>
