@@ -33,7 +33,7 @@ export default function setGallery(Product) {
     },
     preloadImages: false,
     zoom: {
-      maxRatio: 2,
+      maxRatio: 1.5,
       zoomedSlideClass: '-zoomed',
     },
   });

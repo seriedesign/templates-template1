@@ -2,11 +2,16 @@
   background-color: var(--gray-1);
   padding: 3.2rem 0;
 
-  > .container .swiper-slide {
+  > .container .swiper-slide,
+  > .container .swiper-slide a {
     display: flex;
     align-items: center;
     flex-direction: column;
     height: auto;
+  }
+
+  > .container .swiper-slide a {
+    height: 100%;
   }
 
   > .container .image-icon {

@@ -88,7 +88,6 @@
       gap: 3.2rem;
       grid-template-columns: repeat(2, 1fr);
       padding: 0;
-      overflow-y: unset;
     }
   }
 
@@ -116,11 +115,9 @@
       display: none;
     }
 
-    &:hover {
-      img:nth-child(2) {
-        background-color: var(--gray-1);
-        opacity: 1;
-      }
+    &:hover .image img:nth-child(2) {
+      background-color: var(--gray-1);
+      opacity: 1;
     }
   }
 
@@ -130,9 +127,12 @@
     width: 100%;
 
     img {
+      object-fit: contain;
       transition: var(--transition);
-      
-      &:nth-child(2) { opacity: 0 }
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
     }
   }
 
@@ -165,6 +165,11 @@
 
   > .content .price-wrapper .cmp-price-container > p {
     align-items: flex-start;
+  }
+
+  > .content .quantity {
+    font-size: var(--font-size-small);
+    margin-top: 0.8rem;
   }
 
   > .content .add-to-cart {
