@@ -1,6 +1,6 @@
 
 - ![Computer](../images/prints/computer.png)
-  - ![Print](../images/prints/09-termos.png)
+  - ![Print](../images/prints/08-termos.png)
 
 # TERMOS
 
@@ -42,7 +42,7 @@
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
 | **Onde será exibido** | Seção de abas laterais                                        |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/)                          |
+| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/)                      |
 
 &nbsp;
 
@@ -52,10 +52,10 @@
 | ------------- | ------------------- | ----------------------------------- |
 | **Imagem**    | :no_entry:          |                                     |
 | **Título**    | :black_circle:      | Título do banner. Apenas para controle interno                       |
-| **Subtítulo** | :large_blue_circle: | Título da aba                       |
-| **Descrição** | :large_blue_circle: | Conteúdo da aba                     |
+| **Subtítulo** | :black_circle:      | Título da aba                       |
+| **Descrição** | :black_circle:      | Conteúdo da aba. Aceita Markdown    |
 | **Externo?**  | :no_entry:          |                                     |
-| **URL**       | :no_entry:          |                                     |
+| **URL**       | :large_blue_circle: | Id da aba. Ex.: "termos-de-uso", "politicas-dado". O id servirá para vincular o botão ao conteúdo textual e também como link para menus em rodapé etc |
 | **Posição**   | :black_circle:      | `termos-abas`                 |
 | **Cor**       | :no_entry:          |                                     |
 

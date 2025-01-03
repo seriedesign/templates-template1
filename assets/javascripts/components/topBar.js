@@ -22,7 +22,5 @@ export default function setTopBar() {
   // Autoplay
   topBarSwiper.autoplay.stop();
   const eventType = window.mobile ? 'scroll' : 'mousemove';
-  window.addEventListener(eventType, topBarSwiper.autoplay.start(), { once: true });
+  window.addEventListener(eventType, topBarSwiper.autoplay.start, { once: true });
 }
-
-

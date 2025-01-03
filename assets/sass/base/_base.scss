@@ -12,6 +12,17 @@ body {
   overflow-x: hidden;
 }
 
+// Configurações da Barra de Scroll
+::-webkit-scrollbar {
+  width: 0.4rem;
+}
+::-webkit-scrollbar-track {
+  background: var(--gray-1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+}
+
 main {
   min-height: 50vh;
 }
@@ -161,6 +172,7 @@ img {
 .breadcrumb .breadcrumb-list {
   display: flex;
   flex-direction: row;
+  white-space: nowrap;
 }
 
 .breadcrumb .breadcrumb-list-item {
@@ -173,6 +185,8 @@ img {
   &:last-child {
     color: var(--gray-3);
     margin-right: auto;
+    text-overflow: ellipsis;
+    overflow: hidden;
   }
 }
 

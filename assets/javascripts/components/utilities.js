@@ -143,27 +143,27 @@ export function updatePriceBlock() {
 }
 
 // ===============================================================
-// PREÇO POR AJAX
+// PREÇO POR FETCH
 // ===============================================================
 export function getPriceProd() {
-  var selectors = document.querySelectorAll('[data-update-price]');
-  var attr = 'update-price';
+  const selectors = document.querySelectorAll('[data-update-price]');
+  const attr = 'data-update-price';
 
-  if (selectors.length() > 0) {
+  if (selectors.length > 0) {
     selectors.forEach((selector) => {
-      var prodId = selector.dataset(attr);
-      var url = '/produto/preco/' + prodId;
+      const prodId = selector.getAttribute(attr)
+      const url = `/produto/preco/${prodId}`;
 
-      if (prodId != '' && prodId != null) {
-        $.ajax({
-          url: url,
-          type: 'GET',
+      if (prodId !== '' && prodId !== null) {
+        fetch(url, {
+          method: 'GET',
         })
-          .done((resp) => {
+          .then((response) => response.text())
+          .then((resp) => {
             selector.innerHTML = resp;
           })
-          .fail((resp) => {
-            console.error(resp);
+          .catch((error) => {
+            console.error(error);
           });
       }
     });

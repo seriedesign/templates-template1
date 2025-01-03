@@ -13,16 +13,22 @@
 
 **_Informações:_**
 
-| Dúvida                       | Instrução                                                          |
-| ---------------------------- | ------------------------------------------------------------------ |
-| **Onde cadastrar**           | Produtos                                                           |
-| **Onde será exibido**        | Página do produto                                                  |
-| **Cadastro exemplo**         | [Admin](https://template1.vnda.dev/)                           |
-| **Página para visualização** | [Página](https://template1.vnda.dev/)                          |
+| Dúvida                       | Instrução                                 |
+| ---------------------------- | ----------------------------------------- |
+| **Onde cadastrar**           | Produtos                                  |
+| **Onde será exibido**        | Página do produto                         |
+| **Cadastro exemplo**         | [Admin](https://template1.vnda.dev/)  |
+| **Página para visualização** | [Página](https://template1.vnda.dev/) |
 
 &nbsp;
 
 **_Orientações sobre os campos:_**
+
+## IMAGENS
+
+Dimensões sugeridas: 1200x altura a definir
+
+&nbsp;
 
 ## DESCRIÇÃO
 
@@ -63,9 +69,45 @@ Ad duis nulla consectetur magna consequat incididunt non sit eu culpa officia co
 
 ### ATRIBUTO 1 - COR
 
-Para mostrar a cor em quadradinho/bolinha no campo onde vai o nome da cor colocar o hexadecimal depois do título da cor divido por `|`
+Para mostrar a cor em quadradinho/bolinha colocar no campo, onde vai o nome da cor, o hexadecimal depois do título da cor, divido por `|`
 
 Exemplo: `Amarelo | #ECE681`
+
+&nbsp;
+
+## TAG MODELO
+
+&nbsp;
+
+- Utilizada para relacionar um grupo de produtos através de seus cores.
+
+&nbsp;
+
+**_Informações:_**
+
+| Dúvida                | Instrução                  |
+| --------------------- | -------------------------- |
+| **Onde cadastrar**    | Tags                       |
+| **Onde será exibido** | Atributo de cor do produto |
+
+&nbsp;
+
+**_Informações sobre os campos_**
+
+| Campo         | Funcional?     | Orientação          |
+| ------------- | -------------- | ------------------- |
+| **Nome**      | :black_circle: | Inserir nome da tag |
+| **Título**    | :no_entry:     |                     |
+| **Subtítulo** | :no_entry:     |                     |
+| **Descrição** | :no_entry:     |                     |
+| **Tipo**      | :black_circle: | `modelo`            |
+| **Imagem**    | :no_entry:     |                     |
+
+**Regras para o uso da tag modelo**
+
+- Cada produto deve ter apenas uma cor. As outras cores serão carregadas através dos outros produtos que possuem a tag modelo;
+- A tag modelo deve ser adicionada aos produtos que deseja-se relacionar;
+- Podem ser criadas diversas tags modelos, para relacionar diversos grupos de produtos.
 
 &nbsp;
 
@@ -88,27 +130,39 @@ Se desejar ativar atributo três, pedir para o desenvolvedor colocar o título c
 
 **_Informações:_**
 
-| Dúvida                | Instrução                                                                      |
-| --------------------- | ------------------------------------------------------------------------------ |
-| **Onde cadastrar**    | Tags                                                                           |
-| **Onde será exibido** | Popup de guia de medidas na página de produto                                  |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/)                                       |
+| Dúvida                | Instrução                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| **Onde cadastrar**    | Tags                                                                         |
+| **Onde será exibido** | Popup de guia de medidas na página de produto                                |
+| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/admin/tags/editar?id=guia-de-medidas) |
 
 &nbsp;
 
 **_Informações sobre os campos_**
 
-| Campo         | Funcional?          | Orientação                                                  |
-| ------------- | ------------------- | ----------------------------------------------------------- |
-| **Nome**      | :black_circle:      | Inserir nome da tag, que também será o link para a listagem |
-| **Título**    | :large_blue_circle: | Não será exibido no front                                   |
-| **Subtítulo** | :no_entry:          |                                                             |
-| **Descrição** | :large_blue_circle: | Conteúdo da coluna da direita da popup                      |
-| **Tipo**      | :black_circle:      | `guia-de-medidas`                                           |
-| **Imagem**    | :large_blue_circle: | Imagem da coluna da esquerda da popup                       |
+| Campo         | Funcional?          | Orientação                                                              |
+| ------------- | ------------------- | ----------------------------------------------------------------------- |
+| **Nome**      | :black_circle:      | Inserir nome da tag                                                     |
+| **Título**    | :large_blue_circle: | Texto do botão que abre a guia de medidas                               |
+| **Subtítulo** | :no_entry:          |                                                                         |
+| **Descrição** | :large_blue_circle: | Conteúdo da coluna da direita da popup, exemplo abaixo                  |
+| **Tipo**      | :black_circle:      | `guia-de-medidas`                                                       |
+| **Imagem**    | :large_blue_circle: | Imagem da coluna da esquerda da popup. Dimensão sugerida 900x939 pixels |
 
 &nbsp;
 
+**Exemplo de descrição**
+
+```md
+| Tamanho     | P   | M   | G   |
+| ----------- | --- | --- | --- |
+| Comprimento | 80  | 87  | 95  |
+| Largura     | 66  | 73  | 79  |
+| Ombro       | 88  | 94  | 102 |
+| Manga       | 88  | 94  | 102 |
+```
+
+&nbsp;
 
 &nbsp;
 

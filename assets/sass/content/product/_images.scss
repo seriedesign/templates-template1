@@ -1,14 +1,5 @@
 //Altear o valor do "top" da classe ".product-images" para refletir a altura do header + padding de página
 
-@keyframes fadeOut {
-  from {
-    opacity: 0.8;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
 .product-images {
   width: 100%;
   position: relative;
@@ -83,7 +74,6 @@
       font-size: 1rem;
       color: var(--white);
       white-space: nowrap;
-      animation: fadeOut 2s 5s forwards;
 
       @include media("md") {
         content: "Clique duas vezes para zoom";

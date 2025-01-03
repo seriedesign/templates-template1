@@ -1,6 +1,6 @@
 
 - ![Computer](../images/prints/computer.png)
-  - ![Print](../images/prints/08-sobre.png)
+  - ![Print](../images/prints/07-sobre.png)
 
 # SOBRE
 
@@ -50,10 +50,10 @@
 | ------------------- | ------------------- | ------------------------------------------------------------------- |
 | **Imagem**          | :large_blue_circle: | Dimensão sugerida Desktop: 2200x364 pixels, Mobile: 1000x483 pixels |
 | **Título**          | :black_circle:      | Alt da imagem                                                       |
-| **Subtítulo**       | :large_blue_circle: | Posição do texto. Opções abaixo                                     |
+| **Subtítulo**       | :large_blue_circle: | `Texto do botão \| Posição do texto`. Opções abaixo                   |
 | **Descrição**       | :large_blue_circle: | Texto do banner em markdown. Exemplo abaixo                         |
-| **Externo?**        | :no_entry:          |                                                                     |
-| **URL**             | :no_entry:          |                                                                     |
+| **Externo?**        | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba              |
+| **URL**             | :large_blue_circle: | Link de direcionamento                                              |
 | **Posição Desktop** | :black_circle:      | `sobre-banner-principal`                              |
 | **Posição Mobile**  | :black_circle:      | `sobre-banner-principal-mobile`                       |
 | **Cor**             | :large_blue_circle: | Cor do texto                                                        |
@@ -69,6 +69,10 @@
 left: alinhado à esquerda
 center: centralizado
 right: alinhado à direita
+
+**_Importante_**
+
+Por padrão, a posição do texto é `center`. Para alterar a posição, sem utilizar botão, basta inserir `\| posição desejada`. Ex.: `\| left`
 
 **_Exemplo Descrição do Banner:_**
 
@@ -120,8 +124,8 @@ Breve descrição do banner.
 | Dúvida                | Instrução                                                     |
 | --------------------- | ------------------------------------------------------------- |
 | **Onde cadastrar**    | Banners                                                       |
-| **Onde será exibido** | Banner texto e imagem a baixo do texto principal              |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/admin/midias/editar?id=76) |
+| **Onde será exibido** | Banner texto e imagem                                         |
+| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/) |
 
 &nbsp;
 
@@ -129,13 +133,26 @@ Breve descrição do banner.
 
 | Campo         | Funcional?          | Orientação                       |
 | ------------- | ------------------- | -------------------------------- |
-| **Imagem**    | :no_entry:          | Dimensão sugerida 800x800 pixels |
+| **Imagem**    | :large_blue_circle: | Dimensão sugerida 1000x625 pixels|
 | **Título**    | :black_circle:      | Alt da imagem                    |
-| **Subtítulo** | :large_blue_circle: | Título superior a cima do título |
-| **Descrição** | :large_blue_circle: | Texto do banner em markdown.     |
-| **Externo?**  | :no_entry:          |                                  |
-| **URL**       | :no_entry:          |                                  |
-| **Posição**   | :black_circle:      | `sobre-banner-destaque`   |
+| **Subtítulo** | :large_blue_circle: | Texto do botão. Só será exibido se uma url for cadastrada |
+| **Descrição** | :large_blue_circle: | Texto do banner. Exemplo abaixo                           |
+| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba    |
+| **URL**       | :large_blue_circle: | Link de direcionamento                                    |
+| **Posição**   | :black_circle:      | `sobre-banner-destaque`|
 | **Cor**       | :no_entry:          |                                  |
+
+**_Exemplo de descrição:_**
+
+```md
+\#\# TÍTULO DA SEÇÃO
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+```
+
+**OBSERVAÇÕES**:
+
+- É possível utilizar somente texto ou somente imagem. Basta não cadastrar o conteúdo que não deseja exibir.
+- Obrigatório remover as barras antes dos jogos da velha (hashtag).
 
 ***

@@ -124,15 +124,18 @@ export const FilterComponent = {
     },
   
     setFilters: function() {
-      const { root } = FilterComponent;
-      const tags = FilterComponent.setTagTypes()
-      const properties = FilterComponent.setPropeties()
-      const priceSettings = FilterComponent.setPricesRanges()
-      const mode = (window.innerWidth <= 1024) ? 'drawer' : 'vertical'
+      const { root, settings } = FilterComponent;
+      const tags = FilterComponent.setTagTypes();
+      const properties = FilterComponent.setPropeties();
+      const priceSettings = FilterComponent.setPricesRanges();
+      const mode = (window.innerWidth <= 1024) ? 'drawer' : 'vertical';
+      const filtersStartOpen = window.innerWidth <= 1024 ? false : true;
+      const hasSort = settings.has_sort || false;
   
       const componentFilters = new Vnda.Component.ProductsFilter({
         mode,
-        hasSort: true,
+        filtersStartOpen,
+        hasSort: hasSort,
         filterOnClick: false,
         resetMode: 'all',
         tags,

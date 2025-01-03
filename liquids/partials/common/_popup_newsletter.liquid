@@ -13,7 +13,7 @@
   {% assign description_content = popup_description | split: '</p>' %}
   {% assign popup_description = description_content[0] | strip_html | strip %}
 
-  {% comment %} Descrição extra{% endcomment %}
+  {% comment %} Descrição extra {% endcomment %}
   {% if description_content[1] and description_content[1] != blank %}
     {% assign popup_extra_description = description_content[1] | strip_html | strip %}
   {% endif %}

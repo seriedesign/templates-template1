@@ -94,8 +94,8 @@ Descrição do banner alinhado à esquerda.
 | **Título**    | :black_circle:      | Apenas no alt das imagens. Não exibido no front |
 | **Subtítulo** | :large_blue_circle: | Título do ícone                                 |
 | **Descrição** | :large_blue_circle: | Descrição curta do ícone                        |
-| **Externo?**  | :no_entry:          |                                                 |
-| **URL**       | :no_entry:          |                                                 |
+| **Externo?**  | :large_blue_circle: |  Selecionar se o link do banner deve abrir em outra aba|
+| **URL**       | :large_blue_circle: |  Link de direcionamento                         |
 | **Posição**   | :black_circle:      | `home-icones-vertical`                   |
 | **Cor**       | :no_entry:          |                                                 |
 
@@ -228,57 +228,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 &nbsp;
 
-## CARROSSEL DE PRODUTOS SUPERIOR
-
-**_Informações:_**
-
-| Dúvida                | Instrução                                                                       |
-| --------------------- | ------------------------------------------------------------------------------- |
-| **Onde cadastrar**    | Tags                                                                            |
-| **Onde será exibido** | Carrossel de produtos, abaixo das tabs de categoria                             |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/admin/tags/editar?id=home-produtos) |
-
-&nbsp;
-
-**_Informações sobre os campos_**
-
-| Campo         | Funcional?          | Orientação                                   |
-| ------------- | ------------------- | -------------------------------------------- |
-| **Nome**      | :black_circle:      | `home-produtos`                       |
-| **Título**    | :large_blue_circle: | Título do carrossel                          |
-| **Subtítulo** | :no_entry:          |                                              |
-| **Descrição** | :no_entry:          |                                              |
-| **Tipo**      | :no_entry:          |                                              |
-| **Imagem**    | :no_entry:          |                                              |
-
-## MARCAS - CARROSSEL
-
-**_Informações:_**
-
-| Dúvida                | Instrução                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| **Onde cadastrar**    | Banners                                                       |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev) |
-
-&nbsp;
-
-**_Orientações sobre os campos:_**
-
-| Campo         | Funcional?          | Orientação                                             |
-| ------------- | ------------------- | ------------------------------------------------------ |
-| **Imagem**    | :black_circle:      | Dimensões sugeridas 200 pixels de largura x altura livre. Importante não ultrapassar de 200x400 pixels |
-| **Título**    | :black_circle:      | Alt da imagem                                          |
-| **Subtítulo** | :no_entry:          |                                                        |
-| **Descrição** | :no_entry:          |                                                        |
-| **Externo?**  | :large_blue_circle: | Selecionar se o link do banner deve abrir em outra aba |
-| **URL**       | :large_blue_circle: | Link de direcionamento                                 |
-| **Posição**   | :black_circle:      | `home-marcas`                                          |
-| **Cor**       | :no_entry:          |                                                        |
-
-
-&nbsp;
-&nbsp;
-
 ## BANNER SOBRE
 
 **_Informações:_**
@@ -375,7 +324,7 @@ Lorem ipsum dolor sit amet consectetur. Aliquet eu in placerat accumsan nec eget
 As imagens utilizadas no ambiente de desenvolvimento e pré produção, são apenas para demarcar a seção.
 Para está seção aparecer em produção é necessário realizar a integração com o instagram. Caso deseje está opção, entrar em contato com o atendimento.
 
-
 ***
+
 
 ***
