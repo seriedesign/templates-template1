@@ -59,7 +59,7 @@
     }
 
     // Label do zoom
-    &.swiper-initialized::after {
+    &.swiper-initialized .swiper-slide:not([data-main-video])::after {
       content: "Toque duas vezes para zoom";
       position: absolute;
       z-index: 5;
@@ -74,35 +74,37 @@
       font-size: 1rem;
       color: var(--white);
       white-space: nowrap;
+      transition: var(--transition);
 
       @include media("md") {
-        content: "Clique duas vezes para zoom";
+        display: none;
       }
     }
+  }
 
-    &.swiper-initialized.-single-click::after {
+  > .main-slider.swiper-initialized.-single-click .swiper-slide:not([data-main-video])::after {
+    @include media("md") {
+      display: inline-block;
+      content: "Clique para zoom";
+    }
+  } 
+
+  // Texto do label quando está definido como zoom no hover
+  > .main-slider.-hover-zoom .swiper-slide:not([data-main-video]){
+    &::after {
       @include media("md") {
-        content: "Clique para zoom";
-      }
-    }
-
-    // Texto do label quando está definido como zoom no hover
-    &.-hover-zoom {
-      &::after {
-        @include media("md") {
-          content: "Passe o mouse para zoom";
-        }
-      }
-
-      .swiper-slide.-zoomed {
-        cursor: zoom-in !important;
+        display: inline-block;
+        content: "Passe o mouse para zoom";
       }
     }
   }
 
   > .main-slider .swiper-slide {
-    cursor: zoom-in;
     overflow: hidden;
+
+    &.-zoom-available:not(.-zoomed) {
+      cursor: zoom-in;
+    }
 
     &.-zoomed {
       cursor: zoom-out;
@@ -114,6 +116,42 @@
 
   > .main-slider .image img {
     object-fit: cover !important;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  > .main-slider .swiper-slide .zoom-icon {
+    position: absolute;
+    right: 12%;
+    bottom: 3%;
+    z-index: 3;
+    background-color: var(--white);
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    z-index: 12;
+    cursor: pointer !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+
+    @include media ("md") {
+      display: flex;
+      right: 5%;
+    }
+  }
+
+  > .main-slider .swiper-slide .zoom-icon .icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    cursor: pointer !important;
+  }
+
+  > .main-slider .swiper-slide:hover .zoom-icon {
+    opacity: 1;
+    visibility: visible;
   }
 
   // Garante funcionamento do zoom, e ajusta proporção

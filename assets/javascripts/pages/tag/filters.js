@@ -135,6 +135,7 @@ export const FilterComponent = {
       const componentFilters = new Vnda.Component.ProductsFilter({
         mode,
         filtersStartOpen,
+        showAppliedFilters: false,
         hasSort: hasSort,
         filterOnClick: false,
         resetMode: 'all',
