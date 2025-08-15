@@ -26,11 +26,7 @@
 
 {% comment %} ========== {% endcomment %}
 
-{% if mobile %}
-  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile %}
-{% else %}
-  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}
-{% endif %}
+{% if mobile %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile %}{% else %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}{% endif %}
 {% render 'partials/content/home/icons_vertical', position: 'home-icones-vertical' %}
 {% render 'partials/content/home/home_banner_linha', mobile: mobile, position: 'home-banner-linha' %}
 {% render 'partials/content/home/4_banners_alternados', position: 'home-banner-espelhado', background: false, limit: 6 %}
@@ -38,10 +34,5 @@
 {% render 'partials/components/carousel', tag_name: 'home-produtos', mobile: mobile %}
 {% render 'partials/content/home/brands_carousel', position: 'home-marcas', mobile: mobile %}
 {% render 'partials/content/home/home_sobre_nos', position: 'home-sobre-nos' %}
-{% if mobile %}
-  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video-mobile' %}
-{% else %}
-  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video' %}
-{% endif %}
-
+{% if mobile %}  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video-mobile', mobile: mobile %}{% else %}  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video', mobile: mobile %}{% endif %}
 {% render 'partials/content/home/1_instagram', environment: environment, mobile: mobile %}

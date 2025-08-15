@@ -25,7 +25,6 @@ Criar formulário no [Admin](https://template1.vnda.dev/admin/config/mensagens-e
 | --------------------- | ------------------------------------------------------ |
 | **Onde cadastrar**    | Banners                                                |
 | **Onde será exibido** | Popup com newsletter que aparece uma vez a cada 7 dias |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/)               |
 
 &nbsp;
 
@@ -64,30 +63,29 @@ Enviado com sucesso!
 
 &nbsp;
 
-## CARRINHO - FRETE GRÁTIS
+## CARRINHO - BARRA DE CASHBACK
 
 **_Informações:_**
 
-| Dúvida                | Instrução                                |
-| --------------------- | ---------------------------------------- |
-| **Onde cadastrar**    | Banners                                  |
-| **Onde será exibido** | Frete grátis                             |
-| **Cadastro exemplo**  | [Admin](https://template1.vnda.dev/) |
+| Dúvida                | Instrução                    |
+| --------------------- | ---------------------------- |
+| **Onde cadastrar**    | Banners                      |
+| **Onde será exibido** | Barra de casback no carrinho |
 
 &nbsp;
 
 **_Orientações sobre os campos:_**
 
-| Campo         | Funcional?          | Orientação                            |
-| ------------- | ------------------- | ------------------------------------- |
-| **Imagem**    | :no_entry:          |                                       |
-| **Título**    | :black_circle:      | Não exibido no front                  |
-| **Subtítulo** | :large_blue_circle: | Preço para o frete grátis. Ex.: `500` |
-| **Descrição** | :no_entry:          |                                       |
-| **Externo?**  | :no_entry:          |                                       |
-| **URL**       | :no_entry:          |                                       |
-| **Posição**   | :black_circle:      | `frete-gratis`                        |
-| **Cor**       | :no_entry:          |                                       |
+| Campo                     | Funcional?          | Orientação                                      |
+| ------------------------- | ------------------- | ----------------------------------------------- |
+| **Imagem**                | :no_entry:          |                                                 |
+| **Título**                | :black_circle:      | Não exibido no front                            |
+| **Subtítulo**             | :large_blue_circle: | Preço para o pedido gerar cashback. Ex.: `500`  |
+| **Descrição**             | :no_entry:          |                                                 |
+| **Externo?**              | :no_entry:          |                                                 |
+| **URL**                   | :no_entry:          |                                                 |
+| **Posição**               | :black_circle:      | `barra-cashback`                                |
+| **Cor**                   | :no_entry:          |                                                 |
 
 &nbsp;
 
@@ -99,7 +97,6 @@ Enviado com sucesso!
 | ------------------------------- | ------------------------------------------------------------------------------- |
 | **Onde cadastrar**              | Tags                                                                            |
 | **Onde será exibido**           | Sugestões de produtos no carrinho                                               |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/tags/editar?id=sugestoes-carrinho) |
 
 &nbsp;
 

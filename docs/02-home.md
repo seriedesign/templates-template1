@@ -84,7 +84,6 @@ Descrição do banner alinhado à esquerda.
 | :------------------------------ | :----------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                      |
 | **Onde será exibido**           | Seção de carrossel de ícons, abaixo do fullbanner            |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/admin/midias/editar?id=4) |
 
 ***Orientações sobre os campos:***
 
@@ -110,7 +109,6 @@ Descrição do banner alinhado à esquerda.
 | :------------------------------ | :----------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                      |
 | **Onde será exibido**           | Seção de banners linha, abaixo dos ícones                    |
-| **Cadastro exemplo**            | [Admin](https://template1.vnda.dev)                      |
 
 &nbsp;
 
@@ -147,7 +145,6 @@ Breve texto descritivo do banner em até duas linhas e centralizado.
 | ------------------------------- | ----------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                           |
 | **Onde será exibido**           | Banners espelhados, abaixo dos banners de linha                   |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev/)                          |
 
 ***Orientações sobre os campos:***
 
@@ -183,7 +180,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 | **Onde cadastrar**              | Menu                                                   |
 | **Onde será exibido**           | Tabs de categoria da home                              |
 | **Níveis**                      | 1 nível                                                |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.com.br/admin/navegacao) |
 
 &nbsp;
 
@@ -208,7 +204,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 | ------------------------------- | --------------------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                                         |
 | **Onde será exibido**           | Título da seção de tabs                                         |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.com.br/admin/midias/editar?id=4) |
 
 &nbsp;
 
@@ -228,6 +223,31 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 &nbsp;
 
+## CARROSSEL DE PRODUTOS SUPERIOR
+
+**_Informações:_**
+
+| Dúvida                | Instrução                                                                       |
+| --------------------- | ------------------------------------------------------------------------------- |
+| **Onde cadastrar**    | Tags                                                                            |
+| **Onde será exibido** | Carrossel de produtos, abaixo das tabs de categoria                             |
+
+&nbsp;
+
+**_Informações sobre os campos_**
+
+| Campo         | Funcional?          | Orientação                                   |
+| ------------- | ------------------- | -------------------------------------------- |
+| **Nome**      | :black_circle:      | `home-produtos`                       |
+| **Título**    | :large_blue_circle: | Título do carrossel                          |
+| **Subtítulo** | :no_entry:          |                                              |
+| **Descrição** | :no_entry:          |                                              |
+| **Tipo**      | :no_entry:          |                                              |
+| **Imagem**    | :no_entry:          |                                              |
+
+
+&nbsp;
+
 ## BANNER SOBRE
 
 **_Informações:_**
@@ -236,7 +256,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 | ------------------------------- | ------------------------------------------------------------ |
 | **Onde cadastrar**              | Banners                                                      |
 | **Onde será exibido**           | Banners sobre, abaixo do banner de marcas                    |
-| **Cadastro exemplo**            | [Admin](https://template1.vnda.dev/admin/midias/editar?id=47)  |
 
 **_Orientações sobre os campos:_**
 
@@ -271,7 +290,6 @@ Lorem ipsum dolor sit amet consectetur. Aliquet eu in placerat accumsan nec eget
 | ------------------------------- | ------------------------------------------------------------ |
 | **Onde cadastrar**              | Banners                                                      |
 | **Onde será exibido**           | Banner de vídeo, abaixo do banner sobre                      |
-| **Cadastro exemplo**            | [Admin](https://template1.vnda.dev/admin/midias/editar?id=46) |
 
 **_Orientações sobre os campos:_**
 
@@ -300,7 +318,6 @@ Lorem ipsum dolor sit amet consectetur. Aliquet eu in placerat accumsan nec eget
 | ------------------------------- | --------------------------------------------------- |
 | **Onde cadastrar**              | Banners                                             |
 | **Onde será exibido**           | Texto da seção do instagem                          |
-| **Cadastro exemplo em staging** | [Admin](https://template1.vnda.dev)             |
 
 &nbsp;
 
