@@ -17,6 +17,34 @@
             "text_box_visible": true,
             "text_box_padding": "medium"
           },
+          "content": {
+            "items": [
+              {
+                "image_url": "https://cdn.vnda.dev/template1/2025/09/15/imagens-11099410.png",
+                "video_url": "",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "Banner principal",
+                "description": "<h2>Título do Banner teste</h2>\n<hr/>\n<p>Descrição do seu <em>produto</em> ou <strong>promoção</strong></p>\n<p><strong><em>Edite este conteúdo no editor</em></strong></p>",
+                "button_text": "Saiba mais",
+                "text_position": "center-center",
+                "title_color": "#03060B",
+                "text_color": "#03060B"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/template1/2025/09/15/11_08_53_201_img-min-2-10088350.png",
+                "video_url": "",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "Banner principal",
+                "description": "<h2>Título do Banner</h2>\n<hr/>\n<p>Descrição do seu <em>produto</em> ou <strong>promoção</strong></p>\n<p><strong><em>Edite este conteúdo no editor</em></strong></p>",
+                "button_text": "Botão de ação",
+                "text_position": "left-bottom",
+                "title_color": "#03060B",
+                "text_color": "#03060B"
+              }
+            ]
+          },
           "settings_mobile": {
             "navigation_visible": true,
             "pagination_visible": true,
@@ -30,34 +58,6 @@
             "text_box_visible": true,
             "text_box_padding": "medium"
           },
-          "content": {
-            "items": [
-              {
-                "image_url": "https://cdn.vnda.dev/template1/2025/09/15/imagens-11099410.png",
-                "video_url": "",
-                "link_url": "/",
-                "link_external": false,
-                "alt_text": "Banner principal",
-                "description": "## Título do Banner\n\n---\n\nDescrição do seu *produto* ou **promoção**\n\n\n**_Edite este conteúdo no editor_**",
-                "button_text": "Saiba mais",
-                "text_position": "center-center",
-                "title_color": "#03060B",
-                "text_color": "#03060B"
-              },
-              {
-                "image_url": "https://cdn.vnda.dev/template1/2025/09/15/11_08_53_201_img-min-2-10088350.png",
-                "video_url": "",
-                "link_url": "/",
-                "link_external": false,
-                "alt_text": "Banner principal",
-                "description": "## Título do Banner\n\n---\n\nDescrição do seu *produto* ou **promoção**\n\n\n**_Edite este conteúdo no editor_**",
-                "button_text": "Botão de ação",
-                "text_position": "left-bottom",
-                "title_color": "#03060B",
-                "text_color": "#03060B"
-              }
-            ]
-          },
           "content_mobile": {
             "items": [
               {
@@ -66,7 +66,7 @@
                 "link_url": "/",
                 "link_external": false,
                 "alt_text": "Banner principal",
-                "description": "## Título do Banner\n\n---\n\nDescrição do seu *produto* ou **promoção**\n\n\n**_Edite este conteúdo no editor_**",
+                "description": "<h2>Título do Banner</h2>\n<hr/>\n<p>Descrição do seu <em>produto</em> ou <strong>promoção</strong></p>\n<p><strong><em>Edite este conteúdo no editor</em></strong></p>",
                 "button_text": "Saiba mais",
                 "text_position": "center-center",
                 "title_color": "#03060B",
@@ -78,7 +78,7 @@
                 "link_url": "/",
                 "link_external": false,
                 "alt_text": "Banner principal",
-                "description": "## Título do Banner\n\n---\n\nDescrição do seu *produto* ou **promoção**\n\n\n**_Edite este conteúdo no editor_**",
+                "description": "<h2>Título do Banner</h2>\n<hr/>\n<p>Descrição do seu <em>produto</em> ou <strong>promoção</strong></p>\n<p><strong><em>Edite este conteúdo no editor</em></strong></p>",
                 "button_text": "Botão de ação",
                 "text_position": "center-bottom",
                 "title_color": "#03060B",
