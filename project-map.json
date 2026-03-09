@@ -1,7 +1,7 @@
 {
   "projectInfo": {
     "storeName": "template1",
-    "createdAt": "2026-03-09T17:54:06.531Z"
+    "createdAt": "2026-03-09T17:54:46.700Z"
   },
   "files": [
     "assets/favicon.ico",
@@ -648,14 +648,6 @@
         ]
       },
       {
-        "importer": "assets/sass/components/_product_block.scss",
-        "imports": [
-          "./flag",
-          "./product_block_price",
-          "../content/product/infos/attributes"
-        ]
-      },
-      {
         "importer": "assets/sass/common/_popup_quickview.scss",
         "imports": [
           "../base/mixins",
@@ -674,6 +666,14 @@
         "importer": "assets/sass/common/_header.scss",
         "imports": [
           "../content/header/top_bar"
+        ]
+      },
+      {
+        "importer": "assets/sass/components/_product_block.scss",
+        "imports": [
+          "./flag",
+          "./product_block_price",
+          "../content/product/infos/attributes"
         ]
       },
       {
@@ -1246,12 +1246,6 @@
         ]
       },
       {
-        "importer": "assets/javascripts/pages/pages/faq.js",
-        "imports": [
-          "../../components/utilities"
-        ]
-      },
-      {
         "importer": "assets/javascripts/pages/home/icons_vertical.js",
         "imports": [
           "swiper",
@@ -1284,6 +1278,12 @@
         "imports": [
           "swiper",
           "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/pages/faq.js",
+        "imports": [
+          "../../components/utilities"
         ]
       },
       {
