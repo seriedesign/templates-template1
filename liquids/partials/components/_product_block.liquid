@@ -28,6 +28,13 @@
 {% assign customs_tag = product.tags | where: 'type', 'personalizacao' | first %}
 {% assign tag_pre_venda = product.tags | where: 'type', 'pre-venda' | first %}
 
+{% assign isBundle = false %}
+{% if product contains 'product_type' %}
+  {% if product.product_type == 'bundle' %}
+    {% assign isBundle = true %}
+  {% endif %}
+{% endif %}
+
 {% comment %} Definição do modelo de compra rápida {% endcomment %}
 {% comment %} Valores: hover/popup {% endcomment %}
 {% comment %} Remover o data-attribute "data-quickview-type" por completo caso não utilize a compra rápida {% endcomment %}
@@ -83,13 +90,17 @@
       <div class="product-price" data-update-price="{{ product.id }}"></div>
     </div>
 
-    {% if mobile and product.available and customs_tag == nil and quickview_type == 'popup' %}
+    {% if mobile and product.available and customs_tag == nil and isBundle == false and quickview_type == 'popup' %}
       <button aria-label="Adicionar produto ao carrinho" class="button-default" data-open-popup-quickview type="button">
         <span class="text">Comprar</span>
       </button>
     {% elsif mobile and product.available and customs_tag != nil %}
       <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="button-default">
         <span class="text">Personalize</span>
+      </a>
+    {% elsif mobile and product.available and isBundle != false %}
+      <a aria-label="Ir para o produto {{ product.name }}" href="{{ product.url }}" class="button-default">
+        <span class="text">Comprar</span>
       </a>
     {% elsif mobile and quickview_type == 'popup' %}
       <button aria-label="Produto indisponível" class="button-default -unavailable" data-open-popup-quickview type="button">

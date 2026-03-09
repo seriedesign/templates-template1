@@ -35,6 +35,10 @@ const CategoryTabs = {
     const contentSwipers = document.querySelectorAll('[data-swiper-category]');
 
     contentSwipers.forEach((contentSwiper) => {
+      const config = {
+        transitionSpeed: parseFloat(contentSwiper.getAttribute('data-transition-speed')) * 1000
+      };
+
       const swiperEl = contentSwiper.querySelector('.swiper');
       const next = contentSwiper.querySelector('.swiper-button-next');
       const prev = contentSwiper.querySelector('.swiper-button-prev');
@@ -44,7 +48,7 @@ const CategoryTabs = {
         modules: [Navigation, Pagination],
         slidesPerView: 2,
         spaceBetween: 8,
-        speed: 1000,
+        speed: config.transitionSpeed,
         watchOverflow: true,
         pagination: {
           el: pagination,
@@ -55,7 +59,7 @@ const CategoryTabs = {
           768: {
             slidesPerView: 3,
             spaceBetween: 24,
-            navigation: {
+            navigation:{
               nextEl: next,
               prevEl: prev,
             },

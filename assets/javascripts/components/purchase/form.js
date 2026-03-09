@@ -62,6 +62,13 @@ const FormPurchase = {
     const event = new CustomEvent('vnda:sku-change', { detail: { sku: variant.sku } });
     const productContainer = form.closest('[data-product-box]');
     if (productContainer) productContainer.dispatchEvent(event);
+
+    // Chama a função para sincronizar os atributos do bloco principal e do flutuante
+    if (window.floatingBuyInstance){
+      const floatingBuy = window.floatingBuyInstance
+      floatingBuy.watchAttributes(form, variant);
+    }
+
     return form.dispatchEvent(event);
   },
 
@@ -117,6 +124,13 @@ const FormPurchase = {
 
     // Configura abre/fecha do dropdown conforme clique nas opções
     return dropdowns.forEach(dropdown => {
+
+      let dropdownProcessed = dropdown.getAttribute('data-dropdown-processed')
+
+      if (dropdownProcessed) return
+
+      dropdown.setAttribute('data-dropdown-processed', true)
+
       const dropAttrs = dropdown.querySelectorAll('[data-attribute-value], [data-customization] + label');
       dropdown.querySelector('.inner').classList.remove('-choosing')
 

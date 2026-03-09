@@ -58,12 +58,19 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: var(--transition);
+    
+    // --animation-timer definido via Liquid
+    // necessário para sincronizar com o JS
+    transition:
+    visibility var(--animation-timer) ease,
+    opacity var(--animation-timer) ease,
+    transform var(--animation-timer) ease;
+
 
     @include media("md") {
       width: 26rem;
       display: flex;
-      border-radius: 0.4rem;
+      border-radius: 4rem;
       position: static;
       opacity: 1;
       visibility: visible;
@@ -127,10 +134,8 @@
   }
 
   img {
-    width: 15rem;
+    width: 8rem;
     object-fit: contain;
-
-    @include media("md") { width: 20rem }
   }
 }
 
@@ -200,7 +205,6 @@
 // Retirar ou comentar caso não seja utilizado
 #header .mic-button {
   padding: 1rem;
-  margin: .6rem;
   color: var(--primary-color);
   align-items: center;
   justify-content: center;
@@ -214,7 +218,7 @@
   opacity: 0;
   visibility: hidden;
 
-  &.-visible{
+  &.-visible {
     opacity: 1;
     visibility: visible;
   }

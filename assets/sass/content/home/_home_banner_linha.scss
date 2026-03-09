@@ -70,7 +70,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    color: var(--white);
+    color: var(--text-color, var(--white));
+    font-size: var(--font-size-text, var(--font-size-text-medium));
     background-color: rgba(0, 0, 0, 0.3);
   }
 
@@ -78,26 +79,33 @@
     margin-bottom: 1.6rem;
   }
 
-  > .swiper .upper-title:not(:last-child) {
-    margin-bottom: 0.8rem;
+  > .swiper .upper-title {
+    font-size: inherit;
+    color: inherit;
+    
+    &:not(:last-child) {
+      margin-bottom: 0.8rem;
+    }
   }
 
   > .swiper .title {
-    color: inherit;
+    color: var(--title-color, inherit);
   }
 
   > .swiper .description {
-    font-size: var(--font-size-base);
+    font-size: inherit;
+    color: inherit;
     margin-bottom: 0;
   }
 
   > .swiper .button-default {
     width: fit-content;
+    font-size: var(--font-size-button, var(--font-size-button-medium));
   }
 
-  > .swiper .category-item:not(.-imageless) .button-default:not(:hover) {
-    color: var(--white);
-    border-color: var(--white);
+  > .swiper .category-item:not(.-imageless) .button-default.-outlined:not(:hover) {
+    color: var(--text-color, var(--white));
+    border-color: var(--text-color, var(--white));
   }
 
   > .swiper .category-item.-imageless::before {
@@ -109,7 +117,7 @@
   }
 
   > .swiper .category-item.-imageless .text {
-    color: var(--font-color-base);
+    color: var(--text-color, var(--font-color-base));
     background-color: var(--gray-1);
   }
 

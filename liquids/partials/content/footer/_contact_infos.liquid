@@ -11,16 +11,35 @@
   {% endif %}
 {% endif %}
 
+{% comment %} Título das Informações de Atendimento {% endcomment %}
+{% load_banners position: 'rodape-atendimento-titulo' limit: 1 %}
+{% if loaded_banners.size > 0 %}
+  {% capture html_contact_title %}
+    {% for banner in loaded_banners %}
+      {% if banner.subtitle != blank %}
+        {% if banner.url and banner.url != blank %}
+          <a class="menu-title" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>{{ banner.subtitle }}</a>
+        {% else %}
+          <h3 class="menu-title">{{ banner.subtitle }}</h3>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+{% endif %}
+
 {% comment %} Informações de Atendimento {% endcomment %}
 {% load_banners position: 'rodape-atendimento' %}
 
 {% if loaded_banners.size > 0 %}
   <ul class="menu -contact">
-
     {% if footer_text != blank %}
       <div class="text">
         {{ footer_text }}
       </div>
+    {% endif %}
+
+    {% if html_contact_title and html_contact_title != blank %}
+      {{ html_contact_title }}
     {% endif %}
 
     {% for banner in loaded_banners %}

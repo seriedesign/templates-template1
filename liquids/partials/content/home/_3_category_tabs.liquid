@@ -1,69 +1,86 @@
+{% comment %} LIQUID CUSTOM PROPERTIES {% endcomment %}
+{% assign navigation_visible = settings.navigation_visible %}
+{% assign pagination_visible = settings.pagination_visible %}
+{% assign transition_speed = settings.transition_speed %}
+
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign font_size_title = settings.font_size_title | downcase %}
+{% assign title_color = settings.title_color %}
+{% assign tab_active_color = settings.tab_active_color %}
+{% assign tab_inactive_color = settings.tab_inactive_color %}
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-title: var(--font-size-title-{{ font_size_title }});
+  --title-color: {{ title_color }};
+  --tab-active-color: {{ tab_active_color }};
+  --tab-inactive-color: {{ tab_inactive_color }};
+{% endcapture %}
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
 {% assign html_products = '' %}
 {% assign html_buttons = '' %}
-{% assign section_title = 'Destaques' %}
 {% assign show_section = false %}
 
-{% load_menus position: menu_position %}
+{% if content.items.size > 0 %}
+  {% for item in content.items %}
+    {% assign is_active = false %}
+    {% if forloop.first %}
+      {% assign is_active = true %}
+    {% endif %}
 
-{% for menu in loaded_menus %}
+    {% capture html_buttons %}
+      {{ html_buttons }}
+      <button class="button {% if is_active %}-active{% endif %}" type="button" aria-label="Ver produtos da categoria {{ item.title }}" data-button-category="{{ item.tag_name }}">
+        {{ item.title }}
+      </button>
 
-  {% assign is_active = false %}
-  {% if forloop.first %}
-    {% assign is_active = true %}
-  {% endif %}
+    {% endcapture %}
 
-  {% capture html_buttons %}
-    {{ html_buttons }}
-    <button class="button {% if is_active %}-active{% endif %}" type="button" aria-label="Ver produtos da categoria {{ menu.title }}" data-button-category="{{ menu.tag_id }}">
-      {{ menu.title }}
-    </button>
+    {% capture html_products %}
+      {{ html_products }}
 
-  {% endcapture %}
+      <div class="content-swiper {% if is_active %}-active{% endif %}"
+        data-swiper-category="{{ item.tag_name }}"
+        data-transition-speed="{{ transition_speed }}"
+      >
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            {% if item.tag_name != blank %}
+              {% load_products tag: item.tag_name per_page: 10 %}
+              {% for product in products %}
+                {% assign show_section = true %}
 
-  {% capture html_products %}
-    {{ html_products }}
-
-
-    <div class="content-swiper {% if is_active %}-active{% endif %}" data-swiper-category="{{ menu.tag_id }}">
-      <div class="swiper">
-        <div class="swiper-wrapper">
-          {% if menu.tag_id != blank %}
-            {% load_products tag: menu.tag_id per_page: 10 %}
-            {% for product in products %}
-              {% assign show_section = true %}
-
-              <div class="swiper-slide item">
-                {% render "partials/components/product_block", product: product, mobile: mobile, lazy: "swiper-lazy", mobile: mobile, current_shop: current_shop, forloop_products: forloop %}
-              </div>
-            {% endfor %}
-            
-          {% endif %}
+                <div class="swiper-slide item">
+                  {% render "partials/components/product_block", product: product, mobile: mobile, lazy: "swiper-lazy", mobile: mobile, current_shop: current_shop, forloop_products: forloop %}
+                </div>
+              {% endfor %}
+              
+            {% endif %}
+          </div>
         </div>
+        {% if navigation_visible %}
+          <button aria-label="Slide anterior" class="swiper-button-prev" type="button"></button>
+          <button aria-label="Próximo slide" class="swiper-button-next" type="button"></button>
+        {% endif %}
+        {% if pagination_visible %}
+          <div class="swiper-pagination"></div>
+        {% endif %}
       </div>
-      <button aria-label="Slide anterior" class="swiper-button-prev" type="button"></button>
-      <button aria-label="Próximo slide" class="swiper-button-next" type="button"></button>
-      <div class="swiper-pagination"></div>
-    </div>
 
-  {% endcapture %}
-{% endfor %}
+    {% endcapture %}
+  {% endfor %}
+{% endif %}
 
 {% assign html_products = html_products | strip %}
 
 {% if show_section %}
-
-{% load_banners position: position_title limit: 1 %}
-{% for banner in loaded_banners %}
-  {% if banner.subtitle != blank %}
-    {% assign section_title = banner.subtitle %}
-  {% endif %}
-{% endfor %}
-
-  <section class="category-tabs section container">
-
-    <div class="header">
-      <h2 class="title">{{ section_title }}</h2>
-    </div>
+  <section class="category-tabs section container" style="{{ css_custom_properties }}">
+    {% if content.title != blank %}
+      <div class="header">
+        <h2 class="title">{{ section_title }}</h2>
+      </div>
+    {% endif %}
 
     <div class="buttons">
       <div class="buttons-wrapper">
@@ -76,6 +93,5 @@
         {{ html_products }}
       </div>
     {% endif %}
-
   </section>
 {% endif %}

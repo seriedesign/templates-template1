@@ -1,6 +1,6 @@
 #footer {
-  background-color: var(--gray-4);
-  color: var(--white);
+  background-color: var(--background-color, var(--black));
+  color: var(--text-color, var(--white));
 
   > .container {
     display: flex;
@@ -8,16 +8,16 @@
     align-items: flex-start;
     flex-flow: row wrap;
     gap: 2rem;
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
 
     @include media("sm") {
       justify-content: space-between;
-      gap: 4rem;
+      gap: 2rem 4rem;
     }
 
-    @include media("md-lg") { gap: 3rem }
-    @include media("lg") { gap: 4rem }
+    @include media("md-lg") { gap: 2rem 3rem; }
+    @include media("lg") { gap: 2rem 4rem; }
   }
 
 }
@@ -25,6 +25,7 @@
 #footer .footer-logo-social {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2rem;
   width: 100%;
   order: -1;
@@ -36,20 +37,27 @@
 
   .logo {
     width: 100%;
-    max-width: 14rem;
+    max-width: 10rem;
     margin: auto;
 
     @include media("sm") {
-      min-width: 18rem;
-      max-width: 18rem;
+      min-width: 10rem;
+      max-width: 10rem;
     }
 
     @include media("md-lg") {
-      min-width: 12rem;
+      min-width: 10rem;
       margin: 0
     }
 
-    img { object-fit: contain }
+    figure::after {
+      display: none;
+    }
+
+    img { 
+      position: relative;
+      object-fit: contain;
+    }
   }
 }
 
@@ -62,7 +70,7 @@
   a { display: flex }
 
   .icon {
-    color: var(--secondary-color);
+    color: var(--icon-color, var(--secondary-color));
     transition: var(--transition);
     width: 2.2rem;
     height: 2.2rem;
@@ -91,9 +99,9 @@
 
   > .menu {
     width: 100%;
-    padding-bottom: 2rem;
+    padding-bottom: 1.5rem;
     border-bottom: solid 1px var(--gray-3);
-    & + .menu { margin-top: 2rem }
+    & + .menu { margin-top: 1.5rem }
 
     @include media("sm") {
       padding-bottom: 0;
@@ -119,11 +127,14 @@
   }
   
   > .menu .menu-title {
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-title, var(--font-size-text-medium));
+    color: var(--title-color, var(--white));
     font-weight: 600;
     transition: var(--transition);
 
     &:not([href="#"]):hover { opacity: 0.5 }
+
+    @include media("md") { margin-bottom: 0.5rem }
   }
 
   // Setas
@@ -170,17 +181,12 @@
   }
 
   > .menu .submenu-title {
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-text, var(--font-size-text-small));
+    color: var(--text-color, var(--white));
     font-weight: 400;
     transition: var(--transition);
 
     &:hover { opacity: 0.5 }
-  }
-
-  > .menu .submenu .icon {
-    min-width: 1.8rem;
-    height: 1.8rem;
-    color: var(--secondary-color);
   }
 
   // Contato - atendimento
@@ -189,13 +195,23 @@
     flex-direction: column;
     gap: 1rem;
     width: 100%;
-    margin: auto;
+    margin: 0 auto;
+    border-top: 1px solid var(--gray-3);
+    padding-top: 1.5rem;
+
+    @include media("sm") {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    @include media("lg") { max-width: 24rem }
 
     .text {
-      font-size: var(--font-size-small);
+      font-size: var(--font-size-text, var(--font-size-text-small));
       margin-bottom: 2rem;
       max-width: 40rem;
       p + p { margin-top: 1rem }
+      p:not(:first-child) { margin-top: 0; }
     }
 
     .contact-item {
@@ -210,14 +226,13 @@
     }
 
     .contact-title {
-      font-size: var(--font-size-small);
+      font-size: var(--font-size-text, var(--font-size-text-small));
       font-weight: 400;
       transition: var(--transition);
       
       &:hover { opacity: 0.5 }
     }
   }
-
 }
 
 #footer .form-newsletter {
@@ -229,11 +244,9 @@
   text-align: center;
   margin: auto;
   padding-bottom: 2rem;
-  border-bottom: solid 1px var(--gray-3);
 
   @include media("sm") {
     max-width: 60%;
-    border-bottom: none;
   }
 
   @include media("md") {
@@ -252,7 +265,8 @@
   @include media("lg") { max-width: 38rem }
 
   .newsletter-title {
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-title, var(--font-size-text-medium));
+    color: var(--title-color, var(--white));
     font-weight: 600;
   }
 
@@ -263,23 +277,23 @@
   }
 
     .input-wrapper {
-    position: relative;
-    flex: 1;
+      position: relative;
+      flex: 1;
 
-    @include media("md-lg") {
-      max-width: 32rem;
-    }
+      @include media("md-lg") {
+        max-width: 32rem;
+      }
 
     &::after {
       content: "";
       display: block;
       position: absolute;
-      left: 0.8rem;
+      left: 1.8rem;
       top: 50%;
       transform: translateY(-50%);
       height: 2rem;
       width: 2rem;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='18' viewBox='0 0 22 18' fill='none'><path d='M21 3.84375L12.03 9.54375C11.7213 9.73718 11.3643 9.83976 11 9.83976C10.6357 9.83976 10.2787 9.73718 9.97 9.54375L1 3.84375M3 0.84375H19C20.1046 0.84375 21 1.73918 21 2.84375V14.8438C21 15.9483 20.1046 16.8438 19 16.8438H3C1.89543 16.8438 1 15.9483 1 14.8438V2.84375C1 1.73918 1.89543 0.84375 3 0.84375Z' stroke='gray' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='18' viewBox='0 0 22 18' fill='none'><path d='M21 3.84375L12.03 9.54375C11.7213 9.73718 11.3643 9.83976 11 9.83976C10.6357 9.83976 10.2787 9.73718 9.97 9.54375L1 3.84375M3 0.84375H19C20.1046 0.84375 21 1.73918 21 2.84375V14.8438C21 15.9483 20.1046 16.8438 19 16.8438H3C1.89543 16.8438 1 15.9483 1 14.8438V2.84375C1 1.73918 1.89543 0.84375 3 0.84375Z' stroke='black' stroke-linecap='round' stroke-linejoin='round'/></svg>");
       background-repeat: no-repeat;
       background-size: contain;
       background-position: 0% 50%;
@@ -289,9 +303,9 @@
   .input {
     background-color: var(--white);
     border-radius: .8rem;
-    padding-left: 4rem;
+    padding-left: 4.5rem;
     color: var(--gray-3);
-    height: 4.2rem;
+    height: 4.8rem;
     width: 100%;
     border: 0;
 
@@ -302,18 +316,18 @@
   }
 
   .button-default {
+    font-size: var(--font-size-button, var(--font-size-button-medium));
     margin-left: 1rem;
-    height: 4.2rem;
+    height: 4.8rem;
     width: auto;
   }
 
   .msg-received {
-    color: var(--white);
     &:not(.-visible) { display: none }
   }
 
   .newsletter-description {
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-text, var(--font-size-text-small));
     font-weight: 400;
   }
   
@@ -328,11 +342,12 @@
   width: fit-content;
   margin-right: auto;
   margin-left: auto;
-  margin-top: 2rem;
+  order: 3;
 
   @include media ("md") {
     margin-right: 0;
     margin-top: 0;
+    order: 2;
   }
 
   img {
@@ -343,32 +358,36 @@
 }
 
 #footer .footer-copyright {
+  display: flex;
   width: 100%;
-  padding-top: 2rem;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.5rem;
 
   @include media("sm") {
     border-top: 1px solid var(--gray-3);
   }
 
   @include media("md") {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding-top: 4rem;
+    flex-direction: row;
+    padding-top: 2rem;
+    gap: 3rem;
   }
 
   > .copyright {
     width: 100%;
-    color: var(--gray-1);
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-text, var(--font-size-text-small));
     text-align: center;
     margin-right: 0;
     margin-bottom: 1.2rem;
+    order: 2;
 
     @include media("md") {
       width: fit-content;
       margin-right: 1.2rem;
       margin-bottom: 0;
+      order: 1;
     }
   }
 
@@ -378,19 +397,23 @@
     justify-content: center;
     gap: 0.8rem;
     width: 100%;
-    color: var(--gray-1);
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-text, var(--font-size-text-small));
     font-weight: 500;
     text-align: center;
     transition: var(--transition);
+    order: 1;
 
-    @include media("md") { width: max-content; }
+    @include media("md") { 
+      width: max-content;
+      order: 3;
+    }
+
     &:hover { opacity: 0.5; }
 
     .olist-icon {
-      height: 1.8rem;
-      width: 3.2rem;
-      margin-bottom: 0.3rem;
+      height: 2.8rem;
+      width: 6.4rem;
+      margin-bottom: 1rem;;
     }
   }
 }

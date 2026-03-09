@@ -1,13 +1,19 @@
 @import "./base/mixins";
 
 #header .menu {
-  --header-menu-color: var(--font-color-base);
+  --font-size-menu-title: var(--font-size-menu, var(--font-size-text-medium));
+  --font-size-submenu-title: var(--font-size-submenu, var(--font-size-text-medium));
+  --font-size-third-level-menu: var(--font-size-sub-submenu, var(--font-size-text-small));
+  --font-color-menu-title: var(--first-level-color);
+  --font-color-submenu-title: var(--second-level-color);
+  --font-color-third-level-menu: var(--third-level-color);
 
   display: none;
   left: 50%;
   min-width: 60%;
   position: relative;
   transform: translateX(-50%);
+  border-top: 1px solid var(--gray-5);
 
   @include media("md") { display: block }
 
@@ -18,19 +24,53 @@
     line-height: normal;
   }
 
-  > .menu-list a:not(.banner)::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0rem;
-    height: 1px;
-    background-color: var(--header-menu-color);
-    width: 0;
-    transition: var(--transition);
+  > .menu-list a,
+  > .menu-list h2 {
+    &.regular {
+      font-weight: 400 !important;
+    }
+
+    &.bold {
+      font-weight: 700 !important;
+    }
+    
+    &.bold-italic {
+      font-weight: 700 !important;
+      font-style: italic;
+    }
   }
 
-  > .menu-list a:not(.banner):hover::before {
+  > .menu-list > li:not(.has-submenu:first-of-type) > a:not(.banner)::before,
+  > .menu-list .submenu-list > li > .submenu-title::before,
+  > .menu-list .submenu-list > li > a:not(.banner)::before,
+  > .menu-list .sub-submenu-list > li > a:not(.banner)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: var(--primary-color);
+    width: 0; 
+    transition: var(--transition); 
+  }
+
+  > .menu-list > li:not(.has-submenu:first-of-type) > a:not(.banner)::before {
+    height: 3px;
+  }
+
+  // Hover underline nos três níveis
+  > .menu-list > li:not(.has-submenu:first-of-type):hover > a:not(.banner)::before,
+  > .menu-list .submenu-list > li > .submenu-title:hover::before,
+  > .menu-list .submenu-list > li > a:not(.banner):hover::before,
+  > .menu-list .sub-submenu-list > li > a:not(.banner):hover::before { 
     width: 100%;
+  }
+
+  > .menu-list > li:hover > a,
+  > .menu-list > li:hover,
+  > .menu-list .submenu-list > li > .submenu-title:hover,
+  > .menu-list .sub-submenu-list > li > a:hover {
+    color: var(--primary-color);  
   }
 
   // Primeiro nível 
@@ -43,10 +83,10 @@
   }
 
   > .menu-list .menu-item {
-    min-height: 4.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: fit-content;
 
     &:hover .submenu {
       visibility: visible;
@@ -57,9 +97,8 @@
     // Menu com estilização de seta
     &.has-submenu::after {
       content: "";
-      border: solid currentColor;
+      border: solid var(--menu-color, var(--font-color-menu-title));
       border-width: 0 1px 1px 0;
-      color: currentColor;
       display: inline-block;
       margin-left: 3px;
       margin-bottom: 3px;
@@ -75,10 +114,14 @@
     }
   }
 
+  > .menu-list .menu-item > a {
+    position: relative;
+    min-height: 6.5rem;
+  }
+
   > .menu-list .menu-title {
-    color: var(--menu-color, var(--header-menu-color));
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-base);
+    color: var(--menu-color, var(--font-color-menu-title));
+    font-size: var(--font-size-menu-title);
     transition: var(--transition);
     padding: 0.4rem 1.2rem;
     display: flex;
@@ -111,6 +154,7 @@
 
     > .content.-has-banners {
       justify-content: space-between;
+      align-items: flex-start;
       text-align: left;
       gap: 2rem;
 
@@ -125,18 +169,30 @@
 
     > .content .submenu-list {
       display: flex;
-      gap: 2rem;
+      gap: 2rem 1.2rem;
+      flex-wrap: wrap;
+      overflow-y: auto; 
+      max-height: 75vh; 
+
+      @include media("md-lg") {
+        gap: 2rem;
+      }
 
       @include media("lg") {
-        gap: 3.2rem;
+        gap: 2.8rem;
       }
     }
 
+    > .content.-has-banners .submenu-item {
+      min-width: 13rem;
+      max-width: 13rem;
+    }
+
     > .content .submenu-title {
-      font-size: var(--font-size-small);
-      font-weight: 500;
-      color: var(--header-menu-color);
+      font-size: var(--font-size-submenu-title);
+      color: var(--submenu-color, var(--font-color-submenu-title));
       display: block;
+      width: fit-content;
       margin-bottom: 1rem;
       transition: var(--transition);
     }
@@ -145,8 +201,9 @@
 
   // Terceiro nível
   > .menu-list .sub-submenu-item {
-    font-size: var(--font-size-small);
-    color: var(--gray-3);
+    font-size: var(--font-size-third-level-menu);
+    color: var(--sub-submenu-color, var(--font-color-third-level-menu));
+    width: fit-content;
     transition: var(--transition);
     & + .sub-submenu-item { margin-top: 1rem }
   }
@@ -154,7 +211,7 @@
   // Banners
   > .menu-list .banner-menu {
     display: none;
-    width: 80%;
+    min-width: 50%;
     gap: 2rem;
 
     @include media("lg") {
@@ -165,27 +222,32 @@
 
     > .banner {
       flex: 1;
-      max-width: 44.8rem;
-      &:hover img { transform: scale(1.2) }
+      max-width: 45rem;
+      &:hover img { transform: scale(1.085) }
+
+      &:hover .text h2, h3, h4, h5, h6 {
+        color: var(--primary-color);
+      }
     }
 
-    > .banner .image::after { padding-bottom: 68% }
-    > .banner img { transition: var(--transition) }
+    > .banner .image::after { padding-bottom: 100% }
+    > .banner img { transition: all .8s ease }
 
-    > .banner .text {
-      padding-top: 2rem;
+    > .banner .text { 
+      padding-top: 2rem; 
       text-align: center;
-      color: var(--gray-3);
+      color: var(--text-color, var(--gray-3));
 
       h2, h3, h4, h5, h6 {
-        font-size: var(--font-size-small);
-        color: var(--font-color-title);
+        font-size: var(--font-size-title, var(--font-size-text-medium));
+        color: var(--title-color, var(--font-color-title));
         margin-bottom: 0.4rem;
-        font-weight: 500;
+        font-weight: 700;
+        transition: var(--transition);
       }
 
       p, span, strong {
-        font-size: var(--font-size-small);
+        font-size: var(--font-size-text, var(--font-size-text-small));
       }
     }
     

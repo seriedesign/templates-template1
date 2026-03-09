@@ -1,6 +1,7 @@
 .product-section {
   width: 100%;
-  padding: 0;
+  padding-left: 0;
+  padding-right: 0;
 
   &:not(.-pre-sale) {
     .pre-sale,
@@ -8,14 +9,13 @@
   }
 
   @include media("md") {
-    padding-top: 4rem;
-    padding-left: 5%;
-    padding-right: 5%;
+    padding: 2.4rem 5% 0;
   }
 
   > .product-wrap {
     display: flex;
     flex-direction: column;
+    position: relative;
 
     @include media("md") {
       flex-direction: row;
@@ -23,13 +23,16 @@
   }
 
   > .product-wrap .right-container {
-    padding: 2.4rem 5% 0;
+    padding: 4rem 5% 0;
 
     @include media("md") {
       padding-top: 0;
       padding-left: 2.4rem;
       padding-right: 0;
       width: calc(40% - 2.4rem);
+      height: fit-content;
+      position: sticky;
+      top: 17rem;
     }
   }
 

@@ -6,7 +6,7 @@
   "fontBase": "Inter",
   "fontTitle": "Inter",
   "top_bar": [
-    "top_bar_carousel"
+    "top_bar_fixed"
   ],
   "header": [
     "header1"
@@ -40,7 +40,7 @@
     "relacionados"
   ],
   "product_main": [
-    "product_main_1"
+    "product_main_3"
   ],
   "pages": [
     "atendimento",

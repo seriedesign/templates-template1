@@ -24,15 +24,107 @@
   <script src="{{ 'home.js' | javascript_path }}"></script>
 {% endbody %}
 
+{% load_template_configs %}
+
+{% assign component_1_fullbanner_config_1 = blank %}
+{% assign component_2_icons_config_1 = blank %}
+{% assign component_home_banner_linha_config_1 = blank %}
+{% assign component_4_banners_alternados_config_1 = blank %}
+{% assign component_3_category_tabs_config_1 = blank %}
+{% assign component_1_products_carousel_config_1 = blank %}
+{% assign component_brands_carousel_config_1 = blank %}
+{% assign component_homeSobreNos_config_1 = blank %}
+{% assign component_home_banner_video_config_1 = blank %}
+{% assign component_1_instagram_config_1 = blank %}
+
+{% if loaded_template_configs and loaded_template_configs != blank %}
+  {% assign home_sections = loaded_template_configs.componentSettings.home.sections %}
+
+  {% assign component_1_fullbanner_found_count = 0 %}
+  {% assign component_2_icons_found_count = 0 %}
+  {% assign component_home_banner_linha_found_count = 0 %}
+  {% assign component_4_banners_alternados_found_count = 0 %}
+  {% assign component_3_category_tabs_found_count = 0 %}
+  {% assign component_1_products_carousel_found_count = 0 %}
+  {% assign component_brands_carousel_found_count = 0 %}
+  {% assign component_homeSobreNos_found_count = 0 %}
+  {% assign component_home_banner_video_found_count = 0 %}
+  {% assign component_1_instagram_found_count = 0 %}
+  {% for section in home_sections %}
+    {% if section.component == '1_fullbanner' %}
+      {% assign component_1_fullbanner_found_count = component_1_fullbanner_found_count | plus: 1 %}
+      {% if component_1_fullbanner_found_count == 1 %}
+        {% assign component_1_fullbanner_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == '2_icons' %}
+      {% assign component_2_icons_found_count = component_2_icons_found_count | plus: 1 %}
+      {% if component_2_icons_found_count == 1 %}
+        {% assign component_2_icons_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == 'home_banner_linha' %}
+      {% assign component_home_banner_linha_found_count = component_home_banner_linha_found_count | plus: 1 %}
+      {% if component_home_banner_linha_found_count == 1 %}
+        {% assign component_home_banner_linha_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == '4_banners_alternados' %}
+      {% assign component_4_banners_alternados_found_count = component_4_banners_alternados_found_count | plus: 1 %}
+      {% if component_4_banners_alternados_found_count == 1 %}
+        {% assign component_4_banners_alternados_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == '3_category_tabs' %}
+      {% assign component_3_category_tabs_found_count = component_3_category_tabs_found_count | plus: 1 %}
+      {% if component_3_category_tabs_found_count == 1 %}
+        {% assign component_3_category_tabs_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == '1_products_carousel' %}
+      {% assign component_1_products_carousel_found_count = component_1_products_carousel_found_count | plus: 1 %}
+      {% if component_1_products_carousel_found_count == 1 %}
+        {% assign component_1_products_carousel_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == 'brands_carousel' %}
+      {% assign component_brands_carousel_found_count = component_brands_carousel_found_count | plus: 1 %}
+      {% if component_brands_carousel_found_count == 1 %}
+        {% assign component_brands_carousel_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == 'homeSobreNos' %}
+      {% assign component_homeSobreNos_found_count = component_homeSobreNos_found_count | plus: 1 %}
+      {% if component_homeSobreNos_found_count == 1 %}
+        {% assign component_homeSobreNos_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == 'home_banner_video' %}
+      {% assign component_home_banner_video_found_count = component_home_banner_video_found_count | plus: 1 %}
+      {% if component_home_banner_video_found_count == 1 %}
+        {% assign component_home_banner_video_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == '1_instagram' %}
+      {% assign component_1_instagram_found_count = component_1_instagram_found_count | plus: 1 %}
+      {% if component_1_instagram_found_count == 1 %}
+        {% assign component_1_instagram_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+{% endif %}
+<script>console.log('loaded_template_configs - olist', {{ loaded_template_configs | to_json }})</script>
+
 {% comment %} ========== {% endcomment %}
 
-{% if mobile %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile %}{% else %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile %}{% endif %}
-{% render 'partials/content/home/icons_vertical', position: 'home-icones-vertical' %}
-{% render 'partials/content/home/home_banner_linha', mobile: mobile, position: 'home-banner-linha' %}
-{% render 'partials/content/home/4_banners_alternados', position: 'home-banner-espelhado', background: false, limit: 6 %}
-{% render 'partials/content/home/3_category_tabs', menu_position: 'home-produtos', position_title: 'home-titulo-tabs', mobile: mobile %}
-{% render 'partials/components/carousel', tag_name: 'home-produtos', mobile: mobile %}
-{% render 'partials/content/home/brands_carousel', position: 'home-marcas', mobile: mobile %}
-{% render 'partials/content/home/home_sobre_nos', position: 'home-sobre-nos' %}
-{% if mobile %}  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video-mobile', mobile: mobile %}{% else %}  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video', mobile: mobile %}{% endif %}
-{% render 'partials/content/home/1_instagram', environment: environment, mobile: mobile %}
+{% if mobile %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal-mobile', aux: '-principal', mobile: mobile, component_configs: component_1_fullbanner_config_1 %}{% else %}  {% render 'partials/content/home/1_fullbanner', position: 'home-banner-principal', aux: '-principal', mobile: mobile, component_configs: component_1_fullbanner_config_1 %}{% endif %}
+{% render 'partials/content/home/icons_vertical', position: 'home-icones-vertical', component_configs: component_2_icons_config_1 %}
+{% render 'partials/content/home/home_banner_linha', mobile: mobile, position: 'home-banner-linha', component_configs: component_home_banner_linha_config_1 %}
+{% render 'partials/content/home/4_banners_alternados', position: 'home-banner-alternado', background: false, limit: 6, component_configs: component_4_banners_alternados_config_1 %}
+{% render 'partials/content/home/3_category_tabs', mobile: mobile, component_configs: component_3_category_tabs_config_1 %}
+{% render 'partials/components/carousel', tag_name: 'home-produtos', mobile: mobile, component_configs: component_1_products_carousel_config_1 %}
+{% render 'partials/content/home/brands_carousel', position: 'home-marcas', mobile: mobile, component_configs: component_brands_carousel_config_1 %}
+{% render 'partials/content/home/home_sobre_nos', position: 'home-sobre-nos', component_configs: component_homeSobreNos_config_1 %}
+{% if mobile %}  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video-mobile', mobile: mobile, component_configs: component_home_banner_video_config_1 %}{% else %}  {% render 'partials/content/home/home_banner_video', position: 'home-banner-video', mobile: mobile, component_configs: component_home_banner_video_config_1 %}{% endif %}
+{% render 'partials/content/home/1_instagram', environment: environment, mobile: mobile, component_configs: component_1_instagram_config_1 %}

@@ -1,105 +1,58 @@
-//Altear o valor do "top" da classe ".product-images" para refletir a altura do header + padding de página
 
 .product-images {
   width: 100%;
   position: relative;
 
   @include media("md") {
-    position: sticky;
-    top: calc(13.7rem + 4rem); // Altura do header + padding da página
     display: flex;
-    flex-wrap: wrap;
   }
 
   > .slider-thumbs {
-    width: 10rem;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
     display: none;
-
-    @include media("md") {
-      display: block;
-    }
-  }
-
-  > .slider-thumbs .swiper-slide {
-    height: fit-content;
-    border: 1px solid transparent;
-    padding: 0.8rem;
-    transition: border-color 0.1s;
-    cursor: pointer;
-
-    &.swiper-slide-thumb-active,
-    &:hover {
-      border-color: var(--gray-4);
-    }
-  }
-
-  > .slider-thumbs .image {
-    pointer-events: none;
-
-    &::after {
-      padding-bottom: var(--product-image-height);
-    }
-
-    img {
-      pointer-events: none;
-    }
   }
 
   > .main-slider {
-    width: 100%;
+    position: relative;
 
     @include media("md") {
-      width: calc(100% - 10.8rem);
-      margin-left: auto;
-      margin-right: 0;
-    }
-
-    // Label do zoom
-    &.swiper-initialized .swiper-slide:not([data-main-video])::after {
-      content: "Toque duas vezes para zoom";
-      position: absolute;
-      z-index: 5;
-      bottom: 1rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: inline-block;
-      padding: 0.4rem 1.4rem;
-      border-radius: 1rem;
-      background-color: var(--gray-3);
-      opacity: 0.8;
-      font-size: 1rem;
-      color: var(--white);
-      white-space: nowrap;
-      transition: var(--transition);
-
-      @include media("md") {
-        display: none;
-      }
+      width: 100%;
     }
   }
 
-  > .main-slider.swiper-initialized.-single-click .swiper-slide:not([data-main-video])::after {
-    @include media("md") {
-      display: inline-block;
-      content: "Clique para zoom";
-    }
-  } 
+  // Label do zoom
+  > .main-slider.swiper-initialized .swiper-slide:not([data-main-video])::after {
+    content: "Toque duas vezes para zoom";
+    position: absolute;
+    z-index: 5;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 10px;
+    background-color: var(--gray-3);
+    opacity: 0.7;
+    font-size: 1rem;
+    color: var(--white);
+    white-space: nowrap;
+    transition: var(--transition);
 
-  // Texto do label quando está definido como zoom no hover
-  > .main-slider.-hover-zoom .swiper-slide:not([data-main-video]){
-    &::after {
-      @include media("md") {
-        display: inline-block;
-        content: "Passe o mouse para zoom";
-      }
+    @include media("md") {
+      display: none;
+    }
+  }
+
+  > .main-slider .swiper-wrapper {
+    @include media("md") {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 0.8rem;
+      width: 100%;
     }
   }
 
   > .main-slider .swiper-slide {
+    height: unset !important;
     overflow: hidden;
 
     &.-zoom-available:not(.-zoomed) {
@@ -108,6 +61,7 @@
 
     &.-zoomed {
       cursor: zoom-out;
+
       .image {
         transition: transform 0.05s linear !important;
       }
@@ -116,7 +70,7 @@
 
   > .main-slider .image img {
     object-fit: cover !important;
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out !important;
   }
 
   > .main-slider .swiper-slide .zoom-icon {
@@ -135,12 +89,14 @@
     cursor: pointer !important;
     opacity: 0;
     visibility: hidden;
-    transition: var(--transition);
+    transition: var(--transition); 
+    
 
     @include media ("md") {
       display: flex;
       right: 5%;
     }
+    
   }
 
   > .main-slider .swiper-slide .zoom-icon .icon {
@@ -165,34 +121,16 @@
   }
 
   // Slides inativos/escondidos conforme troca de SKU
-  > .slider-thumbs .swiper-slide,
   > .main-slider .swiper-slide {
     &.-inactive {
       display: none;
     }
   }
 
-  > .main-slider .swiper-button-next {
-    right: 0;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-
-    @include media("md") {
-      right: 1rem;
-      border-top-right-radius: 0.4rem;
-      border-bottom-right-radius: 0.4rem;
-    }
-  }
-
-  > .main-slider .swiper-button-prev {
-    left: 0;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-
-    @include media("md") {
-      left: 1rem;
-      border-top-left-radius: 0.4rem;
-      border-bottom-left-radius: 0.4rem;
+  @include media("md") {
+    .swiper-button-next,
+    .swiper-button-prev {
+      display: none;
     }
   }
 
@@ -203,9 +141,6 @@
     margin: 2.4rem auto 0 !important;
 
     @include media("md") {
-      width: calc(100% - 10.8rem) !important;
-      margin-left: auto !important;
-      margin-right: 0 !important;
       display: none;
     }
   }

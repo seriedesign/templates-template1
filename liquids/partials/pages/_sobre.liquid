@@ -2,6 +2,39 @@
    <link href="/pages/institucional/sobre_above.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
 
-{% if mobile %}  {% render 'partials/pages/components/page_fullbanner', position: 'sobre-banner-principal-mobile', background: false, type: '-custom', page: page, mobile: mobile %}{% else %}  {% render 'partials/pages/components/page_fullbanner', position: 'sobre-banner-principal', background: false, type: '-custom', page: page, mobile: mobile %}{% endif %}{% render 'partials/pages/components/breadcrumb', page: page %}
-{% render 'partials/pages/components/text_content', page: page, position: 'sobre-banner-conteudo' %}
-{% render 'partials/pages/components/side_by_side', page: page, position: 'sobre-banner-destaque', background: false %}
+
+{% assign component_fullbanner_config_1 = blank %}
+{% assign component_text_content_config_1 = blank %}
+{% assign component_side_by_side_config_1 = blank %}
+
+{% if loaded_template_configs and loaded_template_configs != blank %}
+  {% assign sobre_sections = loaded_template_configs.componentSettings.pages.sobre.sections %}
+
+  {% assign component_fullbanner_found_count = 0 %}
+  {% assign component_text_content_found_count = 0 %}
+  {% assign component_side_by_side_found_count = 0 %}
+  {% for section in sobre_sections %}
+    {% if section.component == 'fullbanner' %}
+      {% assign component_fullbanner_found_count = component_fullbanner_found_count | plus: 1 %}
+      {% if component_fullbanner_found_count == 1 %}
+        {% assign component_fullbanner_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == 'text_content' %}
+      {% assign component_text_content_found_count = component_text_content_found_count | plus: 1 %}
+      {% if component_text_content_found_count == 1 %}
+        {% assign component_text_content_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+    {% if section.component == 'side_by_side' %}
+      {% assign component_side_by_side_found_count = component_side_by_side_found_count | plus: 1 %}
+      {% if component_side_by_side_found_count == 1 %}
+        {% assign component_side_by_side_config_1 = section.component_config %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+{% endif %}
+{% if mobile %}  {% render 'partials/pages/components/page_fullbanner', position: 'sobre-banner-principal-mobile', background: false, type: '-custom', page: page, mobile: mobile, component_configs: component_fullbanner_config_1 %}{% else %}  {% render 'partials/pages/components/page_fullbanner', position: 'sobre-banner-principal', background: false, type: '-custom', page: page, mobile: mobile, component_configs: component_fullbanner_config_1 %}{% endif %}{% render 'partials/pages/components/breadcrumb', page: page, component_configs: component_fullbanner_config_1 %}
+{% render 'partials/pages/components/text_content', page: page, position: 'sobre-banner-conteudo', component_configs: component_text_content_config_1 %}
+{% render 'partials/pages/components/side_by_side', page: page, position: 'sobre-banner-destaque', background: false, component_configs: component_side_by_side_config_1 %}

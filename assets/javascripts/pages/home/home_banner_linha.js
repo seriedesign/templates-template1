@@ -1,19 +1,30 @@
 import Swiper from 'swiper';
-import { Pagination } from 'swiper/modules';
+import { Pagination, Autoplay } from 'swiper/modules';
 
 export default function setBannersLinha() {
   const sections = document.querySelectorAll('[data-banner-linha]');
 
   sections.forEach((section) => {
+    const config = {
+      autoplayActive: section.getAttribute('data-autoplay-active') === 'true',
+      autoplayDelay: parseInt(section.getAttribute('data-autoplay-delay'), 10) * 1000,
+      transitionSpeed: parseInt(section.getAttribute('data-transition-speed'), 10) * 1000
+    };
+
     const carousel = section.querySelector('.swiper');
     const pagination = section.querySelector('.swiper-pagination');
 
     new Swiper(carousel, {
-      modules: [Pagination],
+      modules: [Pagination, Autoplay],
       slidesPerView: 1.2,
       spaceBetween: 8,
       watchOverflow: true,
-      speed: 1000,
+      speed: config.transitionSpeed,
+      autoplay: config.autoplayActive ? {
+        delay: config.autoplayDelay,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      } : false,
       pagination: {
         el: pagination,
         type: 'bullets',

@@ -5,6 +5,12 @@ export default function setIconsVertical() {
   const sections = document.querySelectorAll('[data-icons-vertical]');
 
   sections.forEach((section) => {
+    const config = {
+      autoplayActive: section.getAttribute('data-autoplay-active') === 'true',
+      autoplayDelay: parseInt(section.getAttribute('data-autoplay-delay'), 10) * 1000,
+      transitionSpeed: parseInt(section.getAttribute('data-transition-speed'), 10) * 1000
+    };
+
     const carousel = section.querySelector('.swiper');
     const pagination = section.querySelector('.swiper-pagination');
 
@@ -14,13 +20,13 @@ export default function setIconsVertical() {
       spaceBetween: 16,
       watchOverflow: true,
       preloadImages: false,
-      speed: 1000,
-      autoplay: {
-        delay: 3000,
+      speed: config.transitionSpeed,
+      autoplay: config.autoplayActive ? {
+        delay: config.autoplayDelay,
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
-      },
-      pagination: {
+      } : false,
+      pagination:{
         el: pagination,
         type: 'bullets',
         clickable: true,
@@ -36,16 +42,18 @@ export default function setIconsVertical() {
       },
     });
 
-    iconsSwiper.autoplay.stop();
+    if (config.autoplayActive) {
+      iconsSwiper.autoplay.stop();
 
-    const initAutoplay = () => {
-      iconsSwiper.autoplay.start();
+      const initAutoplay = () => {
+        iconsSwiper.autoplay.start();
 
-      window.removeEventListener('mousemove', initAutoplay);
-      window.removeEventListener('scroll', initAutoplay);
-    };
+        window.removeEventListener('mousemove', initAutoplay);
+        window.removeEventListener('scroll', initAutoplay);
+      };
 
-    window.addEventListener('mousemove', initAutoplay);
-    window.addEventListener('scroll', initAutoplay);
+      window.addEventListener('mousemove', initAutoplay);
+      window.addEventListener('scroll', initAutoplay);
+    }
   });
 }

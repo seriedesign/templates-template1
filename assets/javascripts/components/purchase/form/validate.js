@@ -63,6 +63,7 @@ const ValidateForm = {
   setAvailable: function(form, variant) {
     const addButton = form.querySelector('[data-action="add-cart"]');
     const productContainer = form.closest('[data-product-box]');
+    const hasPreSale = productContainer ? productContainer.classList.contains('-pre-sale') : false;
     let formNotify = null;
 
     if (productContainer) {
@@ -75,7 +76,7 @@ const ValidateForm = {
       addButton.setAttribute('data-available', true);
       addButton.classList.add('-available');
       addButton.classList.remove('-unavailable');
-      if(productContainer.classList.contains('-pre-sale')) {
+      if(productContainer && hasPreSale) {
         addButton.innerHTML = textPreSale;
       } else {
         addButton.innerHTML = textContent;

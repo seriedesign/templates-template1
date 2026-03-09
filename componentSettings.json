@@ -1,0 +1,784 @@
+{
+  "home": {
+    "sections": [
+      {
+        "component": "1_fullbanner",
+        "component_config": {
+          "settings": {
+            "navigation_visible": true,
+            "pagination_visible": true,
+            "autoplay_active": true,
+            "autoplay_delay": 5,
+            "transition_speed": 1,
+            "button_style": "-filled",
+            "font_size_title": "large",
+            "font_size_text": "medium",
+            "font_size_button": "medium",
+            "text_box_visible": true,
+            "text_box_padding": "medium"
+          },
+          "settings_mobile": {
+            "navigation_visible": true,
+            "pagination_visible": true,
+            "autoplay_active": true,
+            "autoplay_delay": 5,
+            "transition_speed": 1,
+            "button_style": "-filled",
+            "font_size_title": "large",
+            "font_size_text": "medium",
+            "font_size_button": "medium",
+            "text_box_visible": true,
+            "text_box_padding": "medium"
+          },
+          "content": {
+            "items": [
+              {
+                "image_url": "https://cdn.vnda.dev/template1/2025/09/15/imagens-11099410.png",
+                "video_url": "",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "Banner principal",
+                "description": "## Título do Banner\n\n---\n\nDescrição do seu *produto* ou **promoção**\n\n\n**_Edite este conteúdo no editor_**",
+                "button_text": "Saiba mais",
+                "text_position": "center-center",
+                "title_color": "#03060B",
+                "text_color": "#03060B"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/template1/2025/09/15/11_08_53_201_img-min-2-10088350.png",
+                "video_url": "",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "Banner principal",
+                "description": "## Título do Banner\n\n---\n\nDescrição do seu *produto* ou **promoção**\n\n\n**_Edite este conteúdo no editor_**",
+                "button_text": "Botão de ação",
+                "text_position": "left-bottom",
+                "title_color": "#03060B",
+                "text_color": "#03060B"
+              }
+            ]
+          },
+          "content_mobile": {
+            "items": [
+              {
+                "image_url": "https://cdn.vnda.dev/template1/2025/09/15/imagens-15095580.png",
+                "video_url": "",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "Banner principal",
+                "description": "## Título do Banner\n\n---\n\nDescrição do seu *produto* ou **promoção**\n\n\n**_Edite este conteúdo no editor_**",
+                "button_text": "Saiba mais",
+                "text_position": "center-center",
+                "title_color": "#03060B",
+                "text_color": "#03060B"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/template1/2025/09/15/imagens-15095580.png",
+                "video_url": "",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "Banner principal",
+                "description": "## Título do Banner\n\n---\n\nDescrição do seu *produto* ou **promoção**\n\n\n**_Edite este conteúdo no editor_**",
+                "button_text": "Botão de ação",
+                "text_position": "center-bottom",
+                "title_color": "#03060B",
+                "text_color": "#03060B"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "component": "2_icons",
+        "component_config": {
+          "settings": {
+            "pagination_visible": true,
+            "autoplay_active": true,
+            "autoplay_delay": 3,
+            "transition_speed": 1,
+            "spacing_vertical": "medium",
+            "font_size_label": "medium",
+            "font_size_text": "small",
+            "background_color": "#F5F5F5"
+          },
+          "content": {
+            "items": [
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/10/truck-15096240.png",
+                "link_url": "",
+                "link_external": false,
+                "alt_text": "[Home] Ícone vertical",
+                "title": "Frete Grátis",
+                "description": "Lorem ipsum dolor sit amet consectetur.",
+                "label_color": "#363636",
+                "text_color": "#666666"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/10/package-check-15093350.png",
+                "link_url": "",
+                "link_external": false,
+                "alt_text": "[Home] Ícone vertical",
+                "title": "Compra rápida e segura",
+                "description": "Lorem ipsum dolor sit amet consectetur.",
+                "label_color": "#363636",
+                "text_color": "#666666"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/10/credit-card-15098060.png",
+                "link_url": "",
+                "link_external": false,
+                "alt_text": "[Home] Ícone vertical",
+                "title": "Parcele em até 12x",
+                "description": "Lorem ipsum dolor sit amet consectetur.",
+                "label_color": "#363636",
+                "text_color": "#666666"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/10/cashback-15096080.png",
+                "link_url": "",
+                "link_external": false,
+                "alt_text": "[home] icone-vertical",
+                "title": "Primeira troca grátis",
+                "description": "Lorem ipsum dolor sit amet consectetur.",
+                "label_color": "#363636",
+                "text_color": "#666666"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "component": "home_banner_linha",
+        "component_config": {
+          "settings": {
+            "pagination_visible": true,
+            "autoplay_active": true,
+            "autoplay_delay": 5,
+            "transition_speed": 1,
+            "button_style": "-outlined",
+            "font_size_title": "small",
+            "font_size_text": "small",
+            "font_size_button": "medium"
+          },
+          "content": {
+            "items": [
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-15090840.png",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "[Home] Banner linha",
+                "description": "## Categoria\n\nLorem ipsum dolor sit amet conse ctetur. ",
+                "button_text": "Call to action",
+                "title_color": "#363636",
+                "text_color": "#666666"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-15094120.png",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "[Home] Banner linha",
+                "description": "## Categoria\n\nLorem ipsum dolor sit amet conse ctetur. ",
+                "button_text": "",
+                "title_color": "#363636",
+                "text_color": "#666666"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-15098660.png",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "[Home] Banner linha",
+                "description": "## Categoria\n\nLorem ipsum dolor sit amet conse ctetur. ",
+                "button_text": "Call to action",
+                "title_color": "#363636",
+                "text_color": "#666666"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "component": "4_banners_alternados",
+        "component_config": {
+          "settings": {
+            "text_box_visible": false,
+            "button_style": "-outlined",
+            "background_color": "#F5F5F5",
+            "spacing_vertical": "medium",
+            "font_size_title": "medium",
+            "font_size_text": "medium",
+            "font_size_button": "medium"
+          },
+          "content": {
+            "items": [
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-14090240.png",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "[Home] Banner alternado",
+                "description": "## Vestidos\n\nLorem ipsum dolor sit amet conse ctetur. Neque aliqu am natoque semper sit tempus fames suspe ndisse.",
+                "button_text": "Saiba mais",
+                "title_color": "#363636",
+                "text_color": "#FFFFFF"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-14095280.png",
+                "link_url": "/",
+                "link_external": false,
+                "alt_text": "[Home] Banner alternado",
+                "description": "## Vestidos\n\nLorem ipsum dolor sit amet conse ctetur. Neque aliqu am natoque semper sit tempus fames suspe ndisse.",
+                "button_text": "Saiba mais",
+                "title_color": "#363636",
+                "text_color": "#FFFFFF"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "component": "3_category_tabs",
+        "component_config": {
+          "settings": {
+            "navigation_visible": true,
+            "pagination_visible": true,
+            "transition_speed": 1,
+            "font_size_title": "medium",
+            "title_color": "#363636",
+            "tab_active_color": "#363636",
+            "tab_inactive_color": "#999999"
+          },
+          "content": {
+            "title": "Destaques",
+            "items": []
+          }
+        }
+      },
+      {
+        "component": "1_products_carousel",
+        "component_config": {
+          "settings": {
+            "pagination_visible": true,
+            "font_size_title": "medium",
+            "title_color": "#03060B"
+          },
+          "content": {
+            "title": ""
+          }
+        }
+      },
+      {
+        "component": "brands_carousel",
+        "component_config": {
+          "settings": {
+            "navigation_visible": true,
+            "pagination_visible": true,
+            "autoplay_active": true,
+            "autoplay_delay": 5,
+            "transition_speed": 1
+          },
+          "content": {
+            "items": [
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/09/vector-10097950.png?v=1757422880",
+                "link_url": "#",
+                "link_external": false,
+                "alt_text": "[Home] Marcas"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/09/vector-10095070.png?v=1757423147",
+                "link_url": "#",
+                "link_external": false,
+                "alt_text": "[Home] Marcas"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/09/adidas-logo-10090040.png?v=1757422860",
+                "link_url": "#",
+                "link_external": false,
+                "alt_text": "[Home] Marcas"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/09/simple-icons_nike-10090920.png?v=1757422944",
+                "link_url": "#",
+                "link_external": false,
+                "alt_text": "[Home] Marcas"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/09/ri_google-fill-10099200.png?v=1757422936",
+                "link_url": "#",
+                "link_external": false,
+                "alt_text": "[Home] Marcas"
+              },
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/09/lineicons_pepsi-10094310.png?v=1757422904",
+                "link_url": "#",
+                "link_external": false,
+                "alt_text": "[Home] Marcas"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "component": "homeSobreNos",
+        "component_config": {
+          "settings": {
+            "button_style": "-outlined",
+            "background_color": "#F5F5F5",
+            "spacing_vertical": "large",
+            "font_size_title": "medium",
+            "font_size_text": "medium"
+          },
+          "content": {
+            "items": [
+              {
+                "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/logo-14096200.png",
+                "link_url": "/",
+                "link_external": true,
+                "alt_text": "[Home]  Sobre nós",
+                "description": "## Sobre nós\n\nLorem ipsum dolor sit amet consectetur. Aliquet eu in placerat accumsan nec eget odio. Platea tempus odio sed morbi sit elit. Duis praesent ante est consequat velit. Pellentesque sem eu dictum potenti augue eu interdum. Enim blandit ultricies cras sit tellus. Commodo quisque aliquam tellus in ipsum interdum penatibus. Vulputate auctor metus enim pellentesque congue lectus. Aliquam consectetur tellus posuere orci in pellentesque rhoncus viverra id. Senectus commodo at tincidunt auctor eget. Arcu viverra ultrices sit eu in varius arcu pellentesque eu. Volutpat enim et ipsum porta id sagittis magna non. Quis vitae mauris eu tellus ultricies feugiat. Tellus enim tortor posuere sed et duis. Id donec cras sit vestibulum habitasse vulputate. Viverra suspendisse nunc odio ac vitae egestas.",
+                "button_text": "Call to action",
+                "title_color": "#363636",
+                "text_color": "#666666"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "component": "home_banner_video",
+        "component_config": {
+          "settings": {
+            "font_size_title": "medium"
+          },
+          "settings_mobile": {
+            "font_size_title": "medium"
+          },
+          "content": {
+            "items": [
+              {
+                "title": "Espalhe o melhor de você",
+                "video_url": "https://www.youtube.com/watch?v=pygGug3TCaI",
+                "image_url": "",
+                "link_url": "",
+                "link_external": false,
+                "alt_text": "[Home] Banner vídeo",
+                "title_color": "#363636"
+              }
+            ]
+          },
+          "content_mobile": {
+            "items": [
+              {
+                "title": "",
+                "video_url": "https://www.youtube.com/watch?v=pygGug3TCaI",
+                "image_url": "",
+                "link_url": "",
+                "link_external": false,
+                "alt_text": "[Home] Banner vídeo mobile",
+                "title_color": "#363636"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "component": "1_instagram",
+        "component_config": {
+          "settings": {
+            "font_size_title": "medium",
+            "font_size_text": "medium",
+            "font_size_button": "medium",
+            "button_style": "-filled"
+          },
+          "content": {
+            "title": "Siga-nos no Instagram",
+            "title_color": "#363636",
+            "image_url": "https://picsum.photos/400",
+            "alt_text": "Instagram - ícone da seção",
+            "button_text": "Seguir no Instagram",
+            "link_url": "https://instagram.com",
+            "description": "Acompanhe nossos posts",
+            "text_color": "#666666"
+          }
+        }
+      }
+    ]
+  },
+  "tag": {
+    "sections": [
+      {
+        "component": "lateral",
+        "component_config": {}
+      },
+      {
+        "component": "product_block1",
+        "component_config": {}
+      }
+    ]
+  },
+  "product": {
+    "sections": [
+      {
+        "component": "product_main_3",
+        "component_config": {}
+      },
+      {
+        "component": "compre_junto_finalizar_abaixo",
+        "component_config": {}
+      },
+      {
+        "component": "relacionados",
+        "component_config": {}
+      }
+    ]
+  },
+  "pages": {
+    "atendimento": {
+      "sections": [
+        {
+          "component": "fullbanner",
+          "component_config": {
+            "settings": {
+              "text_box_visible": true,
+              "text_box_padding": "medium",
+              "button_style": "-filled",
+              "font_size_title": "large",
+              "font_size_text": "medium",
+              "font_size_button": "medium"
+            },
+            "settings_mobile": {
+              "text_box_visible": true,
+              "text_box_padding": "medium",
+              "button_style": "-filled",
+              "font_size_title": "large",
+              "font_size_text": "medium",
+              "font_size_button": "medium"
+            },
+            "content": {
+              "items": [
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-17096270.png",
+                  "link_url": "",
+                  "link_external": false,
+                  "alt_text": "Fullbanner",
+                  "description": "### Upper Title\n\n## Título principal\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit",
+                  "button_text": "",
+                  "text_position": "center-center",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            },
+            "content_mobile": {
+              "items": [
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-17097460.png",
+                  "link_url": "",
+                  "link_external": false,
+                  "alt_text": "Fullbanner mobile",
+                  "description": "### Upper Title\n\n## Título principal\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit",
+                  "button_text": "",
+                  "text_position": "center-center",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "component": "formulario",
+          "component_config": {
+            "settings": {
+              "form_background_color": "#F5F5F5",
+              "icons_background_color": "#F5F5F5",
+              "form_padding": "medium",
+              "font_size_title": "large",
+              "font_size_text": "medium",
+              "font_size_icon": "medium",
+              "font_size_button": "medium",
+              "button_style": "-filled"
+            },
+            "content": {
+              "title": "Entre em contato",
+              "description": "Estamos aqui para você! Envie-nos suas dúvidas, sugestões ou simplesmente diga olá. Mal podemos esperar para ouvir de você!",
+              "title_color": "#363636",
+              "text_color": "#03060B",
+              "items": [
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/heroicons-17095970.png",
+                  "alt_text": "Info",
+                  "description": "contato@templatemaker.com.br",
+                  "text_color": "#03060B"
+                },
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/heroicons-17090380.png",
+                  "alt_text": "Info",
+                  "description": "Av. Cândido Hartmann\nMercês, Curitiba | Brasil",
+                  "text_color": "#03060B"
+                },
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/heroicons-17099930.png",
+                  "alt_text": "Info",
+                  "description": "Segunda à Sexta das 8h - 18h\nSábado das 8h - 13h",
+                  "text_color": "#03060B"
+                },
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/social-media-icons-17092530.png",
+                  "alt_text": "Info",
+                  "description": "+55 (99) 99999-9999",
+                  "text_color": "#03060B"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "component": "faq",
+          "component_config": {
+            "settings": {
+              "section_padding": "medium",
+              "background_color": "#F5F5F5",
+              "font_size_title": "large",
+              "font_size_label": "medium",
+              "font_size_text_title": "medium",
+              "font_size_text": "medium"
+            },
+            "content": {
+              "title": "Perguntas frequentes",
+              "title_color": "#363636",
+              "items": [
+                {
+                  "tab_id": "aba-1",
+                  "label": "Quais são os métodos de pagamento aceitos pela loja online?",
+                  "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et sagittis nunc. Donec eleifend dolor nec cursus volutpat. Nunc a pellentesque dui, a convallis arcu. \n\n###Lorem ipsum\n\nUt condimentum dui et ornare porttitor. Pellentesque vitae laoreet libero. Donec accumsan quam nec arcu posuere, vitae pretium orci malesuada. Nullam justo tortor, malesuada id nibh porttitor, rhoncus hendrerit augue. Vivamus fringilla turpis vitae tellus porta, at elementum neque ornare. Nulla eget leo rhoncus, laoreet libero at, efficitur ex. Nam nunc enim, consectetur non posuere eget, scelerisque at tortor. Fusce consequat pharetra pellentesque. Duis vulputate ex vitae malesuada eleifend. Pellentesque vestibulum finibus lectus in ultrices.\n\n- Lorem\n- Ipsum",
+                  "title_color": "#03060B",
+                  "label_color": "#03060B",
+                  "text_color": "#03060B"
+                },
+                {
+                  "tab_id": "aba-2",
+                  "label": "Qual é o prazo de entrega dos produtos adquiridos?",
+                  "description": "Ut condimentum dui et ornare porttitor. Pellentesque vitae laoreet libero. Donec accumsan quam nec arcu posuere, vitae pretium orci malesuada. Nullam justo tortor, malesuada id nibh porttitor, rhoncus hendrerit augue. Vivamus fringilla turpis vitae tellus porta, at elementum neque ornare. Nulla eget leo rhoncus, laoreet libero at, efficitur ex. Nam nunc enim, consectetur non posuere eget, scelerisque at tortor. Fusce consequat pharetra pellentesque. Duis vulputate ex vitae malesuada eleifend. Pellentesque vestibulum finibus lectus in ultrices.",
+                  "title_color": "#03060B",
+                  "label_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "onde_encontrar": {
+      "sections": [
+        {
+          "component": "fullbanner",
+          "component_config": {
+            "settings": {
+              "text_box_visible": true,
+              "text_box_padding": "medium",
+              "button_style": "-filled",
+              "font_size_title": "large",
+              "font_size_text": "medium",
+              "font_size_button": "medium"
+            },
+            "settings_mobile": {
+              "text_box_visible": true,
+              "text_box_padding": "medium",
+              "button_style": "-filled",
+              "font_size_title": "large",
+              "font_size_text": "medium",
+              "font_size_button": "medium"
+            },
+            "content": {
+              "items": [
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-17096270.png",
+                  "link_url": "",
+                  "link_external": false,
+                  "alt_text": "Fullbanner",
+                  "description": "### Upper Title\n\n## Título principal\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit",
+                  "button_text": "",
+                  "text_position": "center-center",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            },
+            "content_mobile": {
+              "items": [
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-17097460.png",
+                  "link_url": "",
+                  "link_external": false,
+                  "alt_text": "Fullbanner mobile",
+                  "description": "### Upper Title\n\n## Título principal\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit",
+                  "button_text": "",
+                  "text_position": "center-center",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "sobre": {
+      "sections": [
+        {
+          "component": "fullbanner",
+          "component_config": {
+            "settings": {
+              "text_box_visible": true,
+              "text_box_padding": "medium",
+              "button_style": "-filled",
+              "font_size_title": "large",
+              "font_size_text": "medium",
+              "font_size_button": "medium"
+            },
+            "settings_mobile": {
+              "text_box_visible": true,
+              "text_box_padding": "medium",
+              "button_style": "-filled",
+              "font_size_title": "large",
+              "font_size_text": "medium",
+              "font_size_button": "medium"
+            },
+            "content": {
+              "items": [
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-17096270.png",
+                  "link_url": "",
+                  "link_external": false,
+                  "alt_text": "Fullbanner",
+                  "description": "### Upper Title\n\n## Título principal\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit",
+                  "button_text": "",
+                  "text_position": "center-center",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            },
+            "content_mobile": {
+              "items": [
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-17097460.png",
+                  "link_url": "",
+                  "link_external": false,
+                  "alt_text": "Fullbanner mobile",
+                  "description": "### Upper Title\n\n## Título principal\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit",
+                  "button_text": "",
+                  "text_position": "center-center",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "component": "text_content",
+          "component_config": {
+            "settings": {
+              "font_size_title": "large",
+              "font_size_text": "medium"
+            },
+            "content": {
+              "items": [
+                {
+                  "title": "Lorem Ipsum",
+                  "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "component": "side_by_side",
+          "component_config": {
+            "settings": {
+              "text_box_visible": true,
+              "button_style": "-filled",
+              "background_color": "#F5F5F5",
+              "spacing_vertical": "medium",
+              "font_size_title": "large",
+              "font_size_text": "medium",
+              "font_size_button": "medium"
+            },
+            "content": {
+              "items": [
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/08/29/aspect-ratio-3-15086800.png",
+                  "link_url": "",
+                  "link_external": false,
+                  "alt_text": "Banner alternado",
+                  "description": "## Título da Seção\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ",
+                  "button_text": "",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                },
+                {
+                  "image_url": "https://cdn.vnda.dev/previewmaker/2025/09/01/img-14095280.png",
+                  "link_url": "#",
+                  "link_external": false,
+                  "alt_text": "Banner alternado",
+                  "description": "## Título da Seção\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ",
+                  "button_text": "Saiba mais",
+                  "title_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "termos": {
+      "sections": [
+        {
+          "component": "abas",
+          "component_config": {
+            "settings": {
+              "font_size_title": "medium",
+              "font_size_label": "medium",
+              "font_size_text": "medium",
+              "tabs_padding": "medium",
+              "background_color": "#F5F5F5"
+            },
+            "content": {
+              "items": [
+                {
+                  "tab_id": "termos-2",
+                  "label": "Termos de Uso",
+                  "description": "## Termos de Uso\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Facilisi pulvinar congue arcu nulla in magna. Sed amet amet senectus quam et sed. Fames tellus lorem sit lorem et mauris gravida consequat, dolor. Euismod pharetra sodales sodales sed nulla nisl pharetra. Maecenas ultricies ullamcorper nulla enim lectus rutrum congue senectus.\n\nTristique urna, tortor convallis sit luctus sodales tempus, mauris eleifend. Id nisi, interdum ultricies ac et nibh. Eu bibendum id amet, morbi sagittis amet lacus. Pulvinar congue nulla donec id est, massa. Penatibus neque aenean pulvinar eget amet, dignissim dignissim. Blandit tempus viverra gravida fames maecenas a in felis, neque. Mauris at cum risus lacus eu ornare.",
+                  "title_color": "#03060B",
+                  "label_color": "#03060B",
+                  "text_color": "#03060B"
+                },
+                {
+                  "tab_id": "termos-3",
+                  "label": "Política de Troca e Devolução",
+                  "description": "## Política de Troca e Devolução\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Facilisi pulvinar congue arcu nulla in magna. Sed amet amet senectus quam et sed. Fames tellus lorem sit lorem et mauris gravida consequat, dolor. Euismod pharetra sodales sodales sed nulla nisl pharetra. Maecenas ultricies ullamcorper nulla enim lectus rutrum congue senectus.\n\nTristique urna, tortor convallis sit luctus sodales tempus, mauris eleifend. Id nisi, interdum ultricies ac et nibh. Eu bibendum id amet, morbi sagittis amet lacus. Pulvinar congue nulla donec id est, massa. Penatibus neque aenean pulvinar eget amet, dignissim dignissim. Blandit tempus viverra gravida fames maecenas a in felis, neque. Mauris at cum risus lacus eu ornare.",
+                  "title_color": "#03060B",
+                  "label_color": "#03060B",
+                  "text_color": "#03060B"
+                },
+                {
+                  "tab_id": "termos-4",
+                  "label": "Política de Dados",
+                  "description": "## Política de Dados\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Facilisi pulvinar congue arcu nulla in magna. Sed amet amet senectus quam et sed. Fames tellus lorem sit lorem et mauris gravida consequat, dolor. Euismod pharetra sodales sodales sed nulla nisl pharetra. Maecenas ultricies ullamcorper nulla enim lectus rutrum congue senectus.\n\nTristique urna, tortor convallis sit luctus sodales tempus, mauris eleifend. Id nisi, interdum ultricies ac et nibh. Eu bibendum id amet, morbi sagittis amet lacus. Pulvinar congue nulla donec id est, massa. Penatibus neque aenean pulvinar eget amet, dignissim dignissim. Blandit tempus viverra gravida fames maecenas a in felis, neque. Mauris at cum risus lacus eu ornare.",
+                  "title_color": "#03060B",
+                  "label_color": "#03060B",
+                  "text_color": "#03060B"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

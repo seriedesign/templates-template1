@@ -1,6 +1,6 @@
 .section-icons-vertical {
-  background-color: var(--gray-1);
-  padding: 3.2rem 0;
+  background-color: var(--bg-color, var(--gray-1));
+  padding: var(--spacing-vertical, 3.2rem) 0;
 
   > .container .swiper-slide,
   > .container .swiper-slide a {
@@ -42,7 +42,8 @@
 
   > .container .icon-title {
     font-weight: 600;
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-label, var(--font-size-text-medium));
+    color: var(--label-color, var(--gray-4));
 
     &:not(:last-child) {
       margin-bottom: 0.8rem;
@@ -50,8 +51,8 @@
   }
 
   > .container .text p {
-    font-size: var(--font-size-small);
-    color: var(--gray-3);
+    font-size: var(--font-size-text, var(--font-size-small));
+    color: var(--text-color, var(--gray-3));
   }
 
   > .container .swiper-pagination {

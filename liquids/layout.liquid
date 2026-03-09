@@ -12,7 +12,8 @@
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 
-        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" as="style" crossorigin="anonymous">    <link rel="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" media="print" onload="this.media='all'" crossorigin="anonymous">
+    <link rel="preload" href='https://fonts.googleapis.com/css2?family=Inter%3Awght%40300%3B400%3B500%3B600%3B700&display=swap' as="style" crossorigin="anonymous">
+    <link rel="stylesheet" href='https://fonts.googleapis.com/css2?family=Inter%3Awght%40300%3B400%3B500%3B600%3B700&display=swap' media="print" onload="this.media='all'" crossorigin="anonymous">
 
     <meta charset="UTF-8"/>
     <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
@@ -37,6 +38,9 @@
       <link href="/menu_desktop_above.css" inline rel="stylesheet" type="text/css"/>
     {% endif %}
 
+    <link href="/reactiveSearch.css" inline rel="stylesheet" type="text/css"/>
+
+
     {{ content_for_head }}
 
     <script>
@@ -45,6 +49,7 @@
       window.purchaseScript = "{{ 'productPurchase.js' | javascript_path }}";
       window.speechSearchScript = "{{ 'speechSearch.js' | javascript_path }}"
       window.speechSearchStyle = "{{ 'speechSearch.css' | stylesheet_path }}"
+      window.reactiveSearchScript = "{{ 'reactiveSearch.js' | javascript_path }}";
       window.currentLocal = null;
       window.client = null;
       window.mobile = {{ mobile }};
@@ -56,16 +61,18 @@
 
   {% assign template_class = 'page-'| append: template | replace: '/','-' | replace: '_','-' %}
 
+  {% load_template_configs %}
+
   <body class="{{ template_class }}" data-page="{{ template }}">
     <div class="wrapper" id="wrapper">
       {% render 'partials/common/icons', template: template %}
-      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, mobile: mobile %}
+      {% render 'partials/common/header', home_url: home_url, template: template, search_url: search_url, account_url: account_url, current_shop: current_shop, mobile: mobile, loaded_template_configs: loaded_template_configs %}
 
       <main>
         {{ yield }}
       </main>
 
-      {% render 'partials/common/footer', current_shop: current_shop, home_url: home_url %}
+      {% render 'partials/common/footer', current_shop: current_shop, home_url: home_url, mobile: mobile, loaded_template_configs: loaded_template_configs %}
       {% render 'partials/common/popup_newsletter', current_shop: current_shop %}
       {% render 'partials/common/cart_drawer', current_shop: current_shop %}
     </div>

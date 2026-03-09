@@ -1,3 +1,29 @@
 {% head %}
   <link href="/pages/institucional/custom_above.css" inline rel="stylesheet" type="text/css">
 {% endhead %}
+
+
+{% assign position_fullbanner = page.slug | append: '-banner-principal' %}
+{% assign position_text = page.slug | append: '-banner-conteudo' %}
+{% assign position_side_by_side = page.slug | append: '-banner-destaque' %}
+{% assign position_horizontal = page.slug | append: '-banner-horizontal' %}
+
+{% if mobile %}
+  {% assign position_fullbanner = page.slug | append: '-banner-principal-mobile' %}
+  {% assign position_horizontal = page.slug | append: '-banner-horizontal-mobile' %}
+{% endif %}
+
+
+{% if mobile %}  
+  {% render 'partials/pages/components/page_fullbanner', position: position_fullbanner, background: false, type: '-custom', page: page, mobile: mobile %}
+{% else %}
+  {% render 'partials/pages/components/page_fullbanner', position: position_fullbanner, background: false, type: '-custom', page: page, mobile: mobile %}
+{% endif %}
+{% render 'partials/pages/components/breadcrumb', page: page %}
+{% render 'partials/pages/components/text_content', page: page, position: position_text %}
+{% render 'partials/pages/components/side_by_side', page: page, position: position_side_by_side, background: false %}
+{% if mobile %}  
+  {% render 'partials/pages/components/horizontal_banner', position: position_horizontal, background: false, type: '-custom', mobile: mobile %}
+{% else %} 
+  {% render 'partials/pages/components/horizontal_banner', position: position_horizontal, background: false, type: '-custom', mobile: mobile %}
+{% endif %}

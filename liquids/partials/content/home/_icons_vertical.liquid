@@ -1,46 +1,87 @@
-{% load_banners position: position %}
+{% assign settings = component_configs.settings %}
+{% assign content = component_configs.content %}
 
-{% if loaded_banners.size > 0 %}
+{% comment %} JAVASCRIPT CUSTOM PROPERTIES {% endcomment %}
+{% assign pagination_visible = settings.pagination_visible %}
+{% assign autoplay_active = settings.autoplay_active %}
+{% assign autoplay_delay = settings.autoplay_delay %}
+{% assign transition_speed = settings.transition_speed %}
 
-  <section class="section section-icons-vertical" data-icons-vertical>
+{% comment %} CSS CUSTOM PROPERTIES {% endcomment %}
+{% assign font_size_label = settings.font_size_label | downcase %}
+{% assign font_size_text = settings.font_size_text | downcase %}
+{% assign background_color = settings.background_color %}
+{% assign spacing_vertical = settings.spacing_vertical | downcase %}
+
+{% comment %} CSS DEFINITION {% endcomment %}
+{% capture css_custom_properties %}
+  --font-size-label: var(--font-size-text-{{ font_size_label }});
+  --font-size-text: var(--font-size-text-{{ font_size_text }});
+  --bg-color: {{ background_color }};
+  --spacing-vertical: var(--spacing-{{ spacing_vertical }});
+{% endcapture %}
+{% assign css_custom_properties = css_custom_properties | strip_newlines | strip %}
+
+{% if content.items.size > 0%}
+  <section 
+    class="section section-icons-vertical"
+    data-icons-vertical
+    data-autoplay-active="{{ autoplay_active }}"
+    data-autoplay-delay="{{ autoplay_delay }}"
+    data-transition-speed="{{ transition_speed }}"
+    style="{{ css_custom_properties }}"
+  >
     <div class="container">
       <div class="swiper">
         <div class="swiper-wrapper">
-          {% for banner in loaded_banners %}
+          {% for item in content.items %}
+            {% assign label_color = item.label_color %}
+            {% assign text_color = item.text_color %}
+  
+            {% capture css_custom_item_properties %}
+              --label-color: {{ label_color }};
+              --text-color: {{ text_color }};
+            {% endcapture %}
+            {% assign css_custom_item_properties = css_custom_item_properties | strip_newlines | strip %}
+  
 
             {% assign imageless = '-imageless' %}
-            {% if banner.file_url != blank %}
+            {% if item.image_url != blank %}
               {% assign imageless = '' %}
             {% endif %}
 
-            <div class="swiper-slide {{ imageless }}">
-              {% if banner.url != blank %}
-                <a aria-label="Acessar a página {{ banner.url }}" href="{{ banner.url }}" {% if banner.external %} target="_blank" {% endif %}>
+            <div class="swiper-slide {{ imageless }}" style="{{ css_custom_item_properties }}">
+              {% if item.link_url != blank %}
+                <a aria-label="Acessar a página {{ item.link_url }}" href="{{ item.link_url }}" {% if item.link_external %} target="_blank" {% endif %}>
               {% endif %}
              
-              {% if banner.file_url != blank %}
+              {% if item.image_url != blank %}
                 <figure class="image-icon">
-                  <img class="lazy" loading="lazy" data-src="{{ banner.file_url | resize: '50x' }}" alt="{{ banner.title }}"/>
+                  <img class="lazy" loading="lazy" data-src="{{ item.image_url | resize: '100x' }}" alt="{{ item.alt_text }}"/>
                 </figure>
               {% endif %}
 
-              {% if banner.subtitle != blank or banner.description != blank %}
+              {% if item.title != blank or item.description != blank %}
                 <div class="text">
-                  {% if banner.subtitle != blank %}
-                    <h3 class="icon-title">{{ banner.subtitle }}</h3>
+                  {% if item.title != blank %}
+                    <h3 class="icon-title">{{ item.title }}</h3>
                   {% endif %}
-                  <p>{{ banner.description | strip_html }}</p>
+                  {% if item.description != blank %}
+                    <p>{{ item.description | strip_html }}</p>
+                  {% endif %}
                 </div>
               {% endif %}
 
-              {% if banner.url != blank %}
+              {% if item.link_url != blank %}
                 </a>
               {% endif %}
                
             </div>
           {% endfor %}
         </div>
-        <div class="swiper-pagination"></div>
+        {% if pagination_visible %}
+          <div class="swiper-pagination"></div>
+        {% endif %}
       </div>
     </div>
   </section>

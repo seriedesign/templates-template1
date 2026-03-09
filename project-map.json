@@ -1,0 +1,1445 @@
+{
+  "projectInfo": {
+    "storeName": "template1",
+    "createdAt": "2026-03-09T17:49:54.236Z"
+  },
+  "files": [
+    "assets/favicon.ico",
+    "assets/javascripts/common/cartDrawer.js",
+    "assets/javascripts/common/footer.js",
+    "assets/javascripts/common/globals.js",
+    "assets/javascripts/common/header.js",
+    "assets/javascripts/common/lazyLoading.js",
+    "assets/javascripts/common/loadPurchase.js",
+    "assets/javascripts/common/webforms.js",
+    "assets/javascripts/components/bundle.js",
+    "assets/javascripts/components/carousel.js",
+    "assets/javascripts/components/conditionalLazy.js",
+    "assets/javascripts/components/infinityScroll.js",
+    "assets/javascripts/components/loadFloatingBuy.js",
+    "assets/javascripts/components/loadReactiveSearch.js",
+    "assets/javascripts/components/loadSpeechSearch.js",
+    "assets/javascripts/components/price/price.js",
+    "assets/javascripts/components/price/priceDisplay.js",
+    "assets/javascripts/components/purchase/displayInfos.js",
+    "assets/javascripts/components/purchase/form.js",
+    "assets/javascripts/components/purchase/form/markFirstVariant.js",
+    "assets/javascripts/components/purchase/form/validate.js",
+    "assets/javascripts/components/purchase/form/variants.js",
+    "assets/javascripts/components/purchase/quickview.js",
+    "assets/javascripts/components/purchase/quickview/bundle.js",
+    "assets/javascripts/components/purchase/quickview/floatingBuy.js",
+    "assets/javascripts/components/purchase/quickview/groupshop.js",
+    "assets/javascripts/components/purchase/quickview/hover.js",
+    "assets/javascripts/components/purchase/quickview/popup.js",
+    "assets/javascripts/components/reactiveSearch/setReactiveSearch.js",
+    "assets/javascripts/components/reactiveSearch/updateDisplayedInfos.js",
+    "assets/javascripts/components/shipping.js",
+    "assets/javascripts/components/store.js",
+    "assets/javascripts/components/topBar.js",
+    "assets/javascripts/components/utilities.js",
+    "assets/javascripts/components/vndaComponents.js",
+    "assets/javascripts/floatingBuy.js",
+    "assets/javascripts/groupShop.js",
+    "assets/javascripts/main.js",
+    "assets/javascripts/markerClusterer.js",
+    "assets/javascripts/markerWithLabel.min.js",
+    "assets/javascripts/menuMobile.js",
+    "assets/javascripts/pages/home.js",
+    "assets/javascripts/pages/home/1_fullbanner.js",
+    "assets/javascripts/pages/home/3_category_tabs.js",
+    "assets/javascripts/pages/home/brands_carousel.js",
+    "assets/javascripts/pages/home/home_banner_linha.js",
+    "assets/javascripts/pages/home/home_banner_video.js",
+    "assets/javascripts/pages/home/home_sobre_nos.js",
+    "assets/javascripts/pages/home/icons_vertical.js",
+    "assets/javascripts/pages/login.js",
+    "assets/javascripts/pages/pages.js",
+    "assets/javascripts/pages/pages/abas.js",
+    "assets/javascripts/pages/pages/faq.js",
+    "assets/javascripts/pages/pages/horizontal_banner.js",
+    "assets/javascripts/pages/product.js",
+    "assets/javascripts/pages/product/compre_junto_finalizar_abaixo.js",
+    "assets/javascripts/pages/product/customizations.js",
+    "assets/javascripts/pages/product/setGallery.js",
+    "assets/javascripts/pages/product/setProductTabs.js",
+    "assets/javascripts/pages/product/setSizeGuide.js",
+    "assets/javascripts/pages/product/zoom.js",
+    "assets/javascripts/pages/product/zoom/zoomEvents.js",
+    "assets/javascripts/pages/product/zoom/zoomPopup.js",
+    "assets/javascripts/pages/product/zoom/zoomSettings.js",
+    "assets/javascripts/pages/product/zoom/zoomUtilities.js",
+    "assets/javascripts/pages/storeFinder.js",
+    "assets/javascripts/pages/tag.js",
+    "assets/javascripts/pages/tag/categories_slider.js",
+    "assets/javascripts/pages/tag/filters.js",
+    "assets/javascripts/productPurchase.js",
+    "assets/javascripts/reactiveSearch.js",
+    "assets/javascripts/speechSearch.js",
+    "assets/sass/_assets.scss",
+    "assets/sass/assets_above.scss",
+    "assets/sass/base/_base.scss",
+    "assets/sass/base/_buttons.scss",
+    "assets/sass/base/_fonts.scss",
+    "assets/sass/base/_mixins.scss",
+    "assets/sass/base/_normalize.scss",
+    "assets/sass/base/_variables.scss",
+    "assets/sass/checkout.scss",
+    "assets/sass/common/_cart_drawer.scss",
+    "assets/sass/common/_footer.scss",
+    "assets/sass/common/_header.scss",
+    "assets/sass/common/_popup_newsletter.scss",
+    "assets/sass/common/_popup_quickview.scss",
+    "assets/sass/components/_carousel.scss",
+    "assets/sass/components/_flag.scss",
+    "assets/sass/components/_product_block.scss",
+    "assets/sass/components/_product_block_price.scss",
+    "assets/sass/components/_social.scss",
+    "assets/sass/content/header/_top_bar.scss",
+    "assets/sass/content/home/_1_fullbanner.scss",
+    "assets/sass/content/home/_1_instagram.scss",
+    "assets/sass/content/home/_3_category_tabs.scss",
+    "assets/sass/content/home/_4_banners_alternados.scss",
+    "assets/sass/content/home/_brands_carousel.scss",
+    "assets/sass/content/home/_home_banner_linha.scss",
+    "assets/sass/content/home/_home_banner_video.scss",
+    "assets/sass/content/home/_home_sobre_nos.scss",
+    "assets/sass/content/home/_icons_vertical.scss",
+    "assets/sass/content/product/_compre_junto_finalizar_abaixo.scss",
+    "assets/sass/content/product/_images.scss",
+    "assets/sass/content/product/_images_popup.scss",
+    "assets/sass/content/product/_infos.scss",
+    "assets/sass/content/product/_product_main.scss",
+    "assets/sass/content/product/bundle/_bundle.scss",
+    "assets/sass/content/product/bundle/_product_block_bundle.scss",
+    "assets/sass/content/product/infos/_attributes.scss",
+    "assets/sass/content/product/infos/_description.scss",
+    "assets/sass/content/product/infos/_form_notify.scss",
+    "assets/sass/content/product/infos/_messages.scss",
+    "assets/sass/content/product/infos/_pre_sale.scss",
+    "assets/sass/content/product/infos/_price.scss",
+    "assets/sass/content/product/infos/_quantity_selector.scss",
+    "assets/sass/content/product/infos/_shipping.scss",
+    "assets/sass/content/product/infos/_size_guide.scss",
+    "assets/sass/content/tag/_banner_topo.scss",
+    "assets/sass/content/tag/_categories_slider.scss",
+    "assets/sass/content/tag/_empty.scss",
+    "assets/sass/content/tag/_filters.scss",
+    "assets/sass/content/tag/_pagination.scss",
+    "assets/sass/content/tag/_sort.scss",
+    "assets/sass/floatingBuy.scss",
+    "assets/sass/main.scss",
+    "assets/sass/menu_desktop_above.scss",
+    "assets/sass/menu_mobile.scss",
+    "assets/sass/pages/account_above.scss",
+    "assets/sass/pages/home.scss",
+    "assets/sass/pages/home_above.scss",
+    "assets/sass/pages/institucional/atendimento_above.scss",
+    "assets/sass/pages/institucional/components/_abas.scss",
+    "assets/sass/pages/institucional/components/_faq.scss",
+    "assets/sass/pages/institucional/components/_formulario.scss",
+    "assets/sass/pages/institucional/components/_horizontal_banner.scss",
+    "assets/sass/pages/institucional/components/_side_by_side.scss",
+    "assets/sass/pages/institucional/components/_text_content.scss",
+    "assets/sass/pages/institucional/custom_above.scss",
+    "assets/sass/pages/institucional/onde_encontrar_above.scss",
+    "assets/sass/pages/institucional/rastreio_above.scss",
+    "assets/sass/pages/institucional/sobre_above.scss",
+    "assets/sass/pages/institucional/termos_above.scss",
+    "assets/sass/pages/login_above.scss",
+    "assets/sass/pages/not_found_above.scss",
+    "assets/sass/pages/page_above.scss",
+    "assets/sass/pages/product.scss",
+    "assets/sass/pages/product_above.scss",
+    "assets/sass/pages/tag.scss",
+    "assets/sass/pages/tag_above.scss",
+    "assets/sass/speechSearch.scss",
+    "assets/sass/style.scss",
+    "componentSettings.json",
+    "dependencies.js",
+    "liquids/account.liquid",
+    "liquids/home.liquid",
+    "liquids/layout.liquid",
+    "liquids/login.liquid",
+    "liquids/not_found.liquid",
+    "liquids/page.liquid",
+    "liquids/partials/common/_cart_drawer.liquid",
+    "liquids/partials/common/_footer.liquid",
+    "liquids/partials/common/_header.liquid",
+    "liquids/partials/common/_icons.liquid",
+    "liquids/partials/common/_popup_newsletter.liquid",
+    "liquids/partials/common/_popup_quickview.liquid",
+    "liquids/partials/components/_carousel.liquid",
+    "liquids/partials/components/_check_color.liquid",
+    "liquids/partials/components/_flag.liquid",
+    "liquids/partials/components/_pre_sale_block.liquid",
+    "liquids/partials/components/_product_block.liquid",
+    "liquids/partials/components/_product_block_group_shop.liquid",
+    "liquids/partials/content/footer/_contact_infos.liquid",
+    "liquids/partials/content/footer/_form_newsletter.liquid",
+    "liquids/partials/content/footer/_logo.liquid",
+    "liquids/partials/content/footer/_menu.liquid",
+    "liquids/partials/content/footer/_payment.liquid",
+    "liquids/partials/content/footer/_social.liquid",
+    "liquids/partials/content/footer/_stamps.liquid",
+    "liquids/partials/content/header/_actions.liquid",
+    "liquids/partials/content/header/_banners.liquid",
+    "liquids/partials/content/header/_logo.liquid",
+    "liquids/partials/content/header/_menu_desktop.liquid",
+    "liquids/partials/content/header/_menu_mobile.liquid",
+    "liquids/partials/content/header/_reactive_search.liquid",
+    "liquids/partials/content/header/_search.liquid",
+    "liquids/partials/content/header/_top_bar.liquid",
+    "liquids/partials/content/home/_1_fullbanner.liquid",
+    "liquids/partials/content/home/_1_instagram.liquid",
+    "liquids/partials/content/home/_3_category_tabs.liquid",
+    "liquids/partials/content/home/_4_banners_alternados.liquid",
+    "liquids/partials/content/home/_brands_carousel.liquid",
+    "liquids/partials/content/home/_home_banner_linha.liquid",
+    "liquids/partials/content/home/_home_banner_video.liquid",
+    "liquids/partials/content/home/_home_sobre_nos.liquid",
+    "liquids/partials/content/home/_icons_vertical.liquid",
+    "liquids/partials/content/product/_compre_junto_finalizar_abaixo.liquid",
+    "liquids/partials/content/product/_floating_buy.liquid",
+    "liquids/partials/content/product/_images.liquid",
+    "liquids/partials/content/product/_infos.liquid",
+    "liquids/partials/content/product/_product_main.liquid",
+    "liquids/partials/content/product/bundle/_bundle.liquid",
+    "liquids/partials/content/product/bundle/_product_block_bundle.liquid",
+    "liquids/partials/content/product/customizations/_customizations.liquid",
+    "liquids/partials/content/product/customizations/_options.liquid",
+    "liquids/partials/content/product/customizations/_text.liquid",
+    "liquids/partials/content/product/images/_item_image_thumb.liquid",
+    "liquids/partials/content/product/images/_item_main_image.liquid",
+    "liquids/partials/content/product/images/_item_main_video.liquid",
+    "liquids/partials/content/product/images/_item_video_thumb.liquid",
+    "liquids/partials/content/product/infos/_breadcrumb.liquid",
+    "liquids/partials/content/product/infos/_description.liquid",
+    "liquids/partials/content/product/infos/_form_notify.liquid",
+    "liquids/partials/content/product/infos/_name_price.liquid",
+    "liquids/partials/content/product/infos/_pre_sale.liquid",
+    "liquids/partials/content/product/infos/_purchase.liquid",
+    "liquids/partials/content/product/infos/_shipping.liquid",
+    "liquids/partials/content/product/infos/_size_guide.liquid",
+    "liquids/partials/content/product/variants/_attributes.liquid",
+    "liquids/partials/content/product/variants/_related_models.liquid",
+    "liquids/partials/content/product/variants/_subscription.liquid",
+    "liquids/partials/content/product/variants/_variants.liquid",
+    "liquids/partials/content/tag/_breadcrumb.liquid",
+    "liquids/partials/content/tag/_categories_slider.liquid",
+    "liquids/partials/content/tag/_empty.liquid",
+    "liquids/partials/content/tag/_filters.liquid",
+    "liquids/partials/content/tag/_pagination.liquid",
+    "liquids/partials/content/tag/_sort.liquid",
+    "liquids/partials/content/tag/_topo_search.liquid",
+    "liquids/partials/content/tag/_topo_tag.liquid",
+    "liquids/partials/pages/_atendimento.liquid",
+    "liquids/partials/pages/_custom.liquid",
+    "liquids/partials/pages/_onde_encontrar.liquid",
+    "liquids/partials/pages/_rastreio.liquid",
+    "liquids/partials/pages/_sobre.liquid",
+    "liquids/partials/pages/_termos.liquid",
+    "liquids/partials/pages/components/_abas.liquid",
+    "liquids/partials/pages/components/_breadcrumb.liquid",
+    "liquids/partials/pages/components/_faq.liquid",
+    "liquids/partials/pages/components/_formulario.liquid",
+    "liquids/partials/pages/components/_horizontal_banner.liquid",
+    "liquids/partials/pages/components/_page_fullbanner.liquid",
+    "liquids/partials/pages/components/_side_by_side.liquid",
+    "liquids/partials/pages/components/_text_content.liquid",
+    "liquids/product.liquid",
+    "liquids/product_price.liquid",
+    "liquids/product_quickview.liquid",
+    "liquids/search.liquid",
+    "liquids/search_json.liquid",
+    "liquids/tag.liquid",
+    "projectConfig.json",
+    "templateSchema.json"
+  ],
+  "components": {
+    "1_fullbanner-1": {
+      "type": "home_sections",
+      "files": [
+        "assets/javascripts/pages/home/1_fullbanner.js",
+        "assets/sass/content/home/_1_fullbanner.scss",
+        "liquids/partials/content/home/_1_fullbanner.liquid"
+      ]
+    },
+    "2_icons-2": {
+      "type": "home_sections",
+      "files": [
+        "assets/sass/content/home/_icons_vertical.scss",
+        "assets/javascripts/pages/home/icons_vertical.js",
+        "liquids/partials/content/home/_icons_vertical.liquid"
+      ]
+    },
+    "home_banner_linha-3": {
+      "type": "home_sections",
+      "files": [
+        "assets/javascripts/pages/home/home_banner_linha.js",
+        "liquids/partials/content/home/_home_banner_linha.liquid",
+        "assets/sass/content/home/_home_banner_linha.scss"
+      ]
+    },
+    "4_banners_alternados-4": {
+      "type": "home_sections",
+      "files": [
+        "liquids/partials/content/home/_4_banners_alternados.liquid",
+        "assets/sass/content/home/_4_banners_alternados.scss"
+      ]
+    },
+    "3_category_tabs-5": {
+      "type": "home_sections",
+      "files": [
+        "assets/sass/content/home/_3_category_tabs.scss",
+        "assets/javascripts/pages/home/3_category_tabs.js",
+        "liquids/partials/content/home/_3_category_tabs.liquid"
+      ]
+    },
+    "1_products_carousel-6": {
+      "type": "home_sections",
+      "files": [
+        "liquids/partials/components/carousel.liquid",
+        "assets/javascripts/components/carousel.js",
+        "assets/sass/components/carousel.scss"
+      ]
+    },
+    "brands_carousel-7": {
+      "type": "home_sections",
+      "files": [
+        "liquids/partials/content/home/_brands_carousel.liquid",
+        "assets/sass/content/home/_brands_carousel.scss",
+        "assets/javascripts/pages/home/brands_carousel.js"
+      ]
+    },
+    "homeSobreNos-8": {
+      "type": "home_sections",
+      "files": [
+        "liquids/partials/content/home/_home_sobre_nos.liquid",
+        "assets/sass/content/home/_home_sobre_nos.scss",
+        "assets/javascripts/pages/home/home_sobre_nos.js"
+      ]
+    },
+    "home_banner_video-9": {
+      "type": "home_sections",
+      "files": [
+        "liquids/partials/content/home/_home_banner_video.liquid",
+        "assets/sass/content/home/_home_banner_video.scss",
+        "assets/javascripts/pages/home/home_banner_video.js"
+      ]
+    },
+    "1_instagram-10": {
+      "type": "home_sections",
+      "files": [
+        "liquids/partials/content/home/_1_instagram.liquid",
+        "assets/sass/content/home/_1_instagram.scss"
+      ]
+    },
+    "fullbanner-11": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_page_fullbanner.liquid"
+      ]
+    },
+    "formulario-12": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_formulario.liquid",
+        "assets/sass/pages/institucional/components/_formulario.scss"
+      ]
+    },
+    "faq-13": {
+      "type": "pages_components",
+      "files": [
+        "assets/javascripts/pages/pages/faq.js",
+        "liquids/partials/pages/components/_faq.liquid",
+        "assets/sass/pages/institucional/components/_faq.scss"
+      ]
+    },
+    "fullbanner-14": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_page_fullbanner.liquid"
+      ]
+    },
+    "fullbanner-15": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_page_fullbanner.liquid"
+      ]
+    },
+    "text_content-16": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_text_content.liquid",
+        "assets/sass/pages/institucional/components/_text_content.scss"
+      ]
+    },
+    "side_by_side-17": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_side_by_side.liquid",
+        "assets/sass/pages/institucional/components/_side_by_side.scss"
+      ]
+    },
+    "abas-18": {
+      "type": "pages_components",
+      "files": [
+        "assets/sass/pages/institucional/components/_abas.scss",
+        "liquids/partials/pages/components/_abas.liquid",
+        "assets/javascripts/pages/pages/abas.js"
+      ]
+    },
+    "fullbanner-19": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_page_fullbanner.liquid"
+      ]
+    },
+    "text_content-20": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_text_content.liquid",
+        "assets/sass/pages/institucional/components/_text_content.scss"
+      ]
+    },
+    "side_by_side-21": {
+      "type": "pages_components",
+      "files": [
+        "liquids/partials/pages/components/_side_by_side.liquid",
+        "assets/sass/pages/institucional/components/_side_by_side.scss"
+      ]
+    },
+    "horizontal_banner-22": {
+      "type": "pages_components",
+      "files": [
+        "assets/javascripts/pages/pages/horizontal_banner.js",
+        "assets/sass/pages/institucional/components/_horizontal_banner.scss",
+        "liquids/partials/pages/components/_horizontal_banner.liquid"
+      ]
+    },
+    "top_bar_fixed-23": {
+      "type": "top_bar",
+      "files": [
+        "assets/javascripts/components/topBar.js",
+        "liquids/partials/content/header/_top_bar.liquid",
+        "assets/sass/content/header/_top_bar.scss"
+      ]
+    },
+    "header1-24": {
+      "type": "header",
+      "files": [
+        "assets/sass/menu_desktop_above.scss",
+        "liquids/partials/common/_header.liquid",
+        "assets/sass/common/_header.scss"
+      ]
+    },
+    "footer1-25": {
+      "type": "footer",
+      "files": [
+        "liquids/partials/common/_footer.liquid",
+        "assets/sass/common/_footer.scss"
+      ]
+    },
+    "btns_1-26": {
+      "type": "buttons",
+      "files": [
+        "assets/sass/base/_buttons.scss"
+      ]
+    },
+    "icons_5-27": {
+      "type": "icons",
+      "files": [
+        "liquids/partials/common/_icons.liquid",
+        "liquids/partials/common/_icons.liquid"
+      ]
+    },
+    "product_block1-28": {
+      "type": "product_block",
+      "files": [
+        "liquids/partials/components/_product_block.liquid",
+        "assets/sass/components/_product_block.scss"
+      ]
+    },
+    "lateral-29": {
+      "type": "tag_filter_desktop",
+      "files": [
+        "assets/sass/content/tag/_filters.scss",
+        "assets/javascripts/pages/tag/filters.js"
+      ]
+    },
+    "product_main_3-30": {
+      "type": "product_main",
+      "files": [
+        "assets/javascripts/pages/product/setGallery.js",
+        "assets/sass/content/product/infos/_description.scss",
+        "assets/sass/content/product/_product_main.scss",
+        "liquids/partials/content/product/_product_main.liquid",
+        "liquids/partials/content/product/infos/_description.liquid",
+        "assets/javascripts/pages/product/setProductTabs.js",
+        "assets/sass/content/product/_images.scss"
+      ]
+    },
+    "compre_junto_finalizar_abaixo-31": {
+      "type": "product_components",
+      "files": [
+        "liquids/partials/content/product/_compre_junto_finalizar_abaixo.liquid",
+        "assets/javascripts/pages/product/compre_junto_finalizar_abaixo.js",
+        "assets/sass/content/product/_compre_junto_finalizar_abaixo.scss"
+      ]
+    },
+    "relacionados-32": {
+      "type": "product_components",
+      "files": [
+        "assets/javascripts/pages/product/carousel.js",
+        "liquids/partials/content/product/carousel.liquid",
+        "assets/sass/content/product/carousel.scss"
+      ]
+    }
+  },
+  "dependencies": {
+    "scss": [
+      {
+        "importer": "assets/sass/style.scss",
+        "imports": [
+          "./assets",
+          "common/popup_newsletter",
+          "common/popup_quickview",
+          "common/cart_drawer",
+          "./common/footer"
+        ]
+      },
+      {
+        "importer": "assets/sass/menu_mobile.scss",
+        "imports": [
+          "./base/mixins",
+          "../../node_modules/mmenu-light/src/mmenu-light.scss"
+        ]
+      },
+      {
+        "importer": "assets/sass/menu_desktop_above.scss",
+        "imports": [
+          "./base/mixins"
+        ]
+      },
+      {
+        "importer": "assets/sass/main.scss",
+        "imports": [
+          "./base/normalize",
+          "./base/fonts",
+          "./base/variables",
+          "./base/mixins",
+          "./base/base",
+          "./assets_above",
+          "components/product_block",
+          "./common/header"
+        ]
+      },
+      {
+        "importer": "assets/sass/floatingBuy.scss",
+        "imports": [
+          "./base/mixins",
+          "./base/variables",
+          "./content/product/infos/messages",
+          "./components/product_block_price",
+          "./content/product/infos/attributes"
+        ]
+      },
+      {
+        "importer": "assets/sass/checkout.scss",
+        "imports": [
+          "./base/fonts",
+          "./base/mixins",
+          "./base/variables"
+        ]
+      },
+      {
+        "importer": "assets/sass/assets_above.scss",
+        "imports": [
+          "./base/mixins",
+          "../../node_modules/swiper/swiper.scss",
+          "../../node_modules/swiper/modules/navigation.scss",
+          "../../node_modules/swiper/modules/pagination.scss",
+          "../../node_modules/swiper/modules/zoom.scss"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/tag_above.scss",
+        "imports": [
+          "../base/mixins",
+          "../content/tag/banner_topo",
+          "../content/tag/filters",
+          "../content/tag/sort",
+          "../content/tag/empty",
+          "../content/tag/categories_slider"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/tag.scss",
+        "imports": [
+          "../base/mixins",
+          "../content/tag/pagination"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/product_above.scss",
+        "imports": [
+          "../base/mixins",
+          "../content/product/images",
+          "../content/product/infos",
+          "../content/product/product_main",
+          "../components/flag",
+          "../content/product/infos/size_guide"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/product.scss",
+        "imports": [
+          "../base/mixins",
+          "../content/product/images_popup",
+          "../content/product/compre_junto_finalizar_abaixo",
+          "../components/carousel"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/page_above.scss",
+        "imports": [
+          "../base/mixins"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/not_found_above.scss",
+        "imports": [
+          "../base/variables"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/login_above.scss",
+        "imports": [
+          "../base/mixins"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/home_above.scss",
+        "imports": [
+          "../base/mixins",
+          "../content/home/1_fullbanner",
+          "../content/home/icons_vertical",
+          "../content/home/home_banner_linha"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/home.scss",
+        "imports": [
+          "../base/mixins",
+          "../content/home/4_banners_alternados",
+          "../content/home/3_category_tabs",
+          "../components/carousel",
+          "../content/home/brands_carousel",
+          "../content/home/home_sobre_nos",
+          "../content/home/home_banner_video",
+          "../content/home/1_instagram"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/account_above.scss",
+        "imports": [
+          "../base/mixins"
+        ]
+      },
+      {
+        "importer": "assets/sass/components/_product_block.scss",
+        "imports": [
+          "./flag",
+          "./product_block_price",
+          "../content/product/infos/attributes"
+        ]
+      },
+      {
+        "importer": "assets/sass/common/_popup_quickview.scss",
+        "imports": [
+          "../base/mixins",
+          "../components/flag",
+          "../components/product_block_price",
+          "../content/product/infos/attributes"
+        ]
+      },
+      {
+        "importer": "assets/sass/common/_popup_newsletter.scss",
+        "imports": [
+          "../base/mixins"
+        ]
+      },
+      {
+        "importer": "assets/sass/common/_header.scss",
+        "imports": [
+          "../content/header/top_bar"
+        ]
+      },
+      {
+        "importer": "assets/sass/base/_mixins.scss",
+        "imports": [
+          "./buttons"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/institucional/termos_above.scss",
+        "imports": [
+          "../../base/mixins",
+          "./components/abas"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/institucional/sobre_above.scss",
+        "imports": [
+          "../../base/mixins",
+          "./components/text_content",
+          "./components/side_by_side"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/institucional/rastreio_above.scss",
+        "imports": [
+          "../../base/mixins"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/institucional/onde_encontrar_above.scss",
+        "imports": [
+          "../../base/mixins"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/institucional/custom_above.scss",
+        "imports": [
+          "../../base/mixins",
+          "./components/text_content",
+          "./components/side_by_side",
+          "./components/horizontal_banner"
+        ]
+      },
+      {
+        "importer": "assets/sass/pages/institucional/atendimento_above.scss",
+        "imports": [
+          "../../base/mixins",
+          "./components/formulario",
+          "./components/faq"
+        ]
+      },
+      {
+        "importer": "assets/sass/content/tag/_banner_topo.scss",
+        "imports": [
+          "../../base/mixins"
+        ]
+      },
+      {
+        "importer": "assets/sass/content/product/_infos.scss",
+        "imports": [
+          "./infos/description",
+          "./bundle/bundle",
+          "./infos/price",
+          "./infos/attributes",
+          "./infos/quantity_selector",
+          "./infos/messages",
+          "./infos/form_notify",
+          "./infos/shipping",
+          "./infos/pre_sale"
+        ]
+      },
+      {
+        "importer": "assets/sass/content/product/_compre_junto_finalizar_abaixo.scss",
+        "imports": [
+          "../../components/product_block_price"
+        ]
+      },
+      {
+        "importer": "assets/sass/content/product/bundle/_bundle.scss",
+        "imports": [
+          "./product_block_bundle"
+        ]
+      }
+    ],
+    "liquid": [
+      {
+        "renderer": "liquids/tag.liquid",
+        "renders": [
+          "partials/components/product_block.liquid",
+          "partials/content/tag/topo_tag.liquid",
+          "partials/content/tag/breadcrumb.liquid",
+          "partials/content/tag/categories_slider.liquid",
+          "partials/content/tag/sort.liquid",
+          "partials/content/tag/filters.liquid",
+          "partials/content/tag/empty.liquid",
+          "partials/content/tag/pagination.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/search.liquid",
+        "renders": [
+          "partials/components/product_block.liquid",
+          "partials/content/tag/topo_search.liquid",
+          "partials/content/tag/breadcrumb.liquid",
+          "partials/content/tag/empty.liquid",
+          "partials/content/tag/sort.liquid",
+          "partials/content/tag/filters.liquid",
+          "partials/content/tag/pagination.liquid",
+          "partials/content/tag/empty.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/product_quickview.liquid",
+        "renders": [
+          "partials/common/popup_quickview.liquid",
+          "partials/content/product/infos/purchase.liquid",
+          "partials/content/product/infos/purchase.liquid",
+          "partials/content/product/infos/purchase.liquid",
+          "partials/content/product/infos/purchase.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/product.liquid",
+        "renders": [
+          "partials/content/product/product_main.liquid",
+          "partials/content/product/infos/size_guide.liquid",
+          "partials/content/product/floating_buy.liquid",
+          "partials/content/product/compre_junto_finalizar_abaixo.liquid",
+          "partials/components/carousel.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/page.liquid",
+        "renders": [
+          "partials/pages/atendimento.liquid",
+          "partials/pages/onde_encontrar.liquid",
+          "partials/pages/sobre.liquid",
+          "partials/pages/termos.liquid",
+          "partials/pages/rastreio.liquid",
+          "partials/pages/custom.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/layout.liquid",
+        "renders": [
+          "partials/common/icons.liquid",
+          "partials/common/header.liquid",
+          "partials/common/footer.liquid",
+          "partials/common/popup_newsletter.liquid",
+          "partials/common/cart_drawer.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/home.liquid",
+        "renders": [
+          "partials/content/home/1_fullbanner.liquid",
+          "partials/content/home/1_fullbanner.liquid",
+          "partials/content/home/icons_vertical.liquid",
+          "partials/content/home/home_banner_linha.liquid",
+          "partials/content/home/4_banners_alternados.liquid",
+          "partials/content/home/3_category_tabs.liquid",
+          "partials/components/carousel.liquid",
+          "partials/content/home/brands_carousel.liquid",
+          "partials/content/home/home_sobre_nos.liquid",
+          "partials/content/home/home_banner_video.liquid",
+          "partials/content/home/home_banner_video.liquid",
+          "partials/content/home/1_instagram.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/pages/_termos.liquid",
+        "renders": [
+          "partials/pages/components/breadcrumb.liquid",
+          "partials/pages/components/abas.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/pages/_sobre.liquid",
+        "renders": [
+          "partials/pages/components/page_fullbanner.liquid",
+          "partials/pages/components/page_fullbanner.liquid",
+          "partials/pages/components/breadcrumb.liquid",
+          "partials/pages/components/text_content.liquid",
+          "partials/pages/components/side_by_side.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/pages/_onde_encontrar.liquid",
+        "renders": [
+          "partials/pages/components/page_fullbanner.liquid",
+          "partials/pages/components/page_fullbanner.liquid",
+          "partials/pages/components/breadcrumb.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/pages/_custom.liquid",
+        "renders": [
+          "partials/pages/components/page_fullbanner.liquid",
+          "partials/pages/components/page_fullbanner.liquid",
+          "partials/pages/components/breadcrumb.liquid",
+          "partials/pages/components/text_content.liquid",
+          "partials/pages/components/side_by_side.liquid",
+          "partials/pages/components/horizontal_banner.liquid",
+          "partials/pages/components/horizontal_banner.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/pages/_atendimento.liquid",
+        "renders": [
+          "partials/pages/components/page_fullbanner.liquid",
+          "partials/pages/components/page_fullbanner.liquid",
+          "partials/pages/components/breadcrumb.liquid",
+          "partials/pages/components/formulario.liquid",
+          "partials/pages/components/faq.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/components/_product_block_group_shop.liquid",
+        "renders": [
+          "partials/components/flag.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/components/_product_block.liquid",
+        "renders": [
+          "partials/components/flag.liquid",
+          "partials/components/pre_sale_block.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/components/_carousel.liquid",
+        "renders": [
+          "partials/components/product_block.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/common/_popup_quickview.liquid",
+        "renders": [
+          "partials/content/product/infos/purchase.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/common/_header.liquid",
+        "renders": [
+          "partials/content/header/top_bar.liquid",
+          "partials/content/header/search.liquid",
+          "partials/content/header/logo.liquid",
+          "partials/content/header/actions.liquid",
+          "partials/content/header/menu_mobile.liquid",
+          "partials/content/header/menu_desktop.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/common/_footer.liquid",
+        "renders": [
+          "partials/content/footer/logo.liquid",
+          "partials/content/footer/social.liquid",
+          "partials/content/footer/contact_infos.liquid",
+          "partials/content/footer/menu.liquid",
+          "partials/content/footer/form_newsletter.liquid",
+          "partials/content/footer/payment.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/_product_main.liquid",
+        "renders": [
+          "partials/content/product/images.liquid",
+          "partials/content/product/infos.liquid",
+          "partials/content/product/infos/description.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/_infos.liquid",
+        "renders": [
+          "partials/content/product/infos/name_price.liquid",
+          "partials/content/product/infos/pre_sale.liquid",
+          "partials/content/product/infos/purchase.liquid",
+          "partials/content/product/bundle/bundle.liquid",
+          "partials/content/product/infos/form_notify.liquid",
+          "partials/content/product/infos/shipping.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/_images.liquid",
+        "renders": [
+          "partials/content/product/images/item_main_image.liquid",
+          "partials/content/product/images/item_image_thumb.liquid",
+          "partials/content/product/images/item_main_video.liquid",
+          "partials/content/product/images/item_video_thumb.liquid",
+          "partials/components/flag.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/_compre_junto_finalizar_abaixo.liquid",
+        "renders": [
+          "partials/components/product_block_group_shop.liquid",
+          "partials/components/product_block_group_shop.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/home/_3_category_tabs.liquid",
+        "renders": [
+          "partials/components/product_block.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/header/_search.liquid",
+        "renders": [
+          "partials/content/header/reactive_search.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/header/_menu_desktop.liquid",
+        "renders": [
+          "partials/content/header/banners.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/variants/_variants.liquid",
+        "renders": [
+          "partials/content/product/variants/attributes.liquid",
+          "partials/content/product/variants/attributes.liquid",
+          "partials/content/product/variants/attributes.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/variants/_subscription.liquid",
+        "renders": [
+          "partials/components/check_color.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/variants/_related_models.liquid",
+        "renders": [
+          "partials/components/check_color.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/variants/_attributes.liquid",
+        "renders": [
+          "partials/content/product/variants/related_models.liquid",
+          "partials/content/product/variants/subscription.liquid",
+          "partials/components/check_color.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/infos/_purchase.liquid",
+        "renders": [
+          "partials/content/product/variants/variants.liquid",
+          "partials/content/product/customizations/customizations.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/infos/_name_price.liquid",
+        "renders": [
+          "partials/content/product/infos/breadcrumb.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/customizations/_options.liquid",
+        "renders": [
+          "partials/components/check_color.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/customizations/_customizations.liquid",
+        "renders": [
+          "partials/content/product/customizations/options.liquid",
+          "partials/content/product/customizations/text.liquid"
+        ]
+      },
+      {
+        "renderer": "liquids/partials/content/product/bundle/_bundle.liquid",
+        "renders": [
+          "partials/content/product/bundle/product_block_bundle.liquid"
+        ]
+      }
+    ],
+    "js": [
+      {
+        "importer": "assets/javascripts/reactiveSearch.js",
+        "imports": [
+          "./components/utilities",
+          "./components/reactiveSearch/setReactiveSearch",
+          "./components/reactiveSearch/updateDisplayedInfos"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/productPurchase.js",
+        "imports": [
+          "./components/purchase/form",
+          "./components/purchase/quickview",
+          "./common/globals"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/menuMobile.js",
+        "imports": [
+          "mmenu-light"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/main.js",
+        "imports": [
+          "./common/lazyLoading",
+          "./common/loadPurchase.js",
+          "./components/loadSpeechSearch.js",
+          "./common/cartDrawer",
+          "./common/footer",
+          "./common/header",
+          "./common/webforms",
+          "./components/price/price.js",
+          "./components/vndaComponents.js",
+          "./components/utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/groupShop.js",
+        "imports": [
+          "swiper",
+          "swiper/modules",
+          "./components/store",
+          "./components/utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/floatingBuy.js",
+        "imports": [
+          "./common/globals"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/tag.js",
+        "imports": [
+          "./tag/filters",
+          "../components/infinityScroll",
+          "../components/topBar.js",
+          "./tag/categories_slider.js"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/product.js",
+        "imports": [
+          "../components/shipping",
+          "./product/customizations",
+          "./product/setSizeGuide",
+          "./product/setGallery",
+          "./product/setProductTabs",
+          "./product/compre_junto_finalizar_abaixo",
+          "../components/carousel",
+          "../components/utilities",
+          "../components/topBar",
+          "./product/zoom",
+          "../components/bundle",
+          "../components/loadFloatingBuy"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/pages.js",
+        "imports": [
+          "./pages/faq",
+          "./pages/abas",
+          "../components/topBar"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/login.js",
+        "imports": [
+          "../components/topBar"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/home.js",
+        "imports": [
+          "./home/1_fullbanner",
+          "./home/icons_vertical",
+          "./home/home_banner_linha",
+          "./home/3_category_tabs",
+          "../components/carousel",
+          "./home/brands_carousel",
+          "../components/topBar",
+          "../components/conditionalLazy"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/vndaComponents.js",
+        "imports": [
+          "./utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/store.js",
+        "imports": [
+          "../common/globals",
+          "../common/cartDrawer",
+          "./utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/shipping.js",
+        "imports": [
+          "../components/utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/carousel.js",
+        "imports": [
+          "swiper",
+          "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/bundle.js",
+        "imports": [
+          "./store"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/common/webforms.js",
+        "imports": [
+          "../components/utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/common/header.js",
+        "imports": [
+          "../components/loadReactiveSearch"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/common/cartDrawer.js",
+        "imports": [
+          "../components/utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/tag/filters.js",
+        "imports": [
+          "../../components/utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/tag/categories_slider.js",
+        "imports": [
+          "swiper",
+          "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/product/zoom.js",
+        "imports": [
+          "./zoom/zoomSettings",
+          "./zoom/zoomUtilities",
+          "./zoom/zoomPopup",
+          "./zoom/zoomEvents"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/product/setGallery.js",
+        "imports": [
+          "swiper",
+          "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/product/customizations.js",
+        "imports": [
+          "../../components/utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/pages/faq.js",
+        "imports": [
+          "../../components/utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/home/icons_vertical.js",
+        "imports": [
+          "swiper",
+          "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/home/home_banner_linha.js",
+        "imports": [
+          "swiper",
+          "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/home/brands_carousel.js",
+        "imports": [
+          "swiper",
+          "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/home/3_category_tabs.js",
+        "imports": [
+          "swiper",
+          "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/home/1_fullbanner.js",
+        "imports": [
+          "swiper",
+          "swiper/modules"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/reactiveSearch/updateDisplayedInfos.js",
+        "imports": [
+          "../price/price"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/reactiveSearch/setReactiveSearch.js",
+        "imports": [
+          "swiper",
+          "swiper/modules",
+          "../utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/quickview.js",
+        "imports": [
+          "./quickview/groupshop",
+          "./quickview/hover",
+          "./quickview/popup",
+          "./quickview/bundle",
+          "./quickview/floatingBuy"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/form.js",
+        "imports": [
+          "./form/validate",
+          "./form/variants",
+          "../../components/store",
+          "./form/markFirstVariant",
+          "../../common/globals"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/displayInfos.js",
+        "imports": [
+          "./displayPrices"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/price/priceDisplay.js",
+        "imports": [
+          "../utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/price/price.js",
+        "imports": [
+          "../utilities",
+          "./priceDisplay",
+          "../../common/globals"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/product/zoom/zoomUtilities.js",
+        "imports": [
+          "../zoom"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/product/zoom/zoomPopup.js",
+        "imports": [
+          "../zoom",
+          "./zoomUtilities",
+          "./zoomEvents"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/pages/product/zoom/zoomEvents.js",
+        "imports": [
+          "../zoom",
+          "./zoomPopup",
+          "./zoomUtilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/quickview/popup.js",
+        "imports": [
+          "../../utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/quickview/hover.js",
+        "imports": [
+          "../../utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/quickview/groupshop.js",
+        "imports": [
+          "../../utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/quickview/floatingBuy.js",
+        "imports": [
+          "../../price/price",
+          "../../utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/quickview/bundle.js",
+        "imports": [
+          "../../../common/globals",
+          "../../utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/form/variants.js",
+        "imports": [
+          "../../utilities"
+        ]
+      },
+      {
+        "importer": "assets/javascripts/components/purchase/form/markFirstVariant.js",
+        "imports": [
+          "../../utilities",
+          "./validate",
+          "./variants"
+        ]
+      }
+    ]
+  },
+  "configs": {
+    "primaryColor": {
+      "value": "#0a4ee4",
+      "affectsFiles": [
+        "assets/sass/base/_variables.scss"
+      ]
+    },
+    "secondaryColor": {
+      "value": "#2267fd",
+      "affectsFiles": [
+        "assets/sass/base/_variables.scss"
+      ]
+    },
+    "TagDesktopBloksMumber": {
+      "value": "3",
+      "affectsFiles": [
+        "assets/sass/pages/tag_above.scss"
+      ]
+    },
+    "TagMobileBloksMumber": {
+      "value": "2",
+      "affectsFiles": [
+        "assets/sass/pages/tag_above.scss"
+      ]
+    },
+    "TagPaginationMode": {
+      "value": "false",
+      "affectsFiles": [
+        "liquids/tag.liquid"
+      ]
+    }
+  }
+}

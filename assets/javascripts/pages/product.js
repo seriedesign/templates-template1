@@ -1,8 +1,8 @@
 import Shipping from '../components/shipping';
 import Customizations from './product/customizations';
 import setPopupSizes from './product/setSizeGuide';
-import setDescriptionTabs from './product/setProductTabs';
 import setGallery from './product/setGallery';
+import setProductTabs from './product/setProductTabs';
 import LoadGroupShop from './product/compre_junto_finalizar_abaixo';
 import setCarousel from '../components/carousel';
 //addImports
@@ -10,6 +10,8 @@ import setCarousel from '../components/carousel';
 import { formMasks, formatDate, preSale } from '../components/utilities';
 import setTopBar from '../components/topBar';
 import Zoom from './product/zoom';
+import BundleSelection from '../components/bundle';
+import LoadFloatingBuy from '../components/loadFloatingBuy';
 
 const Product = {
   mainSlider: {
@@ -149,8 +151,8 @@ const Product = {
   init: function () {
     const _this = this;
 
-    setDescriptionTabs()
-		setGallery(Product)
+    setGallery(Product)
+		setProductTabs()
 		LoadGroupShop.init();
 		setCarousel();
 		//calls
@@ -159,10 +161,15 @@ const Product = {
     _this.getPreSale();
     Zoom.init(Product.mainSlider);
     Customizations.init();
+    BundleSelection.init();
     setPopupSizes();
     Shipping.init();
     setTopBar();
     formMasks();
+
+    if (window.floatingBuyScript && window.floatingBuyStyle){
+      LoadFloatingBuy.init();
+    }
   },
 };
 

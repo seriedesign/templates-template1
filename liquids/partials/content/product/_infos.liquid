@@ -14,9 +14,13 @@
     </div>
   {% endif %}
 
-  <div class="infos-compra">
-    {% render 'partials/content/product/infos/purchase', product: product, show_qtd_selector: true, show_button: true,  text_string: 'Comprar', tag_medidas: tag_medidas, dropdown: false %}
-  </div>
+  {% if isBundle == blank %}
+    <div class="infos-compra">
+      {% render 'partials/content/product/infos/purchase', product: product, show_qtd_selector: true, show_button: true,  text_string: 'Comprar', tag_medidas: tag_medidas, dropdown: false %}
+    </div>
+  {% else %}
+    {% render 'partials/content/product/bundle/bundle', product: product %}
+  {% endif %}
 
   {% if product.active %}
     <div class="form-notify" data-form-notify>
